@@ -84,8 +84,8 @@ import {
   serializeSitesSearchQuery,
 } from "@/utils/sites-search-context"
 
-import AdvancedSearchForm from "@/components/Sites/sites-table/AdvancedSearchForm"
-import CommunityCell from "@/components/Sites/sites-table/CommunityCell"
+import AdvancedSearchForm from "@/components/Sites/sites-table/AdvancedSearchForm.vue"
+import CommunityCell from "@/components/Sites/sites-table/CommunityCell.vue"
 
 export default {
   name: "SitesTable",

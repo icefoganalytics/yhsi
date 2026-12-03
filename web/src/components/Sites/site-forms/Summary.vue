@@ -230,13 +230,13 @@
 import { pick } from "lodash"
 import { mapActions, mapGetters } from "vuex"
 
-import CategoryTypesSelect from "@/components/Sites/site-forms/CategoryTypesSelect"
-import ContributingResourceTypesSelect from "@/components/Sites/site-forms/ContributingResourceTypesSelect"
-import DesignationTypesSelect from "@/components/Sites/site-forms/DesignationTypesSelect"
-import HistoricalPatternTypesSelect from "@/components/Sites/site-forms/HistoricalPatternTypesSelect"
-import RecordStatusTypesSelect from "@/components/Sites/site-forms/RecordStatusTypesSelect"
-import RecordTypesSelect from "@/components/Sites/site-forms/RecordTypesSelect"
-import SiteCategoryTypesSelect from "@/components/Sites/site-forms/SiteCategoryTypesSelect"
+import CategoryTypesSelect from "@/components/Sites/site-forms/CategoryTypesSelect.vue"
+import ContributingResourceTypesSelect from "@/components/Sites/site-forms/ContributingResourceTypesSelect.vue"
+import DesignationTypesSelect from "@/components/Sites/site-forms/DesignationTypesSelect.vue"
+import HistoricalPatternTypesSelect from "@/components/Sites/site-forms/HistoricalPatternTypesSelect.vue"
+import RecordStatusTypesSelect from "@/components/Sites/site-forms/RecordStatusTypesSelect.vue"
+import RecordTypesSelect from "@/components/Sites/site-forms/RecordTypesSelect.vue"
+import SiteCategoryTypesSelect from "@/components/Sites/site-forms/SiteCategoryTypesSelect.vue"
 import GenericRecordPhotosCard from "@/components/photos/GenericRecordPhotosCard.vue"
 
 export default {

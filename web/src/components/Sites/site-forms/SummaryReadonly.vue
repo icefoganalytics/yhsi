@@ -177,12 +177,12 @@
 <script>
 import { mapGetters } from "vuex"
 
-import CategoryTypesSelect from "@/components/Sites/site-forms/CategoryTypesSelect"
-import ContributingResourceTypesSelect from "@/components/Sites/site-forms/ContributingResourceTypesSelect"
-import DesignationTypesSelect from "@/components/Sites/site-forms/DesignationTypesSelect"
-import HistoricalPatternTypesSelect from "@/components/Sites/site-forms/HistoricalPatternTypesSelect"
-import RecordTypesSelect from "@/components/Sites/site-forms/RecordTypesSelect"
-import SiteCategoryTypesSelect from "@/components/Sites/site-forms/SiteCategoryTypesSelect"
+import CategoryTypesSelect from "@/components/Sites/site-forms/CategoryTypesSelect.vue"
+import ContributingResourceTypesSelect from "@/components/Sites/site-forms/ContributingResourceTypesSelect.vue"
+import DesignationTypesSelect from "@/components/Sites/site-forms/DesignationTypesSelect.vue"
+import HistoricalPatternTypesSelect from "@/components/Sites/site-forms/HistoricalPatternTypesSelect.vue"
+import RecordTypesSelect from "@/components/Sites/site-forms/RecordTypesSelect.vue"
+import SiteCategoryTypesSelect from "@/components/Sites/site-forms/SiteCategoryTypesSelect.vue"
 
 export default {
   name: "Summary",

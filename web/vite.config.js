@@ -13,8 +13,6 @@ export default defineConfig({
       // bundle gets a second CommonJS copy of Vue and the app renders nothing.
       { find: /^vue$/, replacement: "vue/dist/vue.runtime.esm.js" },
     ],
-    // Existing imports omit the .vue extension; drop this once they are made explicit.
-    extensions: [".mjs", ".js", ".json", ".vue"],
   },
   server: {
     port: 8080,

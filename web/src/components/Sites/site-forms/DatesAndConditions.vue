@@ -114,10 +114,10 @@
 import { mapActions, mapGetters } from "vuex"
 import { pick } from "lodash"
 
-import ConditionTypesSelect from "@/components/Sites/site-forms/ConditionTypesSelect"
-import ConstructionPeriodsEditor from "@/components/Sites/site-forms/dates-and-conditions/ConstructionPeriodsEditor"
-import DatesEditor from "@/components/Sites/site-forms/dates-and-conditions/DatesEditor"
-import SiteStatusTypesSelect from "@/components/Sites/site-forms/SiteStatusTypesSelect"
+import ConditionTypesSelect from "@/components/Sites/site-forms/ConditionTypesSelect.vue"
+import ConstructionPeriodsEditor from "@/components/Sites/site-forms/dates-and-conditions/ConstructionPeriodsEditor.vue"
+import DatesEditor from "@/components/Sites/site-forms/dates-and-conditions/DatesEditor.vue"
+import SiteStatusTypesSelect from "@/components/Sites/site-forms/SiteStatusTypesSelect.vue"
 
 export default {
   name: "DatesAndConditions",

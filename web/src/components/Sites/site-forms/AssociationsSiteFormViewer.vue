@@ -38,8 +38,8 @@
 <script>
 import { mapGetters } from "vuex"
 
-import AssociationsViewer from "@/components/Sites/site-forms/associations/AssociationsViewer"
-import FirstNationAssociationsViewer from "@/components/Sites/site-forms/associations/FirstNationAssociationsViewer"
+import AssociationsViewer from "@/components/Sites/site-forms/associations/AssociationsViewer.vue"
+import FirstNationAssociationsViewer from "@/components/Sites/site-forms/associations/FirstNationAssociationsViewer.vue"
 
 export default {
   name: "AssociationsSiteFormViewer",

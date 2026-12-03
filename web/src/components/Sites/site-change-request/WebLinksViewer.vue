@@ -35,7 +35,7 @@
 </template>
 
 <script>
-import WebLinkTypeSelect from "@/components/Sites/site-forms/management/WebLinkTypeSelect"
+import WebLinkTypeSelect from "@/components/Sites/site-forms/management/WebLinkTypeSelect.vue"
 
 export default {
   name: "WebLinksViewer",

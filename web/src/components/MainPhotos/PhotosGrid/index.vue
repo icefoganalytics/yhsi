@@ -228,9 +228,9 @@
 <script>
 // import Breadcrumbs from "../../Breadcrumbs.vue";
 import axios from "axios"
-//import Search from "../PhotosComponents/Search";
-import QueryMultiSelect from "./QueryMultiSelect"
-import SaveDialog from "../SaveDialog"
+//import Search from "../PhotosComponents/Search.vue";
+import QueryMultiSelect from "./QueryMultiSelect.vue"
+import SaveDialog from "../SaveDialog.vue"
 import { PHOTO_URL, STATIC_URL } from "../../../urls"
 import VueQueryBuilder from "vue-query-builder"
 import Vue from "vue"

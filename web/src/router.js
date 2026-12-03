@@ -10,69 +10,69 @@ import aircrashRoutes from "@/modules/AirplaneCrashes/router/AircrashRouter.js"
 import MapRoutes from "@/modules/map/router"
 
 import NotFound from "@/views/NotFound.vue"
-import Profile from "@/views/Profile"
+import Profile from "@/views/Profile.vue"
 
 // import AirplaneEditForm from '@/components/AirplaneCrashes/AirplaneComponents/AirplaneForm';
 // import AirplaneGrid from '@/components/AirplaneCrashes/Grid';
 // import AirplaneViewForm from '@/components/AirplaneCrashes/AirplaneComponents/AirplaneForm';
-import ActionGrid from "@/components/InterpretiveSites/Grid/Actions"
-import AssetGrid from "@/components/InterpretiveSites/Grid/Assets"
-import Boats from "@/components/Boats/Grid"
-import BoatsForm from "@/components/Boats/BoatsComponents/Boat/BoatsForm"
-import BoatsGrid from "@/components/Boats/Grid/Boats"
-import BoatsOwnerForm from "@/components/Boats/BoatsComponents/Owner/OwnerForm"
-import BurialsForm from "@/components/Burials/BurialsComponents/Form"
-import BurialsGrid from "@/components/Burials/Grid"
-import Communities from "@/components/Communities/CommunitiesGrid"
-import CommunitiesForm from "@/components/Communities/CommunitiesComponents/Form"
+import ActionGrid from "@/components/InterpretiveSites/Grid/Actions.vue"
+import AssetGrid from "@/components/InterpretiveSites/Grid/Assets.vue"
+import Boats from "@/components/Boats/Grid/index.vue"
+import BoatsForm from "@/components/Boats/BoatsComponents/Boat/BoatsForm.vue"
+import BoatsGrid from "@/components/Boats/Grid/Boats.vue"
+import BoatsOwnerForm from "@/components/Boats/BoatsComponents/Owner/OwnerForm.vue"
+import BurialsForm from "@/components/Burials/BurialsComponents/Form.vue"
+import BurialsGrid from "@/components/Burials/Grid/index.vue"
+import Communities from "@/components/Communities/CommunitiesGrid/index.vue"
+import CommunitiesForm from "@/components/Communities/CommunitiesComponents/Form.vue"
 import Dashboard from "@/components/Dashboard.vue"
-import InterpretiveSitesForm from "@/components/InterpretiveSites/InterpetiveSiteComponents/Form"
-import InterpretiveSitesGrid from "@/components/InterpretiveSites/Grid/Sites"
-import InterpretiveSitesIndex from "@/components/InterpretiveSites/Grid"
-import OwnerForm from "@/components/PhotoOwners/OwnersComponents/Form"
-import OwnerGrid from "@/components/Boats/Grid/Owner"
-import OwnersGrid from "@/components/PhotoOwners/OwnersGrid"
-import PlacesGrid from "@/components/Places/PlacesGrid"
-import ViewPlace from "@/components/Places/PlacesComponents/ViewPlace"
-import EditPlace from "@/components/Places/PlacesComponents/EditPlace"
-import AddPlace from "@/components/Places/PlacesComponents/AddPlace"
-import SiteCreate from "@/components/Sites/SiteCreate"
-import SiteForms from "@/components/Sites/SiteForms"
-import SitesTable from "@/components/Sites/SitesTable"
-import ViewPerson from "@/components/People/UsersComponents/ViewPerson"
-import EditPerson from "@/components/People/UsersComponents/EditPerson"
-import AddPerson from "@/components/People/UsersComponents/AddPerson"
+import InterpretiveSitesForm from "@/components/InterpretiveSites/InterpetiveSiteComponents/Form.vue"
+import InterpretiveSitesGrid from "@/components/InterpretiveSites/Grid/Sites.vue"
+import InterpretiveSitesIndex from "@/components/InterpretiveSites/Grid/index.vue"
+import OwnerForm from "@/components/PhotoOwners/OwnersComponents/Form.vue"
+import OwnerGrid from "@/components/Boats/Grid/Owner.vue"
+import OwnersGrid from "@/components/PhotoOwners/OwnersGrid/index.vue"
+import PlacesGrid from "@/components/Places/PlacesGrid/index.vue"
+import ViewPlace from "@/components/Places/PlacesComponents/ViewPlace.vue"
+import EditPlace from "@/components/Places/PlacesComponents/EditPlace.vue"
+import AddPlace from "@/components/Places/PlacesComponents/AddPlace.vue"
+import SiteCreate from "@/components/Sites/SiteCreate.vue"
+import SiteForms from "@/components/Sites/SiteForms.vue"
+import SitesTable from "@/components/Sites/SitesTable.vue"
+import ViewPerson from "@/components/People/UsersComponents/ViewPerson.vue"
+import EditPerson from "@/components/People/UsersComponents/EditPerson.vue"
+import AddPerson from "@/components/People/UsersComponents/AddPerson.vue"
 
-import Feature from "@/components/MainPhotos/PhotosComponents/Feature"
-import HistoricSites from "@/components/MainPhotos/PhotosComponents/HistoricSites"
-import MainPhotos from "@/components/MainPhotos"
-import Photo from "@/components/MainPhotos/PhotosComponents/Photo"
-import PhotoBatchAttributesEdit from "@/components/MainPhotos/PhotoBatches/AttributesEdit"
-import PhotoBatchAttributesView from "@/components/MainPhotos/PhotoBatches/AttributesView"
-import PhotoBatchGrid from "@/components/MainPhotos/PhotoBatches/Grid"
-import PhotosGrid from "@/components/MainPhotos/PhotosGrid"
-import SiteRecord from "@/components/MainPhotos/PhotosComponents/SiteRecord"
+import Feature from "@/components/MainPhotos/PhotosComponents/Feature.vue"
+import HistoricSites from "@/components/MainPhotos/PhotosComponents/HistoricSites.vue"
+import MainPhotos from "@/components/MainPhotos/index.vue"
+import Photo from "@/components/MainPhotos/PhotosComponents/Photo.vue"
+import PhotoBatchAttributesEdit from "@/components/MainPhotos/PhotoBatches/AttributesEdit.vue"
+import PhotoBatchAttributesView from "@/components/MainPhotos/PhotoBatches/AttributesView.vue"
+import PhotoBatchGrid from "@/components/MainPhotos/PhotoBatches/Grid.vue"
+import PhotosGrid from "@/components/MainPhotos/PhotosGrid/index.vue"
+import SiteRecord from "@/components/MainPhotos/PhotosComponents/SiteRecord.vue"
 
-import AdminDashboard from "@/components/Administration/AdminDashboard"
-import AdminUserForm from "@/components/Administration/UserManagement/UserComponent/Form"
-import AdminUserGrid from "@/components/Administration/UserManagement/Grid"
-import AssetType from "@/components/Administration/LookupTableManagement/AssetType/AssetType"
-import Category from "@/components/Administration/LookupTableManagement/Category/Category"
-import Cause from "@/components/Administration/LookupTableManagement/Cause/Cause"
-import Cemetary from "@/components/Administration/LookupTableManagement/Cemetary/Cemetary"
-import CommunityGrid from "@/components/Administration/LookupTableManagement/Community/CommunityGrid"
-import FirstNationGrid from "@/components/Administration/LookupTableManagement/FirstNation/FirstNationGrid"
-import IntSiteOwner from "@/components/Administration/LookupTableManagement/IntSiteOwner/IntSiteOwner"
-import Membership from "@/components/Administration/LookupTableManagement/Membership/Membership"
-import Occupation from "@/components/Administration/LookupTableManagement/Occupation/Occupation"
-import PhotoOwnerGrid from "@/components/Administration/LookupTableManagement/PhotoOwner/PhotoOwnerGrid"
-import PhotoProjectGrid from "@/components/Administration/LookupTableManagement/PhotoProject/PhotoProjectGrid"
-import PhotoSubjectGrid from "@/components/Administration/LookupTableManagement/PhotoSubject/PhotoSubjectGrid"
-import PlaceTypeGrid from "@/components/Administration/LookupTableManagement/PlaceType/PlaceType"
-import Relationship from "@/components/Administration/LookupTableManagement/Relationship/Relationship"
-import Religion from "@/components/Administration/LookupTableManagement/Religion/Religion"
-import Route from "@/components/Administration/LookupTableManagement/Route/Route"
-import VesselTypeGrid from "@/components/Administration/LookupTableManagement/VesselType/VesselType"
+import AdminDashboard from "@/components/Administration/AdminDashboard.vue"
+import AdminUserForm from "@/components/Administration/UserManagement/UserComponent/Form.vue"
+import AdminUserGrid from "@/components/Administration/UserManagement/Grid/index.vue"
+import AssetType from "@/components/Administration/LookupTableManagement/AssetType/AssetType.vue"
+import Category from "@/components/Administration/LookupTableManagement/Category/Category.vue"
+import Cause from "@/components/Administration/LookupTableManagement/Cause/Cause.vue"
+import Cemetary from "@/components/Administration/LookupTableManagement/Cemetary/Cemetary.vue"
+import CommunityGrid from "@/components/Administration/LookupTableManagement/Community/CommunityGrid.vue"
+import FirstNationGrid from "@/components/Administration/LookupTableManagement/FirstNation/FirstNationGrid.vue"
+import IntSiteOwner from "@/components/Administration/LookupTableManagement/IntSiteOwner/IntSiteOwner.vue"
+import Membership from "@/components/Administration/LookupTableManagement/Membership/Membership.vue"
+import Occupation from "@/components/Administration/LookupTableManagement/Occupation/Occupation.vue"
+import PhotoOwnerGrid from "@/components/Administration/LookupTableManagement/PhotoOwner/PhotoOwnerGrid.vue"
+import PhotoProjectGrid from "@/components/Administration/LookupTableManagement/PhotoProject/PhotoProjectGrid.vue"
+import PhotoSubjectGrid from "@/components/Administration/LookupTableManagement/PhotoSubject/PhotoSubjectGrid.vue"
+import PlaceTypeGrid from "@/components/Administration/LookupTableManagement/PlaceType/PlaceType.vue"
+import Relationship from "@/components/Administration/LookupTableManagement/Relationship/Relationship.vue"
+import Religion from "@/components/Administration/LookupTableManagement/Religion/Religion.vue"
+import Route from "@/components/Administration/LookupTableManagement/Route/Route.vue"
+import VesselTypeGrid from "@/components/Administration/LookupTableManagement/VesselType/VesselType.vue"
 
 Vue.use(VueRouter)
 
@@ -126,7 +126,7 @@ const routes = [
   {
     path: "/sites-change-requests",
     name: "sitesChangeRequestsTable",
-    component: () => import("@/components/Sites/SitesChangeRequestsTable"),
+    component: () => import("@/components/Sites/SitesChangeRequestsTable.vue"),
     meta: {
       requiresAuth: true,
       authorize: [UserRoles.SITE_ADMIN],
@@ -135,7 +135,7 @@ const routes = [
   {
     path: "/sites-change-requests/:placeEditId",
     name: "siteChangeRequest",
-    component: () => import("@/components/Sites/SiteChangeRequest"),
+    component: () => import("@/components/Sites/SiteChangeRequest.vue"),
     props: true,
     meta: {
       requiresAuth: true,

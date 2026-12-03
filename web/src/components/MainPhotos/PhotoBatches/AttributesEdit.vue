@@ -163,10 +163,10 @@ import { mapGetters } from "vuex"
 import addPhotoImageUrl from "../../../assets/add_photo.png"
 import { PHOTO_BATCH_URL } from "../../../urls"
 
-import Feature from "../PhotosComponents/Feature"
-import SiteRecord from "../PhotosComponents/SiteRecord"
-import HistoricSites from "../PhotosComponents/HistoricSites"
-import Photo from "../PhotosComponents/Photo"
+import Feature from "../PhotosComponents/Feature.vue"
+import SiteRecord from "../PhotosComponents/SiteRecord.vue"
+import HistoricSites from "../PhotosComponents/HistoricSites.vue"
+import Photo from "../PhotosComponents/Photo.vue"
 
 export default {
   name: "PhotoBatchAttributes",

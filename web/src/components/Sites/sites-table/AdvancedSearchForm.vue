@@ -72,19 +72,19 @@
 </template>
 
 <script>
-import AddressContainsFilter from "@/components/Sites/sites-table/AddressContainsFilter"
-import CommunitiesFilter from "@/components/Sites/sites-table/CommunitiesFilter"
-import ConstructionPeriodsFilter from "@/components/Sites/sites-table/ConstructionPeriodsFilter"
-import ConstructionStyleContainsFilter from "@/components/Sites/sites-table/ConstructionStyleContainsFilter"
-import CulturalHistoryContainsFilter from "@/components/Sites/sites-table/CulturalHistoryContainsFilter"
-import FirstNationAssociationTypesFilter from "@/components/Sites/sites-table/FirstNationAssociationTypesFilter"
-import FirstNationsFilter from "@/components/Sites/sites-table/FirstNationsFilter"
-import NtsMapSheetsFilter from "@/components/Sites/sites-table/NtsMapSheetsFilter"
-import OwnershipTypesFilter from "@/components/Sites/sites-table/OwnershipTypesFilter"
-import RevisedByContainsFilter from "@/components/Sites/sites-table/RevisedByContainsFilter"
-import RevisedDateContainsFilter from "@/components/Sites/sites-table/RevisedDateContainsFilter"
-import RevisionTypesFilter from "@/components/Sites/sites-table/RevisionTypesFilter"
-import SiteStatusesFilter from "@/components/Sites/sites-table/SiteStatusesFilter"
+import AddressContainsFilter from "@/components/Sites/sites-table/AddressContainsFilter.vue"
+import CommunitiesFilter from "@/components/Sites/sites-table/CommunitiesFilter.vue"
+import ConstructionPeriodsFilter from "@/components/Sites/sites-table/ConstructionPeriodsFilter.vue"
+import ConstructionStyleContainsFilter from "@/components/Sites/sites-table/ConstructionStyleContainsFilter.vue"
+import CulturalHistoryContainsFilter from "@/components/Sites/sites-table/CulturalHistoryContainsFilter.vue"
+import FirstNationAssociationTypesFilter from "@/components/Sites/sites-table/FirstNationAssociationTypesFilter.vue"
+import FirstNationsFilter from "@/components/Sites/sites-table/FirstNationsFilter.vue"
+import NtsMapSheetsFilter from "@/components/Sites/sites-table/NtsMapSheetsFilter.vue"
+import OwnershipTypesFilter from "@/components/Sites/sites-table/OwnershipTypesFilter.vue"
+import RevisedByContainsFilter from "@/components/Sites/sites-table/RevisedByContainsFilter.vue"
+import RevisedDateContainsFilter from "@/components/Sites/sites-table/RevisedDateContainsFilter.vue"
+import RevisionTypesFilter from "@/components/Sites/sites-table/RevisionTypesFilter.vue"
+import SiteStatusesFilter from "@/components/Sites/sites-table/SiteStatusesFilter.vue"
 
 export default {
   name: "AdvancedSearchForm",

@@ -201,10 +201,10 @@
 import { mapActions, mapGetters } from "vuex"
 import { pick } from "lodash"
 
-import CommunitySelect from "@/components/Sites/site-forms/CommunitySelect"
-import CoordinateDeterminationTypesSelect from "@/components/Sites/site-forms/CoordinateDeterminationTypesSelect"
-import CoordinateField from "@/components/CoordinateField"
-import NtsMapSheetSelect from "@/components/Sites/site-forms/NtsMapSheetSelect"
+import CommunitySelect from "@/components/Sites/site-forms/CommunitySelect.vue"
+import CoordinateDeterminationTypesSelect from "@/components/Sites/site-forms/CoordinateDeterminationTypesSelect.vue"
+import CoordinateField from "@/components/CoordinateField.vue"
+import NtsMapSheetSelect from "@/components/Sites/site-forms/NtsMapSheetSelect.vue"
 
 export default {
   name: "Location",

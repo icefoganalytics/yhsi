@@ -234,9 +234,9 @@
 
 <script>
 import GenericRecordPhotosCard from "@/components/photos/GenericRecordPhotosCard.vue"
-import HistoricRecord from "./HistoricRecord"
-import PrintButton from "./PrintButton"
-import MapLoader from "../../MapLoader"
+import HistoricRecord from "./HistoricRecord.vue"
+import PrintButton from "./PrintButton.vue"
+import MapLoader from "../../MapLoader.vue"
 import { YTPLACE_URL, STATIC_URL } from "../../../urls"
 import axios from "axios"
 

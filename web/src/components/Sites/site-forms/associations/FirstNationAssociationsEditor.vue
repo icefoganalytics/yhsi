@@ -75,8 +75,8 @@
 </template>
 
 <script>
-import FirstNationAssociationTypesSelect from "@/components/Sites/site-forms/associations/FirstNationAssociationTypesSelect"
-import FirstNationSelect from "@/components/Sites/site-forms/associations/FirstNationSelect"
+import FirstNationAssociationTypesSelect from "@/components/Sites/site-forms/associations/FirstNationAssociationTypesSelect.vue"
+import FirstNationSelect from "@/components/Sites/site-forms/associations/FirstNationSelect.vue"
 
 export default {
   name: "FirstNationAssociationsEditor",

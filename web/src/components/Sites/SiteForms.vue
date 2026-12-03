@@ -123,24 +123,24 @@ import goTo from "vuetify/lib/services/goto"
 
 import { sitesTableRoute } from "@/utils/sites-search-context"
 
-import AssociationsSiteFormEditor from "@/components/Sites/site-forms/AssociationsSiteFormEditor"
-//import AssociationsSiteFormViewer from '@/components/Sites/site-forms/AssociationsSiteFormViewer';
-import DatesAndConditions from "@/components/Sites/site-forms/DatesAndConditions"
-//import DatesAndConditionsViewer from '@/components/Sites/site-forms/DatesAndConditionsViewer';
-import Description from "@/components/Sites/site-forms/Description"
-//import DescriptionViewer from '@/components/Sites/site-forms/DescriptionViewer';
-import LegalAndZoning from "@/components/Sites/site-forms/LegalAndZoning"
-//import LegalAndZoningViewer from '@/components/Sites/site-forms/LegalAndZoningViewer';
-import Location from "@/components/Sites/site-forms/Location"
-//import LocationReadonly from '@/components/Sites/site-forms/LocationReadonly';
-import Management from "@/components/Sites/site-forms/Management"
-//import ManagementViewer from '@/components/Sites/site-forms/ManagementViewer';
-import PrintDialog from "@/components/Sites/SiteFormsPrintDialog"
-import SiteFormsSidebar from "@/components/Sites/SiteFormsSidebar"
-import Summary from "@/components/Sites/site-forms/Summary"
-//import SummaryReadonly from '@/components/Sites/site-forms/SummaryReadonly';
-import ThemesAndFunctions from "@/components/Sites/site-forms/ThemesAndFunctions"
-//import ThemesAndFunctionsViewer from '@/components/Sites/site-forms/ThemesAndFunctionsViewer';
+import AssociationsSiteFormEditor from "@/components/Sites/site-forms/AssociationsSiteFormEditor.vue"
+//import AssociationsSiteFormViewer from '@/components/Sites/site-forms/AssociationsSiteFormViewer.vue';
+import DatesAndConditions from "@/components/Sites/site-forms/DatesAndConditions.vue"
+//import DatesAndConditionsViewer from '@/components/Sites/site-forms/DatesAndConditionsViewer.vue';
+import Description from "@/components/Sites/site-forms/Description.vue"
+//import DescriptionViewer from '@/components/Sites/site-forms/DescriptionViewer.vue';
+import LegalAndZoning from "@/components/Sites/site-forms/LegalAndZoning.vue"
+//import LegalAndZoningViewer from '@/components/Sites/site-forms/LegalAndZoningViewer.vue';
+import Location from "@/components/Sites/site-forms/Location.vue"
+//import LocationReadonly from '@/components/Sites/site-forms/LocationReadonly.vue';
+import Management from "@/components/Sites/site-forms/Management.vue"
+//import ManagementViewer from '@/components/Sites/site-forms/ManagementViewer.vue';
+import PrintDialog from "@/components/Sites/SiteFormsPrintDialog.vue"
+import SiteFormsSidebar from "@/components/Sites/SiteFormsSidebar.vue"
+import Summary from "@/components/Sites/site-forms/Summary.vue"
+//import SummaryReadonly from '@/components/Sites/site-forms/SummaryReadonly.vue';
+import ThemesAndFunctions from "@/components/Sites/site-forms/ThemesAndFunctions.vue"
+//import ThemesAndFunctionsViewer from '@/components/Sites/site-forms/ThemesAndFunctionsViewer.vue';
 
 export default {
   name: "SiteForms",

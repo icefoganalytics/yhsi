@@ -39,8 +39,8 @@
 import { mapActions, mapGetters } from "vuex"
 import { pick } from "lodash"
 
-import AssociationsEditor from "@/components/Sites/site-forms/associations/AssociationsEditor"
-import FirstNationAssociationsEditor from "@/components/Sites/site-forms/associations/FirstNationAssociationsEditor"
+import AssociationsEditor from "@/components/Sites/site-forms/associations/AssociationsEditor.vue"
+import FirstNationAssociationsEditor from "@/components/Sites/site-forms/associations/FirstNationAssociationsEditor.vue"
 
 export default {
   name: "AssociationsSiteFormEditor",

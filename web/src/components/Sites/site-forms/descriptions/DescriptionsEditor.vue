@@ -80,7 +80,7 @@
 </template>
 
 <script>
-import DescriptionTypeSelect from "@/components/Sites/site-forms/descriptions/DescriptionTypeSelect"
+import DescriptionTypeSelect from "@/components/Sites/site-forms/descriptions/DescriptionTypeSelect.vue"
 
 export default {
   name: "DescriptionsEditor",

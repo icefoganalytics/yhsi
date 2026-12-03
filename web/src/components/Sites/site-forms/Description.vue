@@ -34,7 +34,7 @@
 import { mapActions, mapGetters } from "vuex"
 import { pick } from "lodash"
 
-import DescriptionsEditor from "@/components/Sites/site-forms/descriptions/DescriptionsEditor"
+import DescriptionsEditor from "@/components/Sites/site-forms/descriptions/DescriptionsEditor.vue"
 
 export default {
   name: "Description",

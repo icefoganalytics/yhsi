@@ -128,7 +128,7 @@
 
 <script>
 import JsonCSV from "vue-json-csv"
-import PrintButton from "./PrintButton"
+import PrintButton from "./PrintButton.vue"
 import _ from "lodash"
 import axios from "axios"
 import { YTPLACE_URL } from "../../../urls"

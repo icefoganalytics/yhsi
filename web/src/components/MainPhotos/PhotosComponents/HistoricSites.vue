@@ -156,7 +156,7 @@
 </template>
 
 <script>
-import Accordion from "../Accordion"
+import Accordion from "../Accordion.vue"
 import axios from "axios"
 import { STATIC_URL } from "../../../urls"
 

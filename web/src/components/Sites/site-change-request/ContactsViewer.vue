@@ -86,7 +86,7 @@
 </template>
 
 <script>
-import ContactTypeSelect from "@/components/Sites/site-forms/management/ContactTypeSelect"
+import ContactTypeSelect from "@/components/Sites/site-forms/management/ContactTypeSelect.vue"
 
 export default {
   name: "ContactsViewer",

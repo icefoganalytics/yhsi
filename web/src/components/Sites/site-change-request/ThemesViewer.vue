@@ -23,7 +23,7 @@
 </template>
 
 <script>
-import PlaceThemeSelect from "@/components/Sites/site-forms/themes-and-functions/PlaceThemeSelect"
+import PlaceThemeSelect from "@/components/Sites/site-forms/themes-and-functions/PlaceThemeSelect.vue"
 
 export default {
   name: "ThemesViewer",

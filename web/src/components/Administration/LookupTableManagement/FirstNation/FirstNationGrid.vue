@@ -47,8 +47,8 @@
 
 <script>
 import api from "@/apis/first-nations-api"
-import EditDialog from "./EditDialog"
-import AddDialog from "./AddDialog"
+import EditDialog from "./EditDialog.vue"
+import AddDialog from "./AddDialog.vue"
 
 export default {
   name: "FirstNationGrid",

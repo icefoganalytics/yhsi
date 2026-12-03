@@ -44,7 +44,7 @@
 </template>
 
 <script>
-import AssociationTypesSelect from "@/components/Sites/site-forms/associations/AssociationTypesSelect"
+import AssociationTypesSelect from "@/components/Sites/site-forms/associations/AssociationTypesSelect.vue"
 
 export default {
   name: "AssociationsViewer",

@@ -443,8 +443,8 @@ import { mapActions, mapGetters, mapState } from "vuex"
 
 import { AirCrashLocation } from "../models/AircrashModels"
 
-import MapLoader from "../components/MapLoader"
-import InfoSources from "../components/InfoSources"
+import MapLoader from "../components/MapLoader.vue"
+import InfoSources from "../components/InfoSources.vue"
 
 import aircrash from "@/controllers/aircrash"
 import GenericRecordPhotosCard from "@/components/photos/GenericRecordPhotosCard.vue"

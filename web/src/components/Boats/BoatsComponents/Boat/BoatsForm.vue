@@ -540,7 +540,7 @@ import _ from "lodash"
 import GenericRecordPhotosCard from "@/components/photos/GenericRecordPhotosCard.vue"
 import EmptyPhotosCard from "@/components/photos/EmptyPhotosCard.vue"
 
-import HistoricRecord from "../HistoricRecord"
+import HistoricRecord from "../HistoricRecord.vue"
 import boats from "../../../../controllers/boats"
 import owners from "../../../../controllers/owners"
 import catalogs from "../../../../controllers/catalogs"

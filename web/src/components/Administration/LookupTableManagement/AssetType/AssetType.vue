@@ -51,8 +51,8 @@
 
 <script>
 import catalogs from "../../../../controllers/catalogs"
-import EditDialog from "./EditDialog"
-import AddDialog from "./AddDialog"
+import EditDialog from "./EditDialog.vue"
+import AddDialog from "./AddDialog.vue"
 
 export default {
   name: "AssetTypeGrid",

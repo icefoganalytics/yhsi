@@ -36,7 +36,7 @@
 <script>
 import { mapGetters } from "vuex"
 
-import DescriptionsViewer from "@/components/Sites/site-forms/descriptions/DescriptionsViewer"
+import DescriptionsViewer from "@/components/Sites/site-forms/descriptions/DescriptionsViewer.vue"
 
 export default {
   name: "DescriptionViewer",

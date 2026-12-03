@@ -120,10 +120,10 @@
 <script>
 import { mapGetters } from "vuex"
 
-import ConditionTypesSelect from "@/components/Sites/site-forms/ConditionTypesSelect"
-import ConstructionPeriodsViewer from "@/components/Sites/site-forms/dates-and-conditions/ConstructionPeriodsViewer"
-import DatesViewer from "@/components/Sites/site-forms/dates-and-conditions/DatesViewer"
-import SiteStatusTypesSelect from "@/components/Sites/site-forms/SiteStatusTypesSelect"
+import ConditionTypesSelect from "@/components/Sites/site-forms/ConditionTypesSelect.vue"
+import ConstructionPeriodsViewer from "@/components/Sites/site-forms/dates-and-conditions/ConstructionPeriodsViewer.vue"
+import DatesViewer from "@/components/Sites/site-forms/dates-and-conditions/DatesViewer.vue"
+import SiteStatusTypesSelect from "@/components/Sites/site-forms/SiteStatusTypesSelect.vue"
 
 export default {
   name: "DatesAndConditionsViewer",

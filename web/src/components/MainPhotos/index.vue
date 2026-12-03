@@ -272,14 +272,14 @@ import Affix from "vue-affix"
 
 import { PHOTO_URL, STATIC_URL } from "../../urls"
 
-//import Search from "./PhotosComponents/Search";
-import Feature from "./PhotosComponents/Feature"
-import SiteRecord from "./PhotosComponents/SiteRecord"
-import HistoricSites from "./PhotosComponents/HistoricSites"
-import Photo from "./PhotosComponents/Photo"
+//import Search from "./PhotosComponents/Search.vue";
+import Feature from "./PhotosComponents/Feature.vue"
+import SiteRecord from "./PhotosComponents/SiteRecord.vue"
+import HistoricSites from "./PhotosComponents/HistoricSites.vue"
+import Photo from "./PhotosComponents/Photo.vue"
 
-import PrintDialog from "./PrintDialog"
-import PhotoRecordAssociateDialog from "./PhotoRecordAssociateDialog"
+import PrintDialog from "./PrintDialog.vue"
+import PhotoRecordAssociateDialog from "./PhotoRecordAssociateDialog.vue"
 
 Vue.use(Affix)
 

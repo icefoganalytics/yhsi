@@ -58,7 +58,7 @@
 </template>
 
 <script>
-import OwnershipTypesSelect from "@/components/Sites/site-forms/legal-and-zoning/OwnershipTypesSelect"
+import OwnershipTypesSelect from "@/components/Sites/site-forms/legal-and-zoning/OwnershipTypesSelect.vue"
 
 export default {
   name: "OwnershipsEditor",

@@ -131,7 +131,7 @@
 
 <script>
 import people from "../../../controllers/people"
-import HistoricRecord from "./HistoricRecord"
+import HistoricRecord from "./HistoricRecord.vue"
 import GenericRecordPhotosCard from "@/components/photos/GenericRecordPhotosCard.vue"
 
 export default {

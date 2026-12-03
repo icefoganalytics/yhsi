@@ -78,8 +78,8 @@
 <script>
 import { mapGetters } from "vuex"
 
-import FunctionalUsesViewer from "@/components/Sites/site-forms/themes-and-functions/FunctionalUsesViewer"
-import ThemesViewer from "@/components/Sites/site-forms/themes-and-functions/ThemesViewer"
+import FunctionalUsesViewer from "@/components/Sites/site-forms/themes-and-functions/FunctionalUsesViewer.vue"
+import ThemesViewer from "@/components/Sites/site-forms/themes-and-functions/ThemesViewer.vue"
 
 export default {
   name: "ThemesAndFunctions",

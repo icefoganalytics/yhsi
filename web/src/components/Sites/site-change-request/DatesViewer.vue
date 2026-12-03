@@ -62,7 +62,7 @@
 </template>
 
 <script>
-import DateTypesSelect from "@/components/Sites/site-forms/DateTypesSelect"
+import DateTypesSelect from "@/components/Sites/site-forms/DateTypesSelect.vue"
 
 export default {
   name: "DatesViewer",

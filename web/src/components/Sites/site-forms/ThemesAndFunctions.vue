@@ -81,8 +81,8 @@
 import { mapActions, mapGetters } from "vuex"
 import { pick } from "lodash"
 
-import FunctionalUsesEditor from "@/components/Sites/site-forms/themes-and-functions/FunctionalUsesEditor"
-import ThemesEditor from "@/components/Sites/site-forms/themes-and-functions/ThemesEditor"
+import FunctionalUsesEditor from "@/components/Sites/site-forms/themes-and-functions/FunctionalUsesEditor.vue"
+import ThemesEditor from "@/components/Sites/site-forms/themes-and-functions/ThemesEditor.vue"
 
 export default {
   name: "ThemesAndFunctions",

@@ -278,8 +278,8 @@
 
 <script>
 import GenericRecordPhotosCard from "@/components/photos/GenericRecordPhotosCard.vue"
-import HistoricRecord from "./HistoricRecord"
-import MapLoader from "../../MapLoader"
+import HistoricRecord from "./HistoricRecord.vue"
+import MapLoader from "../../MapLoader.vue"
 import catalogs from "../../../controllers/catalogs"
 import { YTPLACE_URL, STATIC_URL } from "../../../urls"
 import axios from "axios"

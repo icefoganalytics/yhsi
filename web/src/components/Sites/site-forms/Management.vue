@@ -166,12 +166,12 @@
 import { mapActions, mapGetters } from "vuex"
 import { pick } from "lodash"
 
-import ContactsEditor from "@/components/Sites/site-forms/management/ContactsEditor"
-import JurisdictionTypeSelect from "@/components/Sites/site-forms/management/JurisdictionTypeSelect"
-import OwnerConsentTypeSelect from "@/components/Sites/site-forms/management/OwnerConsentTypeSelect"
-import RevisionLogsEditor from "@/components/Sites/site-forms/management/RevisionLogsEditor"
-import StatuteSelect from "@/components/Sites/site-forms/management/StatuteSelect"
-import WebLinksEditor from "@/components/Sites/site-forms/management/WebLinksEditor"
+import ContactsEditor from "@/components/Sites/site-forms/management/ContactsEditor.vue"
+import JurisdictionTypeSelect from "@/components/Sites/site-forms/management/JurisdictionTypeSelect.vue"
+import OwnerConsentTypeSelect from "@/components/Sites/site-forms/management/OwnerConsentTypeSelect.vue"
+import RevisionLogsEditor from "@/components/Sites/site-forms/management/RevisionLogsEditor.vue"
+import StatuteSelect from "@/components/Sites/site-forms/management/StatuteSelect.vue"
+import WebLinksEditor from "@/components/Sites/site-forms/management/WebLinksEditor.vue"
 
 export default {
   name: "Management",

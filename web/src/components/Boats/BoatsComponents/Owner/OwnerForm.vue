@@ -330,7 +330,7 @@
 </template>
 
 <script>
-import HistoricRecord from "../HistoricRecord"
+import HistoricRecord from "../HistoricRecord.vue"
 import owners from "../../../../controllers/owners"
 import boats from "../../../../controllers/boats"
 export default {

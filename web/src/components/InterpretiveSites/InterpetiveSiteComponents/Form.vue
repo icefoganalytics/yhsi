@@ -377,7 +377,7 @@
 import GenericRecordPhotosCard from "@/components/photos/GenericRecordPhotosCard.vue"
 import EmptyPhotosCard from "@/components/photos/EmptyPhotosCard.vue"
 
-import MaintainerList from "./MaintainerList"
+import MaintainerList from "./MaintainerList.vue"
 import interpretiveSites from "../../../controllers/interpretive-sites"
 import catalogs from "../../../controllers/catalogs"
 import InspectionDialog from "../Dialogs/InspectionDialog.vue"

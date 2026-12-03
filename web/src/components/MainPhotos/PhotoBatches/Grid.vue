@@ -91,7 +91,7 @@ import _ from "lodash"
 
 import axios from "axios"
 import { PHOTO_BATCH_URL } from "../../../urls"
-import PhotoBatchCreateDialog from "./PhotoBatchCreateDialog"
+import PhotoBatchCreateDialog from "./PhotoBatchCreateDialog.vue"
 
 import { mapGetters, mapActions } from "vuex"
 

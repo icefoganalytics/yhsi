@@ -9,7 +9,7 @@ const routes = [
   {
     path: "view/:crashID",
     name: "airplaneView",
-    component: () => import("../views/AirplaneCrashForm"),
+    component: () => import("../views/AirplaneCrashForm.vue"),
     props: (route) => {
       return { action: "view", ...route.params }
     },
@@ -21,7 +21,7 @@ const routes = [
   {
     path: "edit/:crashID",
     name: "airplaneEditView",
-    component: () => import("../views/AirplaneCrashForm"),
+    component: () => import("../views/AirplaneCrashForm.vue"),
     //Setting props as a function gives use the best of both worlds
     //we can use route params to get the crash ID
     //and we can set an action.  This allows us to set different security
@@ -37,7 +37,7 @@ const routes = [
   {
     path: "new",
     name: "airplaneAddView",
-    component: () => import("../views/AirplaneCrashForm"),
+    component: () => import("../views/AirplaneCrashForm.vue"),
     props: { action: "new" },
     meta: {
       requiresAuth: true,

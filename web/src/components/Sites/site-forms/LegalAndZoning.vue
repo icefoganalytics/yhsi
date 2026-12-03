@@ -140,8 +140,8 @@
 import { mapActions, mapGetters } from "vuex"
 import { pick } from "lodash"
 
-import OwnershipsEditor from "@/components/Sites/site-forms/legal-and-zoning/OwnershipsEditor"
-import PreviousOwnershipsEditor from "@/components/Sites/site-forms/legal-and-zoning/PreviousOwnershipsEditor"
+import OwnershipsEditor from "@/components/Sites/site-forms/legal-and-zoning/OwnershipsEditor.vue"
+import PreviousOwnershipsEditor from "@/components/Sites/site-forms/legal-and-zoning/PreviousOwnershipsEditor.vue"
 
 export default {
   name: "LegalAndZoning",

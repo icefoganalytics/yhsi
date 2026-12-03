@@ -136,8 +136,8 @@
 <script>
 import { mapGetters } from "vuex"
 
-import OwnershipsViewer from "@/components/Sites/site-forms/legal-and-zoning/OwnershipsViewer"
-import PreviousOwnershipsViewer from "@/components/Sites/site-forms/legal-and-zoning/PreviousOwnershipsViewer"
+import OwnershipsViewer from "@/components/Sites/site-forms/legal-and-zoning/OwnershipsViewer.vue"
+import PreviousOwnershipsViewer from "@/components/Sites/site-forms/legal-and-zoning/PreviousOwnershipsViewer.vue"
 
 export default {
   name: "LegalAndZoningViewer",

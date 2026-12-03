@@ -88,7 +88,7 @@
 <script>
 import { mapGetters } from "vuex"
 
-import RevisionLogTypeSelect from "@/components/Sites/site-forms/management/RevisionLogTypeSelect"
+import RevisionLogTypeSelect from "@/components/Sites/site-forms/management/RevisionLogTypeSelect.vue"
 
 export default {
   name: "RevisionLogsEditor",

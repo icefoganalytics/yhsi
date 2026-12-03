@@ -59,7 +59,7 @@
 </template>
 
 <script>
-import RevisionLogTypeSelect from "@/components/Sites/site-forms/management/RevisionLogTypeSelect"
+import RevisionLogTypeSelect from "@/components/Sites/site-forms/management/RevisionLogTypeSelect.vue"
 
 export default {
   name: "RevisionsLogViewer",

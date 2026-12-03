@@ -21,7 +21,7 @@
 </template>
 
 <script>
-import ConstructionPeriodTypesSelect from "@/components/Sites/site-forms/ConstructionPeriodTypesSelect"
+import ConstructionPeriodTypesSelect from "@/components/Sites/site-forms/ConstructionPeriodTypesSelect.vue"
 
 export default {
   name: "ConstructionPeriodsViewer",

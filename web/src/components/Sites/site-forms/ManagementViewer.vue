@@ -136,12 +136,12 @@
 <script>
 import { mapGetters } from "vuex"
 
-import ContactsViewer from "@/components/Sites/site-forms/management/ContactsViewer"
-import JurisdictionTypeSelect from "@/components/Sites/site-forms/management/JurisdictionTypeSelect"
-import OwnerConsentTypeSelect from "@/components/Sites/site-forms/management/OwnerConsentTypeSelect"
-import RevisionLogsViewer from "@/components/Sites/site-forms/management/RevisionLogsViewer"
-import StatuteSelect from "@/components/Sites/site-forms/management/StatuteSelect"
-import WebLinksViewer from "@/components/Sites/site-forms/management/WebLinksViewer"
+import ContactsViewer from "@/components/Sites/site-forms/management/ContactsViewer.vue"
+import JurisdictionTypeSelect from "@/components/Sites/site-forms/management/JurisdictionTypeSelect.vue"
+import OwnerConsentTypeSelect from "@/components/Sites/site-forms/management/OwnerConsentTypeSelect.vue"
+import RevisionLogsViewer from "@/components/Sites/site-forms/management/RevisionLogsViewer.vue"
+import StatuteSelect from "@/components/Sites/site-forms/management/StatuteSelect.vue"
+import WebLinksViewer from "@/components/Sites/site-forms/management/WebLinksViewer.vue"
 
 export default {
   name: "ManagementViewer",

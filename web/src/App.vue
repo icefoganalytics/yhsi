@@ -6,12 +6,8 @@
       height="70"
       style="left: 0; border-bottom: 3px #f3b228 solid"
     >
-      <!-- <v-icon color="#f3b228" class="mr-5">{{ applicationIcon }}</v-icon> -->
-      <img
-        src="/yukon.svg"
-        style="margin: -8px 85px 0 0"
-        height="44"
-      />
+      <AppLogo />
+
       <v-toolbar-title
         tag="h1"
         class="mb-0"
@@ -218,11 +214,12 @@ import * as config from "./config"
 import { LOGOUT_URL } from "./urls"
 import { useCurrentUser } from "./use/use-current-user"
 
+import AppLogo from "@/layouts/logo/AppLogo.vue"
 import RequestAlert from "./components/RequestAlert.vue"
 
 export default {
   name: "App",
-  components: { RequestAlert },
+  components: { AppLogo, RequestAlert },
   setup() {
     const { isAuthenticated, userInRole, fullName, checkAuthentication } = useCurrentUser()
     return { isAuthenticated, userInRole, username: fullName, checkAuthentication }

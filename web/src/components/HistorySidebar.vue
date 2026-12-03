@@ -1,7 +1,6 @@
 <template>
   <v-navigation-drawer
     v-model="drawer"
-    absolute
     location="right"
     temporary
     width="400"

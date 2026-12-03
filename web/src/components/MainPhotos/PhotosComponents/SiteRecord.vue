@@ -174,7 +174,7 @@
                   </v-col>
                 </v-row>
                 <div class="mx-3 mb-3">
-                  <a @click="clickPlace(item.name)">
+                  <a @click="clickPlace(item.id)">
                     <span underline>View Place Details</span>
                   </a>
                 </div>
@@ -232,7 +232,7 @@
                   hide-details
                 ></v-text-field>
                 <div class="mx-3 mb-3">
-                  <a @click="clickBoat(item.name)">
+                  <a @click="clickBoat(item.id)">
                     <span underline>View Boat Details</span>
                   </a>
                 </div>
@@ -539,11 +539,11 @@ export default {
     clickSite(siteId) {
       this.$router.push(`/sites/${siteId}`)
     },
-    clickPlace(name) {
-      this.$router.push(`/places/view/${name}`)
+    clickPlace(id) {
+      this.$router.push({ name: "placeView", params: { id } })
     },
-    clickBoat(name) {
-      this.$router.push(`/boats/view/${name}`)
+    clickBoat(id) {
+      this.$router.push({ name: "boatView", params: { id } })
     },
     clickAircrash(yacsinumber) {
       this.$router.push(`/airplane/view/${yacsinumber}`)
@@ -551,8 +551,8 @@ export default {
     clickPerson(personId) {
       this.$router.push({ name: "personView", params: { id: personId } })
     },
-    clickBurial(name) {
-      this.$router.push(`/burials/view/${name}`)
+    clickBurial(id) {
+      this.$router.push({ name: "BurialsViewForm", params: { id } })
     },
     clickIntSite(siteId) {
       this.$router.push(`/interpretive-sites/${siteId}/view`)

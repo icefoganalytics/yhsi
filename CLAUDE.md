@@ -139,7 +139,11 @@ cd web && npm run lint
 - **Services** extend a `BaseService` class with a `perform()` method
 - **Entity field definitions** are arrays (e.g., `PLACE_FIELDS`) in `/api/data/*-entities.ts`
 - **Frontend API clients** are in `/web/src/apis/` — one per domain, using Axios
-- **Frontend state** lives in module-level composables in `/web/src/use/` (`use-current-user`, `use-snack`, `use-place`, …); components keep the Options API and pull them in through `setup()`
+- **Frontend state** lives in module-level composables in `/web/src/use/` (`use-current-user`, `use-snack`, `use-place`, …); Options API components pull them in through `setup()`
+- **Component style**: new components use `<script setup>` (Composition API); existing Options API components stay as they are and are converted only when largely rewritten, not for small fixes. When converting:
+  - add `defineExpose` for any method a parent calls through `$refs` (e.g. `App.vue` calls `$refs.notifier.showError()`)
+  - declare every emitted event with `defineEmits`
+  - turn mixins into composables; convert all users of `restorableFilterMixin` together
 - **Vuetify 4 look**: `web/src/assets/vuetify-legacy-compat.css` and the `defaults` in `web/src/plugins/vuetify.js` keep the Vuetify 2 look (reset, grid, button styles); `web/public/layers.css` fixes the CSS layer order and must load first
 - **Forms**: check validity with `isFormValid(this.$refs.form)` from `web/src/utils/is-form-valid.js`; Vuetify's `validate()` returns a Promise
 - **File uploads** handled via Multer; image processing via Sharp

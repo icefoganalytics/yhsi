@@ -381,6 +381,7 @@ import photos from "@/controllers/photos"
 import { api } from "@/controllers/config"
 import { useSnack } from "@/use/use-snack"
 import { isFormValid } from "@/utils/is-form-valid"
+import { recordPhotosLinkUrl } from "@/utils/record-photos-link-url"
 
 export default {
   name: "GenericRecordAddOrLinkPhotoDialog",
@@ -580,7 +581,7 @@ export default {
         // eslint-disable-next-line no-unused-vars
         const { ThumbFile, ...photoData } = data.data[0]
 
-        await api.post(`/${this.record}/${this.recordId}/photos/link`, {
+        await api.post(recordPhotosLinkUrl(this.record, this.recordId), {
           linkPhotos: [photoData],
         })
 
@@ -636,7 +637,7 @@ export default {
             return { rowId: photo.RowId }
           })
 
-        await api.post(`/${this.record}/${this.recordId}/photos/link`, {
+        await api.post(recordPhotosLinkUrl(this.record, this.recordId), {
           linkPhotos: photosToLink,
         })
 

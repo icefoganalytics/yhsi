@@ -508,7 +508,6 @@ const routes = [
   },
   {
     path: "/interpretive-sites",
-    name: "InterpretiveSitesGrid",
     component: InterpretiveSitesIndex,
     children: [
       {

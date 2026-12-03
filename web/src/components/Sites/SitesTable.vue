@@ -75,7 +75,6 @@
 
 <script>
 import { cloneDeep, isEqual, uniqueId } from "lodash"
-import { mapActions, mapGetters } from "vuex"
 
 import api from "@/apis/places-api"
 import {
@@ -83,6 +82,8 @@ import {
   rememberSitesSearchQuery,
   serializeSitesSearchQuery,
 } from "@/utils/sites-search-context"
+import { useCommunities } from "@/use/use-communities"
+import { usePlace } from "@/use/use-place"
 
 import AdvancedSearchForm from "@/components/Sites/sites-table/AdvancedSearchForm.vue"
 import CommunityCell from "@/components/Sites/sites-table/CommunityCell.vue"
@@ -90,6 +91,11 @@ import CommunityCell from "@/components/Sites/sites-table/CommunityCell.vue"
 export default {
   name: "SitesTable",
   components: { AdvancedSearchForm, CommunityCell },
+  setup() {
+    const { isEditor } = usePlace()
+    const { initialize: initializeCommunities } = useCommunities()
+    return { isEditor, initializeCommunities }
+  },
   data: () => ({
     advancedSearchQuery: {},
     items: [],
@@ -102,7 +108,6 @@ export default {
     totalLength: 0,
   }),
   computed: {
-    ...mapGetters("places", ["isEditor"]),
     advancedSearchId() {
       return uniqueId("advanced-search-")
     },
@@ -144,7 +149,6 @@ export default {
     this.initializeCommunities()
   },
   methods: {
-    ...mapActions({ initializeCommunities: "communities/initialize" }),
     goToSiteDetails(value) {
       this.$router.push(`/sites/${value.id}`)
     },

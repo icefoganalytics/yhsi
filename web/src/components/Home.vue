@@ -3,14 +3,18 @@
 </template>
 
 <script>
-import store from "../store"
+import { useCurrentUser } from "../use/use-current-user"
 
 export default {
   name: "Home",
+  setup() {
+    const { isAuthenticated, checkAuthentication } = useCurrentUser()
+    return { isAuthenticated, checkAuthentication }
+  },
   data: () => ({}),
   async created() {
-    await store.dispatch("checkAuthentication")
-    var isAuthenticated = store.getters.isAuthenticated
+    await this.checkAuthentication()
+    var isAuthenticated = this.isAuthenticated
 
     if (isAuthenticated) {
       this.$router.push("/dashboard")

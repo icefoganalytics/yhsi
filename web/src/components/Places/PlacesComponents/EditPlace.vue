@@ -283,10 +283,15 @@ import MapLoader from "../../MapLoader.vue"
 import catalogs from "../../../controllers/catalogs"
 import { YTPLACE_URL, STATIC_URL } from "../../../urls"
 import axios from "axios"
+import { useSnack } from "@/use/use-snack"
 
 export default {
   name: "EditPlace",
   components: { HistoricRecord, MapLoader, GenericRecordPhotosCard },
+  setup() {
+    const { notify } = useSnack()
+    return { notify }
+  },
   data: () => ({
     loading: false,
     infoLoaded: false,
@@ -363,17 +368,11 @@ export default {
       }
       try {
         await axios.put(`${YTPLACE_URL}/${this.$route.params.id}`, body)
-        this.$store.commit("alerts/setText", "Place saved")
-        this.$store.commit("alerts/setType", "success")
-        this.$store.commit("alerts/setTimeout", 5000)
-        this.$store.commit("alerts/setAlert", true)
+        this.notify("Place saved", { type: "success", timeout: 5000 })
         this.$router.push({ name: "placeView", params: { id: this.$route.params.id } })
       } catch {
         const errText = !this.fields.name ? "Place name is required" : "Missing required place data"
-        this.$store.commit("alerts/setText", errText)
-        this.$store.commit("alerts/setType", "warning")
-        this.$store.commit("alerts/setTimeout", 5000)
-        this.$store.commit("alerts/setAlert", true)
+        this.notify(errText, { type: "warning", timeout: 5000 })
       }
       this.loading = false
     },

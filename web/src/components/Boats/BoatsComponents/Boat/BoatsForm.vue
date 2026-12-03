@@ -545,10 +545,17 @@ import boats from "../../../../controllers/boats"
 import owners from "../../../../controllers/owners"
 import catalogs from "../../../../controllers/catalogs"
 import { UserRoles } from "../../../../authorization"
+import { useCurrentUser } from "@/use/use-current-user"
+import { useSnack } from "@/use/use-snack"
 
 export default {
   name: "boatsForm",
   components: { HistoricRecord, GenericRecordPhotosCard, EmptyPhotosCard },
+  setup() {
+    const { userInRole } = useCurrentUser()
+    const { notify } = useSnack()
+    return { userInRole, notify }
+  },
   data: () => ({
     overlay: false,
     infoLoaded: false,
@@ -745,10 +752,10 @@ export default {
         let resp = await boats.post(data)
         if (resp.response) {
           if (resp.response.status == 409) {
-            this.$store.commit("alerts/setText", "The registration number already exists.")
-            this.$store.commit("alerts/setType", "warning")
-            this.$store.commit("alerts/setTimeout", 5000)
-            this.$store.commit("alerts/setAlert", true)
+            this.notify("The registration number already exists.", {
+              type: "warning",
+              timeout: 5000,
+            })
             this.overlay = false
           }
         } else {
@@ -896,7 +903,7 @@ export default {
   },
   computed: {
     userIsEditor() {
-      return this.$store.getters.userInRole([UserRoles.BOATS_EDITOR])
+      return this.userInRole([UserRoles.BOATS_EDITOR])
     },
     getBoatID() {
       return this.$route.params.id

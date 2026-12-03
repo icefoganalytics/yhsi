@@ -272,10 +272,36 @@ import downloadCsv from "../../../utils/dataToCsv"
 import downloadPdf from "../../../utils/dataToPdf"
 import _ from "lodash"
 import interpretiveSites from "../../../controllers/interpretive-sites"
+import { useInterpretiveSitesUiState } from "@/use/use-interpretive-sites-ui-state"
+
 //import jsPDF from "jspdf";
 export default {
   name: "int-sites-grid-index",
   components: { ActionDialog, AssetDialog },
+  setup() {
+    const {
+      siteSearch,
+      actionSearch,
+      assetSearch,
+      selectedSiteFilters,
+      selectedActionFilters,
+      selectedAssetFilters,
+      siteTableOptions,
+      actionTableOptions,
+      assetTableOptions,
+    } = useInterpretiveSitesUiState()
+    return {
+      siteSearch,
+      actionSearch,
+      assetSearch,
+      selectedSiteFilters,
+      selectedActionFilters,
+      selectedAssetFilters,
+      siteTableOptions,
+      actionTableOptions,
+      assetTableOptions,
+    }
+  },
   data: () => ({
     route: "",
     active_tab: "",
@@ -348,22 +374,22 @@ export default {
       this.$router.push(`/interpretive-sites/asset/new`)
     },
     siteSearchChange: _.debounce(function () {
-      this.$store.commit("interpretiveSites/setSiteSearch", this.searchSite)
+      this.siteSearch = this.searchSite
     }, 400),
     actionSearchChange: _.debounce(function () {
-      this.$store.commit("interpretiveSites/setActionSearch", this.searchAction)
+      this.actionSearch = this.searchAction
     }, 400),
     assetSearchChange: _.debounce(function () {
-      this.$store.commit("interpretiveSites/setAssetSearch", this.searchAsset)
+      this.assetSearch = this.searchAsset
     }, 400),
     siteFilterChange() {
-      this.$store.commit("interpretiveSites/setSiteFilters", this.siteFilterOptions)
+      this.selectedSiteFilters = this.siteFilterOptions
     },
     actionFilterChange() {
-      this.$store.commit("interpretiveSites/setActionFilters", this.actionFilterOptions)
+      this.selectedActionFilters = this.actionFilterOptions
     },
     assetFilterChange() {
-      this.$store.commit("interpretiveSites/setAssetFilters", this.assetFilterOptions)
+      this.selectedAssetFilters = this.assetFilterOptions
     },
     gridAssetAdded() {
       this.$router.go()
@@ -567,15 +593,6 @@ export default {
         return true
       }
       return false
-    },
-    siteTableOptions() {
-      return this.$store.getters["interpretiveSites/siteTableOptions"]
-    },
-    actionTableOptions() {
-      return this.$store.getters["interpretiveSites/actionTableOptions"]
-    },
-    assetTableOptions() {
-      return this.$store.getters["interpretiveSites/assetTableOptions"]
     },
   },
   watch: {},

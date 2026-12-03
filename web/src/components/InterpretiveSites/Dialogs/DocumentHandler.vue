@@ -124,12 +124,16 @@
 import { downloadFileFromJSON } from "../../../utils/dataToFile"
 
 import DeleteDialog from "./DeleteDialog.vue"
-import { mapGetters } from "vuex"
+import { useCurrentUser } from "@/use/use-current-user"
 import interpretiveSites from "../../../controllers/interpretive-sites"
 export default {
   name: "DocumentHandler",
   props: ["doclist", "default", "objID", "displayDelete"], // objID :{ key: AssetID, value: 1, doctype: 'assets' }
   components: { DeleteDialog },
+  setup() {
+    const { fullName: username } = useCurrentUser()
+    return { username }
+  },
   data: () => ({
     loading: false,
     headers: [
@@ -197,7 +201,6 @@ export default {
     isDefault() {
       return this.default
     },
-    ...mapGetters({ username: "fullName" }),
   },
 }
 </script>

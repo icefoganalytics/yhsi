@@ -76,10 +76,9 @@
 </template>
 
 <script>
-import { mapGetters } from "vuex"
-
 import FunctionalUsesViewer from "@/components/Sites/site-forms/themes-and-functions/FunctionalUsesViewer.vue"
 import ThemesViewer from "@/components/Sites/site-forms/themes-and-functions/ThemesViewer.vue"
+import { usePlace } from "@/use/use-place"
 
 export default {
   name: "ThemesAndFunctions",
@@ -90,10 +89,9 @@ export default {
       required: true,
     },
   },
-  computed: {
-    ...mapGetters({
-      place: "places/place",
-    }),
+  setup() {
+    const { place } = usePlace()
+    return { place }
   },
 }
 </script>

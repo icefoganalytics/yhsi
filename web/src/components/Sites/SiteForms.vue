@@ -118,10 +118,11 @@
 </template>
 
 <script>
-import { mapActions, mapGetters } from "vuex"
 import goTo from "vuetify/lib/services/goto"
 
 import { sitesTableRoute } from "@/utils/sites-search-context"
+import { usePlace } from "@/use/use-place"
+import { useSiteHistory } from "@/use/use-site-history"
 
 import AssociationsSiteFormEditor from "@/components/Sites/site-forms/AssociationsSiteFormEditor.vue"
 //import AssociationsSiteFormViewer from '@/components/Sites/site-forms/AssociationsSiteFormViewer.vue';
@@ -163,6 +164,26 @@ export default {
     ThemesAndFunctions,
     //ThemesAndFunctionsViewer,
   },
+  setup() {
+    const {
+      hasPendingChanges,
+      loading,
+      primaryName: siteName,
+      isEditor,
+      initialize: initializePlace,
+      delete: deletePlace,
+    } = usePlace()
+    const { addSiteHistory } = useSiteHistory()
+    return {
+      hasPendingChanges,
+      loading,
+      siteName,
+      isEditor,
+      initializePlace,
+      deletePlace,
+      addSiteHistory,
+    }
+  },
   props: {
     id: {
       type: [Number, String],
@@ -175,12 +196,6 @@ export default {
   }),
   computed: {
     sitesTableRoute,
-    ...mapGetters("places", {
-      hasPendingChanges: "hasPendingChanges",
-      loading: "loading",
-      siteName: "primaryName",
-      isEditor: "isEditor",
-    }),
     editSiteURL() {
       return `/sites/${this.$route.params.id}/edit`
     },
@@ -239,11 +254,6 @@ export default {
     },
   },
   methods: {
-    ...mapActions({
-      initializePlace: "places/initialize",
-      addSiteHistory: "addSiteHistory",
-      deletePlace: "places/delete",
-    }),
     loadPlace(id) {
       this.initializePlace(id)
         .then((place) => {

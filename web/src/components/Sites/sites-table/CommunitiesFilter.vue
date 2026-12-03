@@ -21,9 +21,9 @@
 
 <script>
 import { isEmpty } from "lodash"
-import { mapGetters } from "vuex"
 
 import restorableFilterMixin from "@/components/Sites/sites-table/restorable-filter-mixin"
+import { useCommunities } from "@/use/use-communities"
 
 export default {
   name: "CommunitiesFilter",
@@ -33,12 +33,15 @@ export default {
     exclude: "excludingCommunityIds",
   },
   mixins: [restorableFilterMixin],
+  setup() {
+    const { communities, loading } = useCommunities()
+    return { communities, loading }
+  },
   data: () => ({
     communityIds: [],
     includeFilter: true,
   }),
   computed: {
-    ...mapGetters("communities", ["communities", "loading"]),
     filter() {
       if (isEmpty(this.communityIds)) return {}
 

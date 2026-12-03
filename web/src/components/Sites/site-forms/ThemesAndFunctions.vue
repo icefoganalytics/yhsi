@@ -78,11 +78,11 @@
 </template>
 
 <script>
-import { mapActions, mapGetters } from "vuex"
 import { pick } from "lodash"
 
 import FunctionalUsesEditor from "@/components/Sites/site-forms/themes-and-functions/FunctionalUsesEditor.vue"
 import ThemesEditor from "@/components/Sites/site-forms/themes-and-functions/ThemesEditor.vue"
+import { usePlace } from "@/use/use-place"
 
 export default {
   name: "ThemesAndFunctions",
@@ -93,18 +93,16 @@ export default {
       required: true,
     },
   },
+  setup() {
+    const { place, save: savePlace } = usePlace()
+    return { place, savePlace }
+  },
   computed: {
-    ...mapGetters({
-      place: "places/place",
-    }),
     isEditing() {
       return this.$route.path.includes("/edit")
     },
   },
   methods: {
-    ...mapActions({
-      savePlace: "places/save",
-    }),
     saveChanges() {
       const data = pick(this.place, [
         "themes",

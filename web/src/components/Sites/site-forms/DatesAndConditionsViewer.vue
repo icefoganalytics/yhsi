@@ -118,12 +118,11 @@
 </template>
 
 <script>
-import { mapGetters } from "vuex"
-
 import ConditionTypesSelect from "@/components/Sites/site-forms/ConditionTypesSelect.vue"
 import ConstructionPeriodsViewer from "@/components/Sites/site-forms/dates-and-conditions/ConstructionPeriodsViewer.vue"
 import DatesViewer from "@/components/Sites/site-forms/dates-and-conditions/DatesViewer.vue"
 import SiteStatusTypesSelect from "@/components/Sites/site-forms/SiteStatusTypesSelect.vue"
+import { usePlace } from "@/use/use-place"
 
 export default {
   name: "DatesAndConditionsViewer",
@@ -139,10 +138,9 @@ export default {
       required: true,
     },
   },
-  computed: {
-    ...mapGetters({
-      place: "places/place",
-    }),
+  setup() {
+    const { place } = usePlace()
+    return { place }
   },
 }
 </script>

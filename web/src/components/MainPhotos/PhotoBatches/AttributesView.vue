@@ -125,7 +125,8 @@
 
 <script>
 import axios from "axios"
-import { mapGetters } from "vuex"
+
+import { usePhotosUiState } from "@/use/use-photos-ui-state"
 
 import { PHOTO_BATCH_URL } from "../../../urls"
 
@@ -138,6 +139,10 @@ import Photo from "../PhotosComponents/Photo.vue"
 export default {
   name: "PhotoBatchAttributes",
   components: { Feature, SiteRecord, HistoricSites, Photo, PhotoBatchProcessBatchDialog },
+  setup() {
+    const { batchId } = usePhotosUiState()
+    return { batchId }
+  },
   data: () => ({
     photos: [],
     displayName: null,
@@ -254,9 +259,6 @@ export default {
     },
   },
   computed: {
-    ...mapGetters({
-      batchId: "photos/batchId",
-    }),
     mode() {
       return "view"
     },

@@ -86,9 +86,8 @@
 </template>
 
 <script>
-import { mapGetters } from "vuex"
-
 import RevisionLogTypeSelect from "@/components/Sites/site-forms/management/RevisionLogTypeSelect.vue"
+import { useCurrentUser } from "@/use/use-current-user"
 
 export default {
   name: "RevisionLogsEditor",
@@ -103,8 +102,11 @@ export default {
       required: true,
     },
   },
+  setup() {
+    const { fullName: currentUserFullName } = useCurrentUser()
+    return { currentUserFullName }
+  },
   computed: {
-    ...mapGetters({ currentUserFullName: "fullName" }),
     revisionLogs() {
       return this.value
     },

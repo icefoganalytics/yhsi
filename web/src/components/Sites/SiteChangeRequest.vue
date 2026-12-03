@@ -115,7 +115,6 @@
 </template>
 
 <script>
-import { mapActions, mapGetters } from "vuex"
 import { cloneDeep, isEqual } from "lodash"
 
 import AssociationsViewer from "@/components/Sites/site-change-request/AssociationsViewer.vue"
@@ -147,6 +146,8 @@ import SiteStatusTypesSelect from "@/components/Sites/site-forms/SiteStatusTypes
 import StatuteSelect from "@/components/Sites/site-forms/management/StatuteSelect.vue"
 import ThemesViewer from "@/components/Sites/site-change-request/ThemesViewer.vue"
 import WebLinksViewer from "@/components/Sites/site-change-request/WebLinksViewer.vue"
+import { usePlace } from "@/use/use-place"
+import { usePlaceEdit } from "@/use/use-place-edit"
 
 const FIELD_TYPES = Object.freeze([
   // Summary Form Fields
@@ -560,6 +561,30 @@ export default {
     ThemesViewer,
     WebLinksViewer,
   },
+  setup() {
+    const {
+      place,
+      loading: placeLoading,
+      initialize: initializePlace,
+      save: savePlace,
+    } = usePlace()
+    const {
+      placeEdit,
+      loading: placeEditLoading,
+      initialize: initializePlaceEdit,
+      delete: deletePlaceEdit,
+    } = usePlaceEdit()
+    return {
+      place,
+      placeLoading,
+      initializePlace,
+      savePlace,
+      placeEdit,
+      placeEditLoading,
+      initializePlaceEdit,
+      deletePlaceEdit,
+    }
+  },
   props: {
     placeEditId: {
       type: [Number, String],
@@ -574,12 +599,6 @@ export default {
     rejectedChanges: {},
   }),
   computed: {
-    ...mapGetters({
-      place: "places/place",
-      placeEdit: "placeEdits/placeEdit",
-      placeEditLoading: "placeEdits/loading",
-      placeLoading: "places/loading",
-    }),
     acceptedAndRejectedChanges() {
       return { ...this.acceptedChanges, ...this.rejectedChanges }
     },
@@ -621,12 +640,6 @@ export default {
     })
   },
   methods: {
-    ...mapActions({
-      deletePlaceEdit: "placeEdits/delete",
-      initializePlace: "places/initialize",
-      initializePlaceEdit: "placeEdits/initialize",
-      savePlace: "places/save",
-    }),
     acceptAll() {
       this.fieldTypes.forEach(({ key }) => {
         this.acceptChange(key)

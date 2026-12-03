@@ -217,13 +217,22 @@
 
 <script>
 import axios from "axios"
-import { mapActions, mapGetters } from "vuex"
+
+import { useCurrentUser } from "@/use/use-current-user"
+import { usePhotosUiState } from "@/use/use-photos-ui-state"
+import { useSnack } from "@/use/use-snack"
 
 import { PHOTO_BATCH_URL, PLACE_URL, YTPLACE_URL } from "../../../urls"
 
 import { api } from "../../../controllers/config"
 
 export default {
+  setup() {
+    const { currentUserId, checkAuthentication } = useCurrentUser()
+    const { batchId } = usePhotosUiState()
+    const { notify } = useSnack()
+    return { currentUserId, checkAuthentication, batchId, notify }
+  },
   data: () => ({
     dialog: false,
     fields: {},
@@ -244,14 +253,8 @@ export default {
     selectedRecord: null,
   }),
   created() {
-    this.loadProfile()
+    this.checkAuthentication()
     this.loadBatch()
-  },
-  computed: {
-    ...mapGetters({
-      currentUserId: "profile/id",
-      batchId: "photos/batchId",
-    }),
   },
   methods: {
     openDialog() {
@@ -472,13 +475,10 @@ export default {
     async processBatch() {
       // Use community to check that fields have been filled in (user can't save without filling out all required fields)
       if (!this.fields.communityId) {
-        this.$store.commit(
-          "alerts/setText",
-          "Batch attributes must be filled in before processing the batch"
-        )
-        this.$store.commit("alerts/setType", "warning")
-        this.$store.commit("alerts/setTimeout", 5000)
-        this.$store.commit("alerts/setAlert", true)
+        this.notify("Batch attributes must be filled in before processing the batch", {
+          type: "warning",
+          timeout: 5000,
+        })
         return
       }
 
@@ -522,24 +522,15 @@ export default {
         })
         .then(() => {
           this.$router.push(`/photobatches`)
-          this.$store.commit("alerts/setText", "Batch processed successfully")
-          this.$store.commit("alerts/setType", "success")
-          this.$store.commit("alerts/setTimeout", 5000)
-          this.$store.commit("alerts/setAlert", true)
+          this.notify("Batch processed successfully", { type: "success", timeout: 5000 })
         })
         .catch((err) => {
-          this.$store.commit("alerts/setText", err)
-          this.$store.commit("alerts/setType", "warning")
-          this.$store.commit("alerts/setTimeout", 5000)
-          this.$store.commit("alerts/setAlert", true)
+          this.notify(err, { type: "warning", timeout: 5000 })
         })
     },
     reset() {
       this.dialog = false
     },
-    ...mapActions({
-      loadProfile: "profile/loadProfile",
-    }),
   },
   watch: {
     query(newVal) {

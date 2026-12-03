@@ -488,12 +488,16 @@
 
 <script>
 import DeleteDialog from "./DeleteDialog.vue"
-import { mapGetters } from "vuex"
+import { useCurrentUser } from "@/use/use-current-user"
 import interpretiveSites from "../../../controllers/interpretive-sites"
 import DocumentHandler from "./DocumentHandler.vue"
 export default {
   props: ["type", "Site", "Inspection", "data", "mode", "dataToEdit"],
   components: { DocumentHandler, DeleteDialog },
+  setup() {
+    const { fullName: username } = useCurrentUser()
+    return { username }
+  },
   data: () => ({
     //new Dialog
     dialog: false,
@@ -658,7 +662,6 @@ export default {
     },
   },
   computed: {
-    ...mapGetters({ username: "fullName" }),
     docs() {
       return this.documments
     },

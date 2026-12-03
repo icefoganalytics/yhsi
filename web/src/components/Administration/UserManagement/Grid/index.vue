@@ -65,11 +65,16 @@
 </template>
 
 <script>
-import { mapActions } from "vuex"
 import Notifications from "../../../Notifications.vue"
+import { useUserAdministration } from "@/use/use-user-administration"
+
 export default {
   components: { Notifications },
   name: "usersgrid",
+  setup() {
+    const { loadUsers } = useUserAdministration()
+    return { loadUsers }
+  },
   data: () => ({
     loading: false,
     users: [],
@@ -109,8 +114,6 @@ export default {
       })
   },
   methods: {
-    ...mapActions("users", ["loadUsers"]),
-
     handleClick(value) {
       //Redirects the user to the edit user form
       this.$router.push(`/admin/users/${value.id}`)

@@ -137,11 +137,11 @@
 </template>
 
 <script>
-import { mapActions, mapGetters } from "vuex"
 import { pick } from "lodash"
 
 import OwnershipsEditor from "@/components/Sites/site-forms/legal-and-zoning/OwnershipsEditor.vue"
 import PreviousOwnershipsEditor from "@/components/Sites/site-forms/legal-and-zoning/PreviousOwnershipsEditor.vue"
+import { usePlace } from "@/use/use-place"
 
 export default {
   name: "LegalAndZoning",
@@ -155,18 +155,16 @@ export default {
       required: true,
     },
   },
+  setup() {
+    const { place, save: savePlace } = usePlace()
+    return { place, savePlace }
+  },
   computed: {
-    ...mapGetters({
-      place: "places/place",
-    }),
     isEditing() {
       return this.$route.path.includes("/edit")
     },
   },
   methods: {
-    ...mapActions({
-      savePlace: "places/save",
-    }),
     saveChanges() {
       const data = pick(this.place, [
         "block",

@@ -40,9 +40,19 @@
 <script>
 import AssetDialog from "../Dialogs/AssetDialog.vue"
 import interpretiveSites from "../../../controllers/interpretive-sites"
+import { useInterpretiveSitesUiState } from "@/use/use-interpretive-sites-ui-state"
+
 export default {
   name: "assetsGrid",
   components: { AssetDialog },
+  setup() {
+    const {
+      assetTableOptions,
+      assetSearch: search,
+      selectedAssetFilters: selectedFilters,
+    } = useInterpretiveSitesUiState()
+    return { assetTableOptions, search, selectedFilters }
+  },
   data: () => ({
     loading: false,
     list: [],
@@ -125,21 +135,14 @@ export default {
       })
       this.totalLength = data.count
       //console.log(data);
-      //this.$store.commit("boats/setOwners", this.owners);
-      this.$store.commit("interpretiveSites/setAssetTableOptions", this.options)
+      this.assetTableOptions = this.options
       this.loading = false
     },
   },
   computed: {
-    search() {
-      return this.$store.getters["interpretiveSites/assetSearch"]
-    },
     filteredData() {
       // returns a filtered users array depending on the selected filters
       return this.list
-    },
-    selectedFilters() {
-      return this.$store.getters["interpretiveSites/selectedAssetFilters"]
     },
   },
   watch: {

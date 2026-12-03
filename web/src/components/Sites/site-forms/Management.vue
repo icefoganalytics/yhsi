@@ -163,7 +163,6 @@
 </template>
 
 <script>
-import { mapActions, mapGetters } from "vuex"
 import { pick } from "lodash"
 
 import ContactsEditor from "@/components/Sites/site-forms/management/ContactsEditor.vue"
@@ -172,6 +171,7 @@ import OwnerConsentTypeSelect from "@/components/Sites/site-forms/management/Own
 import RevisionLogsEditor from "@/components/Sites/site-forms/management/RevisionLogsEditor.vue"
 import StatuteSelect from "@/components/Sites/site-forms/management/StatuteSelect.vue"
 import WebLinksEditor from "@/components/Sites/site-forms/management/WebLinksEditor.vue"
+import { usePlace } from "@/use/use-place"
 
 export default {
   name: "Management",
@@ -189,13 +189,14 @@ export default {
       required: true,
     },
   },
+  setup() {
+    const { place, save: savePlace } = usePlace()
+    return { place, savePlace }
+  },
   data: () => ({
     recognitionDateMenu: false,
   }),
   computed: {
-    ...mapGetters({
-      place: "places/place",
-    }),
     isEditing() {
       return this.$route.path.includes("/edit")
     },
@@ -204,9 +205,6 @@ export default {
     },
   },
   methods: {
-    ...mapActions({
-      savePlace: "places/save",
-    }),
     saveChanges() {
       const data = pick(this.place, [
         "cIHBNumber",

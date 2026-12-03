@@ -368,6 +368,7 @@ import { STATIC_URL } from "@/urls"
 import catalogs from "@/controllers/catalogs"
 import photos from "@/controllers/photos"
 import { api } from "@/controllers/config"
+import { useSnack } from "@/use/use-snack"
 
 export default {
   name: "GenericRecordAddOrLinkPhotoDialog",
@@ -379,6 +380,10 @@ export default {
     recordId: {
       required: true,
     },
+  },
+  setup() {
+    const { notify } = useSnack()
+    return { notify }
   },
   data: () => ({
     dialog: false,
@@ -566,19 +571,13 @@ export default {
           linkPhotos: [photoData],
         })
 
-        this.$store.commit("alerts/setText", "Photo created successfully")
-        this.$store.commit("alerts/setType", "success")
-        this.$store.commit("alerts/setTimeout", 5000)
-        this.$store.commit("alerts/setAlert", true)
+        this.notify("Photo created successfully", { type: "success", timeout: 5000 })
 
         this.reset()
         this.$router.go(0)
       } catch (error) {
         console.error(error)
-        this.$store.commit("alerts/setText", error)
-        this.$store.commit("alerts/setType", "warning")
-        this.$store.commit("alerts/setTimeout", 5000)
-        this.$store.commit("alerts/setAlert", true)
+        this.notify(error, { type: "warning", timeout: 5000 })
       } finally {
         this.isCreating = false
       }
@@ -628,18 +627,15 @@ export default {
           linkPhotos: photosToLink,
         })
 
-        this.$store.commit("alerts/setText", "Photo associated with record successfully")
-        this.$store.commit("alerts/setType", "success")
-        this.$store.commit("alerts/setTimeout", 5000)
-        this.$store.commit("alerts/setAlert", true)
+        this.notify("Photo associated with record successfully", {
+          type: "success",
+          timeout: 5000,
+        })
 
         this.reset()
         this.$router.go(0)
       } catch (error) {
-        this.$store.commit("alerts/setText", error)
-        this.$store.commit("alerts/setType", "warning")
-        this.$store.commit("alerts/setTimeout", 5000)
-        this.$store.commit("alerts/setAlert", true)
+        this.notify(error, { type: "warning", timeout: 5000 })
       } finally {
         this.isLinking = false
       }

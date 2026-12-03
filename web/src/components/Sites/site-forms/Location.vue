@@ -198,13 +198,13 @@
 </template>
 
 <script>
-import { mapActions, mapGetters } from "vuex"
 import { pick } from "lodash"
 
 import CommunitySelect from "@/components/Sites/site-forms/CommunitySelect.vue"
 import CoordinateDeterminationTypesSelect from "@/components/Sites/site-forms/CoordinateDeterminationTypesSelect.vue"
 import CoordinateField from "@/components/CoordinateField.vue"
 import NtsMapSheetSelect from "@/components/Sites/site-forms/NtsMapSheetSelect.vue"
+import { usePlace } from "@/use/use-place"
 
 export default {
   name: "Location",
@@ -220,11 +220,12 @@ export default {
       required: true,
     },
   },
+  setup() {
+    const { place, save: savePlace } = usePlace()
+    return { place, savePlace }
+  },
   data: () => ({}),
   computed: {
-    ...mapGetters({
-      place: "places/place",
-    }),
     isEditing() {
       return this.$route.path.includes("/edit")
     },
@@ -237,9 +238,6 @@ export default {
   },
   mounted() {},
   methods: {
-    ...mapActions({
-      savePlace: "places/save",
-    }),
     saveChanges() {
       const data = pick(this.place, [
         "bordenNumber",

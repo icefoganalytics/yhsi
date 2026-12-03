@@ -36,10 +36,9 @@
 </template>
 
 <script>
-import { mapGetters } from "vuex"
-
 import AssociationsViewer from "@/components/Sites/site-forms/associations/AssociationsViewer.vue"
 import FirstNationAssociationsViewer from "@/components/Sites/site-forms/associations/FirstNationAssociationsViewer.vue"
+import { usePlace } from "@/use/use-place"
 
 export default {
   name: "AssociationsSiteFormViewer",
@@ -50,10 +49,11 @@ export default {
       required: true,
     },
   },
+  setup() {
+    const { place } = usePlace()
+    return { place }
+  },
   computed: {
-    ...mapGetters({
-      place: "places/place",
-    }),
     isEditing() {
       return this.$route.path.includes("/edit")
     },

@@ -281,6 +281,8 @@ import Photo from "./PhotosComponents/Photo.vue"
 import PrintDialog from "./PrintDialog.vue"
 import PhotoRecordAssociateDialog from "./PhotoRecordAssociateDialog.vue"
 
+import { usePhotosUiState } from "@/use/use-photos-ui-state"
+import { useSnack } from "@/use/use-snack"
 Vue.use(Affix)
 
 export default {
@@ -292,6 +294,11 @@ export default {
     HistoricSites,
     Photo,
     PhotoRecordAssociateDialog,
+  },
+  setup() {
+    const { rowId, searchText: photosSearchText } = usePhotosUiState()
+    const { notify } = useSnack()
+    return { rowId, photosSearchText, notify }
   },
   data: () => ({
     menuItems: null,
@@ -351,8 +358,8 @@ export default {
   },
   methods: {
     storeRowId() {
-      if (this.$store.getters["photos/rowId"]) {
-        localStorage.currentRowId = this.$store.getters["photos/rowId"]
+      if (this.rowId) {
+        localStorage.currentRowId = this.rowId
       }
     },
     loadItem() {
@@ -475,10 +482,7 @@ export default {
           this.loadImgFile()
         })
         .catch((err) => {
-          this.$store.commit("alerts/setText", err)
-          this.$store.commit("alerts/setType", "warning")
-          this.$store.commit("alerts/setTimeout", 5000)
-          this.$store.commit("alerts/setAlert", true)
+          this.notify(err, { type: "warning", timeout: 5000 })
         })
     },
     setBody() {
@@ -528,10 +532,7 @@ export default {
     saveChanges() {
       if (!this.valid) {
         this.runFormValidations()
-        this.$store.commit("alerts/setText", "Fill in all required fields")
-        this.$store.commit("alerts/setType", "warning")
-        this.$store.commit("alerts/setTimeout", 5000)
-        this.$store.commit("alerts/setAlert", true)
+        this.notify("Fill in all required fields", { type: "warning", timeout: 5000 })
         return null
       }
       this.imageLoaded = false
@@ -555,36 +556,24 @@ export default {
           this.$router.push(`/photos/view`)
           this.loadItem()
           this.loadImgFile()
-          this.$store.commit("alerts/setText", "Changes saved")
-          this.$store.commit("alerts/setType", "success")
-          this.$store.commit("alerts/setTimeout", 5000)
-          this.$store.commit("alerts/setAlert", true)
+          this.notify("Changes saved", { type: "success", timeout: 5000 })
         })
         .catch((err) => {
-          this.$store.commit("alerts/setText", err)
-          this.$store.commit("alerts/setType", "warning")
-          this.$store.commit("alerts/setTimeout", 5000)
-          this.$store.commit("alerts/setAlert", true)
+          this.notify(err, { type: "warning", timeout: 5000 })
         })
     },
     createPhoto() {
       if (!this.valid) {
         this.runFormValidations()
-        this.$store.commit("alerts/setText", "Fill in all required fields")
-        this.$store.commit("alerts/setType", "warning")
-        this.$store.commit("alerts/setTimeout", 5000)
-        this.$store.commit("alerts/setAlert", true)
+        this.notify("Fill in all required fields", { type: "warning", timeout: 5000 })
       } else if (!this.fields.file) {
-        this.$store.commit("alerts/setText", "Select a photo to upload")
-        this.$store.commit("alerts/setType", "warning")
-        this.$store.commit("alerts/setTimeout", 5000)
-        this.$store.commit("alerts/setAlert", true)
+        this.notify("Select a photo to upload", { type: "warning", timeout: 5000 })
       } else {
         this.imageLoaded = false
         this.infoLoaded = false
         this.setBody()
 
-        this.$store.commit("photos/setRowId", null)
+        this.rowId = null
         localStorage.currentRowId = null
 
         const formData = new FormData()
@@ -602,20 +591,14 @@ export default {
           .post(`${PHOTO_URL}/`, formData)
           .then((resp) => {
             this.$router.push(`/photos/view`)
-            this.$store.commit("photos/setRowId", resp.data.data[0].rowId)
+            this.rowId = resp.data.data[0].rowId
             localStorage.currentRowId = resp.data.data[0].rowId
             this.loadItem()
             this.loadImgFile()
-            this.$store.commit("alerts/setText", "Photo created")
-            this.$store.commit("alerts/setType", "success")
-            this.$store.commit("alerts/setTimeout", 5000)
-            this.$store.commit("alerts/setAlert", true)
+            this.notify("Photo created", { type: "success", timeout: 5000 })
           })
           .catch((err) => {
-            this.$store.commit("alerts/setText", err)
-            this.$store.commit("alerts/setType", "warning")
-            this.$store.commit("alerts/setTimeout", 5000)
-            this.$store.commit("alerts/setAlert", true)
+            this.notify(err, { type: "warning", timeout: 5000 })
           })
       }
     },
@@ -635,7 +618,7 @@ export default {
       this.$router.push(`/photos`)
     },
     searchPhotos() {
-      this.$store.commit("photos/setSearchText", this.searchText)
+      this.photosSearchText = this.searchText
       this.$router.push(`/photos/`)
     },
     runFormValidations() {
@@ -649,19 +632,13 @@ export default {
         axios
           .delete(`${PHOTO_URL}/${localStorage.currentRowId}`)
           .then(() => {
-            this.$store.commit("photos/setRowId", null)
+            this.rowId = null
             localStorage.currentRowId = null
             this.$router.push(`/photos`)
-            this.$store.commit("alerts/setText", "Photo deleted")
-            this.$store.commit("alerts/setType", "success")
-            this.$store.commit("alerts/setTimeout", 5000)
-            this.$store.commit("alerts/setAlert", true)
+            this.notify("Photo deleted", { type: "success", timeout: 5000 })
           })
           .catch((err) => {
-            this.$store.commit("alerts/setText", err)
-            this.$store.commit("alerts/setType", "warning")
-            this.$store.commit("alerts/setTimeout", 5000)
-            this.$store.commit("alerts/setAlert", true)
+            this.notify(err, { type: "warning", timeout: 5000 })
           })
       }
     },

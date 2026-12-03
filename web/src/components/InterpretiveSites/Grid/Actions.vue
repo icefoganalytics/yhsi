@@ -26,9 +26,19 @@
 <script>
 import ActionDialog from "../Dialogs/ActionDialog.vue"
 import interpretiveSites from "../../../controllers/interpretive-sites"
+import { useInterpretiveSitesUiState } from "@/use/use-interpretive-sites-ui-state"
+
 export default {
   name: "actionGrid",
   components: { ActionDialog },
+  setup() {
+    const {
+      actionTableOptions,
+      actionSearch: search,
+      selectedActionFilters: selectedFilters,
+    } = useInterpretiveSitesUiState()
+    return { actionTableOptions, search, selectedFilters }
+  },
   data: () => ({
     loading: false,
     list: [],
@@ -101,7 +111,7 @@ export default {
         return x
       })
       this.totalLength = data.count
-      this.$store.commit("interpretiveSites/setActionTableOptions", this.options)
+      this.actionTableOptions = this.options
       this.loading = false
     },
     formatDate(date) {
@@ -110,15 +120,9 @@ export default {
     },
   },
   computed: {
-    search() {
-      return this.$store.getters["interpretiveSites/actionSearch"]
-    },
     filteredData() {
       // returns a filtered users array depending on the selected filters
       return this.list
-    },
-    selectedFilters() {
-      return this.$store.getters["interpretiveSites/selectedActionFilters"]
     },
   },
   watch: {

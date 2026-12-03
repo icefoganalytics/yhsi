@@ -124,8 +124,8 @@
 </template>
 
 <script>
-import { mapActions, mapGetters, mapMutations, mapState } from "vuex"
-// import _ from 'lodash';
+import { useAirCrash } from "../use/use-air-crash"
+
 export default {
   name: "InfoSources",
   props: {
@@ -133,6 +133,28 @@ export default {
       type: String,
       default: "view",
     },
+  },
+  setup() {
+    const {
+      indexOfSourceBeingEdited,
+      infoSources,
+      editedInfoSources,
+      removedInfoSources,
+      addNewSource,
+      deleteInfoSource,
+      upsertInfoSource,
+      setEdit,
+    } = useAirCrash()
+    return {
+      indexOfSourceBeingEdited,
+      infoSources,
+      editedInfoSources,
+      removedInfoSources,
+      addNewSource,
+      deleteInfoSource,
+      upsertInfoSource,
+      setEdit,
+    }
   },
   data: () => ({
     validSource: false,
@@ -143,10 +165,6 @@ export default {
   }),
 
   computed: {
-    ...mapState("aircrash", ["indexOfSourceBeingEdited"]),
-
-    ...mapGetters("aircrash", ["infoSources", "editedInfoSources", "removedInfoSources"]),
-
     canAddOrRemoveSource() {
       if (this.action == "view") {
         return false
@@ -168,9 +186,6 @@ export default {
   },
 
   methods: {
-    ...mapActions("aircrash", ["newInfoSource", "addNewSource", "deleteSource"]),
-    ...mapMutations("aircrash", ["deleteInfoSource", "upsertInfoSource", "setEdit"]),
-
     isBeingEdited: function (index) {
       if (this.isViewingCrash) {
         return false
@@ -196,10 +211,6 @@ export default {
       }
       this.sourceText = ""
       this.setEdit(null)
-    },
-
-    addSource() {
-      this.newSource = this.newInfoSource()
     },
     doDeleteSource(item, index) {
       this.deleteInfoSource({ item, index })

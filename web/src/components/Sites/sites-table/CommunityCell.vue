@@ -11,7 +11,7 @@
 </template>
 
 <script>
-import { mapGetters } from "vuex"
+import { useCommunities } from "@/use/use-communities"
 
 export default {
   name: "CommunityCell",
@@ -22,9 +22,12 @@ export default {
       required: true,
     },
   },
+  setup() {
+    const { getById, loading } = useCommunities()
+    return { getById, loading }
+  },
   data: () => ({}),
   computed: {
-    ...mapGetters("communities", ["getById", "loading"]),
     community() {
       return this.getById(this.communityId) || {}
     },

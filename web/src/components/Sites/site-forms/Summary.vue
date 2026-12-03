@@ -228,7 +228,6 @@
 
 <script>
 import { pick } from "lodash"
-import { mapActions, mapGetters } from "vuex"
 
 import CategoryTypesSelect from "@/components/Sites/site-forms/CategoryTypesSelect.vue"
 import ContributingResourceTypesSelect from "@/components/Sites/site-forms/ContributingResourceTypesSelect.vue"
@@ -238,6 +237,8 @@ import RecordStatusTypesSelect from "@/components/Sites/site-forms/RecordStatusT
 import RecordTypesSelect from "@/components/Sites/site-forms/RecordTypesSelect.vue"
 import SiteCategoryTypesSelect from "@/components/Sites/site-forms/SiteCategoryTypesSelect.vue"
 import GenericRecordPhotosCard from "@/components/photos/GenericRecordPhotosCard.vue"
+import { usePlace } from "@/use/use-place"
+import { useUserAdministration } from "@/use/use-user-administration"
 
 export default {
   name: "Summary",
@@ -257,21 +258,19 @@ export default {
       required: true,
     },
   },
+  setup() {
+    const { place, save: savePlace } = usePlace()
+    const { isSystemAdmin } = useUserAdministration()
+    return { place, savePlace, isSystemAdmin }
+  },
   data: () => ({}),
   computed: {
-    ...mapGetters({
-      place: "places/place",
-      isSystemAdmin: "users/isSystemAdmin",
-    }),
     isEditing() {
       return this.$route.path.includes("/edit")
     },
   },
   mounted() {},
   methods: {
-    ...mapActions({
-      savePlace: "places/save",
-    }),
     addName() {
       this.place.names.push({ description: "", placeId: this.placeId })
     },

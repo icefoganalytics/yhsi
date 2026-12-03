@@ -234,11 +234,20 @@ import SaveDialog from "../SaveDialog.vue"
 import { PHOTO_URL, STATIC_URL } from "../../../urls"
 import VueQueryBuilder from "vue-query-builder"
 import Vue from "vue"
-import { mapGetters, mapActions } from "vuex"
+
+import { useCurrentUser } from "@/use/use-current-user"
+import { usePhotosUiState } from "@/use/use-photos-ui-state"
+import { useSnack } from "@/use/use-snack"
 
 export default {
   name: "Grid",
   components: { VueQueryBuilder, SaveDialog },
+  setup() {
+    const { currentUserId, checkAuthentication } = useCurrentUser()
+    const { rowId, searchText } = usePhotosUiState()
+    const { notify } = useSnack()
+    return { currentUserId, checkAuthentication, rowId, searchText, notify }
+  },
   data: () => ({
     search: "",
     selectedSorter: 0,
@@ -277,18 +286,18 @@ export default {
   },
   mounted() {
     // Get search text when searching from view screen
-    if (this.$store.getters["photos/searchText"]) {
-      this.search = this.$store.getters["photos/searchText"]
+    if (this.searchText) {
+      this.search = this.searchText
     }
 
-    this.loadProfile()
+    this.checkAuthentication()
     this.setQueryFilters()
     this.getDataFromApi()
   },
   methods: {
     handleClick(pageState, rowId) {
       //Redirects the user to the site form
-      this.$store.commit("photos/setRowId", rowId)
+      this.rowId = rowId
       this.$router.push(`/photos/${pageState}`)
     },
     getDataFromApi() {
@@ -597,16 +606,10 @@ export default {
         .then(() => {
           this.filterText = " - " + filterName
           this.getDataFromApi()
-          this.$store.commit("alerts/setText", "Filter saved")
-          this.$store.commit("alerts/setType", "success")
-          this.$store.commit("alerts/setTimeout", 5000)
-          this.$store.commit("alerts/setAlert", true)
+          this.notify("Filter saved", { type: "success", timeout: 5000 })
         })
         .catch((err) => {
-          this.$store.commit("alerts/setText", err)
-          this.$store.commit("alerts/setType", "warning")
-          this.$store.commit("alerts/setTimeout", 5000)
-          this.$store.commit("alerts/setAlert", true)
+          this.notify(err, { type: "warning", timeout: 5000 })
         })
     },
 
@@ -616,16 +619,10 @@ export default {
         .then(() => {
           this.filterText = null
           this.$router.go()
-          this.$store.commit("alerts/setText", "Filter removed")
-          this.$store.commit("alerts/setType", "success")
-          this.$store.commit("alerts/setTimeout", 5000)
-          this.$store.commit("alerts/setAlert", true)
+          this.notify("Filter removed", { type: "success", timeout: 5000 })
         })
         .catch((err) => {
-          this.$store.commit("alerts/setText", err)
-          this.$store.commit("alerts/setType", "warning")
-          this.$store.commit("alerts/setTimeout", 5000)
-          this.$store.commit("alerts/setAlert", true)
+          this.notify(err, { type: "warning", timeout: 5000 })
         })
     },
 
@@ -665,10 +662,6 @@ export default {
       this.queryBuilder.children = []
       this.getDataFromApi()
     },
-
-    ...mapActions({
-      loadProfile: "profile/loadProfile",
-    }),
   },
   computed: {
     sortByName: function () {
@@ -723,9 +716,6 @@ export default {
     showFiltersText: function () {
       return this.showFilterSection ? "Hide Filters" : "Show Filters"
     },
-    ...mapGetters({
-      currentUserId: "profile/id",
-    }),
   },
 }
 </script>

@@ -158,7 +158,9 @@
 
 <script>
 import axios from "axios"
-import { mapGetters } from "vuex"
+
+import { usePhotosUiState } from "@/use/use-photos-ui-state"
+import { useSnack } from "@/use/use-snack"
 
 import addPhotoImageUrl from "../../../assets/add_photo.png"
 import { PHOTO_BATCH_URL } from "../../../urls"
@@ -171,6 +173,11 @@ import Photo from "../PhotosComponents/Photo.vue"
 export default {
   name: "PhotoBatchAttributes",
   components: { Feature, SiteRecord, HistoricSites, Photo },
+  setup() {
+    const { batchId } = usePhotosUiState()
+    const { notify } = useSnack()
+    return { batchId, notify }
+  },
   data: () => ({
     addPhotoImageUrl,
     photos: [],
@@ -230,10 +237,7 @@ export default {
           .delete(`${PHOTO_BATCH_URL}/photo/${photoId}`)
           .then(() => {
             this.loadPhotos()
-            this.$store.commit("alerts/setText", "Photo deleted")
-            this.$store.commit("alerts/setType", "success")
-            this.$store.commit("alerts/setTimeout", 5000)
-            this.$store.commit("alerts/setAlert", true)
+            this.notify("Photo deleted", { type: "success", timeout: 5000 })
           })
           .catch((error) => console.error(error))
       }
@@ -244,10 +248,7 @@ export default {
           .delete(`${PHOTO_BATCH_URL}/${this.batchId}`)
           .then(() => {
             this.$router.push("/photobatches")
-            this.$store.commit("alerts/setText", "Batch deleted")
-            this.$store.commit("alerts/setType", "success")
-            this.$store.commit("alerts/setTimeout", 5000)
-            this.$store.commit("alerts/setAlert", true)
+            this.notify("Batch deleted", { type: "success", timeout: 5000 })
           })
           .catch((error) => console.error(error))
       }
@@ -346,10 +347,7 @@ export default {
         if (!this.siteValid) missing.push("Historic Sites")
         if (!this.photoValid) missing.push("Photo")
         const detail = missing.length > 0 ? ` (check: ${missing.join(", ")})` : ""
-        this.$store.commit("alerts/setText", `Fill in all required fields${detail}`)
-        this.$store.commit("alerts/setType", "warning")
-        this.$store.commit("alerts/setTimeout", 8000)
-        this.$store.commit("alerts/setAlert", true)
+        this.notify(`Fill in all required fields${detail}`, { type: "warning", timeout: 8000 })
         return null
       }
       //this.imagesLoaded = false;
@@ -362,16 +360,10 @@ export default {
           this.$router.push(`/photobatches/attributes`)
           this.loadBatch()
           this.loadPhotos()
-          this.$store.commit("alerts/setText", "Batch attributes saved")
-          this.$store.commit("alerts/setType", "success")
-          this.$store.commit("alerts/setTimeout", 5000)
-          this.$store.commit("alerts/setAlert", true)
+          this.notify("Batch attributes saved", { type: "success", timeout: 5000 })
         })
         .catch((err) => {
-          this.$store.commit("alerts/setText", err)
-          this.$store.commit("alerts/setType", "warning")
-          this.$store.commit("alerts/setTimeout", 5000)
-          this.$store.commit("alerts/setAlert", true)
+          this.notify(err, { type: "warning", timeout: 5000 })
         })
     },
     cancelEdit() {
@@ -414,16 +406,10 @@ export default {
             photo.thumbFile.base64 = `data:image/png;base64,${this.toBase64(photo.thumbFile.data)}`
             this.photos.push(photo)
             this.$refs.fileupload.reset()
-            this.$store.commit("alerts/setText", "Photo added")
-            this.$store.commit("alerts/setType", "success")
-            this.$store.commit("alerts/setTimeout", 5000)
-            this.$store.commit("alerts/setAlert", true)
+            this.notify("Photo added", { type: "success", timeout: 5000 })
           })
           .catch(() => {
-            this.$store.commit("alerts/setText", "Error during photo upload")
-            this.$store.commit("alerts/setType", "warning")
-            this.$store.commit("alerts/setTimeout", 5000)
-            this.$store.commit("alerts/setAlert", true)
+            this.notify("Error during photo upload", { type: "warning", timeout: 5000 })
           })
       }
     },
@@ -435,9 +421,6 @@ export default {
     valid() {
       return this.featureValid && this.photoValid && this.siteValid && this.changesMade > 0
     },
-    ...mapGetters({
-      batchId: "photos/batchId",
-    }),
   },
 }
 </script>

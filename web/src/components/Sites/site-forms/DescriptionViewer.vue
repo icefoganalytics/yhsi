@@ -34,9 +34,8 @@
 </template>
 
 <script>
-import { mapGetters } from "vuex"
-
 import DescriptionsViewer from "@/components/Sites/site-forms/descriptions/DescriptionsViewer.vue"
+import { usePlace } from "@/use/use-place"
 
 export default {
   name: "DescriptionViewer",
@@ -47,10 +46,9 @@ export default {
       required: true,
     },
   },
-  computed: {
-    ...mapGetters({
-      place: "places/place",
-    }),
+  setup() {
+    const { place } = usePlace()
+    return { place }
   },
 }
 </script>

@@ -61,11 +61,15 @@
 
 <script>
 import { api } from "../controllers/config"
-import { mapGetters } from "vuex"
 import { UserRoles } from "../authorization"
+import { useCurrentUser } from "../use/use-current-user"
 
 export default {
   name: "Home",
+  setup() {
+    const { user, userInRole } = useCurrentUser()
+    return { user, userInRole }
+  },
   data: () => ({
     pendingCount: 0,
     tiles: [
@@ -136,7 +140,6 @@ export default {
     ],
   }),
   computed: {
-    ...mapGetters(["user", "userInRole"]),
     relevantTiles() {
       return this.tiles.filter((t) => this.canShow(t))
     },

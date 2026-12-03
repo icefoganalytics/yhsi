@@ -221,13 +221,20 @@
 <script>
 import axios from "axios"
 import { isNil } from "lodash"
-import { mapActions, mapGetters } from "vuex"
+
+import { useCurrentUser } from "@/use/use-current-user"
+import { useSnack } from "@/use/use-snack"
 
 import { PHOTO_URL, PLACE_URL, YTPLACE_URL } from "../../urls"
 
 import { api } from "../../controllers/config"
 
 export default {
+  setup() {
+    const { currentUserId, checkAuthentication } = useCurrentUser()
+    const { notify } = useSnack()
+    return { currentUserId, checkAuthentication, notify }
+  },
   data: () => ({
     dialog: false,
     fields: {},
@@ -248,13 +255,8 @@ export default {
     selectedRecord: null,
   }),
   created() {
-    this.loadProfile()
+    this.checkAuthentication()
     this.loadPhoto()
-  },
-  computed: {
-    ...mapGetters({
-      currentUserId: "profile/id",
-    }),
   },
   methods: {
     show() {
@@ -467,10 +469,10 @@ export default {
     },
     async associatePhoto() {
       if (isNil(this.selectedRecord)) {
-        this.$store.commit("alerts/setText", "You must pick a record to associate with this photo")
-        this.$store.commit("alerts/setType", "warning")
-        this.$store.commit("alerts/setTimeout", 5000)
-        this.$store.commit("alerts/setAlert", true)
+        this.notify("You must pick a record to associate with this photo", {
+          type: "warning",
+          timeout: 5000,
+        })
         return
       }
 
@@ -517,16 +519,13 @@ export default {
           linkPhotos: [photoData],
         })
         .then(() => {
-          this.$store.commit("alerts/setText", "Photo associated with record successfully")
-          this.$store.commit("alerts/setType", "success")
-          this.$store.commit("alerts/setTimeout", 5000)
-          this.$store.commit("alerts/setAlert", true)
+          this.notify("Photo associated with record successfully", {
+            type: "success",
+            timeout: 5000,
+          })
         })
         .catch((err) => {
-          this.$store.commit("alerts/setText", err)
-          this.$store.commit("alerts/setType", "warning")
-          this.$store.commit("alerts/setTimeout", 5000)
-          this.$store.commit("alerts/setAlert", true)
+          this.notify(err, { type: "warning", timeout: 5000 })
         })
 
       this.close()
@@ -535,9 +534,6 @@ export default {
     reset() {
       this.dialog = false
     },
-    ...mapActions({
-      loadProfile: "profile/loadProfile",
-    }),
   },
   watch: {
     query(newVal) {

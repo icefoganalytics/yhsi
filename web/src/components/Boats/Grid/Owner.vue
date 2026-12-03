@@ -21,8 +21,15 @@
 
 <script>
 import owners from "../../../controllers/owners"
+
+import { useBoatsUiState } from "@/use/use-boats-ui-state"
+
 export default {
   name: "boatsGrid",
+  setup() {
+    const { owners: storeOwners, ownerTableOptions, ownerSearch: search } = useBoatsUiState()
+    return { storeOwners, ownerTableOptions, search }
+  },
   data: () => ({
     loading: false,
     owners: [],
@@ -70,15 +77,12 @@ export default {
       this.owners = data.body
       this.totalLength = data.count
       //console.log(data);
-      this.$store.commit("boats/setOwners", this.owners)
-      this.$store.commit("boats/setOwnerTableOptions", this.options)
+      this.storeOwners = this.owners
+      this.ownerTableOptions = this.options
       this.loading = false
     },
   },
   computed: {
-    search() {
-      return this.$store.getters["boats/ownerSearch"]
-    },
     filteredData() {
       // returns a filtered users array depending on the selected filters
       return this.owners

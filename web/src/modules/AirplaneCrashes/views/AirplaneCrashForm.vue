@@ -439,9 +439,9 @@
 
 <script>
 import _ from "lodash"
-import { mapActions, mapGetters, mapState } from "vuex"
 
 import { AirCrashLocation } from "../models/AircrashModels"
+import { useAirCrash } from "../use/use-air-crash"
 
 import MapLoader from "../components/MapLoader.vue"
 import InfoSources from "../components/InfoSources.vue"
@@ -449,10 +449,34 @@ import InfoSources from "../components/InfoSources.vue"
 import aircrash from "@/controllers/aircrash"
 import GenericRecordPhotosCard from "@/components/photos/GenericRecordPhotosCard.vue"
 import EmptyPhotosCard from "@/components/photos/EmptyPhotosCard.vue"
+import { useCurrentUser } from "@/use/use-current-user"
+import { useSnack } from "@/use/use-snack"
 
 export default {
   name: "crashForm",
   components: { MapLoader, InfoSources, GenericRecordPhotosCard, EmptyPhotosCard },
+  setup() {
+    const {
+      getAircrashByID,
+      setEmptyAircrash,
+      editedInfoSources,
+      newInfoSources,
+      removedInfoSources,
+      deletedSources,
+    } = useAirCrash()
+    const { roles: currentUserRoles } = useCurrentUser()
+    const { notify } = useSnack()
+    return {
+      getAircrashByID,
+      setEmptyAircrash,
+      editedInfoSources,
+      newInfoSources,
+      removedInfoSources,
+      deletedSources,
+      currentUserRoles,
+      notify,
+    }
+  },
   props: {
     action: {
       type: String,
@@ -517,7 +541,6 @@ export default {
     this.overlay = false
   },
   methods: {
-    ...mapActions("aircrash", ["getAircrashByID", "setEmptyAircrash"]),
     updateSelectedImage(val) {
       this.selectedImage = val
     },
@@ -600,10 +623,7 @@ export default {
         let resp = await aircrash.post(data)
         if (resp.response) {
           if (resp.status == 409) {
-            this.$store.commit("alerts/setText", "The Yacsi number already exists.")
-            this.$store.commit("alerts/setType", "warning")
-            this.$store.commit("alerts/setTimeout", 5000)
-            this.$store.commit("alerts/setAlert", true)
+            this.notify("The Yacsi number already exists.", { type: "warning", timeout: 5000 })
             this.overlay = false
           }
         } else {
@@ -670,19 +690,6 @@ export default {
     },
   },
   computed: {
-    ...mapGetters("aircrash", ["editedInfoSources", "newInfoSources", "removedInfoSources", ""]),
-    ...mapState("aircrash", ["deletedSources"]),
-
-    // airCrash: {
-    // 	get() {
-    // 		return this.$store.state.aircrash.airCrash;
-    // 	},
-    // 	set(value) {
-    // 		console.log(value);
-    // 		this.$store.commit('SET_AIRCRASH', value);
-    // 	},
-    // },
-
     otherNation() {
       if (!["Canadian", "American"].includes(this.fields.nation)) {
         return true
@@ -705,10 +712,10 @@ export default {
       },
     },
     isAircrashEditor() {
-      return this.$store.state.auth.user.roles.includes("Airplane Crash Editor")
+      return this.currentUserRoles.includes("Airplane Crash Editor")
     },
     isAdministrator() {
-      return this.$store.state.auth.user.roles.includes("Administrator")
+      return this.currentUserRoles.includes("Administrator")
     },
     canEdit() {
       return this.isAircrashEditor || this.isAdministrator

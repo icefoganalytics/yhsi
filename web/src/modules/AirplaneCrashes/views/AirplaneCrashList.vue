@@ -306,9 +306,6 @@ export default {
     },
   },
   computed: {
-    selectedFilters() {
-      return this.$store.getters["boats/selectedFilters"]
-    },
     filteredData() {
       return this.crashsites
     },

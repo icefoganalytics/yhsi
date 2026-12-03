@@ -162,6 +162,8 @@
 <script>
 import { isEmpty, isNil } from "lodash"
 
+import { usePhotosUiState } from "@/use/use-photos-ui-state"
+
 export default {
   name: "PhotosFilterableDialog",
   props: {
@@ -169,6 +171,10 @@ export default {
       type: Array,
       required: true,
     },
+  },
+  setup() {
+    const { rowId } = usePhotosUiState()
+    return { rowId }
   },
   data: () => ({
     dialog: false,
@@ -192,7 +198,7 @@ export default {
     },
     goToPhotoPage(photo) {
       // _TODO_ this code is very confusing, consider refactoring web/router.js
-      this.$store.commit("photos/setRowId", photo.RowId)
+      this.rowId = photo.RowId
       this.$router.push("/photos/view")
     },
   },

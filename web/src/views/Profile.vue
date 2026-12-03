@@ -73,24 +73,27 @@
 </template>
 
 <script>
-import { mapState } from "vuex"
-import store from "../store"
+import { computed } from "vue"
+
+import { useCurrentUser } from "../use/use-current-user"
 
 export default {
   name: "Profile",
-  computed: {
-    ...mapState("profile", [
-      "firstName",
-      "lastName",
-      "expire_date_display",
-      "email",
-      "role_list",
-      "site_access",
-    ]),
+  setup() {
+    const { user, checkAuthentication } = useCurrentUser()
+    return {
+      firstName: computed(() => user.value?.first_name),
+      lastName: computed(() => user.value?.last_name),
+      expire_date_display: computed(() => user.value?.expire_date_display),
+      email: computed(() => user.value?.email),
+      role_list: computed(() => user.value?.role_list ?? []),
+      site_access: computed(() => user.value?.site_access ?? []),
+      checkAuthentication,
+    }
   },
   data: () => ({}),
   async created() {
-    await store.dispatch("profile/loadProfile")
+    await this.checkAuthentication()
   },
 }
 </script>

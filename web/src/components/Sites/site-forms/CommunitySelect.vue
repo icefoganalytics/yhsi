@@ -22,21 +22,21 @@
 </template>
 
 <script>
-import { mapActions, mapGetters } from "vuex"
+import { useCommunities } from "@/use/use-communities"
 
 export default {
   name: "CommunitySelect",
+  setup() {
+    const { communities, loading, initialize } = useCommunities()
+    return { communities, loading, initialize }
+  },
   computed: {
-    ...mapGetters("communities", ["communities", "loading"]),
     isEditing() {
       return this.$route.path.includes("/edit") || this.$route.path.includes("/create")
     },
   },
   mounted() {
     this.initialize()
-  },
-  methods: {
-    ...mapActions("communities", ["initialize"]),
   },
 }
 </script>

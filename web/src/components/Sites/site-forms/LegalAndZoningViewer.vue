@@ -134,10 +134,9 @@
 </template>
 
 <script>
-import { mapGetters } from "vuex"
-
 import OwnershipsViewer from "@/components/Sites/site-forms/legal-and-zoning/OwnershipsViewer.vue"
 import PreviousOwnershipsViewer from "@/components/Sites/site-forms/legal-and-zoning/PreviousOwnershipsViewer.vue"
+import { usePlace } from "@/use/use-place"
 
 export default {
   name: "LegalAndZoningViewer",
@@ -151,10 +150,9 @@ export default {
       required: true,
     },
   },
-  computed: {
-    ...mapGetters({
-      place: "places/place",
-    }),
+  setup() {
+    const { place } = usePlace()
+    return { place }
   },
 }
 </script>

@@ -1,6 +1,8 @@
-import store from "../store/index"
 import axios from "axios"
 import { apiBaseUrl } from "../config"
+import { useSnack } from "../use/use-snack"
+
+const { notify } = useSnack()
 
 // const BASE_URL =  'https://api.gov.yk.ca/heritage/api/';
 const BASE_URL = `${apiBaseUrl}/api`
@@ -31,24 +33,17 @@ function createInterceptor(instance) {
     (response) => {
       let { config } = response
       if (config.method != "get") {
-        store.commit("alerts/setText", "Done!")
-        store.commit("alerts/setType", "success")
-        store.commit("alerts/setTimeout", 2000)
-        store.commit("alerts/setAlert", true)
+        notify("Done!", { type: "success", timeout: 2000 })
       }
       return response
     },
     (error) => {
       let { response } = error
       if (response.status != 409) {
-        //console.log("test", error);
-        store.commit(
-          "alerts/setText",
-          "A problem has ocurred, please check your internet connection!"
-        )
-        store.commit("alerts/setType", "warning")
-        store.commit("alerts/setTimeout", 5000)
-        store.commit("alerts/setAlert", true)
+        notify("A problem has ocurred, please check your internet connection!", {
+          type: "warning",
+          timeout: 5000,
+        })
       }
 
       return Promise.reject(error)

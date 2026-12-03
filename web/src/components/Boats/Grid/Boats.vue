@@ -25,8 +25,20 @@
 <script>
 import boats from "../../../controllers/boats"
 import _ from "lodash"
+
+import { useBoatsUiState } from "@/use/use-boats-ui-state"
+
 export default {
   name: "boatsGrid",
+  setup() {
+    const {
+      boats: storeBoats,
+      boatTableOptions,
+      selectedFilters,
+      boatSearch: search,
+    } = useBoatsUiState()
+    return { storeBoats, boatTableOptions, selectedFilters, search }
+  },
   data: () => ({
     loading: false,
     boats: [],
@@ -106,8 +118,8 @@ export default {
         x.ServiceStart = this.formatDate(x.ServiceStart)
         x.ServiceEnd = this.formatDate(x.ServiceEnd)
       })
-      this.$store.commit("boats/setBoats", this.boats)
-      this.$store.commit("boats/setBoatTableOptions", this.options)
+      this.storeBoats = this.boats
+      this.boatTableOptions = this.options
       this.loading = false
     },
     formatDate(date) {
@@ -121,14 +133,6 @@ export default {
       //let owner = owners.filter( x => x.currentowner === true);
       ////console.log(owner);
       return owners[0].OwnerName
-    },
-  },
-  computed: {
-    selectedFilters() {
-      return this.$store.getters["boats/selectedFilters"]
-    },
-    search() {
-      return this.$store.getters["boats/boatSearch"]
     },
   },
   watch: {

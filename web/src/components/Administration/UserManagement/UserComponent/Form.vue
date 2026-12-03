@@ -305,11 +305,46 @@
 </template>
 
 <script>
-import { mapActions, mapGetters } from "vuex"
 import Notifications from "../../../Notifications.vue"
+import { useNtsMapSheets } from "@/use/use-nts-map-sheets"
+import { useUserAdministration } from "@/use/use-user-administration"
 
 export default {
   components: { Notifications },
+  setup() {
+    const {
+      ntsMapSheets,
+      loading: ntsMapSheetsLoading,
+      initialize: loadNtsMapSheets,
+    } = useNtsMapSheets()
+    const {
+      roles,
+      communities,
+      firstNations,
+      loadUser,
+      loadRoles,
+      loadFirstNations,
+      loadCommunities,
+      updateUser,
+      saveUserAccess,
+      removeUserAccess,
+    } = useUserAdministration()
+    return {
+      ntsMapSheets,
+      ntsMapSheetsLoading,
+      loadNtsMapSheets,
+      roles,
+      communities,
+      firstNations,
+      loadUser,
+      loadRoles,
+      loadFirstNations,
+      loadCommunities,
+      updateUser,
+      saveUserAccess,
+      removeUserAccess,
+    }
+  },
   data: () => ({
     overlay: false,
     accessOptions: [
@@ -336,11 +371,6 @@ export default {
     this.doLoad()
   },
   computed: {
-    ...mapGetters("ntsMapSheets", {
-      ntsMapSheets: "ntsMapSheets",
-      ntsMapSheetsLoading: "loading",
-    }),
-    ...mapGetters("users", ["roles", "communities", "firstNations"]),
     canSaveAccess: function () {
       if (this.accessItem.access_type_id == 4) return false
       if (this.accessItem.access_text) return false
@@ -348,16 +378,6 @@ export default {
     },
   },
   methods: {
-    ...mapActions("ntsMapSheets", { loadNtsMapSheets: "initialize" }),
-    ...mapActions("users", [
-      "loadUser",
-      "loadRoles",
-      "loadFirstNations",
-      "loadCommunities",
-      "updateUser",
-      "saveUserAccess",
-      "removeUserAccess",
-    ]),
     doLoad() {
       this.loadUser(this.$route.params.id)
         .then((resp) => {

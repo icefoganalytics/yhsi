@@ -754,6 +754,7 @@ import KinDialog from "./Dialogs/KinDialog.vue"
 import SiteVisitDialog from "./Dialogs/SiteVisitDialog.vue"
 import countries from "../../../misc/countries"
 import { UserRoles } from "../../../authorization"
+import { useCurrentUser } from "@/use/use-current-user"
 
 export default {
   name: "BurialComponent",
@@ -765,6 +766,10 @@ export default {
     SourceDialog,
     GenericRecordPhotosCard,
     EmptyPhotosCard,
+  },
+  setup() {
+    const { userInRole } = useCurrentUser()
+    return { userInRole }
   },
   data: () => ({
     username: "username",
@@ -1133,7 +1138,7 @@ export default {
   },
   computed: {
     userIsEditor() {
-      return this.$store.getters.userInRole([UserRoles.BURIALS_EDITOR])
+      return this.userInRole([UserRoles.BURIALS_EDITOR])
     },
     isEditable() {
       return this.mode == "edit" ? true : false

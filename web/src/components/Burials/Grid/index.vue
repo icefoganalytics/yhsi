@@ -112,10 +112,15 @@ import _ from "lodash"
 import downloadCsv from "../../../utils/dataToCsv"
 import burials from "../../../controllers/burials"
 import { UserRoles } from "../../../authorization"
+import { useCurrentUser } from "@/use/use-current-user"
 
 export default {
   name: "boatsgrid-index",
   components: {},
+  setup() {
+    const { userInRole } = useCurrentUser()
+    return { userInRole }
+  },
   data: () => ({
     route: "",
     loading: false,
@@ -294,7 +299,7 @@ export default {
       return this.burials
     },
     userIsEditor() {
-      return this.$store.getters.userInRole([UserRoles.BURIALS_EDITOR])
+      return this.userInRole([UserRoles.BURIALS_EDITOR])
     },
   },
   watch: {

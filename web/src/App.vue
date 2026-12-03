@@ -219,18 +219,21 @@
 </template>
 
 <script>
-import { mapGetters } from "vuex"
 import { UserRoles } from "./authorization"
 
-import store from "./store"
 import * as config from "./config"
 import { LOGOUT_URL } from "./urls"
+import { useCurrentUser } from "./use/use-current-user"
 
 import RequestAlert from "./components/RequestAlert.vue"
 
 export default {
   name: "App",
   components: { RequestAlert },
+  setup() {
+    const { isAuthenticated, userInRole, fullName, checkAuthentication } = useCurrentUser()
+    return { isAuthenticated, userInRole, username: fullName, checkAuthentication }
+  },
   data: () => ({
     dialog: false,
     drawer: null,
@@ -242,12 +245,8 @@ export default {
     applicationIcon: config.applicationIcon,
     UserRoles: UserRoles,
   }),
-  computed: {
-    ...mapGetters(["isAuthenticated", "userInRole"]),
-    ...mapGetters({ username: "fullName" }),
-  },
   async mounted() {
-    await store.dispatch("checkAuthentication")
+    await this.checkAuthentication()
   },
   methods: {
     signOut: function () {

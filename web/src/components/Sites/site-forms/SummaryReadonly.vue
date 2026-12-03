@@ -175,14 +175,13 @@
 </template>
 
 <script>
-import { mapGetters } from "vuex"
-
 import CategoryTypesSelect from "@/components/Sites/site-forms/CategoryTypesSelect.vue"
 import ContributingResourceTypesSelect from "@/components/Sites/site-forms/ContributingResourceTypesSelect.vue"
 import DesignationTypesSelect from "@/components/Sites/site-forms/DesignationTypesSelect.vue"
 import HistoricalPatternTypesSelect from "@/components/Sites/site-forms/HistoricalPatternTypesSelect.vue"
 import RecordTypesSelect from "@/components/Sites/site-forms/RecordTypesSelect.vue"
 import SiteCategoryTypesSelect from "@/components/Sites/site-forms/SiteCategoryTypesSelect.vue"
+import { usePlace } from "@/use/use-place"
 
 export default {
   name: "Summary",
@@ -200,13 +199,10 @@ export default {
       required: true,
     },
   },
-  data: () => ({}),
-  computed: {
-    ...mapGetters("places", {
-      place: "place",
-      names: "names",
-      historicalPatterns: "historicalPatterns",
-    }),
+  setup() {
+    const { place, names, historicalPatterns } = usePlace()
+    return { place, names, historicalPatterns }
   },
+  data: () => ({}),
 }
 </script>

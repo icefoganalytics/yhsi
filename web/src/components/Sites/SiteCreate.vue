@@ -254,7 +254,6 @@
 </template>
 
 <script>
-import { mapActions } from "vuex"
 import { isNumber, isEmpty } from "lodash"
 import ntsMapSheetsApi from "@/apis/nts-map-sheets-api"
 import ConditionTypesSelect from "./site-forms/ConditionTypesSelect.vue"
@@ -266,6 +265,7 @@ import CommunitySelect from "./site-forms/CommunitySelect.vue"
 import SiteStatusTypesSelect from "./site-forms/SiteStatusTypesSelect.vue"
 import CoordinateDeterminationTypesSelect from "./site-forms/CoordinateDeterminationTypesSelect.vue"
 import CoordinateField from "@/components/CoordinateField.vue"
+import { usePlace } from "@/use/use-place"
 
 export default {
   name: "SiteCreate",
@@ -279,6 +279,10 @@ export default {
     CommunitySelect,
     SiteStatusTypesSelect,
     CoordinateDeterminationTypesSelect,
+  },
+  setup() {
+    const { create: createPlace } = usePlace()
+    return { createPlace }
   },
   data: () => ({
     place: {
@@ -312,9 +316,6 @@ export default {
     this.ntsMapSheets = mapSheets.data
   },
   methods: {
-    ...mapActions({
-      createPlace: "places/create",
-    }),
     async saveClick() {
       const isValid = this.$refs.formRef.validate()
 

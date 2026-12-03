@@ -171,11 +171,26 @@ import _ from "lodash"
 import boats from "../../../controllers/boats"
 import owners from "../../../controllers/owners"
 import { UserRoles } from "../../../authorization"
+import { useBoatsUiState } from "@/use/use-boats-ui-state"
+import { useCurrentUser } from "@/use/use-current-user"
 
 //import jsPDF from "jspdf";
 export default {
   name: "boatsgrid-index",
   components: {},
+  setup() {
+    const { ownerSearch, boatSearch, selectedFilters, boatTableOptions, ownerTableOptions } =
+      useBoatsUiState()
+    const { userInRole } = useCurrentUser()
+    return {
+      ownerSearch,
+      boatSearch,
+      selectedFilters,
+      boatTableOptions,
+      ownerTableOptions,
+      userInRole,
+    }
+  },
   data: () => ({
     route: "",
     active_tab: "",
@@ -228,15 +243,15 @@ export default {
       this.$router.push(`/boats/owner/new`)
     },
     ownerSearchChange: _.debounce(function () {
-      this.$store.commit("boats/setOwnerSearch", this.searchOwner)
+      this.ownerSearch = this.searchOwner
       //this.getOwnerExport();
     }, 400),
     boatSearchChange: _.debounce(function () {
-      this.$store.commit("boats/setBoatSearch", this.searchBoat)
+      this.boatSearch = this.searchBoat
       //this.getBoatExport();
     }, 400),
     filterChange() {
-      this.$store.commit("boats/setSelectedFilters", this.filterOptions)
+      this.selectedFilters = this.filterOptions
       //this.getBoatExport();
     },
     isActive(route) {
@@ -302,13 +317,7 @@ export default {
   },
   computed: {
     userIsEditor() {
-      return this.$store.getters.userInRole([UserRoles.BOATS_EDITOR])
-    },
-    boatTableOptions() {
-      return this.$store.getters["boats/boatTableOptions"]
-    },
-    ownerTableOptions() {
-      return this.$store.getters["boats/ownerTableOptions"]
+      return this.userInRole([UserRoles.BOATS_EDITOR])
     },
   },
   watch: {},

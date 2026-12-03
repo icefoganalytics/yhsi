@@ -111,13 +111,13 @@
 </template>
 
 <script>
-import { mapActions, mapGetters } from "vuex"
 import { pick } from "lodash"
 
 import ConditionTypesSelect from "@/components/Sites/site-forms/ConditionTypesSelect.vue"
 import ConstructionPeriodsEditor from "@/components/Sites/site-forms/dates-and-conditions/ConstructionPeriodsEditor.vue"
 import DatesEditor from "@/components/Sites/site-forms/dates-and-conditions/DatesEditor.vue"
 import SiteStatusTypesSelect from "@/components/Sites/site-forms/SiteStatusTypesSelect.vue"
+import { usePlace } from "@/use/use-place"
 
 export default {
   name: "DatesAndConditions",
@@ -133,20 +133,18 @@ export default {
       required: true,
     },
   },
+  setup() {
+    const { place, save: savePlace } = usePlace()
+    return { place, savePlace }
+  },
   data: () => ({}),
   computed: {
-    ...mapGetters({
-      place: "places/place",
-    }),
     isEditing() {
       return this.$route.path.includes("/edit")
     },
   },
   mounted() {},
   methods: {
-    ...mapActions({
-      savePlace: "places/save",
-    }),
     saveChanges() {
       const data = pick(this.place, [
         "buildingSize",

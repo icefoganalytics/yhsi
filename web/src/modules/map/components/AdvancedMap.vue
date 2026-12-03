@@ -75,12 +75,17 @@
 
 <script>
 import { loadModules } from "esri-loader"
-import { mapActions, mapGetters } from "vuex"
 import { UserRoles } from "../../../authorization"
 import { MAPS_URL } from "@/urls"
+import { useCurrentUser } from "@/use/use-current-user"
+import { loadToken, searchByYHSIId } from "../maps-api"
 
 export default {
   name: "Home",
+  setup() {
+    const { userInRole } = useCurrentUser()
+    return { userInRole }
+  },
   data: () => ({
     visible: null,
     color: "",
@@ -93,11 +98,9 @@ export default {
     baseMapGallery: {},
     layerList: {},
   }),
-  computed: {
-    ...mapGetters(["userInRole"]),
-  },
   methods: {
-    ...mapActions("maps", ["loadToken", "searchByYHSIId"]),
+    loadToken,
+    searchByYHSIId,
     showSidebar() {
       this.sidebarVisible = true
     },

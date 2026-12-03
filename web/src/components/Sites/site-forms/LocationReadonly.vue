@@ -176,10 +176,9 @@
 </template>
 
 <script>
-import { mapGetters } from "vuex"
-
 import CommunitySelect from "@/components/Sites/site-forms/CommunitySelect.vue"
 import CoordinateDeterminationTypesSelect from "@/components/Sites/site-forms/CoordinateDeterminationTypesSelect.vue"
+import { usePlace } from "@/use/use-place"
 
 export default {
   name: "Location",
@@ -190,11 +189,12 @@ export default {
       required: true,
     },
   },
+  setup() {
+    const { place } = usePlace()
+    return { place }
+  },
   data: () => ({}),
   computed: {
-    ...mapGetters({
-      place: "places/place",
-    }),
     showMapButton() {
       if (this.place.latitude && this.place.longitude) {
         return true

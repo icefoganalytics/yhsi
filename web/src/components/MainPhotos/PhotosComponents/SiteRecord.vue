@@ -493,11 +493,16 @@
 import Accordion from "../Accordion.vue"
 import axios from "axios"
 import { PHOTO_URL } from "../../../urls"
+import { useSnack } from "@/use/use-snack"
 
 export default {
   name: "siteRecord",
   components: { Accordion },
   props: ["fields", "mode", "itemType"],
+  setup() {
+    const { notify } = useSnack()
+    return { notify }
+  },
   data: () => ({
     valid: false,
     generalRules: [(v) => !!v || "This field is required"],
@@ -607,10 +612,7 @@ export default {
         }
         this.$emit("siteRecordChange", this.fields)
 
-        this.$store.commit("alerts/setText", "Association removed")
-        this.$store.commit("alerts/setType", "success")
-        this.$store.commit("alerts/setTimeout", 5000)
-        this.$store.commit("alerts/setAlert", true)
+        this.notify("Association removed", { type: "success", timeout: 5000 })
       })
     },
   },

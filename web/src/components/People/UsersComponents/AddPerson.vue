@@ -115,9 +115,14 @@
 
 <script>
 import people from "../../../controllers/people"
+import { useSnack } from "@/use/use-snack"
 
 export default {
   name: "AddPerson",
+  setup() {
+    const { notify } = useSnack()
+    return { notify }
+  },
   data: () => ({
     saving: false,
     fields: {
@@ -148,10 +153,10 @@ export default {
       this.saving = false
 
       if (resp && resp.response && resp.response.status === 409) {
-        this.$store.commit("alerts/setText", "A person with that registration already exists.")
-        this.$store.commit("alerts/setType", "warning")
-        this.$store.commit("alerts/setTimeout", 5000)
-        this.$store.commit("alerts/setAlert", true)
+        this.notify("A person with that registration already exists.", {
+          type: "warning",
+          timeout: 5000,
+        })
       } else {
         this.$router.push("/people")
       }

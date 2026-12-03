@@ -243,9 +243,14 @@
 import catalogs from "../../../controllers/catalogs"
 import { YTPLACE_URL, STATIC_URL } from "../../../urls"
 import axios from "axios"
+import { useSnack } from "@/use/use-snack"
 
 export default {
   name: "AddPlace",
+  setup() {
+    const { notify } = useSnack()
+    return { notify }
+  },
   data: () => ({
     saving: false,
     fields: {
@@ -291,17 +296,11 @@ export default {
       }
       try {
         const resp = await axios.post(`${YTPLACE_URL}/`, body)
-        this.$store.commit("alerts/setText", "Place created")
-        this.$store.commit("alerts/setType", "success")
-        this.$store.commit("alerts/setTimeout", 5000)
-        this.$store.commit("alerts/setAlert", true)
+        this.notify("Place created", { type: "success", timeout: 5000 })
         this.$router.push({ name: "placeView", params: { id: resp.data.data.id } })
       } catch {
         const errText = !this.fields.name ? "Place name is required" : "Missing required place data"
-        this.$store.commit("alerts/setText", errText)
-        this.$store.commit("alerts/setType", "warning")
-        this.$store.commit("alerts/setTimeout", 5000)
-        this.$store.commit("alerts/setAlert", true)
+        this.notify(errText, { type: "warning", timeout: 5000 })
       }
       this.saving = false
     },

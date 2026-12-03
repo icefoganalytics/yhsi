@@ -15,9 +15,18 @@
 
 <script>
 import interpretiveSites from "../../../controllers/interpretive-sites"
+import { useInterpretiveSitesUiState } from "@/use/use-interpretive-sites-ui-state"
 
 export default {
   name: "intSitesGrid",
+  setup() {
+    const {
+      siteTableOptions,
+      siteSearch: search,
+      selectedSiteFilters: selectedFilters,
+    } = useInterpretiveSitesUiState()
+    return { siteTableOptions, search, selectedFilters }
+  },
   data: () => ({
     loading: false,
     list: [],
@@ -98,8 +107,7 @@ export default {
       this.list = data.body
       this.totalLength = data.count
 
-      // this.$store.commit("boats/setBoats", this.boats);
-      this.$store.commit("interpretiveSites/setSiteTableOptions", this.options)
+      this.siteTableOptions = this.options
       this.loading = false
     },
     formatDate(date) {
@@ -113,14 +121,6 @@ export default {
       //let owner = owners.filter( x => x.currentowner === true);
       ////console.log(owner);
       return owners[0].OwnerName
-    },
-  },
-  computed: {
-    selectedFilters() {
-      return this.$store.getters["interpretiveSites/selectedSiteFilters"]
-    },
-    search() {
-      return this.$store.getters["interpretiveSites/siteSearch"]
     },
   },
   watch: {

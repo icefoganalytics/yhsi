@@ -3,7 +3,7 @@ import VueRouter from "vue-router"
 import goTo from "vuetify/lib/services/goto"
 
 import { UserRoles } from "@/authorization"
-import store from "@/store"
+import { useCurrentUser } from "@/use/use-current-user"
 
 // new Style router imports
 import aircrashRoutes from "@/modules/AirplaneCrashes/router/AircrashRouter.js"
@@ -691,24 +691,22 @@ router.beforeEach(async (to, _from, next) => {
     return next()
   }
 
-  await store.dispatch("checkAuthentication")
+  const { isAuthenticated, userIsActive, userInRole, checkAuthentication } = useCurrentUser()
+  await checkAuthentication()
 
-  const isAuthenticated = store.getters.isAuthenticated
-
-  if (requiresAuth && !isAuthenticated) {
+  if (requiresAuth && !isAuthenticated.value) {
     console.log("You aren't authenticatd, redirecting to sign-in")
     return next("/sign-in")
   }
 
   const authorize = to.meta.authorize || []
-  const isActive = store.getters.userIsActive
 
-  if (authorize.length > 0 && !isActive) {
+  if (authorize.length > 0 && !userIsActive.value) {
     console.log("You aren't active, redirecting to dashboard")
     return next("/dashboard")
   }
 
-  const isAuthorized = store.getters.userInRole(authorize)
+  const isAuthorized = userInRole(authorize)
 
   if (!isAuthorized) {
     console.log("You aren't authorized, redirecting to dashboard")

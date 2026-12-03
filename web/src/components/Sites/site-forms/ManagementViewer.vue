@@ -134,14 +134,13 @@
 </template>
 
 <script>
-import { mapGetters } from "vuex"
-
 import ContactsViewer from "@/components/Sites/site-forms/management/ContactsViewer.vue"
 import JurisdictionTypeSelect from "@/components/Sites/site-forms/management/JurisdictionTypeSelect.vue"
 import OwnerConsentTypeSelect from "@/components/Sites/site-forms/management/OwnerConsentTypeSelect.vue"
 import RevisionLogsViewer from "@/components/Sites/site-forms/management/RevisionLogsViewer.vue"
 import StatuteSelect from "@/components/Sites/site-forms/management/StatuteSelect.vue"
 import WebLinksViewer from "@/components/Sites/site-forms/management/WebLinksViewer.vue"
+import { usePlace } from "@/use/use-place"
 
 export default {
   name: "ManagementViewer",
@@ -159,10 +158,11 @@ export default {
       required: true,
     },
   },
+  setup() {
+    const { place } = usePlace()
+    return { place }
+  },
   computed: {
-    ...mapGetters({
-      place: "places/place",
-    }),
     todaysDate() {
       return new Date().toISOString().substr(0, 10)
     },

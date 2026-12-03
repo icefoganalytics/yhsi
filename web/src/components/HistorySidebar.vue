@@ -28,10 +28,14 @@
 </template>
 
 <script>
-import store from "../store"
+import { useSiteHistory } from "../use/use-site-history"
 
 export default {
   name: "Home",
+  setup() {
+    const { siteHistory } = useSiteHistory()
+    return { siteHistory }
+  },
   data: () => ({
     drawer: null,
     history: [],
@@ -39,7 +43,7 @@ export default {
   methods: {
     show() {
       this.drawer = true
-      this.history = store.getters.siteHistory
+      this.history = this.siteHistory
     },
     openSite(item) {
       this.drawer = false

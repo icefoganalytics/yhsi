@@ -79,13 +79,18 @@
 </template>
 
 <script>
-import { mapActions } from "vuex"
 import * as config from "../config"
 import router from "../router"
-import store from "../store"
+import { useCurrentUser } from "../use/use-current-user"
+import { useUserAdministration } from "../use/use-user-administration"
 
 export default {
   name: "Login",
+  setup() {
+    const { isAuthenticated, checkAuthentication } = useCurrentUser()
+    const { createAccount } = useUserAdministration()
+    return { isAuthenticated, checkAuthentication, createAccount }
+  },
   data: () => ({
     loginLink: `${config.apiBaseUrl}/api/auth/login`,
     title: `Sign up : ${config.applicationName}`,
@@ -95,8 +100,8 @@ export default {
     showSuccess: false,
   }),
   async mounted() {
-    await store.dispatch("checkAuthentication")
-    var isAuthenticated = store.getters.isAuthenticated
+    await this.checkAuthentication()
+    var isAuthenticated = this.isAuthenticated
 
     if (isAuthenticated) {
       router.push("/dashboard")
@@ -115,7 +120,6 @@ export default {
     },
   },
   methods: {
-    ...mapActions("users", ["createAccount"]),
     doCreate() {
       this.loading = true
       this.errorMessage = ""

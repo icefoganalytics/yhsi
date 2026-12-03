@@ -93,11 +93,19 @@ import axios from "axios"
 import { PHOTO_BATCH_URL } from "../../../urls"
 import PhotoBatchCreateDialog from "./PhotoBatchCreateDialog.vue"
 
-import { mapGetters, mapActions } from "vuex"
+import { useCurrentUser } from "@/use/use-current-user"
+import { usePhotosUiState } from "@/use/use-photos-ui-state"
+import { useSnack } from "@/use/use-snack"
 
 export default {
   name: "photobatchgrid",
   components: { PhotoBatchCreateDialog },
+  setup() {
+    const { currentUserId, checkAuthentication } = useCurrentUser()
+    const { batchId } = usePhotosUiState()
+    const { notify } = useSnack()
+    return { currentUserId, checkAuthentication, batchId, notify }
+  },
   data: () => ({
     route: "",
     loading: false,
@@ -117,7 +125,7 @@ export default {
     filterOptions: [{ name: "User", value: "" }],
   }),
   mounted() {
-    this.loadProfile()
+    this.checkAuthentication()
     this.getDataFromApi()
   },
   methods: {
@@ -125,11 +133,11 @@ export default {
       this.getDataFromApi()
     }, 400),
     async handleClick(value) {
-      await this.$store.commit("photos/setBatchId", value.batchId)
+      this.batchId = value.batchId
       this.$router.push(`/photobatches/attributes`)
     },
     async handleCreatedPhotoBatch(batchId) {
-      this.$store.commit("photos/setBatchId", batchId)
+      this.batchId = batchId
       await this.getDataFromApi()
       this.$refs.photoBatchCreateDialog.closeDialog()
     },
@@ -169,23 +177,14 @@ export default {
       axios
         .post(`${PHOTO_BATCH_URL}`, body)
         .then((resp) => {
-          this.$store.commit("photos/setBatchId", resp.data.data[0].id)
+          this.batchId = resp.data.data[0].id
           this.$router.push(`/photobatches/attributes`)
-          this.$store.commit("alerts/setText", "Batch added")
-          this.$store.commit("alerts/setType", "success")
-          this.$store.commit("alerts/setTimeout", 5000)
-          this.$store.commit("alerts/setAlert", true)
+          this.notify("Batch added", { type: "success", timeout: 5000 })
         })
         .catch((err) => {
-          this.$store.commit("alerts/setText", err)
-          this.$store.commit("alerts/setType", "warning")
-          this.$store.commit("alerts/setTimeout", 5000)
-          this.$store.commit("alerts/setAlert", true)
+          this.notify(err, { type: "warning", timeout: 5000 })
         })
     },
-    ...mapActions({
-      loadProfile: "profile/loadProfile",
-    }),
   },
   computed: {
     filteredData() {
@@ -206,9 +205,6 @@ export default {
         return this.batches
       }
     },
-    ...mapGetters({
-      currentUserId: "profile/id",
-    }),
   },
   watch: {
     /* eslint-disable */

@@ -218,6 +218,7 @@ Supported records:
             <v-row>
               <v-col class="d-flex">
                 <v-text-field
+                  v-model="search"
                   label="Search"
                   variant="outlined"
                   density="compact"
@@ -599,7 +600,7 @@ export default {
     async searchForAvailablePhotos() {
       this.isLoadingPhotosForLink = true
 
-      let resp = await photos.getAll(this.page, this.searchPhotos)
+      let resp = await photos.getAll(this.page, this.search)
       if (resp) {
         this.availablePhotosForLink = resp.body.map((x) => {
           x.ThumbFile.base64 = `data:image/png;base64,${this.toBase64(x.ThumbFile.data)}`

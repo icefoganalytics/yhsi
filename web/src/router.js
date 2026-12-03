@@ -706,17 +706,17 @@ router.beforeEach(async (to, _from, next) => {
 
   if (authorize.length > 0 && !isActive) {
     console.log("You aren't active, redirecting to dashboard")
-    next("/dashboard")
+    return next("/dashboard")
   }
 
   const isAuthorized = store.getters.userInRole(authorize)
 
   if (!isAuthorized) {
     console.log("You aren't authorized, redirecting to dashboard")
-    next("/dashboard")
+    return next("/dashboard")
   }
 
-  next()
+  return next()
 })
 
 export default router

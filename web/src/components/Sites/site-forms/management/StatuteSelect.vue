@@ -1,19 +1,21 @@
-<template lang="pug">
-v-autocomplete(
-  :readonly="!isEditing",
-  :label="$attrs.label || 'Statute: Recognition Authority / Recognition Type / Statute'",
-  :items="statuteOptions"
-  v-bind="$attrs"
-  v-on="$listeners"
-)
-  template(
-    v-for="(_, slot) of $scopedSlots"
-    v-slot:[slot]="scope"
-  )
-    slot(
-      :name="slot"
-      v-bind="scope"
-    )
+<template>
+  <v-autocomplete
+    :readonly="!isEditing"
+    :label="$attrs.label || 'Statute: Recognition Authority / Recognition Type / Statute'"
+    :items="statuteOptions"
+    v-bind="$attrs"
+    v-on="$listeners"
+  >
+    <template
+      v-for="(_, slot) of $scopedSlots"
+      v-slot:[slot]="scope"
+    >
+      <slot
+        :name="slot"
+        v-bind="scope"
+      ></slot>
+    </template>
+  </v-autocomplete>
 </template>
 
 <script>

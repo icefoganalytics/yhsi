@@ -1,101 +1,117 @@
-<template lang="pug">
-div
-  v-breadcrumbs(
-    :items="[{ text: 'Home', to: '/', exact: true }, { text: 'Sites', to: '/sites', exact: true }, { text: 'Change Requests', to: '/sites-change-requests', exact: true }, { text: placeEdit.primaryName || 'Review' }]"
-  )
-  v-card(:loading="loading")
-  v-card-title(tag="h2")
-    | Site Change Request from
-    v-progress-circular.ml-1(
-      v-if="loading"
-      indeterminate
-      size="20"
-      width="2"
-    )
-    span.ml-1(v-else) {{ placeEdit["editorEmail"] }}
-    v-spacer
-    v-checkbox(
-      v-model="hideUnchanged"
-      label="Hide unchanged fields?"
-      dense
-      hide-details
-      @change="updateQueryParams('hideUnchanged', $event)"
-    )
-  v-card-text
-    v-data-table.mb-5(
-      :headers="headers",
-      :items="hideUnchanged ? changedFieldTypes : fieldTypes",
-      :items-per-page="fieldTypes.length",
-      :loading="loading"
-      disable-sort
-      hide-default-footer
-    )
-      template(#item.original="{ item }")
-        component(
-          :is="item.type",
-          :value="originalPlace[item.key]"
-          readonly
-          v-bind="item.fieldAttrs"
-        )
-      template(#item.new="{ item }")
-        component(
-          :is="item.type",
-          :value="placeEdit[item.key]"
-          readonly
-          v-bind="item.fieldAttrs"
-        )
-      template(#item.actions="{ item }")
-        template(v-if="hasChanges(item.key)")
-          .d-flex
-            v-btn(
-              color="success"
-              title="Accept"
-              icon,
-              :input-value="acceptedChanges[item.key]"
-              @click="acceptChange(item.key)"
-            )
-              v-icon mdi-check
-            v-btn.ml-4(
-              color="warning"
-              title="Reject"
-              icon,
-              :input-value="rejectedChanges[item.key]"
-              @click="rejectChange(item.key)"
-            )
-              v-icon mdi-close
-    v-row
-      v-spacer
-      v-col(cols="2")
-        v-btn.my-0(
-          color="success"
-          small
-          @click="acceptAll"
-        )
-          v-icon mdi-check
-          | All
-        v-btn.ml-4.my-0(
-          color="warning"
-          small
-          @click="rejectAll"
-        )
-          v-icon mdi-close
-          | All
-
-  v-card-actions
-    v-tooltip(
-      right,
-      :disabled="!hasUnconfirmedChanges"
-    )
-      template(#activator="{ on, attrs }")
-        div(v-on="on")
-          v-btn.my-0(
-            color="primary",
-            :disabled="hasUnconfirmedChanges"
-            v-bind="attrs"
-            v-on="on"
-            @click="save"
-          ) Save
-      span You may only save once all changes are confirmed or rejected.
+<template>
+  <div>
+    <v-breadcrumbs
+      :items="[
+        { text: 'Home', to: '/', exact: true },
+        { text: 'Sites', to: '/sites', exact: true },
+        { text: 'Change Requests', to: '/sites-change-requests', exact: true },
+        { text: placeEdit.primaryName || 'Review' },
+      ]"
+    ></v-breadcrumbs
+    ><v-card :loading="loading"></v-card
+    ><v-card-title tag="h2"
+      >Site Change Request from<v-progress-circular
+        class="ml-1"
+        v-if="loading"
+        indeterminate
+        size="20"
+        width="2"
+      ></v-progress-circular
+      ><span
+        class="ml-1"
+        v-else
+        >{{ placeEdit["editorEmail"] }}</span
+      ><v-spacer></v-spacer
+      ><v-checkbox
+        v-model="hideUnchanged"
+        label="Hide unchanged fields?"
+        dense
+        hide-details
+        @change="updateQueryParams('hideUnchanged', $event)"
+      ></v-checkbox></v-card-title
+    ><v-card-text
+      ><v-data-table
+        class="mb-5"
+        :headers="headers"
+        :items="hideUnchanged ? changedFieldTypes : fieldTypes"
+        :items-per-page="fieldTypes.length"
+        :loading="loading"
+        disable-sort
+        hide-default-footer
+        ><template #item.original="{ item }"
+          ><component
+            :is="item.type"
+            :value="originalPlace[item.key]"
+            readonly
+            v-bind="item.fieldAttrs"
+          ></component></template
+        ><template #item.new="{ item }"
+          ><component
+            :is="item.type"
+            :value="placeEdit[item.key]"
+            readonly
+            v-bind="item.fieldAttrs"
+          ></component></template
+        ><template #item.actions="{ item }"
+          ><template v-if="hasChanges(item.key)"
+            ><div class="d-flex">
+              <v-btn
+                color="success"
+                title="Accept"
+                icon
+                :input-value="acceptedChanges[item.key]"
+                @click="acceptChange(item.key)"
+                ><v-icon>mdi-check</v-icon></v-btn
+              ><v-btn
+                class="ml-4"
+                color="warning"
+                title="Reject"
+                icon
+                :input-value="rejectedChanges[item.key]"
+                @click="rejectChange(item.key)"
+                ><v-icon>mdi-close</v-icon></v-btn
+              >
+            </div></template
+          ></template
+        ></v-data-table
+      ><v-row
+        ><v-spacer></v-spacer
+        ><v-col cols="2"
+          ><v-btn
+            class="my-0"
+            color="success"
+            small
+            @click="acceptAll"
+            ><v-icon>mdi-check</v-icon>All</v-btn
+          ><v-btn
+            class="ml-4 my-0"
+            color="warning"
+            small
+            @click="rejectAll"
+            ><v-icon>mdi-close</v-icon>All</v-btn
+          ></v-col
+        ></v-row
+      ></v-card-text
+    ><v-card-actions
+      ><v-tooltip
+        right
+        :disabled="!hasUnconfirmedChanges"
+        ><template #activator="{ on, attrs }"
+          ><div v-on="on">
+            <v-btn
+              class="my-0"
+              color="primary"
+              :disabled="hasUnconfirmedChanges"
+              v-bind="attrs"
+              v-on="on"
+              @click="save"
+              >Save</v-btn
+            >
+          </div></template
+        ><span>You may only save once all changes are confirmed or rejected.</span></v-tooltip
+      ></v-card-actions
+    >
+  </div>
 </template>
 
 <script>

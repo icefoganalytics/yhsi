@@ -1,5 +1,5 @@
-<template lang="pug">
-pre {{ value }}
+<template>
+  <pre>{{ value }}</pre>
 </template>
 
 <script>

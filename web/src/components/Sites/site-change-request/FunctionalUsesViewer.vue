@@ -1,31 +1,35 @@
-<template lang="pug">
-.px-5.py-3
-  h3 Functional Uses
-  template(v-if="functionalUses.length === 0")
-    span No functional uses
-  template(v-else)
-    v-row(
-      v-for="(functionalUse, i) in functionalUses",
-      :key="i"
-    )
-      v-col(cols="4")
-        FunctionalUseTypeSelect(
-          v-model="functionalUse.functionalUseType"
-          readonly
-          dense
-          outlined
-          hide-details
-          background-color="white"
-        )
-      v-col(cols="8")
-        FunctionalTypeSelect(
-          v-model="functionalUse.functionalTypeId"
-          readonly
-          dense
-          outlined
-          hide-details
-          background-color="white"
-        )
+<template>
+  <div class="px-5 py-3">
+    <h3>Functional Uses</h3>
+    <template v-if="functionalUses.length === 0"><span>No functional uses</span></template>
+    <template v-else>
+      <v-row
+        v-for="(functionalUse, i) in functionalUses"
+        :key="i"
+      >
+        <v-col cols="4">
+          <FunctionalUseTypeSelect
+            v-model="functionalUse.functionalUseType"
+            readonly
+            dense
+            outlined
+            hide-details
+            background-color="white"
+          ></FunctionalUseTypeSelect>
+        </v-col>
+        <v-col cols="8">
+          <FunctionalTypeSelect
+            v-model="functionalUse.functionalTypeId"
+            readonly
+            dense
+            outlined
+            hide-details
+            background-color="white"
+          ></FunctionalTypeSelect>
+        </v-col>
+      </v-row>
+    </template>
+  </div>
 </template>
 
 <script>

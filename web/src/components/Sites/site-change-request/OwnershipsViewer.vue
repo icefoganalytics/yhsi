@@ -1,30 +1,34 @@
-<template lang="pug">
-.px-5.py-3
-  h3 Ownerships
-  template(v-if="ownerships.length === 0")
-    span No ownerships
-  template(v-else)
-    v-row(
-      v-for="(ownership, i) in ownerships",
-      :key="i"
-    )
-      v-col(cols="6")
-        OwnershipTypesSelect(
-          v-model="ownership.ownershipType"
-          readonly
-          dense
-          outlined
-          hide-details
-        )
-      v-col(cols="6")
-        v-text-field(
-          v-model="ownership.comments"
-          label="Comments"
-          readonly
-          dense
-          outlined
-          hide-details
-        )
+<template>
+  <div class="px-5 py-3">
+    <h3>Ownerships</h3>
+    <template v-if="ownerships.length === 0"><span>No ownerships</span></template>
+    <template v-else>
+      <v-row
+        v-for="(ownership, i) in ownerships"
+        :key="i"
+      >
+        <v-col cols="6">
+          <OwnershipTypesSelect
+            v-model="ownership.ownershipType"
+            readonly
+            dense
+            outlined
+            hide-details
+          ></OwnershipTypesSelect>
+        </v-col>
+        <v-col cols="6">
+          <v-text-field
+            v-model="ownership.comments"
+            label="Comments"
+            readonly
+            dense
+            outlined
+            hide-details
+          ></v-text-field>
+        </v-col>
+      </v-row>
+    </template>
+  </div>
 </template>
 
 <script>

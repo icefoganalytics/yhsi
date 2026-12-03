@@ -1,19 +1,21 @@
-<template lang="pug">
-v-select(
-  :readonly="!isEditing"
-  label="Revision Type",
-  :items="revisionLogTypeOptions"
-  v-bind="$attrs"
-  v-on="$listeners"
-)
-  template(
-    v-for="(_, slot) of $scopedSlots"
-    v-slot:[slot]="scope"
-  )
-    slot(
-      :name="slot"
-      v-bind="scope"
-    )
+<template>
+  <v-select
+    :readonly="!isEditing"
+    label="Revision Type"
+    :items="revisionLogTypeOptions"
+    v-bind="$attrs"
+    v-on="$listeners"
+  >
+    <template
+      v-for="(_, slot) of $scopedSlots"
+      v-slot:[slot]="scope"
+    >
+      <slot
+        :name="slot"
+        v-bind="scope"
+      ></slot>
+    </template>
+  </v-select>
 </template>
 
 <script>

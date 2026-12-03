@@ -1,28 +1,36 @@
-<template lang="pug">
-div
-  v-breadcrumbs(
-    :items="[{ text: 'Home', to: '/', exact: true }, { text: 'Sites', to: '/sites', exact: true }, { text: 'Change Requests' }]"
-  )
-  h1 Site Change Requests
-  .mt-2
-    v-card.default
-      v-card-text
-        v-data-table.clickable-row(
-          :headers="headers",
-          :items="items",
-          :options="options",
-          :loading="loading",
-          :server-items-length="totalCount",
-          :footer-props="{ 'items-per-page-options': [10, 20, 100] }"
-          disable-sort
-          dense
-          @update:options="updateOptions"
-          @click:row="goToSiteChangeRequestDetails"
-        )
-          template(#item.editorEmail="{ value }")
-            | {{ value || "Unknown" }}
-          template(#item.editDate="{ value }")
-            | {{ prettyDate(value) }}
+<template>
+  <div>
+    <v-breadcrumbs
+      :items="[
+        { text: 'Home', to: '/', exact: true },
+        { text: 'Sites', to: '/sites', exact: true },
+        { text: 'Change Requests' },
+      ]"
+    ></v-breadcrumbs>
+    <h1>Site Change Requests</h1>
+    <div class="mt-2">
+      <v-card class="default">
+        <v-card-text>
+          <v-data-table
+            class="clickable-row"
+            :headers="headers"
+            :items="items"
+            :options="options"
+            :loading="loading"
+            :server-items-length="totalCount"
+            :footer-props="{ 'items-per-page-options': [10, 20, 100] }"
+            disable-sort
+            dense
+            @update:options="updateOptions"
+            @click:row="goToSiteChangeRequestDetails"
+          >
+            <template #item.editorEmail="{ value }">{{ value || "Unknown" }}</template>
+            <template #item.editDate="{ value }">{{ prettyDate(value) }}</template>
+          </v-data-table>
+        </v-card-text>
+      </v-card>
+    </div>
+  </div>
 </template>
 
 <script>

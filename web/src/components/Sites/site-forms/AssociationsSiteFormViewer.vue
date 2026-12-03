@@ -1,25 +1,38 @@
-<template lang="pug">
-v-card.mb-0(
-  tag="section"
-  outlined
-  tile
-)
-  v-card-title.mb-0.text-h4(tag="h2")
-    | Associations
-  v-card-text
-    AssociationsViewer(:value="place.associations")
-    FirstNationAssociationsViewer(:value="place.firstNationAssociations")
-  v-card-actions
-    v-spacer
-    v-tooltip(left)
-      template(#activator="{ on, attrs }")
-        div(v-on="on")
-          v-btn.my-0(
-            v-if="isEditing"
-            color="primary"
-            disabled
-          ) Save
-      span There are pending site change requests against this site's associations.
+<template>
+  <v-card
+    class="mb-0"
+    tag="section"
+    outlined
+    tile
+  >
+    <v-card-title
+      class="mb-0 text-h4"
+      tag="h2"
+      >Associations</v-card-title
+    >
+    <v-card-text>
+      <AssociationsViewer :value="place.associations"></AssociationsViewer>
+      <FirstNationAssociationsViewer
+        :value="place.firstNationAssociations"
+      ></FirstNationAssociationsViewer>
+    </v-card-text>
+    <v-card-actions>
+      <v-spacer></v-spacer>
+      <v-tooltip left>
+        <template #activator="{ on, attrs }">
+          <div v-on="on">
+            <v-btn
+              class="my-0"
+              v-if="isEditing"
+              color="primary"
+              disabled
+              >Save</v-btn
+            >
+          </div> </template
+        ><span>There are pending site change requests against this site's associations.</span>
+      </v-tooltip>
+    </v-card-actions>
+  </v-card>
 </template>
 
 <script>

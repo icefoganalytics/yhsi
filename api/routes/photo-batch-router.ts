@@ -3,13 +3,32 @@ import { body, check, query, validationResult } from "express-validator"
 import multer from "multer"
 
 import { PhotoService, PhotoBatchService, SortStatement, SortDirection } from "../services"
-import { PhotoBatch, PhotoBatchPhoto } from "../data"
+import {
+  PhotoBatch,
+  PhotoBatchAssociationRecordType,
+  PhotoBatchPhoto,
+  PHOTO_BATCH_ASSOCIATION_RECORD_TYPES,
+} from "../data"
 import { createThumbnail } from "../utils/image"
 import { ReturnValidationErrors } from "../middleware"
 
 const photoBatchService = new PhotoBatchService()
 const photoService = new PhotoService()
 const PAGE_SIZE = 36
+
+const ASSOCIATE_PHOTO: Record<
+  PhotoBatchAssociationRecordType,
+  (photoRowId: string, recordId: string) => Promise<unknown>
+> = {
+  place: (photoRowId, recordId) => photoService.associatePhotoToPlace(photoRowId, recordId),
+  boat: (photoRowId, recordId) => photoService.associatePhotoToBoat(photoRowId, recordId),
+  aircrash: (photoRowId, recordId) => photoService.associatePhotoToAircrash(photoRowId, recordId),
+  ytplace: (photoRowId, recordId) => photoService.associatePhotoToYtPlace(photoRowId, recordId),
+  burial: (photoRowId, recordId) => photoService.associatePhotoToBurial(photoRowId, recordId),
+  "interpretive-sites": (photoRowId, recordId) =>
+    photoService.associatePhotoToInterpretiveSite(photoRowId, recordId),
+  people: (photoRowId, recordId) => photoService.associatePhotoToPerson(photoRowId, recordId),
+}
 
 export const photoBatchRouter = express.Router()
 
@@ -261,39 +280,111 @@ photoBatchRouter.post(
   }
 )
 
+photoBatchRouter.get(
+  "/:id/associations",
+  [check("id").isInt()],
+  ReturnValidationErrors,
+  async (req: Request, res: Response) => {
+    try {
+      const associations = await photoBatchService.getAssociations(req.params.id)
+      const data = await Promise.all(
+        associations.map(async (association) => {
+          const record = await photoBatchService.findAssociationRecord(
+            association.recordType,
+            association.recordId
+          )
+          return {
+            ...association,
+            name: record?.name ?? `Missing record ${association.recordId}`,
+            description: record?.description ?? null,
+          }
+        })
+      )
+      return res.json({ data })
+    } catch (error) {
+      console.error(error)
+      return res.status(500).json({ message: "Failed to load photo batch associations" })
+    }
+  }
+)
+
+photoBatchRouter.post(
+  "/:id/associations",
+  [
+    check("id").isInt(),
+    body("recordType").isIn(PHOTO_BATCH_ASSOCIATION_RECORD_TYPES),
+    body("recordId")
+      .isString()
+      .trim()
+      .notEmpty()
+      .bail()
+      .custom((value, { req }) => req.body.recordType === "aircrash" || /^\d+$/.test(value))
+      .withMessage("Record id must be an integer"),
+  ],
+  ReturnValidationErrors,
+  async (req: Request, res: Response) => {
+    const photoBatchId = parseInt(req.params.id)
+    const recordType = req.body.recordType as PhotoBatchAssociationRecordType
+    const recordId = req.body.recordId as string
+
+    try {
+      const photoBatch = await photoBatchService.getById(req.params.id)
+      if (!photoBatch) return res.status(404).json({ message: "Photo batch not found" })
+
+      const record = await photoBatchService.findAssociationRecord(recordType, recordId)
+      if (!record) return res.status(404).json({ message: "Record not found" })
+
+      const associations = await photoBatchService.getAssociations(photoBatchId)
+      if (
+        associations.some(
+          (association) =>
+            association.recordType === recordType && association.recordId === recordId
+        )
+      ) {
+        return res
+          .status(422)
+          .json({ message: "Photo batch is already associated with this record" })
+      }
+      if (
+        recordType === "place" &&
+        associations.some((association) => association.recordType === "place")
+      ) {
+        return res
+          .status(422)
+          .json({ message: "A photo batch can only be associated with one site" })
+      }
+
+      await photoBatchService.addAssociation(photoBatchId, recordType, recordId)
+      return res.status(201).json({ data: { recordType, recordId, ...record } })
+    } catch (error) {
+      console.error(error)
+      return res.status(500).json({ message: "Failed to add photo batch association" })
+    }
+  }
+)
+
+photoBatchRouter.delete(
+  "/:id/associations/:associationId",
+  [check("id").isInt(), check("associationId").isInt()],
+  ReturnValidationErrors,
+  async (req: Request, res: Response) => {
+    const deletedCount = await photoBatchService.deleteAssociation(
+      parseInt(req.params.id),
+      parseInt(req.params.associationId)
+    )
+    if (deletedCount === 0) return res.status(404).json({ message: "Association not found" })
+
+    return res.status(204).send()
+  }
+)
+
 photoBatchRouter.put(
   "/:id/process-batch",
   [check("id").isInt().notEmpty()],
-  [body("record").optional().isString()],
-  [body("id").optional().isString()],
+  ReturnValidationErrors,
   async (req: Request, res: Response) => {
     try {
-      const errors = validationResult(req)
-
-      if (!errors.isEmpty()) {
-        console.log(errors)
-        throw new Error("Validation failed")
-      }
-
-      const { record, id } = req.body
-      switch (record) {
-        case undefined:
-          break
-        case "place":
-        case "boat":
-        case "aircrash":
-        case "ytplace":
-        case "burial":
-        case "interpretive-sites":
-        case "people":
-          if (id === undefined) {
-            throw new Error("Invalid record id")
-          }
-          break
-        default:
-          throw new Error("Invalid record type")
-      }
-
+      const associations = await photoBatchService.getAssociations(req.params.id)
       const result = await photoBatchService.processBatch(req.params.id).then((item) => item)
 
       for (let i = 0; i < result.length; i++) {
@@ -302,28 +393,8 @@ photoBatchRouter.put(
           const thumbnail = await createThumbnail(photo.file)
           await photoService.updateThumbFile(result[i].rowid, thumbnail)
 
-          switch (record) {
-            case "place":
-              await photoService.associatePhotoToPlace(result[i].rowid, id)
-              break
-            case "boat":
-              await photoService.associatePhotoToBoat(result[i].rowid, id)
-              break
-            case "aircrash":
-              await photoService.associatePhotoToAircrash(result[i].rowid, id)
-              break
-            case "ytplace":
-              await photoService.associatePhotoToYtPlace(result[i].rowid, id)
-              break
-            case "burial":
-              await photoService.associatePhotoToBurial(result[i].rowid, id)
-              break
-            case "interpretive-sites":
-              await photoService.associatePhotoToInterpretiveSite(result[i].rowid, id)
-              break
-            case "people":
-              await photoService.associatePhotoToPerson(result[i].rowid, id)
-              break
+          for (const { recordType, recordId } of associations) {
+            await ASSOCIATE_PHOTO[recordType](result[i].rowid, recordId)
           }
         }
       }

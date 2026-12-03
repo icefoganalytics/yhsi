@@ -132,6 +132,10 @@
         ref="siteRecord"
       />
     </div>
+    <PhotoBatchAssociations
+      :batch-id="batchId"
+      mode="edit"
+    />
     <div ref="historicSites">
       <HistoricSites
         v-if="infoLoaded"
@@ -170,10 +174,11 @@ import Feature from "../PhotosComponents/Feature.vue"
 import SiteRecord from "../PhotosComponents/SiteRecord.vue"
 import HistoricSites from "../PhotosComponents/HistoricSites.vue"
 import Photo from "../PhotosComponents/Photo.vue"
+import PhotoBatchAssociations from "./PhotoBatchAssociations.vue"
 
 export default {
   name: "PhotoBatchAttributes",
-  components: { Feature, SiteRecord, HistoricSites, Photo },
+  components: { Feature, SiteRecord, HistoricSites, Photo, PhotoBatchAssociations },
   setup() {
     const { batchId } = usePhotosUiState()
     const { notify } = useSnack()

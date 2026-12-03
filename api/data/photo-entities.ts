@@ -160,6 +160,25 @@ export class PhotoBatchPhoto {
   thumbFile!: Buffer
 }
 
+export const PHOTO_BATCH_ASSOCIATION_RECORD_TYPES = [
+  "place",
+  "boat",
+  "aircrash",
+  "ytplace",
+  "burial",
+  "interpretive-sites",
+  "people",
+] as const
+
+export type PhotoBatchAssociationRecordType = (typeof PHOTO_BATCH_ASSOCIATION_RECORD_TYPES)[number]
+
+export class PhotoBatchAssociation {
+  id!: number
+  photoBatchId!: number
+  recordType!: PhotoBatchAssociationRecordType
+  recordId!: string
+}
+
 export class SavedFilter {
   id!: number
   userId!: number

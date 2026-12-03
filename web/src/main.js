@@ -1,22 +1,19 @@
-import Vue from "vue"
+import { createApp } from "vue"
 import axios from "axios"
 
 import App from "./App.vue"
 import router from "./router.js"
-
 import vuetify from "./plugins/vuetify"
-Vue.config.productionTip = false
 
 import HistorySidebarComponent from "./components/HistorySidebar.vue"
 import MapDialog from "./components/MapDialog.vue"
 
-Vue.component("history-sidebar", HistorySidebarComponent)
-Vue.component("map-dialog", MapDialog)
-
 axios.defaults.withCredentials = true
 axios.defaults.headers.common["Access-Control-Allow-Origin"] = "*"
-new Vue({
-  router,
-  vuetify,
-  render: (h) => h(App),
-}).$mount("#app")
+
+const app = createApp(App)
+
+app.component("history-sidebar", HistorySidebarComponent)
+app.component("map-dialog", MapDialog)
+
+app.use(router).use(vuetify).mount("#app")

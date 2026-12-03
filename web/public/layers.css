@@ -1,0 +1,11 @@
+/*
+ * Declares Vuetify's cascade layer order before any stylesheet loads.
+ * Vite injects component styles before vuetify/styles, so without this the first
+ * component stylesheet would fix vuetify-components below vuetify-core and the reset
+ * would override component padding and margins. Linked from index.html, not bundled.
+ */
+@layer vuetify-core;
+@layer vuetify-components;
+@layer vuetify-overrides;
+@layer vuetify-utilities;
+@layer vuetify-final;

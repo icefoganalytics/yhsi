@@ -1,0 +1,7 @@
+/*
+ * App-wide style overrides. They sit in Vuetify's overrides layer so they still beat component
+ * defaults (as they did when unlayered under Vuetify 2) but lose to utility classes such as
+ * text-warning or bg-primary, which Vuetify 2 enforced with !important.
+ */
+@import "./yk-style.css" layer(vuetify-overrides);
+@import "./yhsi.css" layer(vuetify-overrides);

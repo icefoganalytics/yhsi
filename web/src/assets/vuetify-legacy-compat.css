@@ -1,0 +1,52 @@
+/*
+ * Keep the Vuetify 2 look the screens were built for while running Vuetify 4.
+ * Each block restores one documented Vuetify 4 change; see
+ * https://vuetifyjs.com/en/getting-started/upgrade-guide/ and .../grid-legacy-mode/.
+ */
+
+/* CSS reset: Vuetify 2 zeroed every margin and padding and removed native control styling. */
+@layer vuetify-core.reset {
+  * {
+    padding: 0;
+    margin: 0;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    background-color: transparent;
+    border-style: none;
+  }
+  textarea {
+    resize: vertical;
+  }
+}
+
+/* Grid: negative-margin rows with padded columns instead of CSS gap. */
+@layer vuetify-overrides {
+  .v-row {
+    gap: unset;
+    margin: calc(var(--v-col-gap-y) * -0.5) calc(var(--v-col-gap-x) * -0.5);
+  }
+  .v-row + .v-row {
+    margin-top: calc(var(--v-col-gap-y) * 0.5);
+  }
+  .v-col {
+    padding: calc(var(--v-col-gap-y) * 0.5) calc(var(--v-col-gap-x) * 0.5);
+    flex-basis: var(--v-col-is-size, calc(100% * var(--v-col-size) / var(--v-col-size-columns)))
+      var(--v-col-is-auto, auto) var(--v-col-is-grow, 0);
+  }
+  .v-col:where([class*="v-col--offset-"]) {
+    margin-inline-start: calc(100% * var(--v-col-offset) / var(--v-col-size-columns));
+  }
+
+  /* Buttons were uppercase by default; yk-style.css still turns this off inside page content. */
+  .v-btn {
+    text-transform: uppercase;
+  }
+
+  /* Vuetify 2 colored plain links with the theme's anchor color (components rendered as <a> keep theirs). */
+  .v-application a:not(.v-btn, .v-list-item, .v-tab, .v-card, .v-chip) {
+    color: rgb(var(--v-theme-anchor));
+  }
+}

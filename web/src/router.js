@@ -1,5 +1,4 @@
-import Vue from "vue"
-import VueRouter from "vue-router"
+import { createRouter, createWebHistory } from "vue-router"
 
 import { UserRoles } from "@/authorization"
 import { useCurrentUser } from "@/use/use-current-user"
@@ -72,8 +71,6 @@ import Relationship from "@/components/Administration/LookupTableManagement/Rela
 import Religion from "@/components/Administration/LookupTableManagement/Religion/Religion.vue"
 import Route from "@/components/Administration/LookupTableManagement/Route/Route.vue"
 import VesselTypeGrid from "@/components/Administration/LookupTableManagement/VesselType/VesselType.vue"
-
-Vue.use(VueRouter)
 
 const routes = [
   {
@@ -660,55 +657,50 @@ const routes = [
   ...MapRoutes,
 
   {
-    path: "*",
+    path: "/:pathMatch(.*)*",
     name: "Not Found",
     component: NotFound,
   },
 ]
 
-const router = new VueRouter({
-  mode: "history",
-  base: import.meta.env.BASE_URL,
+const router = createRouter({
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes,
   scrollBehavior(to, _from, savedPosition) {
     if (savedPosition) return savedPosition
 
-    if (to.hash) return { selector: to.hash, offset: { x: 0, y: 75 }, behavior: "smooth" }
+    if (to.hash) return { el: to.hash, top: 75, behavior: "smooth" }
 
-    return { x: 0, y: 0 }
+    return { top: 0 }
   },
 })
 
-router.beforeEach(async (to, _from, next) => {
+router.beforeEach(async (to) => {
   const requiresAuth = to.meta.requiresAuth || false
 
-  if (!requiresAuth) {
-    return next()
-  }
+  if (!requiresAuth) return true
 
   const { isAuthenticated, userIsActive, userInRole, checkAuthentication } = useCurrentUser()
   await checkAuthentication()
 
-  if (requiresAuth && !isAuthenticated.value) {
+  if (!isAuthenticated.value) {
     console.log("You aren't authenticatd, redirecting to sign-in")
-    return next("/sign-in")
+    return "/sign-in"
   }
 
   const authorize = to.meta.authorize || []
 
   if (authorize.length > 0 && !userIsActive.value) {
     console.log("You aren't active, redirecting to dashboard")
-    return next("/dashboard")
+    return "/dashboard"
   }
 
-  const isAuthorized = userInRole(authorize)
-
-  if (!isAuthorized) {
+  if (!userInRole(authorize)) {
     console.log("You aren't authorized, redirecting to dashboard")
-    return next("/dashboard")
+    return "/dashboard"
   }
 
-  return next()
+  return true
 })
 
 export default router

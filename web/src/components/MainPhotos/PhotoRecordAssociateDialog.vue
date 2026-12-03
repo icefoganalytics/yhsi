@@ -341,7 +341,7 @@ export default {
       try {
         this.loading = true
         const response = await axios.post(`${YTPLACE_URL}/search`, {
-          query: { search: query },
+          query: [{ field: "name", operator: "contains", value: query }],
           sortBy: [],
           sortDesc: [],
           page: 1,

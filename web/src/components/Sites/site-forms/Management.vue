@@ -43,36 +43,17 @@
                     outlined
                     background-color="white"
                   />
-                  <v-menu
-                    ref="recognitionDateMenu"
-                    :close-on-content-click="false"
-                    transition="scale-transition"
-                    nudge-top="26"
-                    offset-y
-                    min-width="auto"
-                  >
-                    <template v-slot:activator="{ on, attrs }">
-                      <v-text-field
-                        v-model="place.recognitionDate"
-                        label="Recognition Date"
-                        append-icon="mdi-calendar"
-                        readonly
-                        dense
-                        outlined
-                        background-color="white"
-                        v-bind="attrs"
-                        v-on="on"
-                      />
-                    </template>
-                    <v-date-picker
-                      ref="picker"
-                      v-model="place.recognitionDate"
-                      :max="todaysDate"
-                      min="1950-01-01"
-                      @input="recognitionDateMenu = false"
-                      :readonly="!isEditing"
-                    />
-                  </v-menu>
+                  <DateField
+                    v-model="place.recognitionDate"
+                    label="Recognition Date"
+                    :readonly="!isEditing"
+                    :max="todaysDate"
+                    min="1950-01-01"
+                    :menu-props="{ nudgeTop: 26 }"
+                    dense
+                    outlined
+                    background-color="white"
+                  />
                   <OwnerConsentTypeSelect
                     v-model="place.ownerConsent"
                     dense
@@ -165,6 +146,7 @@
 <script>
 import { pick } from "lodash"
 
+import DateField from "@/components/DateField.vue"
 import ContactsEditor from "@/components/Sites/site-forms/management/ContactsEditor.vue"
 import JurisdictionTypeSelect from "@/components/Sites/site-forms/management/JurisdictionTypeSelect.vue"
 import OwnerConsentTypeSelect from "@/components/Sites/site-forms/management/OwnerConsentTypeSelect.vue"
@@ -177,6 +159,7 @@ export default {
   name: "Management",
   components: {
     ContactsEditor,
+    DateField,
     JurisdictionTypeSelect,
     OwnerConsentTypeSelect,
     RevisionLogsEditor,
@@ -193,9 +176,6 @@ export default {
     const { place, save: savePlace } = usePlace()
     return { place, savePlace }
   },
-  data: () => ({
-    recognitionDateMenu: false,
-  }),
   computed: {
     isEditing() {
       return this.$route.path.includes("/edit")

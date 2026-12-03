@@ -80,52 +80,15 @@
                   cols="12"
                   sm="6"
                 >
-                  <v-menu
-                    ref="menu"
-                    v-model="menu"
-                    :close-on-content-click="false"
-                    :return-value.sync="user.expire_date_display"
-                    transition="scale-transition"
-                    offset-y
-                    min-width="auto"
-                  >
-                    <template v-slot:activator="{ on, attrs }">
-                      <v-text-field
-                        v-model="user.expire_date_display"
-                        label="Expiration date"
-                        append-icon="mdi-calendar"
-                        dense
-                        outlined
-                        background-color="white"
-                        readonly
-                        hide-details
-                        v-bind="attrs"
-                        v-on="on"
-                        clearable
-                      ></v-text-field>
-                    </template>
-                    <v-date-picker
-                      v-model="user.expire_date_display"
-                      no-title
-                      scrollable
-                    >
-                      <v-spacer></v-spacer>
-                      <v-btn
-                        text
-                        color="primary"
-                        @click="menu = false"
-                      >
-                        Cancel
-                      </v-btn>
-                      <v-btn
-                        text
-                        color="primary"
-                        @click="$refs.menu.save(user.expire_date_display)"
-                      >
-                        OK
-                      </v-btn>
-                    </v-date-picker>
-                  </v-menu>
+                  <DateField
+                    v-model="user.expire_date_display"
+                    label="Expiration date"
+                    clearable
+                    dense
+                    outlined
+                    background-color="white"
+                    hide-details
+                  />
                 </v-col>
                 <v-col cols="12">
                   <v-select
@@ -305,12 +268,13 @@
 </template>
 
 <script>
+import DateField from "@/components/DateField.vue"
 import Notifications from "../../../Notifications.vue"
 import { useNtsMapSheets } from "@/use/use-nts-map-sheets"
 import { useUserAdministration } from "@/use/use-user-administration"
 
 export default {
-  components: { Notifications },
+  components: { DateField, Notifications },
   setup() {
     const {
       ntsMapSheets,
@@ -357,7 +321,6 @@ export default {
     accessItem: {},
 
     dataAccessValidation: false,
-    menu: null,
 
     user: { roles: [], site_access: [] },
 

@@ -104,33 +104,12 @@
                   :rules="rules"
                 ></v-select>
 
-                <v-menu
-                  ref="newInstallDateMenu"
-                  v-model="newInstallDateMenu"
-                  :close-on-content-click="false"
-                  transition="scale-transition"
-                  offset-y
-                  min-width="auto"
-                >
-                  <template v-slot:activator="{ on, attrs }">
-                    <v-text-field
-                      outlined
-                      dense
-                      v-model="fields.InstallDate"
-                      label="Installation Date"
-                      append-icon="mdi-calendar"
-                      readonly
-                      v-bind="attrs"
-                      v-on="on"
-                    ></v-text-field>
-                  </template>
-                  <v-date-picker
-                    v-model="fields.InstallDate"
-                    no-title
-                    scrollable
-                    @input="newInstallDateMenu = false"
-                  ></v-date-picker>
-                </v-menu>
+                <DateField
+                  v-model="fields.InstallDate"
+                  label="Installation Date"
+                  outlined
+                  dense
+                />
 
                 <v-radio-group
                   v-model="fields.Status"
@@ -172,33 +151,12 @@
             </v-row>
             <v-row>
               <v-col cols="6">
-                <v-menu
-                  ref="newDecommissionDateMenu"
-                  v-model="newDecommissionDateMenu"
-                  :close-on-content-click="false"
-                  transition="scale-transition"
-                  offset-y
-                  min-width="auto"
-                >
-                  <template v-slot:activator="{ on, attrs }">
-                    <v-text-field
-                      outlined
-                      dense
-                      v-model="fields.DecommissionDate"
-                      label="Decommission Date"
-                      append-icon="mdi-calendar"
-                      readonly
-                      v-bind="attrs"
-                      v-on="on"
-                    ></v-text-field>
-                  </template>
-                  <v-date-picker
-                    v-model="fields.DecommissionDate"
-                    no-title
-                    scrollable
-                    @input="newDecommissionDateMenu = false"
-                  ></v-date-picker>
-                </v-menu>
+                <DateField
+                  v-model="fields.DecommissionDate"
+                  label="Decommission Date"
+                  outlined
+                  dense
+                />
               </v-col>
               <v-col cols="6">
                 <v-textarea
@@ -328,35 +286,13 @@
                   :rules="rules"
                 ></v-select>
 
-                <v-menu
-                  ref="editInstallDateMenu"
-                  v-model="editInstallDateMenu"
-                  :close-on-content-click="false"
-                  transition="scale-transition"
-                  offset-y
-                  min-width="auto"
+                <DateField
+                  v-model="editFields.InstallDate"
+                  label="Installation Date"
                   :disabled="!internalEditMode"
-                >
-                  <template v-slot:activator="{ on, attrs }">
-                    <v-text-field
-                      :disabled="!internalEditMode"
-                      outlined
-                      dense
-                      v-model="editFields.InstallDate"
-                      label="Installation Date"
-                      append-icon="mdi-calendar"
-                      readonly
-                      v-bind="attrs"
-                      v-on="on"
-                    ></v-text-field>
-                  </template>
-                  <v-date-picker
-                    v-model="editFields.InstallDate"
-                    no-title
-                    scrollable
-                    @input="editInstallDateMenu = false"
-                  ></v-date-picker>
-                </v-menu>
+                  outlined
+                  dense
+                />
 
                 <v-radio-group
                   :disabled="!internalEditMode"
@@ -400,35 +336,13 @@
             </v-row>
             <v-row>
               <v-col cols="6">
-                <v-menu
-                  ref="editDecommissionDateMenu"
-                  v-model="editDecommissionDateMenu"
-                  :close-on-content-click="false"
-                  transition="scale-transition"
-                  offset-y
-                  min-width="auto"
+                <DateField
+                  v-model="editFields.DecommissionDate"
+                  label="Decommission Date"
                   :disabled="!internalEditMode"
-                >
-                  <template v-slot:activator="{ on, attrs }">
-                    <v-text-field
-                      :disabled="!internalEditMode"
-                      outlined
-                      dense
-                      v-model="editFields.DecommissionDate"
-                      label="Decommission Date"
-                      append-icon="mdi-calendar"
-                      readonly
-                      v-bind="attrs"
-                      v-on="on"
-                    ></v-text-field>
-                  </template>
-                  <v-date-picker
-                    v-model="editFields.DecommissionDate"
-                    no-title
-                    scrollable
-                    @input="editDecommissionDateMenu = false"
-                  ></v-date-picker>
-                </v-menu>
+                  outlined
+                  dense
+                />
               </v-col>
               <v-col cols="6">
                 <v-textarea
@@ -478,6 +392,7 @@
 </template>
 
 <script>
+import DateField from "@/components/DateField.vue"
 import MaintainerList from "../InterpetiveSiteComponents/MaintainerList.vue"
 import DeleteDialog from "./DeleteDialog.vue"
 import DocumentHandler from "./DocumentHandler.vue"
@@ -485,7 +400,7 @@ import catalogs from "../../../controllers/catalogs"
 import interpretiveSites from "../../../controllers/interpretive-sites"
 export default {
   props: ["type", "Site", "data", "mode", "dataToEdit"],
-  components: { DocumentHandler, DeleteDialog, MaintainerList },
+  components: { DateField, DocumentHandler, DeleteDialog, MaintainerList },
   data: () => ({
     //new Dialog
     dialog: false,
@@ -495,10 +410,6 @@ export default {
     siteSearch: "",
     rules: [(value) => !!value || "Required."],
     loadingSites: false,
-    newInstallDateMenu: false,
-    newDecommissionDateMenu: false,
-    editInstallDateMenu: false,
-    editDecommissionDateMenu: false,
     //edit dialog
     form2: false,
     editDialog: false,

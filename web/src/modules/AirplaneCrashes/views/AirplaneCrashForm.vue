@@ -124,34 +124,13 @@
               <v-row>
                 <v-col cols="6">
                   <!-- Crash Date -->
-                  <v-menu
-                    ref="menu"
-                    v-model="menu"
-                    :close-on-content-click="false"
-                    transition="scale-transition"
-                    offset-y
-                    min-width="auto"
-                    :disabled="isViewingCrash"
-                  >
-                    <template v-slot:activator="{ on, attrs }">
-                      <v-text-field
-                        outlined
-                        dense
-                        v-model="fields.crashdate"
-                        label="Crash Date"
-                        append-icon="mdi-calendar"
-                        readonly
-                        v-bind="attrs"
-                        v-on="on"
-                      ></v-text-field>
-                    </template>
-                    <v-date-picker
-                      v-model="fields.crashdate"
-                      no-title
-                      scrollable
-                      @input="menu = false"
-                    ></v-date-picker>
-                  </v-menu>
+                  <DateField
+                    v-model="fields.crashdate"
+                    label="Crash Date"
+                    :readonly="isViewingCrash"
+                    outlined
+                    dense
+                  />
                 </v-col>
                 <v-col cols="6">
                   <v-select
@@ -447,6 +426,7 @@ import MapLoader from "../components/MapLoader.vue"
 import InfoSources from "../components/InfoSources.vue"
 
 import aircrash from "@/controllers/aircrash"
+import DateField from "@/components/DateField.vue"
 import GenericRecordPhotosCard from "@/components/photos/GenericRecordPhotosCard.vue"
 import EmptyPhotosCard from "@/components/photos/EmptyPhotosCard.vue"
 import { useCurrentUser } from "@/use/use-current-user"
@@ -454,7 +434,7 @@ import { useSnack } from "@/use/use-snack"
 
 export default {
   name: "crashForm",
-  components: { MapLoader, InfoSources, GenericRecordPhotosCard, EmptyPhotosCard },
+  components: { MapLoader, InfoSources, DateField, GenericRecordPhotosCard, EmptyPhotosCard },
   setup() {
     const {
       getAircrashByID,
@@ -500,8 +480,6 @@ export default {
     edit: false,
     showSave: 0,
     //input fields, datatable, etc
-    menu: "",
-    activePicker: null,
     fields: {},
     fieldsHistory: null,
     // vessel typle select options
@@ -747,9 +725,7 @@ export default {
       } /* eslint-enable */,
       deep: true,
     },
-    menu1(val) {
-      val && setTimeout(() => (this.activePicker = "YEAR"))
-    } /* eslint-disable */,
+    /* eslint-disable */
     "fields.crashdate": function (val) {
       this.dateFormatted = this.formatDate(this.fields.crashdate)
     } /* eslint-enable */,

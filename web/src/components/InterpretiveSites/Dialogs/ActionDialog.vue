@@ -129,65 +129,23 @@
                   :rules="rules"
                 ></v-text-field>
 
-                <v-menu
-                  ref="newCreatedDateMenu"
-                  v-model="newCreatedDateMenu"
-                  :close-on-content-click="false"
-                  transition="scale-transition"
-                  offset-y
-                  min-width="auto"
-                >
-                  <template v-slot:activator="{ on, attrs }">
-                    <v-text-field
-                      outlined
-                      dense
-                      v-model="fields.CreatedDate"
-                      label="Created Date"
-                      append-icon="mdi-calendar"
-                      readonly
-                      v-bind="attrs"
-                      v-on="on"
-                      :rules="rules"
-                    ></v-text-field>
-                  </template>
-                  <v-date-picker
-                    v-model="fields.CreatedDate"
-                    no-title
-                    scrollable
-                    @input="newCreatedDateMenu = false"
-                  ></v-date-picker>
-                </v-menu>
+                <DateField
+                  v-model="fields.CreatedDate"
+                  label="Created Date"
+                  :rules="rules"
+                  outlined
+                  dense
+                />
               </v-col>
             </v-row>
             <v-row>
               <v-col cols="6">
-                <v-menu
-                  ref="newToBeCompleteDateMenu"
-                  v-model="newToBeCompleteDateMenu"
-                  :close-on-content-click="false"
-                  transition="scale-transition"
-                  offset-y
-                  min-width="auto"
-                >
-                  <template v-slot:activator="{ on, attrs }">
-                    <v-text-field
-                      outlined
-                      dense
-                      v-model="fields.ToBeCompleteDate"
-                      label="To Be Completed Date"
-                      append-icon="mdi-calendar"
-                      readonly
-                      v-bind="attrs"
-                      v-on="on"
-                    ></v-text-field>
-                  </template>
-                  <v-date-picker
-                    v-model="fields.ToBeCompleteDate"
-                    no-title
-                    scrollable
-                    @input="newToBeCompleteDateMenu = false"
-                  ></v-date-picker>
-                </v-menu>
+                <DateField
+                  v-model="fields.ToBeCompleteDate"
+                  label="To Be Completed Date"
+                  outlined
+                  dense
+                />
               </v-col>
               <v-col cols="6">
                 <v-textarea
@@ -310,36 +268,14 @@
                   v-model="editFields.Inspection"
                 ></v-autocomplete>
 
-                <v-menu
-                  ref="editCreatedDateMenu"
-                  v-model="editCreatedDateMenu"
-                  :close-on-content-click="false"
-                  transition="scale-transition"
-                  offset-y
-                  min-width="auto"
+                <DateField
+                  v-model="editFields.CreatedDate"
+                  label="Created Date"
+                  :rules="rules"
                   :disabled="!internalEditMode"
-                >
-                  <template v-slot:activator="{ on, attrs }">
-                    <v-text-field
-                      :disabled="!internalEditMode"
-                      outlined
-                      dense
-                      v-model="editFields.CreatedDate"
-                      label="Created Date"
-                      append-icon="mdi-calendar"
-                      readonly
-                      v-bind="attrs"
-                      v-on="on"
-                      :rules="rules"
-                    ></v-text-field>
-                  </template>
-                  <v-date-picker
-                    v-model="editFields.CreatedDate"
-                    no-title
-                    scrollable
-                    @input="editCreatedDateMenu = false"
-                  ></v-date-picker>
-                </v-menu>
+                  outlined
+                  dense
+                />
               </v-col>
             </v-row>
             <v-row>
@@ -365,35 +301,13 @@
                   :rules="rules"
                 ></v-select>
 
-                <v-menu
-                  ref="editToBeCompleteDateMenu"
-                  v-model="editToBeCompleteDateMenu"
-                  :close-on-content-click="false"
-                  transition="scale-transition"
-                  offset-y
-                  min-width="auto"
+                <DateField
+                  v-model="editFields.ToBeCompleteDate"
+                  label="To Be Completed Date"
                   :disabled="!internalEditMode"
-                >
-                  <template v-slot:activator="{ on, attrs }">
-                    <v-text-field
-                      :disabled="!internalEditMode"
-                      outlined
-                      dense
-                      v-model="editFields.ToBeCompleteDate"
-                      label="To Be Completed Date"
-                      append-icon="mdi-calendar"
-                      readonly
-                      v-bind="attrs"
-                      v-on="on"
-                    ></v-text-field>
-                  </template>
-                  <v-date-picker
-                    v-model="editFields.ToBeCompleteDate"
-                    no-title
-                    scrollable
-                    @input="editToBeCompleteDateMenu = false"
-                  ></v-date-picker>
-                </v-menu>
+                  outlined
+                  dense
+                />
               </v-col>
               <v-col cols="6">
                 <v-text-field
@@ -406,35 +320,13 @@
                   :rules="rules"
                 ></v-text-field>
 
-                <v-menu
-                  ref="editCompletedDateMenu"
-                  v-model="editCompletedDateMenu"
-                  :close-on-content-click="false"
-                  transition="scale-transition"
-                  offset-y
-                  min-width="auto"
+                <DateField
+                  v-model="editFields.ActionCompleteDate"
+                  label="Completed Date"
                   :disabled="!internalEditMode"
-                >
-                  <template v-slot:activator="{ on, attrs }">
-                    <v-text-field
-                      :disabled="!internalEditMode"
-                      outlined
-                      dense
-                      v-model="editFields.ActionCompleteDate"
-                      label="Completed Date"
-                      append-icon="mdi-calendar"
-                      readonly
-                      v-bind="attrs"
-                      v-on="on"
-                    ></v-text-field>
-                  </template>
-                  <v-date-picker
-                    v-model="editFields.ActionCompleteDate"
-                    no-title
-                    scrollable
-                    @input="editCompletedDateMenu = false"
-                  ></v-date-picker>
-                </v-menu>
+                  outlined
+                  dense
+                />
               </v-col>
             </v-row>
             <v-row>
@@ -487,13 +379,14 @@
 </template>
 
 <script>
+import DateField from "@/components/DateField.vue"
 import DeleteDialog from "./DeleteDialog.vue"
 import { useCurrentUser } from "@/use/use-current-user"
 import interpretiveSites from "../../../controllers/interpretive-sites"
 import DocumentHandler from "./DocumentHandler.vue"
 export default {
   props: ["type", "Site", "Inspection", "data", "mode", "dataToEdit"],
-  components: { DocumentHandler, DeleteDialog },
+  components: { DateField, DocumentHandler, DeleteDialog },
   setup() {
     const { fullName: username } = useCurrentUser()
     return { username }
@@ -507,11 +400,6 @@ export default {
     siteSearch: "",
     rules: [(value) => !!value || "Required."],
     loadingSites: false,
-    newCreatedDateMenu: false,
-    newToBeCompleteDateMenu: false,
-    editCreatedDateMenu: false,
-    editToBeCompleteDateMenu: false,
-    editCompletedDateMenu: false,
     //edit dialog
     form2: false,
     editing: false,

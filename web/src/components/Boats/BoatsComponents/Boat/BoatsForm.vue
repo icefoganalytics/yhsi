@@ -207,141 +207,33 @@
             </v-row>
           </v-col>
           <v-col cols="6">
-            <v-menu
-              ref="menu1"
-              v-model="menu1"
-              :close-on-content-click="false"
-              :return-value.sync="fields.constructionDate"
-              transition="scale-transition"
-              offset-y
-              min-width="auto"
-              :disabled="mode == 'view'"
-            >
-              <template v-slot:activator="{ on, attrs }">
-                <v-text-field
-                  outlined
-                  dense
-                  v-model="constructionDate"
-                  label="Construction Date"
-                  append-icon="mdi-calendar"
-                  readonly
-                  v-bind="attrs"
-                  v-on="on"
-                ></v-text-field>
-              </template>
-              <v-date-picker
-                v-model="fields.ConstructionDate"
-                no-title
-                scrollable
-                min="1800-01-01"
-              >
-                <v-spacer></v-spacer>
-                <v-btn
-                  text
-                  color="primary"
-                  @click="menu1 = false"
-                >
-                  Cancel
-                </v-btn>
-                <v-btn
-                  text
-                  color="primary"
-                  @click="$refs.menu1.save(fields.ConstructionDate)"
-                >
-                  OK
-                </v-btn>
-              </v-date-picker>
-            </v-menu>
-            <v-menu
-              ref="menu2"
-              v-model="menu2"
-              :close-on-content-click="false"
-              :return-value.sync="fields.ServiceStart"
-              transition="scale-transition"
-              offset-y
-              min-width="auto"
-              :disabled="mode == 'view'"
-            >
-              <template v-slot:activator="{ on, attrs }">
-                <v-text-field
-                  outlined
-                  dense
-                  v-model="serviceStart"
-                  label="Service Start Date"
-                  append-icon="mdi-calendar"
-                  readonly
-                  v-bind="attrs"
-                  v-on="on"
-                ></v-text-field>
-              </template>
-              <v-date-picker
-                v-model="fields.ServiceStart"
-                no-title
-                scrollable
-                min="1800-01-01"
-              >
-                <v-spacer></v-spacer>
-                <v-btn
-                  text
-                  color="primary"
-                  @click="menu2 = false"
-                >
-                  Cancel
-                </v-btn>
-                <v-btn
-                  text
-                  color="primary"
-                  @click="$refs.menu2.save(fields.ServiceStart)"
-                >
-                  OK
-                </v-btn>
-              </v-date-picker>
-            </v-menu>
-            <v-menu
-              ref="menu3"
-              v-model="menu3"
-              :close-on-content-click="false"
-              :return-value.sync="fields.ServiceEnd"
-              transition="scale-transition"
-              offset-y
-              min-width="auto"
-              :disabled="mode == 'view'"
-            >
-              <template v-slot:activator="{ on, attrs }">
-                <v-text-field
-                  outlined
-                  dense
-                  v-model="serviceEnd"
-                  label="Service End Date"
-                  append-icon="mdi-calendar"
-                  readonly
-                  v-bind="attrs"
-                  v-on="on"
-                ></v-text-field>
-              </template>
-              <v-date-picker
-                v-model="fields.ServiceEnd"
-                no-title
-                scrollable
-                min="1800-01-01"
-              >
-                <v-spacer></v-spacer>
-                <v-btn
-                  text
-                  color="primary"
-                  @click="menu3 = false"
-                >
-                  Cancel
-                </v-btn>
-                <v-btn
-                  text
-                  color="primary"
-                  @click="$refs.menu3.save(fields.ServiceEnd)"
-                >
-                  OK
-                </v-btn>
-              </v-date-picker>
-            </v-menu>
+            <DateField
+              v-model="fields.ConstructionDate"
+              label="Construction Date"
+              :formatter="formatDate"
+              :readonly="mode == 'view'"
+              min="1800-01-01"
+              outlined
+              dense
+            />
+            <DateField
+              v-model="fields.ServiceStart"
+              label="Service Start Date"
+              :formatter="formatDate"
+              :readonly="mode == 'view'"
+              min="1800-01-01"
+              outlined
+              dense
+            />
+            <DateField
+              v-model="fields.ServiceEnd"
+              label="Service End Date"
+              :formatter="formatDate"
+              :readonly="mode == 'view'"
+              min="1800-01-01"
+              outlined
+              dense
+            />
           </v-col>
         </v-row>
         <v-row>
@@ -540,6 +432,7 @@ import _ from "lodash"
 import GenericRecordPhotosCard from "@/components/photos/GenericRecordPhotosCard.vue"
 import EmptyPhotosCard from "@/components/photos/EmptyPhotosCard.vue"
 
+import DateField from "@/components/DateField.vue"
 import HistoricRecord from "../HistoricRecord.vue"
 import boats from "../../../../controllers/boats"
 import owners from "../../../../controllers/owners"
@@ -550,7 +443,7 @@ import { useSnack } from "@/use/use-snack"
 
 export default {
   name: "boatsForm",
-  components: { HistoricRecord, GenericRecordPhotosCard, EmptyPhotosCard },
+  components: { DateField, HistoricRecord, GenericRecordPhotosCard, EmptyPhotosCard },
   setup() {
     const { userInRole } = useCurrentUser()
     const { notify } = useSnack()
@@ -578,10 +471,6 @@ export default {
     edit: false,
     showSave: 0,
     //input fields, datatable, etc
-    menu1: "",
-    menu2: "",
-    menu3: "",
-    activePicker: null,
     search: "",
     fields: {},
     fieldsHistory: null,
@@ -927,15 +816,6 @@ export default {
       }
       return items
     },
-    constructionDate() {
-      return this.formatDate(this.fields.ConstructionDate)
-    },
-    serviceStart() {
-      return this.formatDate(this.fields.ServiceStart)
-    },
-    serviceEnd() {
-      return this.formatDate(this.fields.ServiceEnd)
-    },
   },
   watch: {
     fields: {
@@ -945,15 +825,6 @@ export default {
         ////console.log(this.fields);
       } /* eslint-enable */,
       deep: true,
-    },
-    menu1(val) {
-      val && setTimeout(() => (this.activePicker = "YEAR"))
-    },
-    menu2(val) {
-      val && setTimeout(() => (this.activePicker = "YEAR"))
-    },
-    menu3(val) {
-      val && setTimeout(() => (this.activePicker = "YEAR"))
     },
     /* eslint-disable */
     "fields.ConstructionDate": function (val) {

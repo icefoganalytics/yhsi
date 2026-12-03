@@ -63,40 +63,17 @@
                   background-color="white"
                 ></v-text-field>
 
-                <v-menu
+                <DateField
                   v-if="mode != 'view'"
-                  ref="menu"
-                  v-model="menu"
-                  :close-on-content-click="false"
-                  transition="scale-transition"
-                  offset-y
-                  min-width="auto"
-                >
-                  <template v-slot:activator="{ on, attrs }">
-                    <v-text-field
-                      v-model="fields.datePhotoTaken"
-                      label="Date Photo Taken"
-                      append-icon="mdi-calendar"
-                      readonly
-                      v-bind="attrs"
-                      v-on="on"
-                      dense
-                      outlined
-                      background-color="white"
-                    ></v-text-field>
-                  </template>
-                  <v-date-picker
-                    v-if="mode != 'view'"
-                    ref="picker"
-                    v-model="fields.datePhotoTaken"
-                    :max="new Date().toISOString().substr(0, 10)"
-                    min="1950-01-01"
-                    @change="save"
-                    dense
-                    outlined
-                    background-color="white"
-                  ></v-date-picker>
-                </v-menu>
+                  v-model="fields.datePhotoTaken"
+                  label="Date Photo Taken"
+                  :max="new Date().toISOString().substr(0, 10)"
+                  min="1950-01-01"
+                  initial-active-picker="YEAR"
+                  dense
+                  outlined
+                  background-color="white"
+                />
 
                 <v-text-field
                   v-else
@@ -156,19 +133,19 @@
 </template>
 
 <script>
+import DateField from "@/components/DateField.vue"
 import Accordion from "../Accordion.vue"
 import axios from "axios"
 import { STATIC_URL } from "../../../urls"
 
 export default {
   name: "historicSites",
-  components: { Accordion },
+  components: { Accordion, DateField },
   props: ["fields", "mode", "itemType"],
   data: () => ({
     valid: false,
     generalRules: [(v) => !!v || "This field is required"],
     date: null,
-    menu: false,
     programOptions: [],
     projectOptions: [],
     storageOptions: [],
@@ -201,9 +178,6 @@ export default {
     })
   },
   methods: {
-    save(date) {
-      this.$refs.menu.save(date)
-    },
     validate() {
       this.$refs.historicSiteForm.validate()
     },
@@ -220,9 +194,6 @@ export default {
         this.$emit("siteValidChange", this.valid)
       },
       immediate: true,
-    },
-    menu(val) {
-      val && setTimeout(() => (this.$refs.picker.activePicker = "YEAR"))
     },
   },
 }

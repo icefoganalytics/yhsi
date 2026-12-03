@@ -60,34 +60,13 @@
                   ></v-text-field>
                 </v-col>
                 <v-col cols="6">
-                  <v-menu
-                    ref="newInspectionDateMenu"
-                    v-model="newInspectionDateMenu"
-                    :close-on-content-click="false"
-                    transition="scale-transition"
-                    offset-y
-                    min-width="auto"
-                  >
-                    <template v-slot:activator="{ on, attrs }">
-                      <v-text-field
-                        outlined
-                        dense
-                        v-model="fields.InspectionDate"
-                        label="Inspection Date"
-                        append-icon="mdi-calendar"
-                        readonly
-                        v-bind="attrs"
-                        v-on="on"
-                        :rules="rules"
-                      ></v-text-field>
-                    </template>
-                    <v-date-picker
-                      v-model="fields.InspectionDate"
-                      no-title
-                      scrollable
-                      @input="newInspectionDateMenu = false"
-                    ></v-date-picker>
-                  </v-menu>
+                  <DateField
+                    v-model="fields.InspectionDate"
+                    label="Inspection Date"
+                    :rules="rules"
+                    outlined
+                    dense
+                  />
                 </v-col>
                 <v-col cols="12">
                   <v-textarea
@@ -185,36 +164,14 @@
                   ></v-text-field>
                 </v-col>
                 <v-col cols="6">
-                  <v-menu
-                    ref="editInspectionDateMenu"
-                    v-model="editInspectionDateMenu"
-                    :close-on-content-click="false"
-                    transition="scale-transition"
-                    offset-y
-                    min-width="auto"
+                  <DateField
+                    v-model="editFields.InspectionDate"
+                    label="Inspection Date"
+                    :rules="rules"
                     :disabled="!internalEditMode"
-                  >
-                    <template v-slot:activator="{ on, attrs }">
-                      <v-text-field
-                        :disabled="!internalEditMode"
-                        outlined
-                        dense
-                        v-model="editFields.InspectionDate"
-                        label="Inspection Date"
-                        append-icon="mdi-calendar"
-                        readonly
-                        v-bind="attrs"
-                        v-on="on"
-                        :rules="rules"
-                      ></v-text-field>
-                    </template>
-                    <v-date-picker
-                      v-model="editFields.InspectionDate"
-                      no-title
-                      scrollable
-                      @input="editInspectionDateMenu = false"
-                    ></v-date-picker>
-                  </v-menu>
+                    outlined
+                    dense
+                  />
                 </v-col>
                 <v-col cols="12">
                   <v-textarea
@@ -301,6 +258,7 @@
 </template>
 
 <script>
+import DateField from "@/components/DateField.vue"
 import DeleteDialog from "./DeleteDialog.vue"
 import { useCurrentUser } from "@/use/use-current-user"
 import ActionDialog from "./ActionDialog.vue"
@@ -308,7 +266,7 @@ import interpretiveSites from "../../../controllers/interpretive-sites"
 import DocumentHandler from "./DocumentHandler.vue"
 export default {
   props: ["mode", "Site", "dataToEdit"],
-  components: { DocumentHandler, ActionDialog, DeleteDialog },
+  components: { DateField, DocumentHandler, ActionDialog, DeleteDialog },
   setup() {
     const { fullName: username } = useCurrentUser()
     return { username }
@@ -331,8 +289,6 @@ export default {
       { text: "Completed date", value: "ActionCompleteDate" },
       { text: "Completion Notes", value: "CompletionDesc" },
     ],
-    newInspectionDateMenu: false,
-    editInspectionDateMenu: false,
     siteList: [],
     documments: [],
     siteSearch: "",

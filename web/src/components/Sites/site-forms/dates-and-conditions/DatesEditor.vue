@@ -46,64 +46,26 @@
         </v-row>
         <v-row>
           <v-col cols="5">
-            <v-menu
-              v-model="datesFromMenus[i]"
-              :close-on-content-click="false"
-              transition="scale-transition"
-              left
-              nudge-top="26"
-              offset-y
-              min-width="auto"
-            >
-              <template v-slot:activator="{ on, attrs }">
-                <v-text-field
-                  v-model="date.fromDate"
-                  label="From date"
-                  append-icon="mdi-calendar"
-                  readonly
-                  outlined
-                  dense
-                  hide-details
-                  background-color="white"
-                  v-bind="attrs"
-                  v-on="on"
-                />
-              </template>
-              <v-date-picker
-                v-model="date.fromDate"
-                @input="datesFromMenus[i] = false"
-              />
-            </v-menu>
+            <DateField
+              v-model="date.fromDate"
+              label="From date"
+              :menu-props="{ left: true, nudgeTop: 26 }"
+              outlined
+              dense
+              hide-details
+              background-color="white"
+            />
           </v-col>
           <v-col col="5">
-            <v-menu
-              v-model="datesToMenus[i]"
-              :close-on-content-click="false"
-              transition="scale-transition"
-              left
-              nudge-top="26"
-              offset-y
-              min-width="auto"
-            >
-              <template v-slot:activator="{ on, attrs }">
-                <v-text-field
-                  v-model="date.toDate"
-                  label="To date"
-                  append-icon="mdi-calendar"
-                  readonly
-                  outlined
-                  dense
-                  hide-details
-                  background-color="white"
-                  v-bind="attrs"
-                  v-on="on"
-                />
-              </template>
-              <v-date-picker
-                v-model="date.toDate"
-                @input="datesToMenus[i] = false"
-              />
-            </v-menu>
+            <DateField
+              v-model="date.toDate"
+              label="To date"
+              :menu-props="{ left: true, nudgeTop: 26 }"
+              outlined
+              dense
+              hide-details
+              background-color="white"
+            />
           </v-col>
           <v-col cols="2" />
         </v-row>
@@ -130,11 +92,13 @@
 </template>
 
 <script>
+import DateField from "@/components/DateField.vue"
 import DateTypesSelect from "@/components/Sites/site-forms/DateTypesSelect.vue"
 
 export default {
   name: "DatesEditor",
   components: {
+    DateField,
     DateTypesSelect,
   },
   props: {
@@ -147,10 +111,6 @@ export default {
       required: true,
     },
   },
-  data: () => ({
-    datesFromMenus: [],
-    datesToMenus: [],
-  }),
   computed: {
     dates() {
       return this.value
@@ -160,10 +120,6 @@ export default {
     },
   },
   watch: {},
-  mounted() {
-    this.datesFromMenus = this.dates.map(() => false)
-    this.datesToMenus = this.dates.map(() => false)
-  },
   methods: {
     addDate() {
       this.dates.push({

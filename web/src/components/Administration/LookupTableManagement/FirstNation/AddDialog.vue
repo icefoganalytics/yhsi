@@ -57,6 +57,7 @@
 
 <script>
 import api from "@/apis/first-nations-api"
+import { isFormValid } from "@/utils/is-form-valid"
 
 export default {
   data: () => ({
@@ -67,7 +68,7 @@ export default {
   }),
   methods: {
     async save() {
-      if (!this.$refs.form.validate()) return
+      if (!(await isFormValid(this.$refs.form))) return
       this.saving = true
       try {
         await api.create(this.description)

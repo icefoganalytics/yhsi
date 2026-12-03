@@ -47,6 +47,7 @@
 
 <script>
 import catalogs from "../../../../controllers/catalogs"
+import { isFormValid } from "@/utils/is-form-valid"
 
 export default {
   props: ["dialog", "item"],
@@ -65,7 +66,7 @@ export default {
   },
   methods: {
     async save() {
-      if (!this.$refs.form.validate()) return
+      if (!(await isFormValid(this.$refs.form))) return
       this.saving = true
       try {
         await catalogs.putPlaceType(this.item.Id, this.input)

@@ -336,6 +336,7 @@
 import catalogs from "@/controllers/catalogs"
 import burials from "@/controllers/burials"
 import countries from "@/misc/countries"
+import { isFormValid } from "@/utils/is-form-valid"
 
 export default {
   name: "BurialCreateForm",
@@ -382,7 +383,7 @@ export default {
   },
   methods: {
     async validateAndCreate() {
-      const valid = this.$refs.formRef.validate()
+      const valid = await isFormValid(this.$refs.formRef)
       if (!valid) return
 
       try {

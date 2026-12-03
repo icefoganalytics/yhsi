@@ -431,6 +431,7 @@ import GenericRecordPhotosCard from "@/components/photos/GenericRecordPhotosCard
 import EmptyPhotosCard from "@/components/photos/EmptyPhotosCard.vue"
 import { useCurrentUser } from "@/use/use-current-user"
 import { useSnack } from "@/use/use-snack"
+import { isFormValid } from "@/utils/is-form-valid"
 
 export default {
   name: "crashForm",
@@ -563,7 +564,7 @@ export default {
     },
 
     async saveChanges() {
-      const valid = this.$refs.mapLoaderRef.validate()
+      const valid = await isFormValid(this.$refs.mapLoaderRef)
       if (!valid) return
 
       this.overlay = true

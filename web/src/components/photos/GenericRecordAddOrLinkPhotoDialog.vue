@@ -369,6 +369,7 @@ import catalogs from "@/controllers/catalogs"
 import photos from "@/controllers/photos"
 import { api } from "@/controllers/config"
 import { useSnack } from "@/use/use-snack"
+import { isFormValid } from "@/utils/is-form-valid"
 
 export default {
   name: "GenericRecordAddOrLinkPhotoDialog",
@@ -519,7 +520,7 @@ export default {
       this.file = event
     },
     async validateAndSavePhoto() {
-      const valid = this.$refs.formRef.validate()
+      const valid = await isFormValid(this.$refs.formRef)
       if (!valid) return
 
       switch (this.record) {

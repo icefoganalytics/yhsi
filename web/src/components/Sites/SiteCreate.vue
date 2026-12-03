@@ -266,6 +266,7 @@ import SiteStatusTypesSelect from "./site-forms/SiteStatusTypesSelect.vue"
 import CoordinateDeterminationTypesSelect from "./site-forms/CoordinateDeterminationTypesSelect.vue"
 import CoordinateField from "@/components/CoordinateField.vue"
 import { usePlace } from "@/use/use-place"
+import { isFormValid } from "@/utils/is-form-valid"
 
 export default {
   name: "SiteCreate",
@@ -317,7 +318,7 @@ export default {
   },
   methods: {
     async saveClick() {
-      const isValid = this.$refs.formRef.validate()
+      const isValid = await isFormValid(this.$refs.formRef)
 
       if (!isValid) {
         return

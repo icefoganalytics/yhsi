@@ -118,8 +118,6 @@
 </template>
 
 <script>
-import goTo from "vuetify/lib/services/goto"
-
 import { sitesTableRoute } from "@/utils/sites-search-context"
 import { usePlace } from "@/use/use-place"
 import { useSiteHistory } from "@/use/use-site-history"
@@ -259,7 +257,13 @@ export default {
         .then((place) => {
           this.addSiteHistory(place)
           if (this.$route.hash) {
-            goTo(this.$route.hash, { offset: 75 })
+            this.$nextTick(() => {
+              const target = document.querySelector(this.$route.hash)
+              if (!target) return
+
+              const top = target.getBoundingClientRect().top + window.scrollY - 75
+              window.scrollTo({ top, behavior: "smooth" })
+            })
           }
         })
         .catch((error) => {

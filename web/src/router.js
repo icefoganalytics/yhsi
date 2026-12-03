@@ -1,6 +1,5 @@
 import Vue from "vue"
 import VueRouter from "vue-router"
-import goTo from "vuetify/lib/services/goto"
 
 import { UserRoles } from "@/authorization"
 import { useCurrentUser } from "@/use/use-current-user"
@@ -672,15 +671,11 @@ const router = new VueRouter({
   base: import.meta.env.BASE_URL,
   routes,
   scrollBehavior(to, _from, savedPosition) {
-    if (savedPosition) {
-      return goTo(savedPosition.y)
-    }
+    if (savedPosition) return savedPosition
 
-    if (to.hash) {
-      return goTo(to.hash, { offset: 75 })
-    }
+    if (to.hash) return { selector: to.hash, offset: { x: 0, y: 75 }, behavior: "smooth" }
 
-    return goTo(0)
+    return { x: 0, y: 0 }
   },
 })
 

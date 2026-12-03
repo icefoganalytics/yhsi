@@ -100,11 +100,11 @@
         </v-menu>
       </v-card-text>
       <div v-if="showFilterSection">
-        <VueQueryBuilder
+        <PhotoQueryBuilder
           :rules="queryRules"
-          :maxDepth="1"
           :labels="queryLabels"
-          v-model="queryBuilder"
+          :query="queryBuilder"
+          @update:query="queryBuilder = $event"
         />
         <v-row class="ml-4 mb-3">
           <v-btn
@@ -229,11 +229,9 @@
 // import Breadcrumbs from "../../Breadcrumbs.vue";
 import axios from "axios"
 //import Search from "../PhotosComponents/Search.vue";
-import QueryMultiSelect from "./QueryMultiSelect.vue"
+import PhotoQueryBuilder from "./PhotoQueryBuilder.vue"
 import SaveDialog from "../SaveDialog.vue"
 import { PHOTO_URL, STATIC_URL } from "../../../urls"
-import VueQueryBuilder from "vue-query-builder"
-import Vue from "vue"
 
 import { useCurrentUser } from "@/use/use-current-user"
 import { usePhotosUiState } from "@/use/use-photos-ui-state"
@@ -241,7 +239,7 @@ import { useSnack } from "@/use/use-snack"
 
 export default {
   name: "Grid",
-  components: { VueQueryBuilder, SaveDialog },
+  components: { PhotoQueryBuilder, SaveDialog },
   setup() {
     const { currentUserId, checkAuthentication } = useCurrentUser()
     const { rowId, searchText } = usePhotosUiState()
@@ -262,8 +260,6 @@ export default {
     queryRules: [],
     queryBuilder: { children: [] },
     queryLabels: {
-      matchType: null,
-      matchTypes: [{}],
       addRule: "Add Filter",
       removeRule: "&times;",
       textInputPlaceholder: "",
@@ -380,208 +376,129 @@ export default {
     },
 
     setQueryFilters() {
+      const byName = (a, b) =>
+        a.name.toLowerCase() > b.name.toLowerCase()
+          ? 1
+          : b.name.toLowerCase() > a.name.toLowerCase()
+            ? -1
+            : 0
+      const operators = ["includes", "excludes"]
+
       this.queryRules.push({
-        type: "custom-component",
+        type: "autocomplete",
         id: "communityId",
         label: "Community",
-        operators: ["includes", "excludes"],
-        component: (() => {
-          return Vue.extend(QueryMultiSelect).extend({
-            methods: {
-              getData() {
-                return axios.get(`${STATIC_URL}/community`).then((resp) => {
-                  let options = resp.data.data
-                    .slice()
-                    .sort((a, b) =>
-                      a.name.toLowerCase() > b.name.toLowerCase()
-                        ? 1
-                        : b.name.toLowerCase() > a.name.toLowerCase()
-                          ? -1
-                          : 0
-                    )
-                  return options.map((x) => {
-                    return { label: x.name, value: x.id }
-                  })
-                })
-              },
-            },
+        operators,
+        getChoices() {
+          return axios.get(`${STATIC_URL}/community`).then((resp) => {
+            return resp.data.data
+              .slice()
+              .sort(byName)
+              .map((x) => ({ label: x.name, value: x.id }))
           })
-        })(),
+        },
       })
 
       this.queryRules.push({
-        type: "custom-component",
+        type: "autocomplete",
         id: "subjects",
         label: "Subject",
-        operators: ["includes", "excludes"],
-        component: (() => {
-          return Vue.extend(QueryMultiSelect).extend({
-            methods: {
-              getData() {
-                return axios.get(`${STATIC_URL}/photo-subject`).then((resp) => {
-                  let options = resp.data.data
-                    .slice()
-                    .sort((a, b) =>
-                      a.name.toLowerCase() > b.name.toLowerCase()
-                        ? 1
-                        : b.name.toLowerCase() > a.name.toLowerCase()
-                          ? -1
-                          : 0
-                    )
-                  return options.map((x) => {
-                    return { label: x.name, value: x.name }
-                  })
-                })
-              },
-            },
+        operators,
+        getChoices() {
+          return axios.get(`${STATIC_URL}/photo-subject`).then((resp) => {
+            return resp.data.data
+              .slice()
+              .sort(byName)
+              .map((x) => ({ label: x.name, value: x.name }))
           })
-        })(),
+        },
       })
 
       this.queryRules.push({
-        type: "custom-component",
+        type: "autocomplete",
         id: "photoSize",
         label: "Size",
-        operators: ["includes", "excludes"],
-        component: (() => {
-          return Vue.extend(QueryMultiSelect).extend({
-            methods: {
-              getData() {
-                return [
-                  { label: "Small ( < 2 MP )", value: "small" },
-                  { label: "Medium ( < 6 MP )", value: "medium" },
-                  { label: "Large ( > 6 MP )", value: "large" },
-                ]
-              },
-            },
-          })
-        })(),
+        operators,
+        getChoices() {
+          return [
+            { label: "Small ( < 2 MP )", value: "small" },
+            { label: "Medium ( < 6 MP )", value: "medium" },
+            { label: "Large ( > 6 MP )", value: "large" },
+          ]
+        },
       })
 
       this.queryRules.push({
-        type: "custom-component",
+        type: "autocomplete",
         id: "photoProjectId",
         label: "Project",
-        operators: ["includes", "excludes"],
-        component: (() => {
-          return Vue.extend(QueryMultiSelect).extend({
-            methods: {
-              getData() {
-                return axios.get(`${STATIC_URL}/photo-project`).then((resp) => {
-                  let options = resp.data.data
-                    .slice()
-                    .sort((a, b) =>
-                      a.name.toLowerCase() > b.name.toLowerCase()
-                        ? 1
-                        : b.name.toLowerCase() > a.name.toLowerCase()
-                          ? -1
-                          : 0
-                    )
-                  return options.map((x) => {
-                    return { label: x.name, value: x.id }
-                  })
-                })
-              },
-            },
+        operators,
+        getChoices() {
+          return axios.get(`${STATIC_URL}/photo-project`).then((resp) => {
+            return resp.data.data
+              .slice()
+              .sort(byName)
+              .map((x) => ({ label: x.name, value: x.id }))
           })
-        })(),
+        },
       })
 
       this.queryRules.push({
-        type: "custom-component",
+        type: "autocomplete",
         id: "rating",
         label: "Rating",
-        operators: ["includes", "excludes"],
-        component: (() => {
-          return Vue.extend(QueryMultiSelect).extend({
-            methods: {
-              getData() {
-                return axios.get(`${STATIC_URL}/photo-rating`).then((resp) => {
-                  return resp.data.data.map((x) => {
-                    return { label: x.text, value: x.value }
-                  })
-                })
-              },
-            },
+        operators,
+        getChoices() {
+          return axios.get(`${STATIC_URL}/photo-rating`).then((resp) => {
+            return resp.data.data.map((x) => ({ label: x.text, value: x.value }))
           })
-        })(),
+        },
       })
 
       this.queryRules.push({
-        type: "custom-component",
+        type: "autocomplete",
         id: "usageRights",
         label: "Usage",
-        operators: ["includes", "excludes"],
-        component: (() => {
-          return Vue.extend(QueryMultiSelect).extend({
-            methods: {
-              getData() {
-                return axios.get(`${STATIC_URL}/usage-right`).then((resp) => {
-                  return resp.data.data.map((x) => {
-                    return { label: x.text, value: x.value }
-                  })
-                })
-              },
-            },
+        operators,
+        getChoices() {
+          return axios.get(`${STATIC_URL}/usage-right`).then((resp) => {
+            return resp.data.data.map((x) => ({ label: x.text, value: x.value }))
           })
-        })(),
+        },
       })
 
       this.queryRules.push({
-        type: "custom-component",
+        type: "autocomplete",
         id: "ownerId",
         label: "Owner",
-        operators: ["includes", "excludes"],
-        component: (() => {
-          return Vue.extend(QueryMultiSelect).extend({
-            methods: {
-              getData() {
-                return axios.get(`${STATIC_URL}/photo-owner`).then((resp) => {
-                  let options = resp.data.data
-                    .slice()
-                    .sort((a, b) =>
-                      a.name.toLowerCase() > b.name.toLowerCase()
-                        ? 1
-                        : b.name.toLowerCase() > a.name.toLowerCase()
-                          ? -1
-                          : 0
-                    )
-                  return options.map((x) => {
-                    return { label: x.name, value: x.id }
-                  })
-                })
-              },
-            },
+        operators,
+        getChoices() {
+          return axios.get(`${STATIC_URL}/photo-owner`).then((resp) => {
+            return resp.data.data
+              .slice()
+              .sort(byName)
+              .map((x) => ({ label: x.name, value: x.id }))
           })
-        })(),
+        },
       })
 
       this.queryRules.push({
-        type: "custom-component",
+        type: "autocomplete",
         id: "program",
         label: "Program Type",
-        operators: ["includes", "excludes"],
-        component: (() => {
-          return Vue.extend(QueryMultiSelect).extend({
-            methods: {
-              getData() {
-                return axios.get(`${STATIC_URL}/photo-program`).then((resp) => {
-                  let options = resp.data.data.map((x) => {
-                    return { label: x.text, value: x.value }
-                  })
-                  return options
-                })
-              },
-            },
+        operators,
+        getChoices() {
+          return axios.get(`${STATIC_URL}/photo-program`).then((resp) => {
+            return resp.data.data.map((x) => ({ label: x.text, value: x.value }))
           })
-        })(),
+        },
       })
 
       this.queryRules.push({
         type: "text",
         id: "legacyBatchInfo",
         label: "Legacy Batch",
-        operators: ["includes", "excludes"],
+        operators,
       })
     },
 
@@ -726,84 +643,5 @@ export default {
   color: #979797 !important;
   margin: auto;
   margin-top: 5%;
-}
-</style>
-
-<style>
-/* Custom CSS for the query builder */
-.vqb-group-heading {
-  display: none;
-}
-
-.vqb-custom-component-wrap {
-  display: inline-block;
-}
-
-.vue-query-builder .vqb-group-body.card-body {
-  padding-top: 0;
-  padding-right: 1.25rem;
-  padding-left: 1.25rem;
-  padding-bottom: 1.25rem;
-}
-
-.vue-query-builder select.form-control {
-  padding: 9px 8px;
-  border: 1px solid grey;
-  background-color: white;
-  color: rgba(0, 0, 0, 0.87);
-  border-radius: 4px;
-  cursor: pointer;
-  appearance: button;
-}
-
-.vue-query-builder select.form-control:hover {
-  border: 1px solid black;
-}
-
-.vue-query-builder input.form-control {
-  padding: 9px 8px;
-  border: 1px solid grey;
-  background-color: white;
-  color: rgba(0, 0, 0, 0.87);
-  border-radius: 4px;
-  line-height: 19px;
-}
-
-.vue-query-builder button.btn {
-  height: 36px;
-  min-width: 64px;
-  padding: 0 16px;
-  background-color: #2196f3;
-  border: 1px #2196f3 solid;
-  border-radius: 4px;
-  color: white;
-  letter-spacing: 1.42857px;
-  margin-right: 5px;
-}
-
-.vue-query-builder button.btn:hover {
-  background-color: #42a5f3;
-  border: 1px #42a5f3 solid;
-}
-
-.vqb-rule {
-  margin-top: 15px;
-  margin-bottom: 15px;
-  background-color: #fff9ea;
-  border-color: #ddd;
-  padding: 9px 18px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-}
-
-.vue-query-builder .close {
-  color: #969696;
-  font-size: 1.5rem;
-  font-weight: 700;
-  padding: 0 13px;
-}
-
-.vue-query-builder .close:hover {
-  color: #6a6a6a;
 }
 </style>

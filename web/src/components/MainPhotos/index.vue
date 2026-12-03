@@ -267,8 +267,6 @@
 
 <script>
 import axios from "axios"
-import Vue from "vue"
-import Affix from "vue-affix"
 
 import { PHOTO_URL, STATIC_URL } from "../../urls"
 
@@ -283,7 +281,6 @@ import PhotoRecordAssociateDialog from "./PhotoRecordAssociateDialog.vue"
 
 import { usePhotosUiState } from "@/use/use-photos-ui-state"
 import { useSnack } from "@/use/use-snack"
-Vue.use(Affix)
 
 export default {
   name: "Photos",

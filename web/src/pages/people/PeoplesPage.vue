@@ -40,20 +40,17 @@
             >
               <v-icon>mdi-printer</v-icon>
             </v-btn>
-            <JsonCSV
-              :data="peopleData"
+            <v-btn
               v-if="!loading"
+              color="info"
+              class="my-0"
+              style="height: 40px"
+              :disabled="peopleData.length === 0"
+              title="Export CSV"
+              @click="exportCsv"
             >
-              <v-btn
-                color="info"
-                class="my-0"
-                style="height: 40px"
-                :disabled="peopleData.length === 0"
-                title="Export CSV"
-              >
-                <v-icon>mdi-export</v-icon>
-              </v-btn>
-            </JsonCSV>
+              <v-icon>mdi-export</v-icon>
+            </v-btn>
             <v-btn
               color="info"
               class="my-0"
@@ -91,12 +88,11 @@
 
 <script>
 import _ from "lodash"
-import JsonCSV from "vue-json-csv"
+import { downloadCsv } from "@/utils/csv"
 import people from "@/controllers/people"
 
 export default {
   name: "PeoplePage",
-  components: { JsonCSV },
   data: () => ({
     loading: false,
     people: [],
@@ -115,6 +111,9 @@ export default {
     this.getDataFromApi()
   },
   methods: {
+    exportCsv() {
+      downloadCsv(this.peopleData)
+    },
     searchChange: _.debounce(function () {
       this.getDataFromApi()
     }, 400),

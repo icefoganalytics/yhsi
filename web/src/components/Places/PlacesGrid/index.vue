@@ -67,20 +67,17 @@
               :disabled="places.length === 0"
               class="my-0 mr-2"
             />
-            <JsonCSV
-              :data="placesCsv"
+            <v-btn
               v-if="!loading"
+              color="info"
+              class="my-0"
+              style="height: 40px"
+              :disabled="places.length === 0"
+              title="Export CSV"
+              @click="exportCsv"
             >
-              <v-btn
-                color="info"
-                class="my-0"
-                style="height: 40px"
-                :disabled="places.length === 0"
-                title="Export CSV"
-              >
-                <v-icon>mdi-export</v-icon>
-              </v-btn>
-            </JsonCSV>
+              <v-icon>mdi-export</v-icon>
+            </v-btn>
             <v-btn
               color="info"
               class="my-0"
@@ -127,7 +124,7 @@
 </template>
 
 <script>
-import JsonCSV from "vue-json-csv"
+import { downloadCsv } from "@/utils/csv"
 import PrintButton from "./PrintButton.vue"
 import _ from "lodash"
 import axios from "axios"
@@ -135,7 +132,7 @@ import { YTPLACE_URL } from "../../../urls"
 
 export default {
   name: "PlacesGrid",
-  components: { JsonCSV, PrintButton },
+  components: { PrintButton },
   data: () => ({
     loading: false,
     places: [],
@@ -164,6 +161,9 @@ export default {
     this.getDataFromApi()
   },
   methods: {
+    exportCsv() {
+      downloadCsv(this.placesCsv)
+    },
     placeSearchChange: _.debounce(function () {
       this.getDataFromApi()
     }, 400),

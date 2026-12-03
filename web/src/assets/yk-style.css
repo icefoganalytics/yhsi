@@ -26,8 +26,10 @@ a {
   text-decoration: none;
 }
 
-.v-main .v-btn,
-.v-dialog__content .v-btn {
+/* v-tab renders as a v-btn since Vuetify 3; Vuetify 2 tabs never matched this. :where keeps the
+   specificity of the original selector so the more specific .v-btn rules still override it. */
+.v-main .v-btn:where(:not(.v-tab)),
+.v-dialog__content .v-btn:where(:not(.v-tab)) {
   text-transform: none;
   color: #ffffff;
   /* border: 1px #000 solid !important; */

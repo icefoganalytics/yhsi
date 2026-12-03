@@ -1,8 +1,7 @@
 <template>
   <div class="">
-    <v-app-bar
+    <v-toolbar
       color="primary"
-      dark
       flat
     >
       <v-btn color="primary">
@@ -14,11 +13,10 @@
       <v-spacer></v-spacer>
       <div>
         <v-text-field
-          dense
-          filled
-          solo-inverted
+          density="compact"
+          variant="solo-inverted"
           flat
-          append-icon="mdi-magnify"
+          append-inner-icon="mdi-magnify"
           class="mx-4"
           hide-details
           label="Search"
@@ -32,7 +30,7 @@
         <v-icon class="mr-2">mdi-plus</v-icon>
         Add Community
       </v-btn>
-    </v-app-bar>
+    </v-toolbar>
 
     <v-container fluid>
       <v-row>
@@ -69,7 +67,7 @@ export default {
     owners: [],
     search: "",
     totalLength: 0,
-    headers: [{ text: "Name", value: "name" }],
+    headers: [{ title: "Name", key: "name" }],
     page: 1,
     pageCount: 0,
     iteamsPerPage: 10,
@@ -78,7 +76,7 @@ export default {
     this.getDataFromApi()
   },
   methods: {
-    handleClickEdit(value) {
+    handleClickEdit(_event, { item: value }) {
       //Redirects the user to the edit user form
       this.$router.push(`/communities/edit/${value.id}`)
     },

@@ -37,6 +37,7 @@ Supported records:
             :key="i"
             :src="item.ThumbFile.base64"
             :lazy-src="item.ThumbFile.base64"
+            cover
           >
           </v-carousel-item>
         </v-carousel>
@@ -53,7 +54,6 @@ Supported records:
             v-if="showAddPhotoButton"
             color="success"
             class="ml-3"
-            dark
             @click="openAddPhotoDialog"
           >
             <v-icon class="mr-1">mdi-plus</v-icon>
@@ -64,7 +64,6 @@ Supported records:
 
           <v-btn
             color="success"
-            dark
             class="mr-3"
             @click="openPhotosDialog"
           >
@@ -99,6 +98,7 @@ import PhotosFilterableDialog from "@/components/photos/PhotosFilterableDialog.v
 
 export default {
   name: "GenericRecordPhotosCard",
+  emits: ["newSelectedImage"],
   components: {
     GenericRecordAddOrLinkPhotoDialog,
     PhotosFilterableDialog,

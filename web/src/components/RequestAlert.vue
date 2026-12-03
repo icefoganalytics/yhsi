@@ -1,11 +1,10 @@
 <template>
   <v-snackbar
     v-model="alert"
-    :multi-line="true"
+    min-height="68"
     :timeout="timeout == 0 ? -1 : timeout"
     :color="type"
-    outline
-    text
+    variant="tonal"
   >
     <v-icon
       v-if="type == 'success'"
@@ -21,11 +20,10 @@
     >
     {{ text }}
 
-    <template v-slot:action="{ attrs }">
+    <template v-slot:actions>
       <v-btn
         :color="type == 'success' ? 'success' : 'warning'"
-        text
-        v-bind="attrs"
+        variant="text"
         @click="closeAlert()"
       >
         Close

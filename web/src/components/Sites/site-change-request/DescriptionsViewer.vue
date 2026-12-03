@@ -10,11 +10,11 @@
         <v-row>
           <v-col cols="6">
             <DescriptionTypeSelect
-              :value="description.type"
+              :model-value="description.type"
               readonly
-              dense
-              outlined
-              background-color="white"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
               hide-details
             ></DescriptionTypeSelect>
           </v-col>
@@ -22,12 +22,12 @@
         <v-row>
           <v-col cols="12">
             <v-textarea
-              :value="description.descriptionText"
+              :model-value="description.descriptionText"
               readonly
               label
-              dense
-              outlined
-              background-color="white"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
               hide-details
             ></v-textarea>
           </v-col>
@@ -37,7 +37,7 @@
           v-if="i < descriptions.length - 1"
         >
           <v-col cols="12">
-            <v-divider class="my-1 black"></v-divider>
+            <v-divider class="my-1 bg-black"></v-divider>
           </v-col>
         </v-row>
       </div>
@@ -52,14 +52,14 @@ export default {
   name: "DescriptionsViewer",
   components: { DescriptionTypeSelect },
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
   },
   computed: {
     descriptions() {
-      return this.value
+      return this.modelValue
     },
   },
 }

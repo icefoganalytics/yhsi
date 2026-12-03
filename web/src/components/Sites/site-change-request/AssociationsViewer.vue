@@ -9,20 +9,20 @@
       >
         <v-col cols="6">
           <AssociationTypesSelect
-            :value="association.type"
+            :model-value="association.type"
             readonly
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             hide-details
           ></AssociationTypesSelect>
         </v-col>
         <v-col cols="6">
           <v-text-field
-            :value="association.description"
+            :model-value="association.description"
             label="Association name"
             readonly
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             hide-details
             required
           ></v-text-field>
@@ -41,14 +41,14 @@ export default {
     AssociationTypesSelect,
   },
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
   },
   computed: {
     associations() {
-      return this.value
+      return this.modelValue
     },
   },
 }

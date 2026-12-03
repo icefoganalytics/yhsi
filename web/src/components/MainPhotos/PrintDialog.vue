@@ -1,6 +1,7 @@
 <template>
   <v-dialog
-    v-model="dialog"
+    :model-value="dialog"
+    @update:model-value="!$event && closeDialog()"
     max-width="600"
     scrollable
   >
@@ -29,15 +30,15 @@
       <v-card-actions>
         <v-spacer></v-spacer>
         <v-btn
-          color="primary darken-1"
-          text
+          color="primary-darken-1"
+          variant="text"
           @click="closeDialog"
         >
           Close
         </v-btn>
         <v-btn
-          color="primary darken-1"
-          text
+          color="primary-darken-1"
+          variant="text"
           @click="exportPDF"
         >
           Print
@@ -53,6 +54,7 @@ import { jsPDF } from "jspdf"
 import _ from "lodash"
 export default {
   props: ["dialog", "photoname"],
+  emits: ["closeDialog"],
   data: () => ({
     doc: null,
     sections: [

@@ -2,11 +2,11 @@
   <v-card
     class="mb-0"
     tag="section"
-    outlined
-    tile
+    border
+    rounded="0"
   >
     <v-card-title
-      class="mb-0 text-h4"
+      class="mb-0 text-headline-large"
       tag="h2"
     >
       Dates &amp; Condition
@@ -31,64 +31,64 @@
               <ConditionTypesSelect
                 v-model="place.floorCondition"
                 label="Floor condition"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               />
               <ConditionTypesSelect
                 v-model="place.roofCondition"
                 label="Roof condition"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               />
               <ConditionTypesSelect
                 v-model="place.wallCondition"
                 label="Wall condition"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               />
               <ConditionTypesSelect
                 v-model="place.doorCondition"
                 label="Door condition"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               />
             </v-col>
             <v-col cols="6">
               <SiteStatusTypesSelect
                 v-model="place.siteStatus"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               />
 
               <v-text-field
                 v-model="place.buildingSize"
                 label="Building size"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="!isEditing"
               />
 
               <v-text-field
                 v-model="place.resourceType"
                 label="All other resource types"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="!isEditing"
               />
 
               <v-textarea
                 v-model="place.conditionComment"
                 label="Condition notes"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="!isEditing"
               />
             </v-col>

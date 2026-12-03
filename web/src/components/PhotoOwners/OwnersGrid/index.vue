@@ -1,8 +1,7 @@
 <template>
   <div class="">
-    <v-app-bar
+    <v-toolbar
       color="primary"
-      dark
       flat
     >
       <v-btn color="primary">
@@ -14,11 +13,10 @@
       <v-spacer></v-spacer>
       <div>
         <v-text-field
-          dense
-          filled
-          solo-inverted
+          density="compact"
+          variant="solo-inverted"
           flat
-          append-icon="mdi-magnify"
+          append-inner-icon="mdi-magnify"
           class="mx-4"
           hide-details
           label="Search"
@@ -32,7 +30,7 @@
         <v-icon class="mr-2">mdi-plus</v-icon>
         Add Photo Owner
       </v-btn>
-    </v-app-bar>
+    </v-toolbar>
 
     <v-container fluid>
       <v-row>
@@ -77,10 +75,10 @@ export default {
     search: "",
     totalLength: 0,
     headers: [
-      { text: "Name", value: "name" },
-      { text: "Contact", value: "contact" },
-      { text: "Email", value: "email" },
-      { text: "Telephone", value: "telephone" },
+      { title: "Name", key: "name" },
+      { title: "Contact", key: "contact" },
+      { title: "Email", key: "email" },
+      { title: "Telephone", key: "telephone" },
     ],
     page: 1,
     pageCount: 0,

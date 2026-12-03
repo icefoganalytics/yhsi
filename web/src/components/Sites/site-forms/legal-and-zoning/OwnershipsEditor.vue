@@ -13,9 +13,9 @@
         <v-col cols="5">
           <OwnershipTypesSelect
             v-model="ownership.ownershipType"
-            dense
-            outlined
-            background-color="white"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
             hide-details
           />
         </v-col>
@@ -24,9 +24,9 @@
             :readonly="!isEditing"
             v-model="ownership.comments"
             label="Comments"
-            dense
-            outlined
-            background-color="white"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
             hide-details
           />
         </v-col>
@@ -35,8 +35,8 @@
             class="my-0 float-right"
             v-if="isEditing"
             color="warning"
-            x-small
-            fab
+            size="x-small"
+            icon
             title="Remove"
             @click="removeOwner(i)"
           >
@@ -66,7 +66,7 @@ export default {
     OwnershipTypesSelect,
   },
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
@@ -77,7 +77,7 @@ export default {
   },
   computed: {
     ownerships() {
-      return this.value
+      return this.modelValue
     },
     isEditing() {
       return this.$route.path.includes("/edit")

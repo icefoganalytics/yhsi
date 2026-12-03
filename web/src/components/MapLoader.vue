@@ -6,9 +6,9 @@
     >
       <v-textarea
         name="LocationDesc"
-        outlined
+        variant="outlined"
         rows="2"
-        dense
+        density="compact"
         label="Location Description"
         :readonly="mode == 'view'"
         v-model="modifiableFields.LocationDesc"
@@ -17,16 +17,16 @@
       <v-select
         :items="routes"
         v-model="modifiableFields.RouteName"
-        item-text="RouteName"
-        outlined
-        dense
+        item-title="RouteName"
+        variant="outlined"
+        density="compact"
         label="Route Name"
         :readonly="mode == 'view'"
       ></v-select>
 
       <v-text-field
-        outlined
-        dense
+        variant="outlined"
+        density="compact"
         name="KMNumber"
         label="KMNumber"
         v-model="modifiableFields.KMNum"
@@ -36,15 +36,15 @@
       <v-select
         :items="['test1', 'test2']"
         v-model="modifiableFields.MapSheet"
-        outlined
-        dense
+        variant="outlined"
+        density="compact"
         label="MapSheet"
         :readonly="mode == 'view'"
       ></v-select>
     </v-col>
     <v-col cols="5">
       <v-alert
-        outlined
+        variant="outlined"
         color="primary"
       >
         <div class="sub-title">Location</div>
@@ -53,13 +53,13 @@
             <v-select
               :items="coordinateSystemOptions"
               return-object
-              item-text="text"
+              item-title="text"
               label="Coordinate System"
-              @change="changedSystem"
+              @update:model-value="changedSystem"
               v-model="selectedSystem"
-              dense
-              outlined
-              background-color="white"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
               hide-details
             ></v-select>
           </v-col>
@@ -67,13 +67,13 @@
             <v-select
               :items="projectionOptions"
               return-object
-              item-text="name"
+              item-title="name"
               label="Projection"
-              @change="changedDatum"
+              @update:model-value="changedDatum"
               v-model="selectedProjection"
-              dense
-              outlined
-              background-color="white"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
               hide-details
             ></v-select>
           </v-col>
@@ -90,9 +90,9 @@
               v-model="dd.lat"
               :readonly="mode == 'view'"
               type="number"
-              dense
-              outlined
-              background-color="white"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
               hide-details
             ></v-text-field>
           </v-col>
@@ -107,9 +107,9 @@
               v-model="dd.lng"
               :readonly="mode == 'view'"
               type="number"
-              dense
-              outlined
-              background-color="white"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
               hide-details
             ></v-text-field>
           </v-col>
@@ -123,9 +123,9 @@
               v-model="utm.Easting"
               :readonly="mode == 'view'"
               type="number"
-              dense
-              outlined
-              background-color="white"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
               hide-details
             ></v-text-field>
           </v-col>
@@ -136,23 +136,23 @@
               v-model="utm.Northing"
               :readonly="mode == 'view'"
               type="number"
-              dense
-              outlined
-              background-color="white"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
               hide-details
             ></v-text-field>
           </v-col>
           <v-col cols="3">
             <h4>Hemisphere</h4>
             <v-select
-              @change="changedLocation"
+              @update:model-value="changedLocation"
               v-model="utm.ZoneLetter"
               :readonly="mode == 'view'"
               :items="hemispheres"
               :class="{ 'read-only-form-item': mode == 'view' }"
-              dense
-              outlined
-              background-color="white"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
               hide-details
             ></v-select>
           </v-col>
@@ -163,9 +163,9 @@
               v-model="utm.ZoneNumber"
               :readonly="mode == 'view'"
               type="number"
-              dense
-              outlined
-              background-color="white"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
               hide-details
             ></v-text-field>
           </v-col>
@@ -183,9 +183,9 @@
               v-model="dms.lat.deg"
               :readonly="mode == 'view'"
               type="number"
-              dense
-              outlined
-              background-color="white"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
               hide-details
             ></v-text-field>
           </v-col>
@@ -196,9 +196,9 @@
               v-model="dms.lat.min"
               :readonly="mode == 'view'"
               type="number"
-              dense
-              outlined
-              background-color="white"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
               hide-details
             ></v-text-field>
           </v-col>
@@ -209,22 +209,22 @@
               v-model="dms.lat.sec"
               :readonly="mode == 'view'"
               type="number"
-              dense
-              outlined
-              background-color="white"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
               hide-details
             ></v-text-field>
           </v-col>
           <v-col>
             <h4>Direction</h4>
             <v-select
-              @change="changedLocation"
+              @update:model-value="changedLocation"
               v-model="dms.lat.dir"
               :readonly="mode == 'view'"
               :items="['N', 'S']"
-              dense
-              outlined
-              background-color="white"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
               hide-details
             ></v-select>
           </v-col>
@@ -239,9 +239,9 @@
               v-model="dms.lng.deg"
               :readonly="mode == 'view'"
               type="number"
-              dense
-              outlined
-              background-color="white"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
               hide-details
             ></v-text-field>
           </v-col>
@@ -251,9 +251,9 @@
               v-model="dms.lng.min"
               :readonly="mode == 'view'"
               type="number"
-              dense
-              outlined
-              background-color="white"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
               hide-details
             ></v-text-field>
           </v-col>
@@ -263,22 +263,22 @@
               v-model="dms.lng.sec"
               :readonly="mode == 'view'"
               type="number"
-              dense
-              outlined
-              background-color="white"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
               hide-details
             ></v-text-field>
           </v-col>
           <v-col>
             <h4>Direction</h4>
             <v-select
-              @change="changedLocation"
+              @update:model-value="changedLocation"
               v-model="dms.lng.dir"
               :readonly="mode == 'view'"
               :items="['E', 'W']"
-              dense
-              outlined
-              background-color="white"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
               hide-details
             ></v-select>
           </v-col>
@@ -291,8 +291,8 @@
           <v-col cols="9">
             <h4>Degrees</h4>
             <v-text-field
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
               @change="changedLocation"
               v-model="nad83.lat"
               :readonly="mode == 'view'"
@@ -306,8 +306,8 @@
           </v-col>
           <v-col cols="9">
             <v-text-field
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
               @change="changedLocation"
               v-model="nad83.lng"
               :readonly="mode == 'view'"
@@ -352,8 +352,8 @@
         <v-row v-if="isEmpty">
           <v-col>
             <v-alert
-              dense
-              outlined
+              density="compact"
+              variant="outlined"
               type="error"
             >
               Please enter a location in the <strong>Yukon</strong>
@@ -363,8 +363,8 @@
         <v-row v-else-if="isOutsideYukon">
           <v-col>
             <v-alert
-              dense
-              outlined
+              density="compact"
+              variant="outlined"
               type="error"
             >
               The location you entered is not in the <strong>Yukon</strong>
@@ -382,9 +382,9 @@
         v-model="modifiableFields.locationDesc"
         class="mb-5"
         :readonly="mode == 'view'"
-        dense
-        outlined
-        background-color="white"
+        density="compact"
+        variant="outlined"
+        bg-color="white"
         hide-details
       ></v-textarea>
       <v-select
@@ -394,9 +394,9 @@
         :readonly="mode == 'view'"
         class="mb-5"
         :class="{ 'read-only-form-item': mode == 'view' }"
-        dense
-        outlined
-        background-color="white"
+        density="compact"
+        variant="outlined"
+        bg-color="white"
         hide-details
       ></v-select>
       <v-autocomplete
@@ -408,11 +408,11 @@
         :class="{ 'read-only-form-item': mode == 'view' }"
         clearable
         label="Mapsheet"
-        item-text="name"
+        item-title="name"
         item-value="id"
-        dense
-        outlined
-        background-color="white"
+        density="compact"
+        variant="outlined"
+        bg-color="white"
         hide-details
       ></v-autocomplete>
       <v-checkbox
@@ -432,13 +432,11 @@
         ></div>
         <div ref="homeControl">
           <v-card class="pa-2">
-            <v-tooltip left>
-              <template v-slot:activator="{ on, attrs }">
+            <v-tooltip location="left">
+              <template v-slot:activator="{ props }">
                 <v-icon
                   color="primary"
-                  dark
-                  v-bind="attrs"
-                  v-on="on"
+                  v-bind="props"
                   @click="recenterMap()"
                 >
                   mdi-home
@@ -494,6 +492,7 @@ const utmVar = new utmObj()
 /* eslint-enable */
 export default {
   props: ["fields", "mode", "mapType"],
+  emits: ["modifiedDataCoordinates"],
   data: () => ({
     flag: 1, // tells the component if it should accept new prop data
     mapTypeNoun: "", // shared noun based on map type
@@ -918,9 +917,6 @@ export default {
       let { lat, long } = this.modifiableFields
       return lat == 0.0 && long == 0.0
     },
-  },
-  beforeDestroy() {
-    this.destroyMap()
   },
   beforeUnmount() {
     this.destroyMap()

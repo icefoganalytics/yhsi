@@ -3,12 +3,12 @@
     :label="$attrs.label || 'Condition'"
     :items="conditionTypeOptions"
     :loading="loading"
+    item-title="text"
     v-bind="$attrs"
-    v-on="$listeners"
     :readonly="!isEditing"
   >
     <template
-      v-for="(_, slot) of $scopedSlots"
+      v-for="(_, slot) of $slots"
       v-slot:[slot]="scope"
     >
       <slot

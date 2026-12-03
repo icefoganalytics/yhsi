@@ -3,12 +3,11 @@
     label="First Nation"
     :items="firstNationsOptions"
     item-value="id"
-    item-text="description"
+    item-title="description"
     v-bind="$attrs"
-    v-on="$listeners"
   >
     <template
-      v-for="(_, slot) of $scopedSlots"
+      v-for="(_, slot) of $slots"
       v-slot:[slot]="scope"
     >
       <slot

@@ -10,7 +10,7 @@
       >
         <v-spacer />
         <v-btn
-          class="black--text mx-3"
+          class="text-black mx-3"
           @click="goBack"
         >
           <v-icon>mdi-close</v-icon>
@@ -30,25 +30,25 @@
       multiple
     >
       <v-expansion-panel>
-        <v-expansion-panel-header>
+        <v-expansion-panel-title>
           <h2>Information</h2>
-        </v-expansion-panel-header>
-        <v-expansion-panel-content>
+        </v-expansion-panel-title>
+        <v-expansion-panel-text>
           <v-row>
             <v-col cols="6">
               <h4 class="mb-3">Name</h4>
               <v-text-field
                 name="FirstName"
                 label="First Name"
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
                 v-model="burial.FirstName"
               />
               <v-text-field
                 name="LastName"
                 label="Last Name"
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
                 v-model="burial.LastName"
               />
             </v-col>
@@ -58,9 +58,9 @@
               <v-autocomplete
                 v-model="burial.OriginCountry"
                 :items="getCountries"
-                outlined
-                dense
-                item-text="label"
+                variant="outlined"
+                density="compact"
+                item-title="label"
                 item-value="label"
                 label="Origin Country"
               >
@@ -69,35 +69,39 @@
                     :src="`https://flagcdn.com/w20/${data.item.code.toLowerCase()}.png`"
                     :lazy-src="`https://flagcdn.com/w20/${data.item.code.toLowerCase()}.png`"
                     class="mr-2"
-                    max-width="20"
+                    width="20"
                   ></v-img>
                   {{ data.item.label }}
                 </template>
-                <template v-slot:item="data">
-                  <v-img
-                    :src="`https://flagcdn.com/w20/${data.item.code.toLowerCase()}.png`"
-                    :lazy-src="`https://flagcdn.com/w20/${data.item.code.toLowerCase()}.png`"
-                    class="mr-2"
-                    max-width="20"
-                  ></v-img>
-                  <v-list-item-content>
-                    <v-list-item-title v-html="data.item.label"></v-list-item-title>
-                  </v-list-item-content>
+                <template v-slot:item="{ props, item }">
+                  <v-list-item
+                    v-bind="props"
+                    :title="item.label"
+                  >
+                    <template #prepend>
+                      <v-img
+                        :src="`https://flagcdn.com/w20/${item.code.toLowerCase()}.png`"
+                        :lazy-src="`https://flagcdn.com/w20/${item.code.toLowerCase()}.png`"
+                        class="mr-2"
+                        width="20"
+                      ></v-img>
+                    </template>
+                  </v-list-item>
                 </template>
               </v-autocomplete>
 
               <v-text-field
                 v-model="burial.OriginState"
                 name="Province"
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
                 label="Province/State of Origin"
               />
               <v-text-field
                 v-model="burial.OriginCity"
                 name="City"
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
                 label="City of Origin"
               />
             </v-col>
@@ -108,8 +112,8 @@
               <v-row>
                 <v-col cols="4">
                   <v-text-field
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     name="Birth Day"
                     label="Birth Day"
                     v-model="burial.BirthDay"
@@ -117,8 +121,8 @@
                 </v-col>
                 <v-col cols="4">
                   <v-text-field
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     name="Birth Month"
                     label="Birth Month"
                     v-model="burial.BirthMonth"
@@ -126,8 +130,8 @@
                 </v-col>
                 <v-col cols="4">
                   <v-text-field
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     name="Birth Year"
                     label="Birth Year"
                     v-model="burial.BirthYear"
@@ -137,8 +141,8 @@
               <v-row>
                 <v-col cols="4">
                   <v-text-field
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     name="Death Day"
                     label="Death Day"
                     v-model="burial.DeathDay"
@@ -146,8 +150,8 @@
                 </v-col>
                 <v-col cols="4">
                   <v-text-field
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     name="Death Month"
                     label="Death Month"
                     v-model="burial.DeathMonth"
@@ -155,8 +159,8 @@
                 </v-col>
                 <v-col cols="4">
                   <v-text-field
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     name="Death Year"
                     label="Death Year"
                     v-model="burial.DeathYear"
@@ -170,18 +174,18 @@
                 v-model="burial.Age"
                 name="Age"
                 label="Age"
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
               />
             </v-col>
           </v-row>
-        </v-expansion-panel-content>
+        </v-expansion-panel-text>
       </v-expansion-panel>
       <v-expansion-panel>
-        <v-expansion-panel-header>
+        <v-expansion-panel-title>
           <h2>History</h2>
-        </v-expansion-panel-header>
-        <v-expansion-panel-content>
+        </v-expansion-panel-title>
+        <v-expansion-panel-text>
           <v-row>
             <v-col cols="3">
               <h4 class="mt-5 mb-5">Religion</h4>
@@ -189,10 +193,10 @@
                 v-model="burial.Religion"
                 :items="religions"
                 item-value="ReligionLUpID"
-                item-text="Religion"
+                item-title="Religion"
                 label="Religion"
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
               />
             </v-col>
           </v-row>
@@ -203,15 +207,15 @@
                 v-model="burial.PersonNotes"
                 label="Notes"
                 name="Notes"
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
               />
             </v-col>
             <v-col cols="6">
               <h4 class="my-5">Gender</h4>
               <v-radio-group
                 v-model="burial.Gender"
-                row
+                inline
               >
                 <v-radio
                   label="Male"
@@ -228,13 +232,13 @@
               </v-radio-group>
             </v-col>
           </v-row>
-        </v-expansion-panel-content>
+        </v-expansion-panel-text>
       </v-expansion-panel>
       <v-expansion-panel>
-        <v-expansion-panel-header>
+        <v-expansion-panel-title>
           <h2>Death</h2>
-        </v-expansion-panel-header>
-        <v-expansion-panel-content>
+        </v-expansion-panel-title>
+        <v-expansion-panel-text>
           <v-row>
             <v-col cols="3">
               <h4 class="my-5">Circumstance of Death</h4>
@@ -242,16 +246,16 @@
                 v-model="burial.Manner"
                 :items="['Natural', 'Accidental', 'Murder', 'Unknown']"
                 label="Manner"
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
               />
               <v-select
                 v-model="burial.Cause"
                 :items="causes"
-                item-text="Cause"
+                item-title="Cause"
                 label="Cause"
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
                 return-object
               />
             </v-col>
@@ -261,18 +265,18 @@
                 v-model="burial.FuneralPaidBy"
                 label="Funeral paid by"
                 name="FunneralPaidBy"
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
               />
             </v-col>
           </v-row>
-        </v-expansion-panel-content>
+        </v-expansion-panel-text>
       </v-expansion-panel>
       <v-expansion-panel>
-        <v-expansion-panel-header>
+        <v-expansion-panel-title>
           <h2>Burial</h2>
-        </v-expansion-panel-header>
-        <v-expansion-panel-content>
+        </v-expansion-panel-title>
+        <v-expansion-panel-text>
           <v-row>
             <v-col cols="4">
               <v-row>
@@ -282,7 +286,7 @@
                 <v-col cols="6">
                   <v-radio-group
                     v-model="burial.BuriedInYukon"
-                    row
+                    inline
                   >
                     <v-radio
                       label="Yes"
@@ -300,33 +304,33 @@
                 v-model="burial.DestinationShipped"
                 name="DestinationBodyShipped"
                 label="if No, Destination body shipped"
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
               />
               <v-text-field
                 v-model="burial.BurialLocation"
                 name="YukonBurialLocation"
                 label="Yukon Burial Location"
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
               />
               <v-text-field
                 v-model="burial.Other"
                 name="Other"
                 label="if Other, Please specify"
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
               />
               <v-text-field
                 v-model="burial.PlotDescription"
                 name="PlotDescription"
                 label="Plot description"
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
               />
             </v-col>
           </v-row>
-        </v-expansion-panel-content>
+        </v-expansion-panel-text>
       </v-expansion-panel>
     </v-expansion-panels>
   </v-form>

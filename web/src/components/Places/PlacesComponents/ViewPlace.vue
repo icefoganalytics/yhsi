@@ -21,8 +21,11 @@
       </v-btn>
     </div>
 
-    <div class="row">
-      <div class="col-md-3">
+    <v-row>
+      <v-col
+        cols="12"
+        md="3"
+      >
         <v-card class="default px-3 py-3 mb-4">
           <v-card-text>
             <h3 class="mb-3">Alternate Names</h3>
@@ -32,18 +35,18 @@
               class="mb-2"
             >
               <v-text-field
-                outlined
-                dense
-                background-color="white"
+                variant="outlined"
+                density="compact"
+                bg-color="white"
                 hide-details
-                :value="item.alternateName"
+                :model-value="item.alternateName"
                 readonly
                 label="Alternate name"
               ></v-text-field>
             </div>
             <div
               v-if="altNames.length === 0"
-              class="text--secondary"
+              class="text-medium-emphasis"
             >
               None
             </div>
@@ -51,28 +54,31 @@
         </v-card>
 
         <v-text-field
-          outlined
-          dense
-          background-color="white"
+          variant="outlined"
+          density="compact"
+          bg-color="white"
           hide-details
-          :value="placeTypeNames.join(', ')"
+          :model-value="placeTypeNames.join(', ')"
           readonly
           label="Place types"
           class="mb-4"
         ></v-text-field>
 
         <v-textarea
-          outlined
-          dense
-          background-color="white"
+          variant="outlined"
+          density="compact"
+          bg-color="white"
           hide-details
-          :value="fields.notes"
+          :model-value="fields.notes"
           readonly
           label="Notes"
         ></v-textarea>
-      </div>
+      </v-col>
 
-      <div class="col-md-5">
+      <v-col
+        cols="12"
+        md="5"
+      >
         <v-card class="default px-3 py-3 mb-4">
           <v-card-text>
             <h3 class="mb-3">First Nation Names</h3>
@@ -83,22 +89,22 @@
               <v-row>
                 <v-col cols="6">
                   <v-text-field
-                    outlined
-                    dense
-                    background-color="white"
+                    variant="outlined"
+                    density="compact"
+                    bg-color="white"
                     hide-details
-                    :value="item.fnName"
+                    :model-value="item.fnName"
                     readonly
                     label="Name"
                   ></v-text-field>
                 </v-col>
                 <v-col cols="6">
                   <v-text-field
-                    outlined
-                    dense
-                    background-color="white"
+                    variant="outlined"
+                    density="compact"
+                    bg-color="white"
                     hide-details
-                    :value="item.fnLanguage"
+                    :model-value="item.fnLanguage"
                     readonly
                     label="Language"
                   ></v-text-field>
@@ -107,11 +113,11 @@
               <v-row class="mb-2">
                 <v-col cols="12">
                   <v-text-field
-                    outlined
-                    dense
-                    background-color="white"
+                    variant="outlined"
+                    density="compact"
+                    bg-color="white"
                     hide-details
-                    :value="item.fnDesription"
+                    :model-value="item.fnDesription"
                     readonly
                     label="Description"
                   ></v-text-field>
@@ -124,7 +130,7 @@
             </div>
             <div
               v-if="fnNames.length === 0"
-              class="text--secondary"
+              class="text-medium-emphasis"
             >
               None
             </div>
@@ -142,45 +148,48 @@
               <v-row>
                 <v-col cols="6">
                   <v-select
-                    outlined
-                    dense
-                    background-color="white"
+                    variant="outlined"
+                    density="compact"
+                    bg-color="white"
                     hide-details
-                    :value="item.fnAssociationType"
+                    :model-value="item.fnAssociationType"
                     readonly
                     label="Association"
                     :items="fnAssociationTypeOptions"
-                    item-text="text"
+                    item-title="text"
                     item-value="value"
                   ></v-select>
                 </v-col>
                 <v-col cols="6">
                   <v-select
-                    outlined
-                    dense
-                    background-color="white"
+                    variant="outlined"
+                    density="compact"
+                    bg-color="white"
                     hide-details
-                    :value="item.firstNationId"
+                    :model-value="item.firstNationId"
                     readonly
                     label="First Nation"
                     :items="firstNationOptions"
                     item-value="id"
-                    item-text="description"
+                    item-title="description"
                   ></v-select>
                 </v-col>
               </v-row>
             </div>
             <div
               v-if="fnAssociations.length === 0"
-              class="text--secondary"
+              class="text-medium-emphasis"
             >
               None
             </div>
           </v-card-text>
         </v-card>
-      </div>
+      </v-col>
 
-      <div class="col-md-4">
+      <v-col
+        cols="12"
+        md="4"
+      >
         <GenericRecordPhotosCard
           v-if="infoLoaded"
           record="ytplace"
@@ -188,8 +197,8 @@
           :showAddPhotoButton="false"
           @newSelectedImage="updateSelectedImage"
         />
-      </div>
-    </div>
+      </v-col>
+    </v-row>
 
     <MapLoader
       v-if="infoLoaded"
@@ -223,7 +232,7 @@
       </v-card-text>
     </v-card>
 
-    <v-overlay :value="loading">
+    <v-overlay :model-value="loading">
       <v-progress-circular
         indeterminate
         size="64"
@@ -298,9 +307,9 @@ export default {
   computed: {
     breadcrumbs() {
       return [
-        { text: "Home", to: "/", exact: true },
-        { text: "Places", to: "/places", exact: true },
-        { text: this.fields.name || "..." },
+        { title: "Home", to: "/", exact: true },
+        { title: "Places", to: "/places", exact: true },
+        { title: this.fields.name || "..." },
       ]
     },
     printData() {

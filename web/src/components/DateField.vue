@@ -4,45 +4,44 @@
     :close-on-content-click="false"
     :disabled="disabled || readonly"
     transition="scale-transition"
-    offset-y
     min-width="auto"
-    v-bind="menuProps"
   >
-    <template v-slot:activator="{ on, attrs }">
+    <template v-slot:activator="{ props: activatorProps }">
       <v-text-field
-        :value="displayValue"
+        :model-value="displayValue"
         :label="label"
         :rules="rules"
         :disabled="disabled"
         :clearable="clearable && !readonly"
         append-icon="mdi-calendar"
         readonly
-        v-bind="fieldAttrs(attrs)"
-        v-on="on"
+        v-bind="{ ...$attrs, ...activatorProps }"
         @click:clear="clear"
       />
     </template>
     <v-date-picker
-      :value="modelValue"
-      :type="pickerType"
-      :min="min"
-      :max="max"
-      :active-picker.sync="activePicker"
-      no-title
-      scrollable
-      @input="pick"
+      :model-value="pickerValue"
+      :min="toLocalDate(min)"
+      :max="toLocalDate(max)"
+      :view-mode="viewMode"
+      hide-header
+      @update:model-value="pick"
+      @update:view-mode="viewMode = $event"
     />
   </v-menu>
 </template>
 
 <script>
+// Values stay ISO date strings (YYYY-MM-DD) in local time; Vuetify's date picker works in Date objects.
+function toIsoDate(date) {
+  const month = String(date.getMonth() + 1).padStart(2, "0")
+  const day = String(date.getDate()).padStart(2, "0")
+  return `${date.getFullYear()}-${month}-${day}`
+}
+
 export default {
   name: "DateField",
   inheritAttrs: false,
-  model: {
-    prop: "modelValue",
-    event: "update:modelValue",
-  },
   props: {
     modelValue: {
       type: String,
@@ -69,11 +68,6 @@ export default {
       type: Boolean,
       default: false,
     },
-    // v-date-picker `type`: "date" (YYYY-MM-DD) or "month" (YYYY-MM)
-    pickerType: {
-      type: String,
-      default: "date",
-    },
     min: {
       type: String,
       default: undefined,
@@ -82,46 +76,49 @@ export default {
       type: String,
       default: undefined,
     },
-    // Picker view shown each time the menu opens, e.g. "YEAR" for birthday-style selection.
-    initialActivePicker: {
+    // Picker view shown each time the menu opens: "month", "months", or "year".
+    initialViewMode: {
       type: String,
-      default: undefined,
+      default: "month",
     },
     // Display-only transform of the stored value, e.g. YYYY-MM-DD -> MM/DD/YYYY.
     formatter: {
       type: Function,
       default: undefined,
     },
-    // Extra v-menu positioning props, e.g. { left: true, nudgeTop: 26 }.
-    menuProps: {
-      type: Object,
-      default: () => ({}),
-    },
   },
   emits: ["update:modelValue"],
-  data: () => ({
-    menu: false,
-    activePicker: undefined,
-  }),
+  data() {
+    return {
+      menu: false,
+      viewMode: this.initialViewMode,
+    }
+  },
   computed: {
     displayValue() {
       return this.formatter ? this.formatter(this.modelValue) : this.modelValue
     },
+    pickerValue() {
+      return this.toLocalDate(this.modelValue)
+    },
   },
   watch: {
     menu(open) {
-      if (open && this.initialActivePicker) {
-        setTimeout(() => (this.activePicker = this.initialActivePicker))
-      }
+      if (open) this.viewMode = this.initialViewMode
     },
   },
   methods: {
-    fieldAttrs(activatorAttrs) {
-      return { ...this.$attrs, ...activatorAttrs }
+    toLocalDate(value) {
+      const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value ?? "")
+      if (!match) return undefined
+
+      return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
     },
-    pick(value) {
+    pick(date) {
+      if (!date) return
+
       this.menu = false
-      this.$emit("update:modelValue", value)
+      this.$emit("update:modelValue", toIsoDate(date))
     },
     clear() {
       this.$emit("update:modelValue", null)

@@ -4,7 +4,7 @@
     tag="section"
   >
     <v-card-title
-      class="mb-0 text-h6"
+      class="mb-0 text-headline-small"
       tag="h3"
       >Ownerships</v-card-title
     >
@@ -19,21 +19,20 @@
             <OwnershipTypesSelect
               v-model="ownership.ownershipType"
               readonly
-              dense
-              outlined
-              background-color="white"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
               hide-details
             ></OwnershipTypesSelect>
           </v-col>
           <v-col cols="6">
             <v-text-field
-              :readonly="!isEditing"
               v-model="ownership.comments"
               label="Comments"
               readonly
-              dense
-              outlined
-              background-color="white"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
               hide-details
             ></v-text-field>
           </v-col>
@@ -52,14 +51,14 @@ export default {
     OwnershipTypesSelect,
   },
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
   },
   computed: {
     ownerships() {
-      return this.value
+      return this.modelValue
     },
   },
 }

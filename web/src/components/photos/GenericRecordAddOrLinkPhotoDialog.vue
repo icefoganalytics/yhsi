@@ -17,10 +17,18 @@ Supported records:
     scrollable
   >
     <v-card>
-      <v-tabs color="primary">
-        <v-tab>Add Photo</v-tab>
-        <v-tab>Search Photo Library</v-tab>
-        <v-tab-item>
+      <v-tabs
+        v-model="tab"
+        color="primary"
+      >
+        <v-tab :value="0">Add Photo</v-tab>
+        <v-tab :value="1">Search Photo Library</v-tab>
+      </v-tabs>
+      <v-window
+        v-model="tab"
+        class="overflow-y-auto"
+      >
+        <v-window-item :value="0">
           <v-container>
             <v-form ref="formRef">
               <v-row>
@@ -39,8 +47,8 @@ Supported records:
                     </v-col>
                   </v-row>
                   <v-text-field
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     v-model="fields.FeatureName"
                     label="Feature Name"
                     :rules="generalRules"
@@ -49,11 +57,11 @@ Supported records:
                     v-model="fields.ownerId"
                     :items="photoOwners"
                     item-value="id"
-                    item-text="name"
+                    item-title="name"
                     label="Owner Name"
                     clearable
-                    dense
-                    outlined
+                    density="compact"
+                    variant="outlined"
                     :rules="ownerRules"
                     :loading="isLoadingOwner"
                     @click="getPhotoOwners"
@@ -62,9 +70,9 @@ Supported records:
                     v-model="fields.communityId"
                     :items="availableCommunities"
                     item-value="Id"
-                    item-text="Name"
-                    outlined
-                    dense
+                    item-title="Name"
+                    variant="outlined"
+                    density="compact"
                     clearable
                     :loading="isLoadingCommunities"
                     label="Community"
@@ -74,12 +82,12 @@ Supported records:
                   </v-combobox>
                   <v-combobox
                     v-model="fields.originalMediaId"
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     :items="availableOriginalMedia"
                     clearable
                     :loading="isLoadingMedias"
-                    item-text="Type"
+                    item-title="Type"
                     item-value="Id"
                     label="Original Media"
                     :rules="generalRules"
@@ -88,11 +96,11 @@ Supported records:
                   </v-combobox>
                   <v-combobox
                     v-model="fields.copyright"
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     :items="copyrightOptions"
                     item-value="id"
-                    item-text="text"
+                    item-title="text"
                     label="Copyright"
                     :rules="generalRules"
                   >
@@ -100,33 +108,34 @@ Supported records:
                   <v-combobox
                     v-model="fields.usageRights"
                     :items="usageRightOptions"
+                    item-title="text"
                     item-value="id"
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     label="Usage Rights"
                     :rules="generalRules"
                   >
                   </v-combobox>
                   <v-textarea
                     v-model="fields.Caption"
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     label="Caption"
                     rows="2"
                   >
                   </v-textarea>
                   <v-textarea
                     v-model="fields.Comments"
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     label="Comments"
                     rows="2"
                   >
                   </v-textarea>
                   <v-textarea
                     v-model="fields.CreditLine"
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     label="Credit Line"
                     rows="2"
                     :rules="generalRules"
@@ -135,39 +144,42 @@ Supported records:
 
                   <v-combobox
                     v-model="fields.program"
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     :items="programOptions"
                     item-value="value"
-                    item-text="text"
+                    item-title="text"
                     label="Program Type"
                     :rules="generalRules"
                   >
                   </v-combobox>
 
                   <div class="d-flex">
-                    <p class="mt-auto mb-auto grey--text text--darken-2">Rating</p>
+                    <p class="mt-auto mb-auto text-grey-darken-2">Rating</p>
                     <v-spacer></v-spacer>
                     <v-rating
                       v-model="fields.Rating"
-                      background-color="orange lighten-3"
-                      color="orange"
+                      color="orange-lighten-3"
+                      active-color="orange"
                       length="5"
-                      large
+                      size="large"
                     ></v-rating>
                   </div>
 
                   <v-file-input
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     accept="image/*"
                     label="Choose photo for upload"
                     prepend-icon="mdi-camera"
                     :rules="generalRules"
-                    @change="onFileSelected"
+                    @update:model-value="onFileSelected"
                   ></v-file-input>
                 </v-col>
-                <v-overlay :value="isLoading">
+                <v-overlay
+                  :model-value="isLoading"
+                  class="align-center justify-center"
+                >
                   <v-progress-circular
                     indeterminate
                     size="64"
@@ -181,7 +193,7 @@ Supported records:
                   class="d-flex"
                 >
                   <v-btn
-                    text
+                    variant="text"
                     class="ma-1"
                     @click="reset"
                   >
@@ -189,8 +201,8 @@ Supported records:
                   </v-btn>
                   <v-spacer></v-spacer>
                   <v-btn
-                    color="primary darken-1"
-                    text
+                    color="primary-darken-1"
+                    variant="text"
                     class="ma-1"
                     @click="validateAndSavePhoto"
                   >
@@ -200,20 +212,21 @@ Supported records:
               </v-row>
             </v-form>
           </v-container>
-        </v-tab-item>
-        <v-tab-item>
+        </v-window-item>
+        <v-window-item :value="1">
           <v-container class="scroll">
             <v-row>
               <v-col class="d-flex">
                 <v-text-field
                   label="Search"
-                  outlined
-                  dense
+                  variant="outlined"
+                  density="compact"
                   @keyup.enter="searchForAvailablePhotos"
                 >
                 </v-text-field>
                 <v-btn
                   icon
+                  variant="text"
                   class="mt-1 mb-1"
                   @click="searchForAvailablePhotos"
                 >
@@ -225,11 +238,11 @@ Supported records:
               <v-row>
                 <v-col cols="12">
                   <v-alert
-                    dense
+                    density="compact"
                     prominent
                     border="top"
                     type="info"
-                    text
+                    variant="tonal"
                   >
                     Search the photo library by
                     <strong>Community, Address, Place, Feature or File Name</strong>, then press
@@ -246,10 +259,7 @@ Supported records:
                   class="d-flex child-flex"
                   cols="4"
                 >
-                  <v-sheet
-                    :color="`grey lighten-4 `"
-                    class=""
-                  >
+                  <v-sheet color="grey-lighten-4">
                     <v-skeleton-loader
                       class="mx-auto"
                       max-width="300"
@@ -268,16 +278,17 @@ Supported records:
                   cols="4"
                 >
                   <v-hover>
-                    <template v-slot:default="{ hover }">
+                    <template v-slot:default="{ isHovering, props: hoverProps }">
                       <v-card
-                        outlined
+                        border
                         hover
+                        v-bind="hoverProps"
                       >
                         <v-img
                           :src="item.ThumbFile.base64"
                           :lazy-src="item.ThumbFile.base64"
                           aspect-ratio="1"
-                          class="grey lighten-2"
+                          class="bg-grey-lighten-2"
                         ></v-img>
 
                         <v-row>
@@ -287,27 +298,27 @@ Supported records:
                           >
                             <v-card-text
                               v-if="item.Caption"
-                              class="text-truncate text-caption"
+                              class="text-truncate text-body-small"
                             >
                               {{ item.Caption }}
                             </v-card-text>
                             <v-card-text
                               v-else
-                              class="text-caption"
+                              class="text-body-small"
                             >
                               No caption
                             </v-card-text>
                           </v-col>
                         </v-row>
-                        <v-fade-transition>
-                          <v-overlay
-                            v-if="hover"
-                            absolute
-                            color="#036358"
-                          >
-                            <v-checkbox v-model="item.selected"></v-checkbox>
-                          </v-overlay>
-                        </v-fade-transition>
+                        <v-overlay
+                          :model-value="!!isHovering"
+                          contained
+                          scroll-strategy="none"
+                          scrim="#036358"
+                          class="align-center justify-center"
+                        >
+                          <v-checkbox v-model="item.selected"></v-checkbox>
+                        </v-overlay>
                       </v-card>
                     </template>
                   </v-hover>
@@ -336,7 +347,7 @@ Supported records:
               class="d-flex"
             >
               <v-btn
-                text
+                variant="text"
                 class="ma-1"
                 @click="reset"
               >
@@ -344,8 +355,8 @@ Supported records:
               </v-btn>
               <v-spacer></v-spacer>
               <v-btn
-                color="primary darken-1"
-                text
+                color="primary-darken-1"
+                variant="text"
                 class="ma-1"
                 @click="saveAndLink"
               >
@@ -353,8 +364,8 @@ Supported records:
               </v-btn>
             </v-col>
           </v-row>
-        </v-tab-item>
-      </v-tabs>
+        </v-window-item>
+      </v-window>
     </v-card>
   </v-dialog>
 </template>
@@ -388,6 +399,7 @@ export default {
   },
   data: () => ({
     dialog: false,
+    tab: 0,
     isCreating: false,
     fields: {
       Caption: "",

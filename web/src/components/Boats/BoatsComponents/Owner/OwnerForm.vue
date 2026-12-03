@@ -36,7 +36,7 @@
         </v-btn>
         <!-- buttons for the edit state -->
         <v-btn
-          outlined
+          variant="outlined"
           color="warning"
           class="mx-1"
           @click="cancelEdit"
@@ -56,7 +56,7 @@
         </v-btn>
         <!-- buttons for the new state -->
         <v-btn
-          outlined
+          variant="outlined"
           color="warning"
           class="mx-1"
           @click="cancelNew"
@@ -81,8 +81,8 @@
         <v-row>
           <v-col cols="6">
             <v-text-field
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
               v-if="mode != 'view'"
               v-model="fields.OwnerName"
               label="Owner Name"
@@ -98,7 +98,7 @@
               >
                 <v-spacer></v-spacer>
                 <v-btn
-                  class="mx-1 black--text align"
+                  class="mx-1 text-black align"
                   v-if="mode != 'view' && editTableAlias == -1"
                   @click="addAlias()"
                   >Add Alias</v-btn
@@ -107,86 +107,91 @@
             </v-row>
             <v-card>
               <v-list class="pa-0">
-                <v-subheader>Alias:</v-subheader>
+                <v-list-subheader>Alias:</v-list-subheader>
                 <v-divider></v-divider>
                 <div class="scrollAlias">
-                  <template v-for="(item, index) in fields.alias">
-                    <v-list-item :key="`nl-${index}`">
-                      <v-list-item-content>
-                        <v-list-item-title v-if="index != editTableAlias || mode == 'view'">{{
-                          item.Alias
-                        }}</v-list-item-title>
-                        <v-form
-                          v-model="validAlias"
-                          v-if="mode != 'view'"
-                          v-on:submit.prevent
-                        >
-                          <v-text-field
-                            outlined
-                            dense
-                            v-if="editTableAlias == index"
-                            label="Alias"
-                            v-model="helperAlias"
-                            :rules="aliasRules"
-                          ></v-text-field>
-                        </v-form>
-                      </v-list-item-content>
-                      <v-list-item-action class="d-flex flex-row">
-                        <v-tooltip
-                          bottom
-                          v-if="mode != 'view' && editTableAlias != index"
-                        >
-                          <template v-slot:activator="{ on, attrs }">
-                            <v-btn
-                              v-bind="attrs"
-                              v-on="on"
-                              icon
-                              class="grey--text text--darken-2"
-                              @click="changeEditTableAlias(item, index)"
-                            >
-                              <v-icon small> mdi-pencil</v-icon>
-                            </v-btn>
-                          </template>
-                          <span>Edit</span>
-                        </v-tooltip>
-                        <v-tooltip
-                          bottom
-                          v-if="mode != 'view' && editTableAlias == index"
-                        >
-                          <template v-slot:activator="{ on, attrs }">
-                            <v-btn
-                              v-bind="attrs"
-                              v-on="on"
-                              icon
-                              class="grey--text text--darken-2"
-                              color="success"
-                              @click="saveTableAlias(index)"
-                            >
-                              <v-icon small>mdi-check</v-icon>
-                            </v-btn>
-                          </template>
-                          <span>Save changes</span>
-                        </v-tooltip>
-                        <v-tooltip
-                          bottom
-                          v-if="mode != 'view' && editTableAlias == index"
-                        >
-                          <template v-slot:activator="{ on, attrs }">
-                            <v-btn
-                              v-bind="attrs"
-                              v-on="on"
-                              icon
-                              class="grey--text text--darken-2"
-                              @click="cancelEditTableAlias()"
-                            >
-                              <v-icon small>mdi-close</v-icon>
-                            </v-btn>
-                          </template>
-                          <span>Cancel</span>
-                        </v-tooltip>
-                      </v-list-item-action>
+                  <template
+                    v-for="(item, index) in fields.alias"
+                    :key="`nl-${index}`"
+                  >
+                    <v-list-item>
+                      <v-list-item-title v-if="index != editTableAlias || mode == 'view'">{{
+                        item.Alias
+                      }}</v-list-item-title>
+                      <v-form
+                        :class="{ 'pt-2': editTableAlias == index }"
+                        v-model="validAlias"
+                        v-if="mode != 'view'"
+                        v-on:submit.prevent
+                      >
+                        <v-text-field
+                          variant="outlined"
+                          density="compact"
+                          v-if="editTableAlias == index"
+                          label="Alias"
+                          v-model="helperAlias"
+                          :rules="aliasRules"
+                        ></v-text-field>
+                      </v-form>
+
+                      <template #append>
+                        <div class="d-flex flex-row">
+                          <v-tooltip
+                            location="bottom"
+                            v-if="mode != 'view' && editTableAlias != index"
+                          >
+                            <template v-slot:activator="{ props }">
+                              <v-btn
+                                v-bind="props"
+                                icon
+                                variant="text"
+                                class="text-grey-darken-2"
+                                @click="changeEditTableAlias(item, index)"
+                              >
+                                <v-icon size="small"> mdi-pencil</v-icon>
+                              </v-btn>
+                            </template>
+                            <span>Edit</span>
+                          </v-tooltip>
+                          <v-tooltip
+                            location="bottom"
+                            v-if="mode != 'view' && editTableAlias == index"
+                          >
+                            <template v-slot:activator="{ props }">
+                              <v-btn
+                                v-bind="props"
+                                icon
+                                variant="text"
+                                class="text-grey-darken-2"
+                                color="success"
+                                @click="saveTableAlias(index)"
+                              >
+                                <v-icon size="small">mdi-check</v-icon>
+                              </v-btn>
+                            </template>
+                            <span>Save changes</span>
+                          </v-tooltip>
+                          <v-tooltip
+                            location="bottom"
+                            v-if="mode != 'view' && editTableAlias == index"
+                          >
+                            <template v-slot:activator="{ props }">
+                              <v-btn
+                                v-bind="props"
+                                icon
+                                variant="text"
+                                class="text-grey-darken-2"
+                                @click="cancelEditTableAlias()"
+                              >
+                                <v-icon size="small">mdi-close</v-icon>
+                              </v-btn>
+                            </template>
+                            <span>Cancel</span>
+                          </v-tooltip>
+                        </div>
+                      </template>
                     </v-list-item>
-                    <v-divider :key="`ldiv-${index}`"></v-divider>
+                    <v-divider></v-divider>
                   </template>
                 </div>
               </v-list>
@@ -205,7 +210,7 @@
               >
                 <v-spacer></v-spacer>
                 <v-btn
-                  class="mx-1 black--text align"
+                  class="mx-1 text-black align"
                   v-if="mode != 'view' && editTableBoats == -1"
                   :disabled="addingBoat"
                   @click="addBoat()"
@@ -215,92 +220,93 @@
             </v-row>
             <v-card>
               <v-list class="pa-0">
-                <v-subheader>Boats Owned:</v-subheader>
+                <v-list-subheader>Boats Owned:</v-list-subheader>
                 <v-divider></v-divider>
                 <div class="scrollBoats">
                   <v-list-item v-if="editTableBoats === -1 && addingBoat">
-                    <v-list-item-content>
-                      <v-form>
-                        <v-autocomplete
-                          outlined
-                          dense
-                          @click="getBoats"
-                          v-model="helperBoat"
-                          :items="boatArray"
-                          :loading="isLoadingBoats"
-                          clearable
-                          label="Boat Name"
-                          :rules="boatRules"
-                          item-text="Name"
-                          return-object
-                        ></v-autocomplete>
-                      </v-form>
-                    </v-list-item-content>
-                    <v-list-item-action>
+                    <v-form class="pt-2">
+                      <v-autocomplete
+                        variant="outlined"
+                        density="compact"
+                        @click="getBoats"
+                        v-model="helperBoat"
+                        :items="boatArray"
+                        :loading="isLoadingBoats"
+                        clearable
+                        label="Boat Name"
+                        :rules="boatRules"
+                        item-title="Name"
+                        return-object
+                      ></v-autocomplete>
+                    </v-form>
+
+                    <template #append>
                       <v-tooltip
-                        bottom
+                        location="bottom"
                         v-if="mode != 'view' && addingBoat"
                       >
-                        <template v-slot:activator="{ on, attrs }">
+                        <template v-slot:activator="{ props }">
                           <v-btn
-                            v-bind="attrs"
-                            v-on="on"
+                            v-bind="props"
                             icon
-                            class="grey--text text--darken-2"
+                            variant="text"
+                            class="text-grey-darken-2"
                             color="success"
                             @click="saveTableBoats()"
                           >
-                            <v-icon small>mdi-check</v-icon>
+                            <v-icon size="small">mdi-check</v-icon>
                           </v-btn>
                         </template>
                         <span>Save changes</span>
                       </v-tooltip>
                       <v-tooltip
-                        bottom
+                        location="bottom"
                         v-if="mode != 'view' && addingBoat"
                       >
-                        <template v-slot:activator="{ on, attrs }">
+                        <template v-slot:activator="{ props }">
                           <v-btn
-                            v-bind="attrs"
-                            v-on="on"
+                            v-bind="props"
                             icon
-                            class="grey--text text--darken-2"
+                            variant="text"
+                            class="text-grey-darken-2"
                             @click="cancelEditTableBoats()"
                           >
-                            <v-icon small>mdi-close</v-icon>
+                            <v-icon size="small">mdi-close</v-icon>
                           </v-btn>
                         </template>
                         <span>Cancel</span>
                       </v-tooltip>
-                    </v-list-item-action>
+                    </template>
                   </v-list-item>
                   <v-divider v-if="editTableBoats === -1 && addingBoat"></v-divider>
-                  <template v-for="(item, i) in fields.boats">
-                    <v-list-item :key="`nl-${i}`">
-                      <v-list-item-content>
-                        <v-list-item-title>{{ item.Name }}</v-list-item-title>
-                      </v-list-item-content>
-                      <v-list-item-action>
+                  <template
+                    v-for="(item, i) in fields.boats"
+                    :key="`nl-${i}`"
+                  >
+                    <v-list-item>
+                      <v-list-item-title>{{ item.Name }}</v-list-item-title>
+
+                      <template #append>
                         <v-tooltip
-                          bottom
+                          location="bottom"
                           v-if="mode == 'view'"
                         >
-                          <template v-slot:activator="{ on, attrs }">
+                          <template v-slot:activator="{ props }">
                             <v-btn
-                              v-bind="attrs"
-                              v-on="on"
+                              v-bind="props"
                               @click="goToBoat(item)"
                               icon
-                              class="grey--text text--darken-2"
+                              variant="text"
+                              class="text-grey-darken-2"
                             >
-                              <v-icon small> mdi-information</v-icon>
+                              <v-icon size="small"> mdi-information</v-icon>
                             </v-btn>
                           </template>
                           <span>Details</span>
                         </v-tooltip>
-                      </v-list-item-action>
+                      </template>
                     </v-list-item>
-                    <v-divider :key="`ldiv-${i}`"></v-divider>
+                    <v-divider></v-divider>
                   </template>
                 </div>
               </v-list>
@@ -320,7 +326,10 @@
       :mode="mode"
       :ownerID="getOwnerID"
     />
-    <v-overlay :value="overlay">
+    <v-overlay
+      :model-value="overlay"
+      class="align-center justify-center"
+    >
       <v-progress-circular
         indeterminate
         size="64"
@@ -549,8 +558,7 @@ export default {
     saveTableBoats() {
       if (this.addingBoat) {
         const { Id, Name } = this.helperBoat
-        this.fields.boats = [{}, ...this.fields.boats]
-        this.$set(this.fields.boats, 0, { BoatID: Id, Name, isNew: true })
+        this.fields.boats = [{ BoatID: Id, Name, isNew: true }, ...this.fields.boats]
       }
 
       this.addingBoat = false
@@ -591,21 +599,21 @@ export default {
     },
     breadcrumbItems() {
       const items = [
-        { text: "Home", to: "/", exact: true },
-        { text: "Boats", to: "/boats", exact: true },
-        { text: "Owners", to: "/boats/owner", exact: true },
+        { title: "Home", to: "/", exact: true },
+        { title: "Boats", to: "/boats", exact: true },
+        { title: "Owners", to: "/boats/owner", exact: true },
       ]
       if (this.mode === "new") {
-        items.push({ text: "New Owner", disabled: true })
+        items.push({ title: "New Owner", disabled: true })
       } else if (this.mode === "edit") {
         items.push({
-          text: this.fields.OwnerName || "",
+          title: this.fields.OwnerName || "",
           to: { name: "ownerView", params: { id: this.$route.params.id } },
           exact: true,
         })
-        items.push({ text: "Edit", disabled: true })
+        items.push({ title: "Edit", disabled: true })
       } else {
-        items.push({ text: this.fields.OwnerName || "", disabled: true })
+        items.push({ title: this.fields.OwnerName || "", disabled: true })
       }
       return items
     },

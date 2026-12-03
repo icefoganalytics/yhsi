@@ -1,7 +1,10 @@
 <template>
   <div>
     <v-row>
-      <div class="col-md-12 d-flex">
+      <v-col
+        cols="12"
+        class="d-flex"
+      >
         <v-text-field
           v-if="mode != 'new'"
           flat
@@ -10,9 +13,9 @@
           hide-details
           label="Search"
           v-model="search"
-          dense
-          outlined
-          background-color="white"
+          density="compact"
+          variant="outlined"
+          bg-color="white"
         ></v-text-field>
 
         <v-spacer></v-spacer>
@@ -24,7 +27,7 @@
           @click="addRecord"
           >Add Historic Record</v-btn
         >
-      </div>
+      </v-col>
     </v-row>
     <v-row>
       <v-col cols="12">
@@ -33,7 +36,7 @@
             :headers="headers"
             :items="data"
             :search="search"
-            :footer-props="{ 'items-per-page-options': [10, 30, 100] }"
+            :items-per-page-options="[10, 30, 100]"
           >
             <template
               v-slot:body.prepend="{}"
@@ -48,8 +51,7 @@
                 </td>
                 <td>
                   <v-checkbox
-                    dense
-                    outlined
+                    density="compact"
                     v-model="restrictedHelper"
                     label=""
                     :true-value="1"
@@ -57,32 +59,32 @@
                   ></v-checkbox>
                 </td>
                 <td>
-                  <v-tooltip bottom>
-                    <template v-slot:activator="{ on, attrs }">
+                  <v-tooltip location="bottom">
+                    <template v-slot:activator="{ props }">
                       <v-btn
-                        v-bind="attrs"
-                        v-on="on"
+                        v-bind="props"
                         :disabled="!historicRecordHelper"
                         icon
-                        class="black--text"
+                        variant="text"
+                        class="text-black"
                         color="success"
                         @click="saveNewRecord()"
                       >
-                        <v-icon small>mdi-check</v-icon>
+                        <v-icon size="small">mdi-check</v-icon>
                       </v-btn>
                     </template>
                     <span>Save changes</span>
                   </v-tooltip>
-                  <v-tooltip bottom>
-                    <template v-slot:activator="{ on, attrs }">
+                  <v-tooltip location="bottom">
+                    <template v-slot:activator="{ props }">
                       <v-btn
-                        v-bind="attrs"
-                        v-on="on"
+                        v-bind="props"
                         icon
-                        class="black--text"
+                        variant="text"
+                        class="text-black"
                         @click="cancelItem()"
                       >
-                        <v-icon small>mdi-close</v-icon>
+                        <v-icon size="small">mdi-close</v-icon>
                       </v-btn>
                     </template>
                     <span>Cancel</span>
@@ -105,8 +107,7 @@
             <template v-slot:item.restricted="{ index, item }">
               <v-checkbox
                 v-if="editTable == index"
-                dense
-                outlined
+                density="compact"
                 v-model="restrictedHelper"
                 :disabled="mode != 'edit' || editTable != index"
                 label=""
@@ -115,8 +116,7 @@
               ></v-checkbox>
               <v-checkbox
                 v-else
-                dense
-                outlined
+                density="compact"
                 v-model="item.restricted"
                 :disabled="mode != 'edit' || editTable != index"
                 label=""
@@ -129,55 +129,55 @@
               v-slot:item.actions="{ index, item }"
             >
               <v-tooltip
-                bottom
+                location="bottom"
                 v-if="editTable != index && !addingItem"
               >
-                <template v-slot:activator="{ on, attrs }">
+                <template v-slot:activator="{ props }">
                   <v-btn
-                    v-bind="attrs"
-                    v-on="on"
+                    v-bind="props"
                     icon
-                    class="black--text"
+                    variant="text"
+                    class="text-black"
                     @click="changeEditTable(index, item)"
                   >
-                    <v-icon small> mdi-pencil</v-icon>
+                    <v-icon size="small"> mdi-pencil</v-icon>
                   </v-btn>
                 </template>
                 <span>Edit</span>
               </v-tooltip>
               <v-tooltip
-                bottom
+                location="bottom"
                 v-if="editTable == index"
               >
-                <template v-slot:activator="{ on, attrs }">
+                <template v-slot:activator="{ props }">
                   <v-btn
                     v-if="placeId"
-                    v-bind="attrs"
-                    v-on="on"
+                    v-bind="props"
                     :disabled="referenceHelper === '' || historicRecordHelper === ''"
                     icon
-                    class="black--text"
+                    variant="text"
+                    class="text-black"
                     color="success"
                     @click="saveRecord(index)"
                   >
-                    <v-icon small>mdi-check</v-icon>
+                    <v-icon size="small">mdi-check</v-icon>
                   </v-btn>
                 </template>
                 <span>Save changes</span>
               </v-tooltip>
               <v-tooltip
-                bottom
+                location="bottom"
                 v-if="editTable == index"
               >
-                <template v-slot:activator="{ on, attrs }">
+                <template v-slot:activator="{ props }">
                   <v-btn
-                    v-bind="attrs"
-                    v-on="on"
+                    v-bind="props"
                     icon
-                    class="black--text"
+                    variant="text"
+                    class="text-black"
                     @click="closeEditTable(index)"
                   >
-                    <v-icon small>mdi-close</v-icon>
+                    <v-icon size="small">mdi-close</v-icon>
                   </v-btn>
                 </template>
                 <span>Cancel</span>
@@ -197,6 +197,7 @@ import { useSnack } from "@/use/use-snack"
 export default {
   name: "historicRecord",
   props: ["historicRecords", "mode", "placeId"],
+  emits: ["historic-record-change"],
   setup() {
     const { notify } = useSnack()
     return { notify }
@@ -204,10 +205,10 @@ export default {
   data: () => ({
     search: "",
     headers: [
-      { text: "Historic Record", value: "historyText" },
-      { text: "Reference", value: "reference" },
-      { text: "Restricted", value: "restricted" },
-      { text: "", value: "actions", sortable: false },
+      { title: "Historic Record", key: "historyText" },
+      { title: "Reference", key: "reference" },
+      { title: "Restricted", key: "restricted" },
+      { title: "", key: "actions", sortable: false },
     ],
     editTable: -1,
     data: [],

@@ -2,11 +2,11 @@
   <v-card
     class="mb-0"
     tag="section"
-    outlined
-    tile
+    border
+    rounded="0"
   >
     <v-card-title
-      class="mb-0 text-h4"
+      class="mb-0 text-headline-large"
       tag="h2"
     >
       Themes &amp; Function
@@ -17,11 +17,11 @@
           <v-textarea
             v-model="place.yHSThemes"
             label="YHS Themes"
-            dense
+            density="compact"
             rows="4"
-            outlined
+            variant="outlined"
             hide-details
-            background-color="white"
+            bg-color="white"
             :readonly="!isEditing"
           />
         </v-col>
@@ -43,9 +43,9 @@
           <v-textarea
             v-model="place.currentUseComment"
             label="YHS Current Use"
-            dense
-            outlined
-            background-color="white"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
             hide-details
             :readonly="!isEditing"
           />
@@ -54,10 +54,10 @@
           <v-textarea
             v-model="place.yHSPastUse"
             label="YHS Past Use"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             hide-details
-            background-color="white"
+            bg-color="white"
             :readonly="!isEditing"
           />
         </v-col>

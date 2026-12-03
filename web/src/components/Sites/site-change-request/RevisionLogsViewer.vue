@@ -10,37 +10,37 @@
         <v-row>
           <v-col cols="6">
             <RevisionLogTypeSelect
-              :value="item.revisionLogType"
+              :model-value="item.revisionLogType"
               readonly
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
             ></RevisionLogTypeSelect>
             <v-text-field
-              :value="item.revisedBy"
+              :model-value="item.revisedBy"
               label="Revised By"
               readonly
               required
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
               hide-details
             ></v-text-field>
           </v-col>
           <v-col cols="6">
             <v-text-field
-              :value="item.revisionDate"
+              :model-value="item.revisionDate"
               label="Date"
               readonly
               required
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
             ></v-text-field>
             <v-text-field
-              :value="item.details"
+              :model-value="item.details"
               label="Details"
               readonly
               required
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
               hide-details
             ></v-text-field>
           </v-col>
@@ -50,7 +50,7 @@
           v-if="i < revisionLogs.length - 1"
         >
           <v-col cols="12">
-            <v-divider class="my-1 black"></v-divider>
+            <v-divider class="my-1 bg-black"></v-divider>
           </v-col>
         </v-row>
       </div>
@@ -65,14 +65,14 @@ export default {
   name: "RevisionsLogViewer",
   components: { RevisionLogTypeSelect },
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
   },
   computed: {
     revisionLogs() {
-      return this.value
+      return this.modelValue
     },
   },
 }

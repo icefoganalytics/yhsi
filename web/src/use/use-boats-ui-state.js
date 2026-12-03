@@ -5,8 +5,8 @@ const state = reactive({
   selectedFilters: [],
   ownerSearch: "",
   boatSearch: "",
-  boatTableOptions: { sortBy: ["Name"], sortDesc: [false] },
-  ownerTableOptions: { sortBy: ["OwnerName"], sortDesc: [false] },
+  boatTableOptions: { sortBy: [{ key: "Name", order: "asc" }] },
+  ownerTableOptions: { sortBy: [{ key: "OwnerName", order: "asc" }] },
   boats: [],
   owners: [],
 })

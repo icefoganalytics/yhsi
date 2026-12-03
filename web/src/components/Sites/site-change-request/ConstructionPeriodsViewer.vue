@@ -11,7 +11,7 @@
       >
         <v-col>
           <ConstructionPeriodTypesSelect
-            :value="constructionPeriod.type"
+            :model-value="constructionPeriod.type"
             readonly
           ></ConstructionPeriodTypesSelect>
         </v-col>
@@ -27,14 +27,14 @@ export default {
   name: "ConstructionPeriodsViewer",
   components: { ConstructionPeriodTypesSelect },
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
   },
   computed: {
     constructionPeriods() {
-      return this.value
+      return this.modelValue
     },
   },
 }

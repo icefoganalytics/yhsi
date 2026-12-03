@@ -1,7 +1,7 @@
 <template>
   <v-snackbar
     v-model="visible"
-    right
+    location="right"
     :color="color"
   >
     <v-icon class="mr-3">{{ icon }}</v-icon>

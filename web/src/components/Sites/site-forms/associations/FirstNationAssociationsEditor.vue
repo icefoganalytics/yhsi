@@ -14,20 +14,20 @@
           <FirstNationAssociationTypesSelect
             v-model="firstNationAssociation.firstNationAssociationType"
             :readonly="!isEditing"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             hide-details
-            background-color="white"
+            bg-color="white"
           />
         </v-col>
         <v-col cols="5">
           <FirstNationSelect
             v-model="firstNationAssociation.firstNationId"
             :readonly="!isEditing"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             hide-details
-            background-color="white"
+            bg-color="white"
           />
         </v-col>
         <v-col cols="2">
@@ -35,8 +35,8 @@
             v-if="isEditing"
             class="my-0 float-right"
             color="warning"
-            x-small
-            fab
+            size="x-small"
+            icon
             title="Remove"
             @click="removeFNAssociation(i)"
           >
@@ -48,17 +48,17 @@
             :readonly="!isEditing"
             v-model="firstNationAssociation.comments"
             label="Comments"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             hide-details
-            background-color="white"
+            bg-color="white"
           />
         </v-col>
         <v-col
           v-if="i < firstNationAssociations.length - 1"
           cols="12"
         >
-          <v-divider class="black" />
+          <v-divider class="bg-black" />
         </v-col>
       </v-row>
     </v-card-text>
@@ -82,7 +82,7 @@ export default {
   name: "FirstNationAssociationsEditor",
   components: { FirstNationAssociationTypesSelect, FirstNationSelect },
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
@@ -93,7 +93,7 @@ export default {
   },
   computed: {
     firstNationAssociations() {
-      return this.value
+      return this.modelValue
     },
     isEditing() {
       return this.$route.path.includes("/edit")

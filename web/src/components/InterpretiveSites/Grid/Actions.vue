@@ -1,13 +1,14 @@
 <template>
-  <v-data-table
+  <v-data-table-server
     :items="filteredData"
     :headers="headers"
     :loading="loading"
     :search="search"
-    :options.sync="options"
-    :server-items-length="totalLength"
+    v-model:items-per-page="options.itemsPerPage"
+    :items-length="totalLength"
+    @update:options="updateOptions"
     @click:row="handleClick"
-    :footer-props="{ 'items-per-page-options': [10, 30, 50, 100] }"
+    :items-per-page-options="[10, 30, 50, 100]"
   >
     <template #item.actions="{ item }">
       <ActionDialog
@@ -20,7 +21,7 @@
     <template #item.ActionCompleteDate="{ item }">
       {{ formatDate(item.ActionCompleteDate) }}
     </template>
-  </v-data-table>
+  </v-data-table-server>
 </template>
 
 <script>
@@ -43,12 +44,12 @@ export default {
     loading: false,
     list: [],
     headers: [
-      { text: "Action Required", value: "ActionDesc" },
-      { text: "To be Completed by", value: "CompletedBy" },
-      { text: "Priority", value: "Priority" },
-      { text: "Completed date", value: "ActionCompleteDate" },
-      { text: "Completion Notes", value: "CompletionDesc" },
-      { text: "", value: "actions" },
+      { title: "Action Required", key: "ActionDesc" },
+      { title: "To be Completed by", key: "CompletedBy" },
+      { title: "Priority", key: "Priority" },
+      { title: "Completed date", key: "ActionCompleteDate" },
+      { title: "Completion Notes", key: "CompletionDesc" },
+      { title: "", key: "actions" },
     ],
     filterOptions: [
       { text: "Action Required", value: "", dataAccess: "ActionDesc" },
@@ -58,19 +59,18 @@ export default {
       { text: "Completion Notes", value: "", dataAccess: "CompletionDesc" },
     ],
     //table options
-    page: 0,
-    pageCount: 6,
-    options: { itemsPerPage: 50 },
+    options: { page: 1, itemsPerPage: 50, sortBy: [] },
     totalLength: 100,
   }),
-  mounted() {
-    this.getDataFromApi()
-  },
   methods: {
     editAction() {
       this.$router.go()
     },
     newAction() {},
+    updateOptions(options) {
+      this.options = options
+      this.getDataFromApi()
+    },
     handleClick() {
       //Redirects the user to the edit user form
       // this.$router.push({
@@ -80,7 +80,8 @@ export default {
     },
     async getDataFromApi() {
       this.loading = true
-      let { page, itemsPerPage, sortBy, sortDesc } = this.options
+      let { page, itemsPerPage, sortBy } = this.options
+      const sort = sortBy[0]
       page = page > 0 ? page - 1 : 0
       itemsPerPage = itemsPerPage === undefined ? 10 : itemsPerPage
       let textToMatch = this.search
@@ -98,8 +99,8 @@ export default {
         prefilters.CreatedBy,
         prefilters.CreatedDate,
         prefilters.CompletedBy,
-        sortBy[0],
-        sortDesc[0] ? "desc" : "asc",
+        sort ? sort.key : undefined,
+        sort && sort.order === "desc" ? "desc" : "asc",
         page,
         itemsPerPage
       )
@@ -126,12 +127,6 @@ export default {
     },
   },
   watch: {
-    options: {
-      handler() {
-        this.getDataFromApi()
-      },
-      deep: true,
-    },
     /* eslint-disable */
     selectedFilters: {
       handler(newv) {
@@ -139,10 +134,6 @@ export default {
         this.getDataFromApi()
       },
       deep: true,
-    },
-    search(newv, oldv) {
-      //this.searchText = newv;
-      this.getDataFromApi()
     } /* eslint-enable */,
   },
 }

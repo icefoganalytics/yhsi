@@ -1,7 +1,7 @@
 <template>
   <div>
     <v-breadcrumbs
-      :items="[{ text: 'Home', to: '/', exact: true }, { text: 'People' }]"
+      :items="[{ title: 'Home', to: '/', exact: true }, { title: 'People' }]"
     ></v-breadcrumbs>
 
     <h1>People</h1>
@@ -12,15 +12,15 @@
           <div class="d-flex mb-6">
             <v-text-field
               prepend-inner-icon="mdi-magnify"
-              background-color="white"
-              outlined
-              dense
+              bg-color="white"
+              variant="outlined"
+              density="compact"
               label="Search"
               v-model="search"
               hide-details
               class="mr-5"
               @keyup.enter="searchChange()"
-              v-on:input="searchChange()"
+              v-on:update:model-value="searchChange()"
             />
             <v-btn
               color="primary"
@@ -68,9 +68,9 @@
             :headers="headers"
             :loading="loading"
             :search="search"
-            :options.sync="options"
+            @update:options="updateOptions"
             @click:row="handleClick"
-            :footer-props="{ 'items-per-page-options': [10, 30, 50, 100] }"
+            :items-per-page-options="[10, 30, 50, 100]"
             class="clickable-row"
           >
             <template v-slot:item.BirthYear="{ item }">
@@ -99,10 +99,10 @@ export default {
     search: "",
     options: {},
     headers: [
-      { text: "Given Name", value: "GivenName" },
-      { text: "Surname", value: "Surname" },
-      { text: "Birth Year", value: "BirthYear" },
-      { text: "Death Year", value: "DeathYear" },
+      { title: "Given Name", key: "GivenName" },
+      { title: "Surname", key: "Surname" },
+      { title: "Birth Year", key: "BirthYear" },
+      { title: "Death Year", key: "DeathYear" },
     ],
     peopleData: [],
     loadingPdf: false,
@@ -117,10 +117,16 @@ export default {
     searchChange: _.debounce(function () {
       this.getDataFromApi()
     }, 400),
-    handleClick(value) {
+    updateOptions({ sortBy }) {
+      this.options = {
+        sortBy: sortBy.map((s) => s.key),
+        sortDesc: sortBy.map((s) => s.order === "desc"),
+      }
+    },
+    handleClick(_event, { item }) {
       this.$router.push({
         name: "personView",
-        params: { id: value.PersonID },
+        params: { id: item.PersonID },
       })
     },
     async getDataFromApi() {

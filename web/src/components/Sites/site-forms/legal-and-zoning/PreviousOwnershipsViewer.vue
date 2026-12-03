@@ -4,7 +4,7 @@
     tag="section"
   >
     <v-card-title
-      class="mb-0 text-h6"
+      class="mb-0 text-headline-small"
       tag="h3"
       >Previous Ownerships</v-card-title
     >
@@ -22,9 +22,9 @@
               v-model="previousOwnership.ownershipDate"
               label="Dates"
               readonly
-              dense
-              outlined
-              background-color="white"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
               hide-details
             ></v-text-field>
           </v-col>
@@ -33,9 +33,9 @@
               v-model="previousOwnership.ownershipNumber"
               label="Title number"
               readonly
-              dense
-              outlined
-              background-color="white"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
               hide-details
             ></v-text-field>
           </v-col>
@@ -44,9 +44,9 @@
               v-model="previousOwnership.ownershipName"
               label="Names"
               readonly
-              dense
-              outlined
-              background-color="white"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
               hide-details
             ></v-text-field>
           </v-col>
@@ -54,7 +54,7 @@
             v-if="i < previousOwnerships.length - 1"
             cols="12"
           >
-            <v-divider class="black"></v-divider>
+            <v-divider class="bg-black"></v-divider>
           </v-col>
         </v-row>
       </template>
@@ -66,14 +66,14 @@
 export default {
   name: "PreviousOwnershipsEditor",
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
   },
   computed: {
     previousOwnerships() {
-      return this.value
+      return this.modelValue
     },
   },
 }

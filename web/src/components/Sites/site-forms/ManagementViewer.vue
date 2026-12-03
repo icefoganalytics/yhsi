@@ -2,20 +2,20 @@
   <v-card
     class="mb-0"
     tag="section"
-    outlined
-    tile
+    border
+    rounded="0"
   >
     <v-card-title
-      class="mb-0 text-h4"
+      class="mb-0 text-headline-large"
       tag="h2"
       >Management</v-card-title
     >
     <v-card-text>
-      <RevisionLogsViewer :value="place.revisionLogs"></RevisionLogsViewer>
+      <RevisionLogsViewer :model-value="place.revisionLogs"></RevisionLogsViewer>
       <v-divider class="my-3"></v-divider>
-      <ContactsViewer :value="place.contacts"></ContactsViewer>
+      <ContactsViewer :model-value="place.contacts"></ContactsViewer>
       <v-divider class="my-3"></v-divider>
-      <WebLinksViewer :value="place.webLinks"></WebLinksViewer>
+      <WebLinksViewer :model-value="place.webLinks"></WebLinksViewer>
       <v-divider class="my-3"></v-divider>
       <v-row>
         <v-col cols="6">
@@ -24,45 +24,43 @@
             tag="section"
           >
             <v-card-title
-              class="mb-0 text-h6"
+              class="mb-0 text-headline-small"
               tag="h3"
               >Designation Information</v-card-title
             >
             <v-card-text>
               <v-col cols="12">
                 <JurisdictionTypeSelect
-                  :value="place.jurisdiction"
+                  :model-value="place.jurisdiction"
                   readonly
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                 ></JurisdictionTypeSelect>
                 <v-text-field
-                  :value="place.recognitionDate"
+                  :model-value="place.recognitionDate"
                   label="Recognition Date"
                   append-icon="mdi-calendar"
                   readonly
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                 ></v-text-field>
                 <OwnerConsentTypeSelect
-                  :value="place.ownerConsent"
+                  :model-value="place.ownerConsent"
                   readonly
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                 ></OwnerConsentTypeSelect>
-                <div class="rounded white px-2 pt-1 pb-2">
+                <div class="rounded bg-white px-2 pt-1 pb-2">
                   <v-checkbox
-                    :value="place.isPubliclyAccessible"
+                    :model-value="place.isPubliclyAccessible"
                     label="Publicly Accessible?"
                     readonly
-                    dense
-                    outlined
+                    density="compact"
                     hide-details
                     color="primary"
-                    background-color="white"
                   ></v-checkbox>
                 </div>
               </v-col>
@@ -71,25 +69,25 @@
         </v-col>
         <v-col cols="6">
           <v-text-field
-            :value="place.yGBuildingNumber"
+            :model-value="place.yGBuildingNumber"
             label="YG Building Number"
             readonly
             required
           ></v-text-field>
           <v-text-field
-            :value="place.yGReserveNumber"
+            :model-value="place.yGReserveNumber"
             label="YG Reserve Number"
             readonly
             required
           ></v-text-field>
           <v-text-field
-            :value="place.cIHBNumber"
+            :model-value="place.cIHBNumber"
             label="CIHB Number"
             readonly
             required
           ></v-text-field>
           <v-text-field
-            :value="place.fHBRONumber"
+            :model-value="place.fHBRONumber"
             label="FHBRO Number"
             readonly
             required
@@ -99,12 +97,12 @@
       <v-row>
         <v-col cols="12">
           <StatuteSelect
-            :value="place.statuteId"
+            :model-value="place.statuteId"
             label="Statute - Recognition Authority / Recognition Type / Statute"
             readonly
           ></StatuteSelect>
           <StatuteSelect
-            :value="place.statute2Id"
+            :model-value="place.statute2Id"
             label="Secondary Statute - Recognition Authority / Recognition Type / Statute"
             readonly
             hide-details
@@ -114,9 +112,9 @@
     </v-card-text>
     <v-card-actions>
       <v-spacer></v-spacer>
-      <v-tooltip left>
-        <template #activator="{ on, attrs }">
-          <div v-on="on">
+      <v-tooltip location="left">
+        <template #activator="{ props }">
+          <div v-bind="props">
             <v-btn
               class="my-0"
               v-if="isEditing"

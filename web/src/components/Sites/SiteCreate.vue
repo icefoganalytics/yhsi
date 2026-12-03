@@ -3,9 +3,9 @@
     <div class="flex-grow-1">
       <v-breadcrumbs
         :items="[
-          { text: 'Home', to: '/', exact: true },
-          { text: 'Sites', to: '/sites', exact: true },
-          { text: 'Add New Site' },
+          { title: 'Home', to: '/', exact: true },
+          { title: 'Sites', to: '/sites', exact: true },
+          { title: 'Add New Site' },
         ]"
       ></v-breadcrumbs>
 
@@ -22,19 +22,19 @@
               >
                 <v-text-field
                   v-model="place.primaryName"
-                  dense
-                  outlined
+                  density="compact"
+                  variant="outlined"
                   label="Primary name"
                   required
-                  background-color="white"
+                  bg-color="white"
                   :rules="requiredRules"
                 />
                 <v-text-field
                   v-model="place.fR_PrimaryName"
-                  dense
-                  outlined
+                  density="compact"
+                  variant="outlined"
                   label="Primary name (French)"
-                  background-color="white"
+                  bg-color="white"
                 />
               </v-col>
               <v-col
@@ -45,11 +45,11 @@
                   v-model="place.nTSMapSheet"
                   :items="ntsMapSheets"
                   label="NTS Map Sheet"
-                  item-text="name"
+                  item-title="name"
                   item-value="name"
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                   :rules="requiredRules"
                 />
               </v-col>
@@ -60,9 +60,9 @@
               >
                 <CategoryTypesSelect
                   v-model="place.category"
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                   :rules="requiredNumRules"
                 />
               </v-col>
@@ -73,9 +73,9 @@
               >
                 <CommunitySelect
                   v-model="place.communityId"
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                   :rules="requiredNumRules"
                 />
               </v-col>
@@ -85,9 +85,9 @@
               >
                 <SiteStatusTypesSelect
                   v-model="place.siteStatus"
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                   :rules="requiredNumRules"
                 />
               </v-col>
@@ -98,9 +98,9 @@
               >
                 <OwnerConsentTypeSelect
                   v-model="place.ownerConsent"
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                   :rules="requiredNumRules"
                 />
               </v-col>
@@ -111,9 +111,9 @@
                 <ConditionTypesSelect
                   v-model="place.floorCondition"
                   label="Floor condition"
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                   :rules="requiredNumRules"
                 />
               </v-col>
@@ -124,9 +124,9 @@
                 <ConditionTypesSelect
                   v-model="place.wallCondition"
                   label="Wall condition"
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                   :rules="requiredNumRules"
                 />
               </v-col>
@@ -137,9 +137,9 @@
                 <ConditionTypesSelect
                   v-model="place.doorCondition"
                   label="Door condition"
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                   :rules="requiredNumRules"
                 />
               </v-col>
@@ -150,9 +150,9 @@
                 <ConditionTypesSelect
                   v-model="place.roofCondition"
                   label="Roof condition"
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                   :rules="requiredNumRules"
                 />
               </v-col>
@@ -162,9 +162,9 @@
               >
                 <JurisdictionTypeSelect
                   v-model="place.jurisdiction"
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                   :rules="requiredNumRules"
                 />
               </v-col>
@@ -174,9 +174,9 @@
               >
                 <CoordinateDeterminationTypesSelect
                   v-model="place.coordinateDetermination"
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                   :rules="requiredNumRules"
                 />
               </v-col>
@@ -188,9 +188,9 @@
                 <CoordinateField
                   v-model="place.latitude"
                   axis="latitude"
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                   required
                   warn-outside-yukon
                   :paired-longitude="place.longitude"
@@ -203,9 +203,9 @@
                 <CoordinateField
                   v-model="place.longitude"
                   axis="longitude"
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                   required
                   warn-outside-yukon
                   :paired-latitude="place.latitude"
@@ -216,17 +216,17 @@
                 <StatuteSelect
                   v-model="place.statuteId"
                   label="Statute - Recognition Authority / Recognition Type / Statute"
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                   :rules="requiredNumRules"
                 />
                 <StatuteSelect
                   v-model="place.statute2Id"
                   label="Secondary Statute - Recognition Authority / Recognition Type / Statute"
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                   :rules="requiredNumRules"
                 />
               </v-col>
@@ -235,7 +235,7 @@
             <div class="d-flex">
               <v-btn
                 color="warning"
-                outlined
+                variant="outlined"
                 to="/sites"
                 >Cancel</v-btn
               >
@@ -270,6 +270,7 @@ import { isFormValid } from "@/utils/is-form-valid"
 
 export default {
   name: "SiteCreate",
+  emits: ["showError", "showSuccess", "showAPIMessages"],
   components: {
     CoordinateField,
     ConditionTypesSelect,

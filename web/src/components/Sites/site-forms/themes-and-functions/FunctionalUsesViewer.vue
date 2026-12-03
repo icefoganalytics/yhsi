@@ -4,7 +4,7 @@
     tag="section"
   >
     <v-card-title
-      class="mb-0 text-h6"
+      class="mb-0 text-headline-small"
       tag="h3"
       >Functional Uses</v-card-title
     >
@@ -19,20 +19,20 @@
             <FunctionalUseTypeSelect
               v-model="functionalUse.functionalUseType"
               readonly
-              dense
-              outlined
+              density="compact"
+              variant="outlined"
               hide-details
-              background-color="white"
+              bg-color="white"
             ></FunctionalUseTypeSelect>
           </v-col>
           <v-col cols="8">
             <FunctionalTypeSelect
               v-model="functionalUse.functionalTypeId"
               readonly
-              dense
-              outlined
+              density="compact"
+              variant="outlined"
               hide-details
-              background-color="white"
+              bg-color="white"
             ></FunctionalTypeSelect>
           </v-col>
         </v-row>
@@ -52,14 +52,14 @@ export default {
     FunctionalUseTypeSelect,
   },
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
   },
   computed: {
     functionalUses() {
-      return this.value
+      return this.modelValue
     },
   },
 }

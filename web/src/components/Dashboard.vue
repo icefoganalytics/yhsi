@@ -16,7 +16,7 @@
           elevation="2"
           @click="navigateTo(tile.route)"
         >
-          <v-icon large>{{ tile.icon }}</v-icon>
+          <v-icon size="large">{{ tile.icon }}</v-icon>
           <span class="mt-2">{{ tile.title }}</span>
         </v-card>
       </v-col>
@@ -36,21 +36,20 @@
         >
           <v-badge
             :content="String(pendingCount)"
-            :value="pendingCount > 0"
+            :model-value="pendingCount > 0"
             color="error"
-            overlap
           >
-            <v-icon large>mdi-account-clock</v-icon>
+            <v-icon size="large">mdi-account-clock</v-icon>
           </v-badge>
           <span class="mt-2">Pending User Requests</span>
           <span
             v-if="pendingCount > 0"
-            class="caption red--text"
+            class="caption text-red"
             >{{ pendingCount }} pending</span
           >
           <span
             v-else
-            class="caption grey--text"
+            class="caption text-grey"
             >None pending</span
           >
         </v-card>

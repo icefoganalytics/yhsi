@@ -1,13 +1,13 @@
 <template>
   <v-card
     tag="section"
-    outlined
-    tile
+    border
+    rounded="0"
     class="mb-0"
   >
     <v-card-title
       tag="h2"
-      class="mb-0 text-h4"
+      class="mb-0 text-headline-large"
     >
       Management
     </v-card-title>
@@ -39,9 +39,9 @@
                 <v-col cols="12">
                   <JurisdictionTypeSelect
                     v-model="place.jurisdiction"
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                   />
                   <DateField
                     v-model="place.recognitionDate"
@@ -49,23 +49,21 @@
                     :readonly="!isEditing"
                     :max="todaysDate"
                     min="1950-01-01"
-                    :menu-props="{ nudgeTop: 26 }"
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                   />
                   <OwnerConsentTypeSelect
                     v-model="place.ownerConsent"
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                   />
                   <div class="rounded py-0">
                     <v-checkbox
                       v-model="place.isPubliclyAccessible"
                       label="Publicly Accessible?"
-                      dense
-                      outlined
+                      density="compact"
                       hide-details
                       class="my-0 py-0"
                       :readonly="!isEditing"
@@ -80,32 +78,32 @@
           <v-text-field
             v-model="place.yGBuildingNumber"
             label="YG Building Number"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             required
             :readonly="!isEditing"
           />
           <v-text-field
             v-model="place.yGReserveNumber"
             label="YG Reserve Number"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             required
             :readonly="!isEditing"
           />
           <v-text-field
             v-model="place.cIHBNumber"
             label="CIHB Number"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             required
             :readonly="!isEditing"
           />
           <v-text-field
             v-model="place.fHBRONumber"
             label="FHBRO Number"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             required
             :readonly="!isEditing"
           />
@@ -116,14 +114,14 @@
           <StatuteSelect
             v-model="place.statuteId"
             label="Statute - Recognition Authority / Recognition Type / Statute"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
           />
           <StatuteSelect
             v-model="place.statute2Id"
             label="Secondary Statute - Recognition Authority / Recognition Type / Statute"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             hide-details
           />
         </v-col>

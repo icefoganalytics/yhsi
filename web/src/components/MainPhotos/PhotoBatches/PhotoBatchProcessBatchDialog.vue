@@ -15,10 +15,11 @@
             <v-select
               v-model="record"
               :items="records"
+              item-title="text"
               label="Select Record"
               required
               clearable
-              @change="onRecordChange()"
+              @update:model-value="onRecordChange()"
             ></v-select>
 
             <v-autocomplete
@@ -26,13 +27,13 @@
               :items="items"
               :loading="loading"
               :label="'Search ' + (record ? record : 'Record')"
-              item-text="text"
+              item-title="text"
               item-value="value"
-              outlined
+              variant="outlined"
               clearable
               hide-details
               return-object
-              @update:search-input="runSearch"
+              @update:search="runSearch"
             />
           </v-col>
         </v-row>
@@ -44,8 +45,8 @@
             <v-card-text>
               <v-btn
                 color="warning"
-                x-small
-                fab
+                size="x-small"
+                icon
                 title="Remove"
                 class="float-right"
                 style="margin-top: -6px !important; margin-bottom: 0px !important"
@@ -62,9 +63,9 @@
                 label="Primary Name"
                 class="mx-3"
                 readonly
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></v-text-field>
               <v-row class="mx-3">
                 <v-text-field
@@ -72,9 +73,9 @@
                   label="YHSI Id"
                   class="mb-4"
                   readonly
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                   hide-details
                 ></v-text-field>
                 <v-text-field
@@ -82,9 +83,9 @@
                   label="Community"
                   class="ml-3 mb-4"
                   readonly
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                   hide-details
                 ></v-text-field>
               </v-row>
@@ -95,9 +96,9 @@
                 label="Name"
                 class="mx-3"
                 readonly
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></v-text-field>
             </div>
             <div v-if="record === 'aircrash'">
@@ -106,27 +107,27 @@
                 label="YACSI Number"
                 class="mx-3"
                 readonly
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></v-text-field>
               <v-text-field
                 v-model="selectedRecord.aircrafttype"
                 label="Aircraft Type"
                 class="mx-3"
                 readonly
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></v-text-field>
               <v-text-field
                 v-model="selectedRecord.aircrafttype"
                 label="Aircraft Type"
                 class="mx-3"
                 readonly
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></v-text-field>
             </div>
             <div v-if="record === 'ytplace'">
@@ -135,9 +136,9 @@
                 label="Name"
                 class="mx-3"
                 readonly
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></v-text-field>
             </div>
             <div v-if="record === 'burial'">
@@ -146,18 +147,18 @@
                 label="First Name"
                 class="mx-3"
                 readonly
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></v-text-field>
               <v-text-field
                 v-model="selectedRecord.LastName"
                 label="Last Name"
                 class="mx-3"
                 readonly
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></v-text-field>
             </div>
             <div v-if="record === 'interpretive-sites'">
@@ -166,9 +167,9 @@
                 label="Site Name"
                 class="mx-3"
                 readonly
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></v-text-field>
             </div>
             <div v-if="record === 'people'">
@@ -177,18 +178,18 @@
                 label="Given Name"
                 class="mx-3"
                 readonly
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></v-text-field>
               <v-text-field
                 v-model="selectedRecord.Surname"
                 label="Surname"
                 class="mx-3"
                 readonly
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></v-text-field>
             </div>
           </v-card>
@@ -197,7 +198,7 @@
       <v-card-actions>
         <v-btn
           color="warning"
-          outlined
+          variant="outlined"
           @click="closeDialog"
         >
           Cancel
@@ -246,7 +247,7 @@ export default {
       { text: "Interpretive Sites", value: "interpretive-sites" },
       { text: "People", value: "people" },
     ],
-    query: "",
+    query: null,
     search: null,
     items: [],
     loading: false,
@@ -265,7 +266,7 @@ export default {
       this.reset()
     },
     onRecordChange() {
-      this.query = ""
+      this.query = null
       this.items = []
       this.selectedRecord = null
     },

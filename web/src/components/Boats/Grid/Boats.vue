@@ -1,15 +1,16 @@
 <template>
   <v-row>
     <v-col cols="12">
-      <v-data-table
+      <v-data-table-server
         :items="boats"
         :headers="headers"
         :loading="loading"
         :search="search"
-        :options.sync="options"
-        :server-items-length="totalLength"
+        v-model:items-per-page="options.itemsPerPage"
+        :items-length="totalLength"
+        @update:options="updateOptions"
         @click:row="handleClick"
-        :footer-props="{ 'items-per-page-options': [10, 30, 50, 100] }"
+        :items-per-page-options="[10, 30, 50, 100]"
         class="clickable-row"
       >
         <template v-slot:item.owners="{ item }">
@@ -17,7 +18,7 @@
             {{ getCurrentOwner(item.owners) }}
           </div>
         </template>
-      </v-data-table>
+      </v-data-table-server>
     </v-col>
   </v-row>
 </template>
@@ -43,19 +44,17 @@ export default {
     loading: false,
     boats: [],
     headers: [
-      { text: "Name", value: "Name" },
-      { text: "Owner", value: "owners", sortable: false },
-      { text: "Vessel Type", value: "VesselType" },
-      { text: "Construction Date", value: "ConstructionDate" },
-      { text: "Service Start Date", value: "ServiceStart" },
-      { text: "Service End Date", value: "ServiceEnd" },
-      { text: "Current Location Description", value: "CurrentLocation" },
-      { text: "Req Number", value: "RegistrationNumber" },
+      { title: "Name", key: "Name" },
+      { title: "Owner", key: "owners", sortable: false },
+      { title: "Vessel Type", key: "VesselType" },
+      { title: "Construction Date", key: "ConstructionDate" },
+      { title: "Service Start Date", key: "ServiceStart" },
+      { title: "Service End Date", key: "ServiceEnd" },
+      { title: "Current Location Description", key: "CurrentLocation" },
+      { title: "Req Number", key: "RegistrationNumber" },
     ],
     //table options
-    page: 0,
-    pageCount: 6,
-    options: { itemsPerPage: 50 },
+    options: { page: 1, itemsPerPage: 50, sortBy: [] },
     totalLength: 0,
     filterOptions: [
       { name: "Owner", value: "", dataAccess: "Owner" },
@@ -65,21 +64,23 @@ export default {
       { name: "Vessel Type", value: "", dataAccess: "VesselType" },
     ],
   }),
-  mounted() {
-    this.getDataFromApi()
-  },
   methods: {
-    handleClick(value) {
+    updateOptions(options) {
+      this.options = options
+      this.getDataFromApi()
+    },
+    handleClick(_event, { item }) {
       //Redirects the user to the edit user form
 
       this.$router.push({
         name: "boatView",
-        params: { id: value.Id },
+        params: { id: item.Id },
       })
     },
     async getDataFromApi() {
       this.loading = true
-      let { page, itemsPerPage, sortBy, sortDesc } = this.options
+      let { page, itemsPerPage, sortBy } = this.options
+      const sort = sortBy[0]
       page = page > 0 ? page - 1 : 0
       ////console.log(this.options);
       itemsPerPage = itemsPerPage === undefined ? 10 : itemsPerPage
@@ -102,8 +103,8 @@ export default {
         page,
         itemsPerPage,
         textToMatch,
-        sortBy[0] ? sortBy[0] : "Name",
-        sortDesc[0] ? "desc" : "asc",
+        sort ? sort.key : "Name",
+        sort && sort.order === "desc" ? "desc" : "asc",
         prefilters.Owner,
         prefilters.ConstructionDate,
         prefilters.ServiceStart,
@@ -137,21 +138,12 @@ export default {
   },
   watch: {
     /* eslint-disable */
-    options: {
-      handler() {
-        this.getDataFromApi()
-      },
-      deep: true,
-    },
     selectedFilters: {
       handler(newv) {
         this.filterOptions = newv
         this.getDataFromApi()
       },
       deep: true,
-    },
-    search() {
-      this.getDataFromApi()
     } /* eslint-enable */,
   },
 }

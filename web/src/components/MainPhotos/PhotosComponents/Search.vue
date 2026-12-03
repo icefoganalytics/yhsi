@@ -1,9 +1,8 @@
 <template>
   <div>
     <v-autocomplete
-      dense
-      filled
-      solo-inverted
+      density="compact"
+      variant="solo-inverted"
       flat
       append-icon="mdi-magnify"
       class="mx-4"
@@ -12,16 +11,14 @@
       v-model="search"
       label="Search photos"
       :items="dataSorted"
-      item-text="featureName"
+      item-title="featureName"
       return-object
     >
-      <template v-slot:item="{ item }">
-        <v-list-item-content>
-          <v-list-item-title v-text="item.featureName"></v-list-item-title>
-        </v-list-item-content>
-        <v-list-item-action>
-          <v-icon></v-icon>
-        </v-list-item-action>
+      <template #item="{ props, item }">
+        <v-list-item
+          v-bind="props"
+          :title="item.featureName"
+        />
       </template>
     </v-autocomplete>
   </div>
@@ -53,7 +50,7 @@ export default {
   },
   watch: {
     search(val) {
-      if (this.$router.history.current.path != `/photos/${val.id}/feature`)
+      if (this.$route.path != `/photos/${val.id}/feature`)
         this.$router.push(`/photos/${val.id}/feature`)
     },
     data: {

@@ -4,7 +4,7 @@
     tag="section"
   >
     <v-card-title
-      class="mb-0 text-h6"
+      class="mb-0 text-headline-small"
       tag="h3"
       >Construction Periods</v-card-title
     >
@@ -19,13 +19,13 @@
         >
           <v-col>
             <ConstructionPeriodTypesSelect
-              :value="constructionPeriod.type"
+              :model-value="constructionPeriod.type"
               readonly
               label=""
-              dense
-              outlined
+              density="compact"
+              variant="outlined"
               hide-details
-              background-color="white"
+              bg-color="white"
             ></ConstructionPeriodTypesSelect>
           </v-col>
         </v-row>
@@ -41,14 +41,14 @@ export default {
   name: "ConstructionPeriodsViewer",
   components: { ConstructionPeriodTypesSelect },
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
   },
   computed: {
     constructionPeriods() {
-      return this.value
+      return this.modelValue
     },
   },
 }

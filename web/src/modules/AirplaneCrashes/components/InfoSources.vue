@@ -3,106 +3,115 @@
     <!-- Information source list -->
     <v-card>
       <v-list class="pa-0">
-        <v-subheader>Information Source</v-subheader>
+        <v-list-subheader>Information Source</v-list-subheader>
         <v-divider></v-divider>
-        <template v-for="(item, index) in infoSources">
-          <v-list-item :key="`nl-${index}`">
-            <v-list-item-content>
-              <v-list-item-title v-if="!isBeingEdited(index)">{{ item.Source }}</v-list-item-title>
-              <!-- Start of Editing -->
-              <v-form
-                v-model="validSource"
-                v-if="!isViewingCrash"
-                v-on:submit.prevent
-              >
-                <v-text-field
-                  outlined
-                  dense
-                  v-if="isBeingEdited(index)"
-                  label="Source"
-                  v-model="sourceText"
-                  :rules="sourceRules"
-                ></v-text-field>
-              </v-form>
+        <template
+          v-for="(item, index) in infoSources"
+          :key="`nl-${index}`"
+        >
+          <v-list-item>
+            <v-list-item-title v-if="!isBeingEdited(index)">{{ item.Source }}</v-list-item-title>
+            <!-- Start of Editing -->
+            <v-form
+              v-model="validSource"
+              v-if="!isViewingCrash"
+              v-on:submit.prevent
+            >
+              <v-text-field
+                variant="outlined"
+                density="compact"
+                v-if="isBeingEdited(index)"
+                label="Source"
+                v-model="sourceText"
+                :rules="sourceRules"
+              ></v-text-field>
+            </v-form>
 
-              <!-- End of Editing -->
-            </v-list-item-content>
+            <!-- End of Editing -->
+
             <!-- Buttons -->
-            <v-list-item-action class="d-flex flex-row">
-              <div v-if="canAddOrRemoveSource">
-                <v-tooltip bottom>
-                  <template v-slot:activator="{ on, attrs }">
+            <template #append>
+              <div
+                v-if="canAddOrRemoveSource"
+                class="d-flex flex-row"
+              >
+                <v-tooltip location="bottom">
+                  <template v-slot:activator="{ props }">
                     <v-btn
-                      v-bind="attrs"
-                      v-on="on"
+                      v-bind="props"
                       icon
-                      class="grey--text text--darken-2"
+                      variant="text"
+                      class="text-grey-darken-2"
                       @click="doDeleteSource(item, index)"
                     >
-                      <v-icon small> mdi-delete</v-icon>
+                      <v-icon size="small"> mdi-delete</v-icon>
                     </v-btn>
                   </template>
                   <span>Delete</span>
                 </v-tooltip>
-                <v-tooltip bottom>
-                  <template v-slot:activator="{ on, attrs }">
+                <v-tooltip location="bottom">
+                  <template v-slot:activator="{ props }">
                     <v-btn
-                      v-bind="attrs"
-                      v-on="on"
+                      v-bind="props"
                       icon
-                      class="grey--text text--darken-2"
+                      variant="text"
+                      class="text-grey-darken-2"
                       @click="doEditSource(item, index)"
                     >
-                      <v-icon small> mdi-pencil</v-icon>
+                      <v-icon size="small"> mdi-pencil</v-icon>
                     </v-btn>
                   </template>
                   <span>Edit</span>
                 </v-tooltip>
               </div>
               <!-- Buttons for confirming edis -->
-              <div v-if="isBeingEdited(index)">
-                <v-tooltip bottom>
-                  <template v-slot:activator="{ on, attrs }">
+              <div
+                v-if="isBeingEdited(index)"
+                class="d-flex flex-row"
+              >
+                <v-tooltip location="bottom">
+                  <template v-slot:activator="{ props }">
                     <v-btn
-                      v-bind="attrs"
-                      v-on="on"
+                      v-bind="props"
                       :disabled="!validSource"
                       icon
-                      class="grey--text text--darken-2"
+                      variant="text"
+                      class="text-grey-darken-2"
                       color="success"
                       @click="saveSource(item, index)"
                     >
-                      <v-icon small>mdi-check</v-icon>
+                      <v-icon size="small">mdi-check</v-icon>
                     </v-btn>
                   </template>
                   <span>Save changes</span>
                 </v-tooltip>
-                <v-tooltip bottom>
-                  <template v-slot:activator="{ on, attrs }">
+                <v-tooltip location="bottom">
+                  <template v-slot:activator="{ props }">
                     <v-btn
-                      v-bind="attrs"
-                      v-on="on"
+                      v-bind="props"
                       icon
-                      class="grey--text text--darken-2"
+                      variant="text"
+                      class="text-grey-darken-2"
                       @click="cancelEdit(item, index)"
                     >
                       <!-- <v-btn
 											v-bind="attrs"
 											v-on="on"
 											icon
+ variant="text"
 											class="grey--text text--darken-2"
 											@click="cancelEditTableSources()"
 										> -->
-                      <v-icon small>mdi-close</v-icon>
+                      <v-icon size="small">mdi-close</v-icon>
                     </v-btn>
                   </template>
                   <span>Cancel</span>
                 </v-tooltip>
               </div>
-            </v-list-item-action>
+            </template>
             <!-- Buttons -->
           </v-list-item>
-          <v-divider :key="`ldiv-${index}`"></v-divider>
+          <v-divider></v-divider>
         </template>
       </v-list>
     </v-card>
@@ -113,7 +122,7 @@
       >
         <v-spacer></v-spacer>
         <v-btn
-          class="mx-1 black--text align"
+          class="mx-1 text-black align"
           @click="addNewSource"
           v-if="canAddOrRemoveSource"
           >Add Source</v-btn

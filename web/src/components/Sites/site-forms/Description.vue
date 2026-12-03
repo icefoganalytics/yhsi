@@ -1,11 +1,11 @@
 <template>
   <v-card
     tag="section"
-    outlined
-    tile
+    border
+    rounded="0"
   >
     <v-card-title
-      class="mb-0 text-h4"
+      class="mb-0 text-headline-large"
       tag="h2"
     >
       Description

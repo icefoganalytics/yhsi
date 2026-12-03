@@ -2,12 +2,7 @@
   <div>
     <Accordion>
       <template v-slot:title>
-        <v-card-title
-          primary-title
-          style="display: inline-block"
-        >
-          Photo
-        </v-card-title>
+        <v-card-title style="display: inline-block"> Photo </v-card-title>
       </template>
       <template v-slot:content>
         <v-form
@@ -23,19 +18,18 @@
                     :lazy-src="fields.file.base64"
                     class="mr-auto ml-auto"
                     max-height="317"
-                    contain
                   ></v-img>
                 </v-card>
                 <v-btn
                   v-if="mode == 'edit'"
-                  class="black--text mx-1"
+                  class="text-black mx-1"
                   @click="rotateImage()"
                 >
                   <v-icon>mdi-rotate-right</v-icon>
                   <div class="ml-2">Rotate</div>
                 </v-btn>
                 <v-btn
-                  class="black--text mx-1"
+                  class="text-black mx-1"
                   @click="downloadImage()"
                 >
                   <v-icon>mdi-download</v-icon>
@@ -60,24 +54,24 @@
                 label="Choose photo to upload"
                 prepend-icon="mdi-camera"
                 accept="image/*"
-                @change="onFileSelection"
-                dense
-                outlined
-                background-color="white"
+                @update:model-value="onFileSelection"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></v-file-input>
 
               <div
                 v-if="itemType == 'photo'"
                 class="d-flex default"
               >
-                <p class="mt-auto mb-auto grey--text text--darken-2">Rating</p>
+                <p class="mt-auto mb-auto text-grey-darken-2">Rating</p>
                 <v-spacer></v-spacer>
                 <v-rating
                   v-model="fields.rating"
-                  background-color="orange lighten-3"
-                  color="orange"
+                  color="orange-lighten-3"
+                  active-color="orange"
                   length="5"
-                  large
+                  size="large"
                   :readonly="mode == 'view'"
                 ></v-rating>
               </div>
@@ -85,36 +79,28 @@
               <v-checkbox
                 v-model="fields.isComplete"
                 :label="'Is Complete?'"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
                 :readonly="mode == 'view'"
               ></v-checkbox>
 
               <v-checkbox
                 v-model="fields.isPrivate"
                 :label="'Is Private?'"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
                 :readonly="mode == 'view'"
               ></v-checkbox>
 
               <v-checkbox
                 v-model="fields.showInRegister"
                 :label="'Show in Register?'"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
                 :readonly="mode == 'view'"
               ></v-checkbox>
 
               <v-checkbox
                 v-model="fields.isYRHPCoverImage"
                 :label="'Is YRHP Cover Image?'"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
                 :readonly="mode == 'view'"
               ></v-checkbox>
 
@@ -122,9 +108,9 @@
                 v-model.number="fields.yRHPOrder"
                 label="YRHP Order"
                 type="number"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="mode == 'view'"
               ></v-text-field>
             </v-col>
@@ -135,12 +121,12 @@
                   v-model="fields.ownerId"
                   :items="ownerOptions"
                   :rules="generalRules"
-                  item-text="name"
+                  item-title="name"
                   item-value="id"
                   label="Owner"
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                   :readonly="mode == 'view'"
                   :class="{ 'read-only-form-item': mode == 'view' }"
                   class="flex-grow-1"
@@ -148,7 +134,8 @@
                 <v-btn
                   v-if="mode != 'view'"
                   icon
-                  small
+                  variant="text"
+                  size="small"
                   class="ml-1 mt-1"
                   title="Create new owner"
                   @click="createOwnerDialog = true"
@@ -168,8 +155,8 @@
                     <v-text-field
                       v-model="newOwnerName"
                       label="Owner Name"
-                      outlined
-                      dense
+                      variant="outlined"
+                      density="compact"
                       autofocus
                       :rules="[(v) => !!v || 'Name is required']"
                       @keyup.enter="createOwner"
@@ -178,11 +165,8 @@
                   <v-card-actions>
                     <v-spacer></v-spacer>
                     <v-btn
-                      text
-                      @click="
-                        createOwnerDialog = false
-                        newOwnerName = ''
-                      "
+                      variant="text"
+                      @click="cancelCreateOwner"
                       >Cancel</v-btn
                     >
                     <v-btn
@@ -199,11 +183,12 @@
               <v-select
                 v-model="fields.copyright"
                 :items="copyrightOptions"
+                item-title="text"
                 :rules="generalRules"
                 label="Copyright"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="mode == 'view'"
                 :class="{ 'read-only-form-item': mode == 'view' }"
               ></v-select>
@@ -211,10 +196,11 @@
               <v-select
                 v-model="fields.usageRights"
                 :items="usageRightOptions"
+                item-title="text"
                 label="Usage Rights"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="mode == 'view'"
                 :class="{ 'read-only-form-item': mode == 'view' }"
               ></v-select>
@@ -224,13 +210,13 @@
                 multiple
                 clearable
                 :items="subjectOptions"
-                item-text="name"
+                item-title="name"
                 item-value="name"
                 label="Subjects"
                 :class="{ 'read-only-form-item': mode == 'view' }"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="mode == 'view'"
               ></v-select>
 
@@ -239,9 +225,9 @@
                 label="Caption"
                 rows="3"
                 required
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="mode == 'view'"
               ></v-textarea>
 
@@ -250,9 +236,9 @@
                 label="Comments"
                 rows="3"
                 required
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="mode == 'view'"
               ></v-textarea>
 
@@ -261,9 +247,9 @@
                 label="Credit Line"
                 rows="3"
                 required
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="mode == 'view'"
               ></v-textarea>
 
@@ -273,9 +259,9 @@
                 label="Legacy Batch"
                 rows="3"
                 required
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="mode == 'view'"
               ></v-textarea>
             </v-col>
@@ -296,6 +282,7 @@ export default {
   name: "photo",
   components: { Accordion },
   props: ["fields", "mode", "itemType", "imageLoaded"],
+  emits: ["photoChange", "photoValidChange", "photoRotate"],
   data: () => ({
     valid: false,
     generalRules: [(v) => !!v || "This field is required"],
@@ -379,6 +366,10 @@ export default {
       document.body.appendChild(a)
       a.click()
       document.body.removeChild(a)
+    },
+    cancelCreateOwner() {
+      this.createOwnerDialog = false
+      this.newOwnerName = ""
     },
     async createOwner() {
       if (!this.newOwnerName.trim()) return

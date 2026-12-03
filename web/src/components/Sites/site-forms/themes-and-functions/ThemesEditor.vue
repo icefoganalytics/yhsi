@@ -13,10 +13,10 @@
         <v-col cols="10">
           <PlaceThemeSelect
             v-model="theme.placeThemeId"
-            dense
+            density="compact"
             hide-details
-            outlined
-            background-color="white"
+            variant="outlined"
+            bg-color="white"
           />
         </v-col>
         <v-col cols="2">
@@ -24,8 +24,8 @@
             v-if="isEditing"
             class="my-0 float-right"
             color="warning"
-            x-small
-            fab
+            size="x-small"
+            icon
             title="Remove"
             @click="removeTheme(i)"
           >
@@ -55,7 +55,7 @@ export default {
     PlaceThemeSelect,
   },
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
@@ -66,7 +66,7 @@ export default {
   },
   computed: {
     themes() {
-      return this.value
+      return this.modelValue
     },
     isEditing() {
       return this.$route.path.includes("/edit")

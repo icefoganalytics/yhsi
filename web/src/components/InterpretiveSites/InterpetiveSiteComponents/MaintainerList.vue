@@ -1,29 +1,26 @@
 <template>
   <v-card class="mx-auto">
-    <v-list
-      subheader
-      two-line
-    >
-      <v-subheader class="d-flex flex-row">
-        <div>Maintainers</div>
-        <MaintainerDialog
-          v-if="mode === 'edit'"
-          class="ml-auto mr-1"
-          :type="'siteview'"
-          :mode="'new'"
-          @newMaintainer="newMaintainer"
-        />
-      </v-subheader>
+    <v-list lines="two">
+      <v-list-subheader class="maintainer-subheader">
+        <div class="d-flex flex-row align-center">
+          <div>Maintainers</div>
+          <MaintainerDialog
+            v-if="mode === 'edit'"
+            class="ml-auto mr-1"
+            :type="'siteview'"
+            :mode="'new'"
+            @newMaintainer="newMaintainer"
+          />
+        </div>
+      </v-list-subheader>
 
       <v-list-item
         v-for="item in filteredList"
         :key="`maint-${item.MaintID}`"
       >
-        <v-list-item-content>
-          <v-list-item-title v-text="item.Maintainer"></v-list-item-title>
-        </v-list-item-content>
+        <v-list-item-title>{{ item.Maintainer }}</v-list-item-title>
 
-        <v-list-item-action>
+        <template #append>
           <DeleteDialog
             v-if="mode === 'edit'"
             :type="'Maintainer'"
@@ -31,7 +28,7 @@
             @deleteItem="deleteItem"
             :mode="'table'"
           />
-        </v-list-item-action>
+        </template>
       </v-list-item>
     </v-list>
   </v-card>
@@ -42,6 +39,7 @@ import MaintainerDialog from "../Dialogs/MaintainerDialog.vue"
 import DeleteDialog from "../Dialogs/DeleteDialog.vue"
 export default {
   props: ["list", "mode"],
+  emits: ["deleteMaintainer", "newMaintainer"],
   components: { DeleteDialog, MaintainerDialog },
   data: () => ({}),
   methods: {
@@ -61,3 +59,10 @@ export default {
   },
 }
 </script>
+
+<style scoped>
+.maintainer-subheader :deep(.v-list-subheader__text) {
+  flex: 1 1 auto;
+  overflow: visible;
+}
+</style>

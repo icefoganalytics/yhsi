@@ -5,9 +5,9 @@
     > -->
     <v-breadcrumbs
       :items="[
-        { text: 'Adminstration', to: '/admin', exact: true },
-        { text: 'User Management', to: '/admin/users', exact: true },
-        { text: `${user.first_name}  ${user.last_name}` },
+        { title: 'Adminstration', to: '/admin', exact: true },
+        { title: 'User Management', to: '/admin/users', exact: true },
+        { title: `${user.first_name}  ${user.last_name}` },
       ]"
     ></v-breadcrumbs>
     <h1>
@@ -41,9 +41,9 @@
                   <v-text-field
                     v-model="user.first_name"
                     label="First name"
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                     required
                     hide-details
                   ></v-text-field>
@@ -55,9 +55,9 @@
                   <v-text-field
                     v-model="user.last_name"
                     label="Last name"
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                     required
                     hide-details
                   ></v-text-field>
@@ -69,9 +69,9 @@
                   <v-text-field
                     v-model="user.email"
                     label="Email"
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                     required
                     hide-details
                   ></v-text-field>
@@ -84,9 +84,9 @@
                     v-model="user.expire_date_display"
                     label="Expiration date"
                     clearable
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                     hide-details
                   />
                 </v-col>
@@ -94,10 +94,10 @@
                   <v-select
                     label="Status"
                     :items="statusOptions"
-                    dense
-                    outlined
+                    density="compact"
+                    variant="outlined"
                     v-model="user.status"
-                    background-color="white"
+                    bg-color="white"
                     hide-details
                   ></v-select>
                 </v-col>
@@ -105,12 +105,12 @@
                   <v-autocomplete
                     label="Roles"
                     :items="roles"
-                    outlined
+                    variant="outlined"
                     multiple
-                    small-chips
+                    chips
                     clearable
                     v-model="user.role_list"
-                    background-color="white"
+                    bg-color="white"
                     hide-details
                   ></v-autocomplete>
                 </v-col>
@@ -150,8 +150,8 @@
           <v-card-text>
             <v-data-table
               :headers="[
-                { text: 'Access type', value: 'access_type_name' },
-                { text: 'Value', value: 'access_text_name' },
+                { title: 'Access type', key: 'access_type_name' },
+                { title: 'Value', key: 'access_text_name' },
               ]"
               :items="user.site_access"
               hide-default-footer
@@ -177,7 +177,7 @@
       </v-col>
     </v-row>
 
-    <v-overlay :value="overlay">
+    <v-overlay :model-value="overlay">
       <v-progress-circular
         indeterminate
         size="64"
@@ -193,46 +193,47 @@
         <v-card-title>Add site access</v-card-title>
         <v-card-text class="pt-5">
           <v-select
-            dense
-            outlined
-            background-color="white"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
             label="Access type"
             v-model="accessItem.access_type_id"
             :items="accessOptions"
-            @change="accessItem.access_text = ''"
+            item-title="text"
+            @update:model-value="accessItem.access_text = ''"
           ></v-select>
 
           <v-autocomplete
             v-model="accessItem.access_text"
             :items="ntsMapSheets"
             :loading="ntsMapSheetsLoading"
-            item-text="name"
+            item-title="name"
             item-value="name"
-            dense
-            outlined
-            background-color="white"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
             label="Map sheet"
             v-if="accessItem.access_type_id == 1"
           ></v-autocomplete>
           <v-select
             v-model="accessItem.access_text"
             :items="communities"
-            item-text="name"
+            item-title="name"
             item-value="id"
-            dense
-            outlined
-            background-color="white"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
             label="Community"
             v-if="accessItem.access_type_id == 2"
           ></v-select>
           <v-select
             v-model="accessItem.access_text"
             :items="firstNations"
-            item-text="description"
+            item-title="description"
             item-value="id"
-            dense
-            outlined
-            background-color="white"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
             label="First Nation"
             v-if="accessItem.access_type_id == 3"
           ></v-select>
@@ -378,7 +379,7 @@ export default {
       this.doLoad()
       this.showAccessDialog = false
     },
-    openAccess(item) {
+    openAccess(_event, { item }) {
       if (item.AccessType != 1) item.AccessText = parseInt(item.AccessText)
 
       this.accessItem = item

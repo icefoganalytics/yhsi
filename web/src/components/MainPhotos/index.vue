@@ -1,8 +1,7 @@
 <template>
   <div>
-    <v-app-bar
+    <v-toolbar
       color="primary"
-      dark
       flat
     >
       <v-btn
@@ -24,27 +23,27 @@
 
       <div class="d-flex">
         <v-text-field
-          dense
-          filled
-          solo-inverted
+          density="compact"
+          variant="solo-inverted"
           flat
           class="mx-1"
           hide-details
           v-model="searchText"
           label="Search photos"
           @keyup.enter="searchPhotos"
-          style="margin: 4px"
+          style="margin: 4px; min-width: 250px"
         >
         </v-text-field>
         <v-btn
           @click="searchPhotos"
           icon
+          variant="text"
           class="mt-auto mb-auto"
         >
           <v-icon>mdi-magnify</v-icon>
         </v-btn>
       </div>
-    </v-app-bar>
+    </v-toolbar>
 
     <div>
       <div class="page-header d-flex">
@@ -58,17 +57,17 @@
               v-model="fields.originalFileName"
               label="Original File Name"
               readonly
-              outlined
-              dense
-              background-color="white"
+              variant="outlined"
+              density="compact"
+              bg-color="white"
             />
             <v-text-field
               v-model="fields.datePhotoTaken"
               label="Date Photo Taken"
               readonly
-              outlined
-              dense
-              background-color="white"
+              variant="outlined"
+              density="compact"
+              bg-color="white"
               hide-details
             />
           </v-col>
@@ -81,32 +80,32 @@
               v-model="displayCommunity"
               label="Community"
               readonly
-              outlined
-              dense
-              background-color="white"
+              variant="outlined"
+              density="compact"
+              bg-color="white"
             />
             <v-text-field
               v-model="displayResolution"
               label="Resolution"
               readonly
-              outlined
-              dense
-              background-color="white"
+              variant="outlined"
+              density="compact"
+              bg-color="white"
               hide-details
             />
           </v-col>
           <v-col class="d-flex">
             <div v-if="mode != 'add'">
               <p
-                class="mt-auto mb-auto grey--text text--darken-2"
+                class="mt-auto mb-auto text-grey-darken-2"
                 style="font-size: 12px"
               >
                 Rating
               </p>
               <v-rating
                 v-model="fields.rating"
-                background-color="orange lighten-3"
-                color="orange"
+                color="orange-lighten-3"
+                active-color="orange"
                 length="5"
                 readonly
               />
@@ -128,8 +127,8 @@
                 class="d-block mt-0"
                 color="error"
                 block
-                small
-                outlined
+                size="small"
+                variant="outlined"
                 @click="deletePhoto"
               >
                 <v-icon class="mr-1">mdi-delete</v-icon>
@@ -162,8 +161,8 @@
                 v-if="mode == 'edit'"
                 class="d-block mt-0"
                 color="warning"
-                small
-                outlined
+                size="small"
+                variant="outlined"
                 block
                 @click="cancelEdit"
                 style="border: 1px #c9c9c9 solid"
@@ -188,8 +187,8 @@
                 v-if="mode == 'add'"
                 class="d-block mt-0"
                 color="warning"
-                outlined
-                small
+                variant="outlined"
+                size="small"
                 block
                 @click="cancelNew"
                 style="border: 1px #c9c9c9 solid"

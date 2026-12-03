@@ -7,19 +7,16 @@
       <div class="d-flex">
         <v-card-title>All Photos</v-card-title>
         <v-spacer />
-        <v-menu
-          right
-          bottom
-        >
-          <template v-slot:activator="{ on: onMenu, attrs: menuAttrs }">
-            <v-tooltip left>
-              <template v-slot:activator="{ on: onTooltip, attrs: toolAttrs }">
+        <v-menu location="right bottom">
+          <template #activator="{ props: menuProps }">
+            <v-tooltip location="left">
+              <template #activator="{ props: tooltipProps }">
                 <v-btn
                   class="mt-auto mb-auto mr-4"
                   icon
+                  variant="text"
                   elevation="0"
-                  v-bind="{ ...menuAttrs, ...toolAttrs }"
-                  v-on="{ ...onMenu, ...onTooltip }"
+                  v-bind="{ ...menuProps, ...tooltipProps }"
                 >
                   <v-icon>mdi-dots-vertical</v-icon>
                 </v-btn>
@@ -28,20 +25,15 @@
             </v-tooltip>
           </template>
 
-          <v-list>
-            <v-list-item-group
-              v-model="selectedFilter"
-              color="primary"
+          <v-list color="primary">
+            <v-list-item
+              v-for="(item, i) in filters"
+              :key="i"
+              :active="selectedFilter === i"
+              @click="selectedFilter = i"
             >
-              <v-list-item
-                v-for="(item, i) in filters"
-                :key="i"
-              >
-                <v-list-item-content>
-                  <v-list-item-title v-text="item.text"></v-list-item-title>
-                </v-list-item-content>
-              </v-list-item>
-            </v-list-item-group>
+              <v-list-item-title>{{ item.text }}</v-list-item-title>
+            </v-list-item>
           </v-list>
         </v-menu>
       </div>
@@ -53,8 +45,8 @@
           <v-col>
             <v-text-field
               v-model="search"
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
               label="Search"
             />
           </v-col>
@@ -63,11 +55,11 @@
           <div v-if="photosIsEmpty">
             <v-col cols="12">
               <v-alert
-                dense
+                density="compact"
                 prominent
                 border="top"
                 type="info"
-                text
+                variant="tonal"
               >
                 You can view all the <strong>linked</strong> place photos here.
               </v-alert>
@@ -82,37 +74,37 @@
             class="d-flex child-flex"
             @click.stop="goToPhotoPage(photo)"
           >
-            <v-hover v-slot="{ hover }">
+            <v-hover v-slot="{ isHovering, props: hoverProps }">
               <v-card
-                outlined
+                border
                 hover
+                v-bind="hoverProps"
               >
                 <v-img
                   :src="photo.ThumbFile.base64"
                   :lazy-src="photo.ThumbFile.base64"
                   aspect-ratio="1"
-                  class="grey lighten-2"
+                  class="bg-grey-lighten-2"
                 >
                   <template v-slot:placeholder>
-                    <v-row
-                      class="fill-height ma-0"
-                      align="center"
-                      justify="center"
-                    >
+                    <v-row class="fill-height ma-0 align-center justify-center">
                       <v-progress-circular
                         indeterminate
-                        color="grey lighten-5"
+                        color="grey-lighten-5"
                       ></v-progress-circular>
                     </v-row>
                   </template>
 
                   <v-overlay
-                    absolute
-                    :value="hover"
+                    contained
+                    scroll-strategy="none"
+                    :model-value="isHovering"
                     opacity="0.75"
+                    class="align-center justify-center"
                   >
                     <v-btn
                       icon
+                      variant="text"
                       color="white"
                     >
                       <v-icon>mdi-eye</v-icon>
@@ -126,13 +118,13 @@
                   >
                     <v-card-text
                       v-if="photo[filters[selectedFilter].value]"
-                      class="text-truncate text-caption"
+                      class="text-truncate text-body-small"
                     >
                       {{ photo[filters[selectedFilter].value] }}
                     </v-card-text>
                     <v-card-text
                       v-else
-                      class="text-caption"
+                      class="text-body-small"
                     >
                       No {{ filters[selectedFilter].text }} Available
                     </v-card-text>
@@ -149,7 +141,7 @@
       <v-card-actions>
         <v-btn
           color="primary"
-          text
+          variant="text"
           @click="close"
         >
           Close

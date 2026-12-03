@@ -12,10 +12,10 @@
             <WebLinkTypeSelect
               :readonly="!isEditing"
               v-model="item.type"
-              dense
-              outlined
+              density="compact"
+              variant="outlined"
               hide-details
-              background-color="white"
+              bg-color="white"
             />
           </v-col>
           <v-col cols="5">
@@ -24,10 +24,10 @@
               v-model="item.address"
               label="Web Address"
               required
-              dense
-              outlined
+              density="compact"
+              variant="outlined"
               hide-details
-              background-color="white"
+              bg-color="white"
             />
           </v-col>
           <v-col cols="2">
@@ -35,12 +35,12 @@
               class="my-0 float-right"
               v-if="isEditing"
               color="warning"
-              x-small
-              fab
+              size="x-small"
+              icon
               title="Remove"
               @click="removeLink(i)"
             >
-              <v-icon dark>mdi-close</v-icon>
+              <v-icon>mdi-close</v-icon>
             </v-btn>
           </v-col>
         </v-row>
@@ -67,7 +67,7 @@ export default {
     WebLinkTypeSelect,
   },
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
@@ -78,7 +78,7 @@ export default {
   },
   computed: {
     webLinks() {
-      return this.value
+      return this.modelValue
     },
     isEditing() {
       return this.$route.path.includes("/edit")

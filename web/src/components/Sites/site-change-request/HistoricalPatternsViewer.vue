@@ -9,11 +9,11 @@
       >
         <v-col>
           <HistoricalPatternTypesSelect
-            :value="historicalPattern.historicalPatternType"
+            :model-value="historicalPattern.historicalPatternType"
             readonly
           ></HistoricalPatternTypesSelect>
           <v-text-field
-            :value="historicalPattern.comments"
+            :model-value="historicalPattern.comments"
             label="Comments"
             readonly
           ></v-text-field>
@@ -31,14 +31,14 @@ export default {
   name: "HistoricalPatternsViewer",
   components: { HistoricalPatternTypesSelect },
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
   },
   computed: {
     historicalPatterns() {
-      return this.value
+      return this.modelValue
     },
   },
 }

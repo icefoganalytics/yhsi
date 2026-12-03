@@ -9,16 +9,15 @@
       <v-row
         v-for="(previousOwnership, i) in previousOwnerships"
         :key="i"
-        class="row"
       >
         <v-col cols="5">
           <v-text-field
             :readonly="!isEditing"
             v-model="previousOwnership.ownershipDate"
             label="Dates"
-            dense
-            outlined
-            background-color="white"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
             hide-details
           />
         </v-col>
@@ -27,9 +26,9 @@
             :readonly="!isEditing"
             v-model="previousOwnership.ownershipNumber"
             label="Title number"
-            dense
-            outlined
-            background-color="white"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
             hide-details
           />
         </v-col>
@@ -38,8 +37,8 @@
             v-if="isEditing"
             class="my-0 float-right"
             color="warning"
-            x-small
-            fab
+            size="x-small"
+            icon
             title="Remove"
             @click="removePreviousOwner(i)"
           >
@@ -51,9 +50,9 @@
             :readonly="!isEditing"
             v-model="previousOwnership.ownershipName"
             label="Names"
-            dense
-            outlined
-            background-color="white"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
             hide-details
           />
         </v-col>
@@ -61,7 +60,7 @@
           v-if="i < previousOwnerships.length - 1"
           cols="12"
         >
-          <v-divider class="black" />
+          <v-divider class="bg-black" />
         </v-col>
       </v-row>
     </v-card-text>
@@ -81,7 +80,7 @@
 export default {
   name: "PreviousOwnershipsEditor",
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
@@ -92,7 +91,7 @@ export default {
   },
   computed: {
     previousOwnerships() {
-      return this.value
+      return this.modelValue
     },
     isEditing() {
       return this.$route.path.includes("/edit")

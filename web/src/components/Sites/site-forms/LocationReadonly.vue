@@ -2,10 +2,10 @@
   <v-card
     class="mb-0"
     tag="section"
-    outlined
-    tile
+    border
+    rounded="0"
     ><v-card-title
-      class="mb-0 text-h4"
+      class="mb-0 text-headline-large"
       tag="h2"
       >Location</v-card-title
     ><v-card-text
@@ -14,16 +14,16 @@
           ><CommunitySelect
             v-model="place.communityId"
             readonly
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             hide-details
           ></CommunitySelect></v-col
         ><v-col cols="3"
           ><v-text-field
             v-model="place.otherCommunity"
             readonly
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             label="Other community"
             hide-details
           ></v-text-field></v-col
@@ -31,8 +31,8 @@
           ><v-text-field
             v-model="place.otherLocality"
             readonly
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             label="Other locality"
             hide-details
           ></v-text-field></v-col
@@ -41,82 +41,82 @@
             class="default mb-4"
             tag="section"
             ><v-card-title
-              class="mb-0 text-h6"
+              class="mb-0 text-headline-small"
               tag="h3"
               >Physical Address</v-card-title
             ><v-card-text
               ><v-textarea
                 v-model="place.physicalAddress"
                 readonly
-                dense
-                outlined
+                density="compact"
+                variant="outlined"
                 label="Address"
-                background-color="white"
+                bg-color="white"
               ></v-textarea
               ><v-text-field
                 v-model="place.physicalProvince"
                 readonly
-                dense
-                outlined
+                density="compact"
+                variant="outlined"
                 label="Province"
-                background-color="white"
+                bg-color="white"
               ></v-text-field
               ><v-row
                 ><v-col cols="6"
                   ><v-text-field
                     v-model="place.physicalCountry"
                     readonly
-                    dense
-                    outlined
+                    density="compact"
+                    variant="outlined"
                     label="Country"
-                    background-color="white"
+                    bg-color="white"
                     hide-details
                   ></v-text-field></v-col
                 ><v-col cols="6"
                   ><v-text-field
                     v-model="place.physicalPostalCode"
                     readonly
-                    dense
-                    outlined
+                    density="compact"
+                    variant="outlined"
                     label="Postal code"
-                    background-color="white"
+                    bg-color="white"
                     hide-details
                   ></v-text-field></v-col></v-row></v-card-text></v-card></v-col
         ><v-col cols="6"
           ><v-textarea
             v-model="place.previousAddress"
             readonly
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             label="Previous address"
           ></v-textarea
           ><v-textarea
             v-model="place.locationContext"
             readonly
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             label="Context"
           ></v-textarea></v-col
         ><v-col cols="6"
           ><v-text-field
             v-model="place.latitude"
             readonly
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             label="Latitude"
           ></v-text-field
           ><v-text-field
             v-model="place.longitude"
             readonly
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             label="Longitude"
           ></v-text-field
           ><CoordinateDeterminationTypesSelect
             v-model="place.coordinateDetermination"
             readonly
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             hide-details
           ></CoordinateDeterminationTypesSelect
           ><v-btn
@@ -131,37 +131,37 @@
               ><v-text-field
                 v-model="place.nTSMapSheet"
                 readonly
-                dense
-                outlined
+                density="compact"
+                variant="outlined"
                 label="NTS map sheet"
               ></v-text-field></v-col
             ><v-col cols="6"
               ><v-text-field
                 v-model="place.hectareArea"
                 readonly
-                dense
-                outlined
+                density="compact"
+                variant="outlined"
                 label="Area(m2)"
               ></v-text-field></v-col></v-row
           ><v-text-field
             v-model="place.bordenNumber"
             readonly
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             label="Borden number"
           ></v-text-field
           ><v-textarea
             v-model="place.locationComment"
             readonly
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             label="Misc. info"
           ></v-textarea></v-col></v-row></v-card-text
     ><v-card-actions
       ><v-spacer></v-spacer
-      ><v-tooltip left
-        ><template #activator="{ on, attrs }"
-          ><div v-on="on">
+      ><v-tooltip location="left"
+        ><template #activator="{ props }"
+          ><div v-bind="props">
             <v-btn
               class="my-0"
               color="primary"

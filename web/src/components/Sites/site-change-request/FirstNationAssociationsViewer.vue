@@ -11,40 +11,40 @@
       >
         <v-col cols="6">
           <FirstNationAssociationTypesSelect
-            :value="firstNationAssociation.firstNationAssociationType"
+            :model-value="firstNationAssociation.firstNationAssociationType"
             readonly
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             hide-details
-            background-color="white"
+            bg-color="white"
           ></FirstNationAssociationTypesSelect>
         </v-col>
         <v-col cols="6">
           <FirstNationSelect
-            :value="firstNationAssociation.firstNationId"
+            :model-value="firstNationAssociation.firstNationId"
             readonly
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             hide-details
-            background-color="white"
+            bg-color="white"
           ></FirstNationSelect>
         </v-col>
         <v-col cols="12">
           <v-text-field
-            :value="firstNationAssociation.comments"
+            :model-value="firstNationAssociation.comments"
             label="Comments"
             readonly
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             hide-details
-            background-color="white"
+            bg-color="white"
           ></v-text-field>
         </v-col>
         <v-col
           v-if="i < firstNationAssociations.length - 1"
           cols="12"
         >
-          <v-divider class="black"></v-divider>
+          <v-divider class="bg-black"></v-divider>
         </v-col>
       </v-row>
     </template>
@@ -59,14 +59,14 @@ export default {
   name: "FirstNationAssociationsViewer",
   components: { FirstNationAssociationTypesSelect, FirstNationSelect },
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
   },
   computed: {
     firstNationAssociations() {
-      return this.value
+      return this.modelValue
     },
   },
 }

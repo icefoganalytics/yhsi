@@ -2,9 +2,9 @@
   <div>
     <v-breadcrumbs
       :items="[
-        { text: 'Home', to: '/', exact: true },
-        { text: 'Photo Batches', to: '/photobatches', exact: true },
-        { text: displayName || 'Edit' },
+        { title: 'Home', to: '/', exact: true },
+        { title: 'Photo Batches', to: '/photobatches', exact: true },
+        { title: displayName || 'Edit' },
       ]"
     ></v-breadcrumbs>
     <h1>Edit Batch Attributes</h1>
@@ -16,7 +16,7 @@
         <h1>{{ displayName }}</h1>
         <v-spacer></v-spacer>
         <v-btn
-          class="black--text mx-1 form-header"
+          class="text-black mx-1 form-header"
           @click="goBack"
         >
           <v-icon class="mr-1">mdi-arrow-left</v-icon>
@@ -58,11 +58,11 @@
           label="Choose photo to upload"
           prepend-icon="mdi-camera"
           accept="image/*"
-          @change="onFileSelection"
+          @update:model-value="onFileSelection"
           class="default mb-5"
-          dense
-          outlined
-          background-color="white"
+          density="compact"
+          variant="outlined"
+          bg-color="white"
           hide-details
           multiple
         ></v-file-input>
@@ -81,6 +81,7 @@
       >
         <v-btn
           icon
+          variant="text"
           color="orange"
           @click="deletePhoto(item.id)"
           class="delete-photo-btn"
@@ -91,12 +92,12 @@
           <v-img
             :src="item.thumbFile.base64"
             :lazy-src="item.thumbFile.base64"
-            class="white--text align-end"
+            class="text-white align-end"
             aspect-ratio="1"
           >
           </v-img>
           <v-card-actions>
-            <v-card-subtitle v-text="item.photoFileName"></v-card-subtitle>
+            <v-card-subtitle>{{ item.photoFileName }}</v-card-subtitle>
           </v-card-actions>
         </v-card>
       </v-col>

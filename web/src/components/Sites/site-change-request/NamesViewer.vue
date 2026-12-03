@@ -9,7 +9,7 @@
       >
         <v-col>
           <v-text-field
-            :value="name.description"
+            :model-value="name.description"
             label="Secondary name"
             readonly
           ></v-text-field>
@@ -23,14 +23,14 @@
 export default {
   name: "NamesViewer",
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
   },
   computed: {
     names() {
-      return this.value
+      return this.modelValue
     },
   },
 }

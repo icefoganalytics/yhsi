@@ -2,19 +2,20 @@
   <v-row>
     <v-col cols="5">
       <v-alert
-        outlined
+        variant="outlined"
         color="primary"
       >
-        <div class="subtitle-1 pb-3">Location</div>
+        <div class="text-body-large pb-3">Location</div>
 
         <v-row>
           <v-col>
             <v-select
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
               :items="coordinateSystemOptions"
               return-object
-              item-text="text"
+              item-title="text"
+              item-value="id"
               label="Coordinate System"
               :disabled="mode !== 'view'"
               v-model="selectedSystem"
@@ -22,12 +23,13 @@
           </v-col>
           <v-col>
             <v-select
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
               disabled
               :items="projectionOptions"
               return-object
-              item-text="name"
+              item-title="name"
+              item-value="id"
               label="Projection"
               v-model="selectedProjection"
             ></v-select>
@@ -39,7 +41,7 @@
           :disabled="mode == 'view'"
         >
           <v-row>
-            <div class="subtitle-1 pl-4">Coordinate</div>
+            <div class="text-body-large pl-4">Coordinate</div>
           </v-row>
 
           <v-row>
@@ -47,8 +49,8 @@
             <v-col cols="9">
               <v-text-field
                 v-model="lat"
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
                 label="Latitude"
                 :rules="[requiredCoordinateRule]"
               >
@@ -60,8 +62,8 @@
             <v-col cols="9">
               <v-text-field
                 v-model="long"
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
                 label="Longitude"
                 :rules="[requiredCoordinateRule]"
               >
@@ -72,8 +74,8 @@
           <v-row v-if="isEmpty">
             <v-col>
               <v-alert
-                dense
-                outlined
+                density="compact"
+                variant="outlined"
                 type="warning"
               >
                 No coordinates...
@@ -83,8 +85,8 @@
           <v-row v-else-if="isOutsideYukon">
             <v-col>
               <v-alert
-                dense
-                outlined
+                density="compact"
+                variant="outlined"
                 type="warning"
               >
                 The location you entered is not in the <strong>Yukon</strong>
@@ -101,21 +103,21 @@
         :disabled="mode == 'view'"
       >
         <v-textarea
-          outlined
-          dense
+          variant="outlined"
+          density="compact"
           label="Crash Location Description"
           v-model="locationDescription"
           :readonly="mode == 'view'"
         ></v-textarea>
         <v-select
-          outlined
-          dense
+          variant="outlined"
+          density="compact"
           label="Location Accuracy"
           v-model="accuracy"
           :items="locationAccuracyOptions"
         ></v-select>
         <v-checkbox
-          :value="!isOutsideYukon"
+          :model-value="!isOutsideYukon"
           :readonly="true"
           label="Crash site within Yukon"
         >
@@ -132,13 +134,11 @@
         ></div>
         <div ref="homeControl">
           <v-card class="pa-2">
-            <v-tooltip left>
-              <template v-slot:activator="{ on, attrs }">
+            <v-tooltip location="left">
+              <template v-slot:activator="{ props }">
                 <v-icon
                   color="primary"
-                  dark
-                  v-bind="attrs"
-                  v-on="on"
+                  v-bind="props"
                   @click="recenterMap()"
                 >
                   mdi-home
@@ -211,6 +211,7 @@ export default {
       default: "aircrash",
     },
   },
+  emits: ["update:airCrashLocation"],
   data: () => ({
     flag: 1, // tells the component if it should accept new prop data
     //showTopographicMap: false,
@@ -300,9 +301,6 @@ export default {
     this.fixMarkers()
     this.initMap()
     ////console.log(proj4);
-  },
-  beforeDestroy() {
-    this.destroyMap()
   },
   beforeUnmount() {
     this.destroyMap()

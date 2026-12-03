@@ -2,11 +2,11 @@
   <v-card
     class="mb-0"
     tag="section"
-    outlined
-    tile
+    border
+    rounded="0"
   >
     <v-card-title
-      class="mb-0 text-h4"
+      class="mb-0 text-headline-large"
       tag="h2"
       >Themes &amp; Function</v-card-title
     >
@@ -16,11 +16,11 @@
           v-model="place.yHSThemes"
           label="YHS Themes"
           readonly
-          dense
+          density="compact"
           rows="4"
-          outlined
+          variant="outlined"
           hide-details
-          background-color="white"
+          bg-color="white"
         ></v-textarea>
       </v-col>
       <v-col cols="12">
@@ -37,9 +37,9 @@
           v-model="place.currentUseComment"
           label="YHS Current Use"
           readonly
-          dense
-          outlined
-          background-color="white"
+          density="compact"
+          variant="outlined"
+          bg-color="white"
           hide-details
         ></v-textarea>
       </v-col>
@@ -48,18 +48,18 @@
           v-model="place.yHSPastUse"
           label="YHS Past Use"
           readonly
-          dense
-          outlined
+          density="compact"
+          variant="outlined"
           hide-details
-          background-color="white"
+          bg-color="white"
         ></v-textarea>
       </v-col>
     </v-card-text>
     <v-card-actions>
       <v-spacer></v-spacer>
-      <v-tooltip left>
-        <template #activator="{ on, attrs }">
-          <div v-on="on">
+      <v-tooltip location="left">
+        <template #activator="{ props }">
+          <div v-bind="props">
             <v-btn
               class="my-0"
               color="primary"

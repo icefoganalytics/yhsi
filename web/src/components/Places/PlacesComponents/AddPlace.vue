@@ -2,9 +2,9 @@
   <v-sheet>
     <v-breadcrumbs
       :items="[
-        { text: 'Home', to: '/', exact: true },
-        { text: 'Places', to: '/places', exact: true },
-        { text: 'New Place' },
+        { title: 'Home', to: '/', exact: true },
+        { title: 'Places', to: '/places', exact: true },
+        { title: 'New Place' },
       ]"
     ></v-breadcrumbs>
 
@@ -12,7 +12,7 @@
       <h1>New Place</h1>
       <v-spacer></v-spacer>
       <v-btn
-        outlined
+        variant="outlined"
         color="warning"
         class="mr-2"
         @click="cancel"
@@ -33,27 +33,27 @@
         <v-row>
           <v-col cols="4">
             <v-text-field
-              outlined
-              dense
-              background-color="white"
+              variant="outlined"
+              density="compact"
+              bg-color="white"
               label="Place name"
               v-model="fields.name"
             ></v-text-field>
             <v-select
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
               v-model="placeTypes"
               :items="placeTypeOptions"
-              item-text="PlaceType"
+              item-title="PlaceType"
               item-value="Id"
               multiple
               clearable
               label="Place types"
             ></v-select>
             <v-textarea
-              outlined
-              dense
-              background-color="white"
+              variant="outlined"
+              density="compact"
+              bg-color="white"
               label="Notes"
               v-model="fields.notes"
             ></v-textarea>
@@ -71,17 +71,17 @@
           class="d-flex align-center mb-2"
         >
           <v-text-field
-            outlined
-            dense
-            background-color="white"
+            variant="outlined"
+            density="compact"
+            bg-color="white"
             hide-details
             v-model="item.alternateName"
             label="Alternate name"
           ></v-text-field>
           <v-btn
             color="warning"
-            x-small
-            fab
+            size="x-small"
+            icon
             title="Remove"
             class="ml-2"
             @click="altNames.splice(i, 1)"
@@ -109,9 +109,9 @@
           <v-row>
             <v-col cols="5">
               <v-text-field
-                outlined
-                dense
-                background-color="white"
+                variant="outlined"
+                density="compact"
+                bg-color="white"
                 hide-details
                 v-model="item.fnName"
                 label="Name"
@@ -119,9 +119,9 @@
             </v-col>
             <v-col cols="5">
               <v-text-field
-                outlined
-                dense
-                background-color="white"
+                variant="outlined"
+                density="compact"
+                bg-color="white"
                 hide-details
                 v-model="item.fnLanguage"
                 label="Language"
@@ -133,8 +133,8 @@
             >
               <v-btn
                 color="warning"
-                x-small
-                fab
+                size="x-small"
+                icon
                 title="Remove"
                 @click="fnNames.splice(i, 1)"
               >
@@ -145,9 +145,9 @@
           <v-row class="mb-2">
             <v-col cols="12">
               <v-text-field
-                outlined
-                dense
-                background-color="white"
+                variant="outlined"
+                density="compact"
+                bg-color="white"
                 hide-details
                 v-model="item.fnDesription"
                 label="Description"
@@ -180,28 +180,28 @@
           <v-row>
             <v-col cols="5">
               <v-select
-                outlined
-                dense
-                background-color="white"
+                variant="outlined"
+                density="compact"
+                bg-color="white"
                 hide-details
                 v-model="item.fnAssociationType"
                 label="Association"
                 :items="fnAssociationTypeOptions"
-                item-text="text"
+                item-title="text"
                 item-value="value"
               ></v-select>
             </v-col>
             <v-col cols="5">
               <v-select
-                outlined
-                dense
-                background-color="white"
+                variant="outlined"
+                density="compact"
+                bg-color="white"
                 hide-details
                 v-model="item.firstNationId"
                 label="First Nation"
                 :items="firstNationOptions"
                 item-value="id"
-                item-text="description"
+                item-title="description"
               ></v-select>
             </v-col>
             <v-col
@@ -210,8 +210,8 @@
             >
               <v-btn
                 color="warning"
-                x-small
-                fab
+                size="x-small"
+                icon
                 title="Remove"
                 @click="fnAssociations.splice(i, 1)"
               >
@@ -230,7 +230,7 @@
       </v-card-text>
     </v-card>
 
-    <v-overlay :value="saving">
+    <v-overlay :model-value="saving">
       <v-progress-circular
         indeterminate
         size="64"

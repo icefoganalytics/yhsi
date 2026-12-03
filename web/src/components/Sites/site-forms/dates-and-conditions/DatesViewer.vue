@@ -4,7 +4,7 @@
     tag="section"
   >
     <v-card-title
-      class="mb-0 text-h6"
+      class="mb-0 text-headline-small"
       tag="h3"
       >Dates</v-card-title
     >
@@ -18,49 +18,49 @@
           <v-row>
             <v-col cols="6">
               <DateTypesSelect
-                :value="date.type"
+                :model-value="date.type"
                 readonly
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 hide-details
               ></DateTypesSelect>
             </v-col>
             <v-col cols="6">
               <v-text-field
-                :value="date.details"
+                :model-value="date.details"
                 label="Details"
                 readonly
-                dense
-                outlined
+                density="compact"
+                variant="outlined"
                 hide-details
-                background-color="white"
+                bg-color="white"
               ></v-text-field>
             </v-col>
           </v-row>
           <v-row>
             <v-col cols="6">
               <v-text-field
-                :value="date.fromDate"
+                :model-value="date.fromDate"
                 label="From date"
                 append-icon="mdi-calendar"
                 readonly
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
                 hide-details
-                background-color="white"
+                bg-color="white"
               ></v-text-field>
             </v-col>
             <v-col cols="6">
               <v-text-field
-                :value="date.toDate"
+                :model-value="date.toDate"
                 label="To date"
                 append-icon="mdi-calendar"
                 readonly
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
                 hide-details
-                background-color="white"
+                bg-color="white"
               ></v-text-field>
             </v-col>
           </v-row>
@@ -69,7 +69,7 @@
             v-if="i < dates.length - 1"
           >
             <v-col cols="12">
-              <v-divider class="black"></v-divider>
+              <v-divider class="bg-black"></v-divider>
             </v-col>
           </v-row>
         </div>
@@ -85,14 +85,14 @@ export default {
   name: "DatesViewer",
   components: { DateTypesSelect },
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
   },
   computed: {
     dates() {
-      return this.value
+      return this.modelValue
     },
   },
 }

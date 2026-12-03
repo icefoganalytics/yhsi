@@ -1,16 +1,17 @@
 <template>
-  <v-data-table
+  <v-data-table-server
     :items="list"
     :headers="headers"
     :loading="loading"
     :search="search"
-    :options.sync="options"
-    :server-items-length="totalLength"
+    v-model:items-per-page="options.itemsPerPage"
+    :items-length="totalLength"
+    @update:options="updateOptions"
     @click:row="handleClick"
-    :footer-props="{ 'items-per-page-options': [10, 30, 50, 100] }"
+    :items-per-page-options="[10, 30, 50, 100]"
     class="clickable-row"
   >
-  </v-data-table>
+  </v-data-table-server>
 </template>
 
 <script>
@@ -31,21 +32,19 @@ export default {
     loading: false,
     list: [],
     headers: [
-      { text: "SiteName", value: "SiteName" },
-      { text: "Location Description", value: "LocationDesc" },
-      { text: "RouteName", value: "RouteName" },
-      { text: "KMNum", value: "KMNum" },
-      { text: "MapSheet", value: "MapSheet" },
-      { text: "Latitude", value: "Latitude" },
-      { text: "Longitude", value: "Longitude" },
-      { text: "EstablishedYear", value: "EstablishedYear" },
-      { text: "AdvancedNotification", value: "AdvancedNotification" },
-      { text: "NotificationDescription", value: "NotificationDesc" },
+      { title: "SiteName", key: "SiteName" },
+      { title: "Location Description", key: "LocationDesc" },
+      { title: "RouteName", key: "RouteName" },
+      { title: "KMNum", key: "KMNum" },
+      { title: "MapSheet", key: "MapSheet" },
+      { title: "Latitude", key: "Latitude" },
+      { title: "Longitude", key: "Longitude" },
+      { title: "EstablishedYear", key: "EstablishedYear" },
+      { title: "AdvancedNotification", key: "AdvancedNotification" },
+      { title: "NotificationDescription", key: "NotificationDesc" },
     ],
     //table options
-    page: 0,
-    pageCount: 6,
-    options: { itemsPerPage: 50 },
+    options: { page: 1, itemsPerPage: 50, sortBy: [] },
     totalLength: 0,
     filterOptions: [
       { text: "Location Description", value: "", dataAccess: "LocationDesc" },
@@ -67,19 +66,21 @@ export default {
       },
     ],
   }),
-  mounted() {
-    this.getDataFromApi()
-  },
   methods: {
-    handleClick(value) {
+    updateOptions(options) {
+      this.options = options
+      this.getDataFromApi()
+    },
+    handleClick(_event, { item }) {
       this.$router.push({
         name: "InterpretiveSitesView",
-        params: { id: value.SiteID },
+        params: { id: item.SiteID },
       })
     },
     async getDataFromApi() {
       this.loading = true
-      let { page, itemsPerPage, sortBy, sortDesc } = this.options
+      let { page, itemsPerPage, sortBy } = this.options
+      const sort = sortBy[0]
       page = page > 0 ? page - 1 : 0
       itemsPerPage = itemsPerPage === undefined ? 10 : itemsPerPage
       let textToMatch = this.search
@@ -91,8 +92,8 @@ export default {
       let data = await interpretiveSites.get(
         page,
         itemsPerPage,
-        sortBy[0],
-        sortDesc[0] ? "desc" : "asc",
+        sort ? sort.key : undefined,
+        sort && sort.order === "desc" ? "desc" : "asc",
         textToMatch, //prefilters.SiteName,
         prefilters.LocationDesc,
         prefilters.RouteName,
@@ -125,21 +126,12 @@ export default {
   },
   watch: {
     /* eslint-disable */
-    options: {
-      handler() {
-        this.getDataFromApi()
-      },
-      deep: true,
-    },
     selectedFilters: {
       handler(newv) {
         this.filterOptions = newv
         this.getDataFromApi()
       },
       deep: true,
-    },
-    search() {
-      this.getDataFromApi()
     } /* eslint-enable */,
   },
 }

@@ -1,7 +1,7 @@
 <template>
   <v-card class="default">
     <v-card-title
-      class="mb-0 text-h6"
+      class="mb-0 text-headline-small"
       tag="h3"
       >Web Links</v-card-title
     >
@@ -15,24 +15,24 @@
           <v-row class="mb-2">
             <v-col cols="6">
               <WebLinkTypeSelect
-                :value="item.type"
+                :model-value="item.type"
                 readonly
-                dense
-                outlined
+                density="compact"
+                variant="outlined"
                 hide-details
-                background-color="white"
+                bg-color="white"
               ></WebLinkTypeSelect>
             </v-col>
             <v-col cols="6">
               <v-text-field
-                :value="item.address"
+                :model-value="item.address"
                 label="Web Address"
                 readonly
                 required
-                dense
-                outlined
+                density="compact"
+                variant="outlined"
                 hide-details
-                background-color="white"
+                bg-color="white"
               ></v-text-field>
             </v-col>
           </v-row>
@@ -51,14 +51,14 @@ export default {
     WebLinkTypeSelect,
   },
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
   },
   computed: {
     webLinks() {
-      return this.value
+      return this.modelValue
     },
   },
 }

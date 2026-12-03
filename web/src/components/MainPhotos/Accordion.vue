@@ -3,17 +3,11 @@
     <button
       @click="toggleAccordion()"
       class="flex items-center space-x-3"
-      :aria-controls="`collapse${_uid}`"
+      :aria-controls="`collapse${uid}`"
     >
       <v-icon
-        v-if="isOpen"
         class="chevron"
-        v-text="'mdi-chevron-up'"
-      />
-      <v-icon
-        v-if="!isOpen"
-        class="chevron"
-        v-text="'mdi-chevron-down'"
+        :icon="isOpen ? 'mdi-chevron-up' : 'mdi-chevron-down'"
       />
       <slot name="title"></slot>
     </button>
@@ -22,7 +16,7 @@
 
     <div
       v-show="isOpen"
-      :id="`collapse${_uid}`"
+      :id="`collapse${uid}`"
     >
       <slot name="content" />
     </div>
@@ -30,7 +24,12 @@
 </template>
 
 <script>
+import { useId } from "vue"
+
 export default {
+  setup() {
+    return { uid: useId() }
+  },
   data() {
     return {
       isOpen: true,

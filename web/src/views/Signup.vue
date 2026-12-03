@@ -22,34 +22,34 @@
             <v-form :disabled="loading">
               <v-text-field
                 label="Email"
-                dense
-                outlined
+                density="compact"
+                variant="outlined"
                 required
                 type="email"
                 v-model="user.email"
-                background-color="white"
+                bg-color="white"
               ></v-text-field>
               <v-text-field
                 label="Password"
-                dense
-                outlined
+                density="compact"
+                variant="outlined"
                 type="password"
                 v-model="user.password"
-                background-color="white"
+                bg-color="white"
               ></v-text-field>
               <v-text-field
                 label="First name"
-                dense
-                outlined
+                density="compact"
+                variant="outlined"
                 v-model="user.first_name"
-                background-color="white"
+                bg-color="white"
               ></v-text-field>
               <v-text-field
                 label="Last name"
-                dense
-                outlined
+                density="compact"
+                variant="outlined"
                 v-model="user.last_name"
-                background-color="white"
+                bg-color="white"
               ></v-text-field>
               <v-btn
                 color="primary"

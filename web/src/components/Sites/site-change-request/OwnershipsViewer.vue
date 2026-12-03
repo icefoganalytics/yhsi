@@ -11,8 +11,8 @@
           <OwnershipTypesSelect
             v-model="ownership.ownershipType"
             readonly
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             hide-details
           ></OwnershipTypesSelect>
         </v-col>
@@ -21,8 +21,8 @@
             v-model="ownership.comments"
             label="Comments"
             readonly
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             hide-details
           ></v-text-field>
         </v-col>
@@ -40,14 +40,14 @@ export default {
     OwnershipTypesSelect,
   },
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
   },
   computed: {
     ownerships() {
-      return this.value
+      return this.modelValue
     },
   },
 }

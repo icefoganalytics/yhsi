@@ -88,6 +88,7 @@ import SiteStatusesFilter from "@/components/Sites/sites-table/SiteStatusesFilte
 
 export default {
   name: "AdvancedSearchForm",
+  emits: ["search"],
   props: {
     // Previously applied filters, used to restore the form's state.
     value: {

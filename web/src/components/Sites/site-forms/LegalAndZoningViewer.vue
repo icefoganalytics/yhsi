@@ -2,37 +2,37 @@
   <v-card
     class="mb-0"
     tag="section"
-    outlined
-    tile
+    border
+    rounded="0"
   >
     <v-card-title
-      class="mb-0 text-h4"
+      class="mb-0 text-headline-large"
       tag="h2"
       >Legal &amp; Zoning</v-card-title
     >
     <v-card-text tag="section">
-      <OwnershipsViewer :value="place.ownerships"></OwnershipsViewer>
+      <OwnershipsViewer :model-value="place.ownerships"></OwnershipsViewer>
       <v-divider class="my-3"></v-divider>
       <v-row>
         <v-col cols="6">
           <v-text-field
-            :value="place.zoning"
+            :model-value="place.zoning"
             label="Zoning"
             readonly
-            dense
-            outlined
-            background-color="white"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
             hide-details
           ></v-text-field>
         </v-col>
         <v-col cols="6">
           <v-text-field
-            :value="place.townSiteMapNumber"
+            :model-value="place.townSiteMapNumber"
             label="Town site map number"
             readonly
-            dense
-            outlined
-            background-color="white"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
             hide-details
           ></v-text-field>
         </v-col>
@@ -40,23 +40,23 @@
       <v-row>
         <v-col cols="6">
           <v-text-field
-            :value="place.siteDistrictNumber"
+            :model-value="place.siteDistrictNumber"
             label="Site district"
             readonly
-            dense
-            outlined
-            background-color="white"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
             hide-details
           ></v-text-field>
         </v-col>
         <v-col cols="6">
           <v-text-field
-            :value="place.groupYHSI"
+            :model-value="place.groupYHSI"
             label="Group YHSI"
             readonly
-            dense
-            outlined
-            background-color="white"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
             hide-details
           ></v-text-field>
         </v-col>
@@ -64,23 +64,23 @@
       <v-row>
         <v-col cols="6">
           <v-text-field
-            :value="place.lAGroup"
+            :model-value="place.lAGroup"
             label="Group"
             readonly
-            dense
-            outlined
-            background-color="white"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
             hide-details
           ></v-text-field>
         </v-col>
         <v-col cols="6">
           <v-text-field
-            :value="place.lot"
+            :model-value="place.lot"
             label="Lot"
             readonly
-            dense
-            outlined
-            background-color="white"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
             hide-details
           ></v-text-field>
         </v-col>
@@ -88,35 +88,35 @@
       <v-row>
         <v-col cols="6">
           <v-text-field
-            :value="place.block"
+            :model-value="place.block"
             label="Block"
             readonly
-            dense
-            outlined
-            background-color="white"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
             hide-details
           ></v-text-field>
         </v-col>
         <v-col cols="6">
           <v-text-field
-            :value="place.planNumber"
+            :model-value="place.planNumber"
             label="Plan number"
             readonly
-            dense
-            outlined
-            background-color="white"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
             hide-details
           ></v-text-field>
         </v-col>
       </v-row>
       <v-divider class="my-3"></v-divider>
-      <PreviousOwnershipsViewer :value="place.previousOwnerships"></PreviousOwnershipsViewer>
+      <PreviousOwnershipsViewer :model-value="place.previousOwnerships"></PreviousOwnershipsViewer>
     </v-card-text>
     <v-card-actions>
       <v-spacer></v-spacer>
-      <v-tooltip left>
-        <template #activator="{ on, attrs }">
-          <div v-on="on">
+      <v-tooltip location="left">
+        <template #activator="{ props }">
+          <div v-bind="props">
             <v-btn
               class="my-0"
               color="primary"

@@ -4,7 +4,7 @@
     tag="section"
   >
     <v-card-title
-      class="mb-0 text-h6"
+      class="mb-0 text-headline-small"
       tag="h3"
       >Associations</v-card-title
     >
@@ -17,23 +17,23 @@
         >
           <v-col cols="6">
             <AssociationTypesSelect
-              :value="association.type"
+              :model-value="association.type"
               readonly
-              dense
-              outlined
+              density="compact"
+              variant="outlined"
               hide-details
-              background-color="white"
+              bg-color="white"
             ></AssociationTypesSelect>
           </v-col>
           <v-col cols="6">
             <v-text-field
-              :value="association.description"
+              :model-value="association.description"
               label="Association name"
               readonly
-              dense
-              outlined
+              density="compact"
+              variant="outlined"
               hide-details
-              background-color="white"
+              bg-color="white"
               required
             ></v-text-field>
           </v-col>
@@ -52,14 +52,14 @@ export default {
     AssociationTypesSelect,
   },
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
   },
   computed: {
     associations() {
-      return this.value
+      return this.modelValue
     },
   },
 }

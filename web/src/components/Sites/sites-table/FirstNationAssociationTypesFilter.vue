@@ -2,18 +2,19 @@
   <v-autocomplete
     v-model="firstNationAssociationTypeValues"
     :items="firstNationAssociationTypes"
+    item-title="text"
     :loading="loading"
     label="First Nation Association Type"
     :prepend-icon="filterTypeIcon"
     clearable
-    dense
-    outlined
-    small-chips
-    deletable-chips
+    density="compact"
+    variant="outlined"
+    chips
+    closable-chips
     multiple
-    background-color="white"
+    bg-color="white"
     @click:prepend="toggleFilterType"
-    @change="$emit('input', filter)"
+    @update:model-value="$emit('input', filter)"
   />
 </template>
 
@@ -32,6 +33,7 @@ export default {
     exclude: "excludingFirstNationAssociationTypes",
   },
   mixins: [restorableFilterMixin],
+  emits: ["input"],
   data: () => ({
     firstNationAssociationTypes: [],
     firstNationAssociationTypeValues: [],

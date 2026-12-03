@@ -1,22 +1,22 @@
 <template>
   <v-card
     tag="section"
-    outlined
-    tile
+    border
+    rounded="0"
   >
     <v-card-title
-      class="mb-0 text-h4"
+      class="mb-0 text-headline-large"
       tag="h2"
       >Description</v-card-title
     >
     <v-card-text tag="section">
-      <DescriptionsViewer :value="place.descriptions"></DescriptionsViewer>
+      <DescriptionsViewer :model-value="place.descriptions"></DescriptionsViewer>
     </v-card-text>
     <v-card-actions>
       <v-spacer></v-spacer>
-      <v-tooltip left>
-        <template #activator="{ on, attrs }">
-          <div v-on="on">
+      <v-tooltip location="left">
+        <template #activator="{ props }">
+          <div v-bind="props">
             <v-btn
               class="my-0"
               v-if="isEditing"

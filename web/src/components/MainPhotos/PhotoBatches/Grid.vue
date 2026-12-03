@@ -1,7 +1,7 @@
 <template>
   <div>
     <v-breadcrumbs
-      :items="[{ text: 'Home', to: '/', exact: true }, { text: 'Photo Batches' }]"
+      :items="[{ title: 'Home', to: '/', exact: true }, { title: 'Photo Batches' }]"
     ></v-breadcrumbs>
 
     <h1>Photo Batches</h1>
@@ -12,32 +12,31 @@
           <div class="d-flex mb-6">
             <v-text-field
               prepend-inner-icon="mdi-magnify"
-              background-color="white"
-              outlined
-              dense
+              bg-color="white"
+              variant="outlined"
+              density="compact"
               hide-details
               label="Search"
               v-model="search"
               class="mr-5"
-              v-on:input="searchChange()"
+              v-on:update:model-value="searchChange()"
             ></v-text-field>
 
             <v-menu
               transition="slide-y-transition"
-              bottom
+              location="bottom"
               :close-on-content-click="false"
             >
-              <template v-slot:activator="{ on, attrs }">
+              <template v-slot:activator="{ props }">
                 <v-btn
                   color="transparent"
-                  class="black--text my-0 mr-2"
+                  class="text-black my-0 mr-2"
                   style="height: 40px"
-                  v-bind="attrs"
-                  v-on="on"
+                  v-bind="props"
                 >
-                  <v-icon class="black--text mr-1">mdi-filter</v-icon>
+                  <v-icon class="text-black mr-1">mdi-filter</v-icon>
                   Filter
-                  <v-icon class="black--text">mdi-chevron-right</v-icon>
+                  <v-icon class="text-black">mdi-chevron-right</v-icon>
                 </v-btn>
               </template>
               <v-list>
@@ -69,17 +68,16 @@
             />
           </div>
 
-          <v-data-table
+          <v-data-table-server
             :items="filteredData"
             :headers="headers"
             :loading="loading"
-            :search="search"
-            :options.sync="options"
-            :server-items-length="totalLength"
-            @click:row="handleClick"
-            :footer-props="{ 'items-per-page-options': [50, 100] }"
+            :items-length="totalLength"
+            :items-per-page-options="[50, 100]"
             class="clickable-row"
-          ></v-data-table>
+            @update:options="updateOptions"
+            @click:row="handleClick"
+          ></v-data-table-server>
         </v-card-text>
       </v-card>
     </div>
@@ -112,28 +110,36 @@ export default {
     batches: [],
     search: "",
     headers: [
-      { text: "Batch Name", value: "name" },
-      { text: "User", value: "userName" },
-      { text: "Uploaded", value: "dateCreated" },
-      { text: "PhotoCount", value: "photoCount" },
+      { title: "Batch Name", key: "name" },
+      { title: "User", key: "userName" },
+      { title: "Uploaded", key: "dateCreated" },
+      { title: "PhotoCount", key: "photoCount" },
     ],
     //table options
     page: 0,
     pageCount: 6,
     totalLength: 0,
-    options: {},
+    options: { page: 1, itemsPerPage: 10, sortBy: [], sortDesc: [] },
     filterOptions: [{ name: "User", value: "" }],
   }),
   mounted() {
     this.checkAuthentication()
-    this.getDataFromApi()
   },
   methods: {
     searchChange: _.debounce(function () {
       this.getDataFromApi()
     }, 400),
-    async handleClick(value) {
-      this.batchId = value.batchId
+    updateOptions({ page, itemsPerPage, sortBy }) {
+      this.options = {
+        page,
+        itemsPerPage,
+        sortBy: sortBy.map((s) => s.key),
+        sortDesc: sortBy.map((s) => s.order === "desc"),
+      }
+      this.getDataFromApi()
+    },
+    async handleClick(_event, { item }) {
+      this.batchId = item.batchId
       this.$router.push(`/photobatches/attributes`)
     },
     async handleCreatedPhotoBatch(batchId) {
@@ -204,15 +210,6 @@ export default {
       } else {
         return this.batches
       }
-    },
-  },
-  watch: {
-    /* eslint-disable */
-    options: {
-      handler() {
-        this.getDataFromApi()
-      },
-      deep: true,
     },
   },
 }

@@ -2,11 +2,11 @@
   <v-card
     class="mb-0"
     tag="section"
-    outlined
-    tile
+    border
+    rounded="0"
   >
     <v-card-title
-      class="mb-0 text-h4"
+      class="mb-0 text-headline-large"
       tag="h2"
     >
       Legal &amp; Zoning
@@ -22,9 +22,9 @@
           <v-text-field
             v-model="place.zoning"
             label="Zoning"
-            dense
-            outlined
-            background-color="white"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
             hide-details
             :readonly="!isEditing"
           />
@@ -33,9 +33,9 @@
           <v-text-field
             v-model="place.townSiteMapNumber"
             label="Town site map number"
-            dense
-            outlined
-            background-color="white"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
             hide-details
             :readonly="!isEditing"
           />
@@ -46,9 +46,9 @@
           <v-text-field
             v-model="place.siteDistrictNumber"
             label="Site district"
-            dense
-            outlined
-            background-color="white"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
             hide-details
             :readonly="!isEditing"
           />
@@ -57,9 +57,9 @@
           <v-text-field
             v-model="place.groupYHSI"
             label="Group YHSI"
-            dense
-            outlined
-            background-color="white"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
             hide-details
             :readonly="!isEditing"
           />
@@ -70,9 +70,9 @@
           <v-text-field
             v-model="place.lAGroup"
             label="Group"
-            dense
-            outlined
-            background-color="white"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
             hide-details
             :readonly="!isEditing"
           />
@@ -81,9 +81,9 @@
           <v-text-field
             v-model="place.lot"
             label="Lot"
-            dense
-            outlined
-            background-color="white"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
             hide-details
             :readonly="!isEditing"
           />
@@ -94,9 +94,9 @@
           <v-text-field
             v-model="place.block"
             label="Block"
-            dense
-            outlined
-            background-color="white"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
             hide-details
             :readonly="!isEditing"
           />
@@ -106,9 +106,9 @@
           <v-text-field
             v-model="place.planNumber"
             label="Plan number"
-            dense
-            outlined
-            background-color="white"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
             hide-details
             :readonly="!isEditing"
           />

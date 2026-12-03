@@ -2,12 +2,7 @@
   <div>
     <Accordion>
       <template v-slot:title>
-        <v-card-title
-          primary-title
-          style="display: inline-block"
-        >
-          Historic Sites
-        </v-card-title>
+        <v-card-title style="display: inline-block"> Historic Sites </v-card-title>
       </template>
       <template v-slot:content>
         <v-form
@@ -19,11 +14,12 @@
               <v-select
                 v-model="fields.program"
                 :items="programOptions"
+                item-title="text"
                 :rules="generalRules"
                 label="Program Type"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="mode == 'view'"
                 :class="{ 'read-only-form-item': mode == 'view' }"
               ></v-select>
@@ -32,12 +28,12 @@
                 v-model="fields.photoProjectId"
                 :items="projectOptions"
                 :rules="generalRules"
-                item-text="name"
+                item-title="name"
                 item-value="id"
                 label="Project"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="mode == 'view'"
                 :class="{ 'read-only-form-item': mode == 'view' }"
               ></v-select>
@@ -46,9 +42,9 @@
                 v-model="fields.creator"
                 label="Creator"
                 required
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="mode == 'view'"
               ></v-text-field>
 
@@ -58,9 +54,9 @@
                   v-model="fields.dateCreated"
                   label="Date Uploaded"
                   readonly
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                 ></v-text-field>
 
                 <DateField
@@ -69,10 +65,10 @@
                   label="Date Photo Taken"
                   :max="new Date().toISOString().substr(0, 10)"
                   min="1950-01-01"
-                  initial-active-picker="YEAR"
-                  dense
-                  outlined
-                  background-color="white"
+                  initial-view-mode="year"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                 />
 
                 <v-text-field
@@ -80,9 +76,9 @@
                   v-model="fields.datePhotoTaken"
                   label="Date Photo Taken"
                   readonly
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                 ></v-text-field>
               </div>
             </v-col>
@@ -92,10 +88,11 @@
                 v-model="fields.mediaStorage"
                 label="Office Location"
                 :items="storageOptions"
+                item-title="text"
                 :rules="generalRules"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="mode == 'view'"
                 :class="{ 'read-only-form-item': mode == 'view' }"
               ></v-select>
@@ -104,12 +101,12 @@
                 v-model="fields.originalMediaId"
                 :items="origMediaOptions"
                 :rules="generalRules"
-                item-text="type"
+                item-title="type"
                 item-value="id"
                 label="Original Media Type"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="mode == 'view'"
                 :class="{ 'read-only-form-item': mode == 'view' }"
               ></v-select>
@@ -119,9 +116,9 @@
                 label="Original Media Record"
                 rows="3"
                 required
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="mode == 'view'"
               ></v-textarea>
             </v-col>
@@ -142,6 +139,7 @@ export default {
   name: "historicSites",
   components: { Accordion, DateField },
   props: ["fields", "mode", "itemType"],
+  emits: ["historicSiteChange", "siteValidChange"],
   data: () => ({
     valid: false,
     generalRules: [(v) => !!v || "This field is required"],

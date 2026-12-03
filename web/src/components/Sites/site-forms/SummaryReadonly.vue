@@ -2,11 +2,11 @@
   <v-card
     class="mb-0"
     tag="section"
-    outlined
-    tile
+    border
+    rounded="0"
   >
     <v-card-title
-      class="mb-0 text-h4"
+      class="mb-0 text-headline-large"
       tag="h2"
       >Summary</v-card-title
     >
@@ -17,54 +17,53 @@
             v-model="place.yHSIId"
             label="YHSI ID"
             readonly
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             required
             append-icon="mdi-lock"
           ></v-text-field>
           <DesignationTypesSelect
             v-model="place.designations"
             readonly
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
           ></DesignationTypesSelect>
           <v-text-field
             v-model="place.fR_Designations"
             label="Designations (French)"
             readonly
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
           ></v-text-field>
           <CategoryTypesSelect
             v-model="place.category"
             readonly
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
           ></CategoryTypesSelect>
           <SiteCategoryTypesSelect
             v-model="place.siteCategories"
             readonly
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
           ></SiteCategoryTypesSelect>
           <RecordTypesSelect
             v-model="place.records"
             readonly
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
           ></RecordTypesSelect>
           <ContributingResourceTypesSelect
             v-model="place.contributingResources"
             readonly
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             required
           ></ContributingResourceTypesSelect>
           <v-checkbox
             v-model="place.showInRegister"
             readonly
-            dense
-            outlined
+            density="compact"
             label="Show in Register?"
           ></v-checkbox>
         </v-col>
@@ -73,20 +72,20 @@
             v-model="place.primaryName"
             label="Primary name"
             readonly
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             required
           ></v-text-field>
           <v-text-field
             v-model="place.fR_PrimaryName"
             label="Primary name (French)"
             readonly
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
           ></v-text-field>
           <v-card class="default mb-5">
             <v-card-title
-              class="mb-0 text-h6"
+              class="mb-0 text-headline-small"
               tag="h3"
               >Secondary Names</v-card-title
             >
@@ -100,9 +99,9 @@
                   <v-text-field
                     v-model="item.description"
                     readonly
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                     label="Secondary name"
                     hide-details
                   ></v-text-field>
@@ -112,7 +111,7 @@
           </v-card>
           <v-card class="default mb-5">
             <v-card-title
-              class="mb-0 text-h6"
+              class="mb-0 text-headline-small"
               tag="h3"
               >Historical Patterns</v-card-title
             >
@@ -121,7 +120,6 @@
             >
             <v-card-text v-else>
               <v-row
-                class="row"
                 v-for="(item, i) of historicalPatterns"
                 :key="i"
               >
@@ -129,16 +127,16 @@
                   <HistoricalPatternTypesSelect
                     v-model="item.historicalPatternType"
                     readonly
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                   ></HistoricalPatternTypesSelect>
                   <v-text-field
                     v-model="item.comments"
                     readonly
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                     label="Comments"
                     required
                     hide-details
@@ -158,9 +156,9 @@
     </v-card-text>
     <v-card-actions>
       <v-spacer></v-spacer>
-      <v-tooltip left>
-        <template #activator="{ on, attrs }">
-          <div v-on="on">
+      <v-tooltip location="left">
+        <template #activator="{ props }">
+          <div v-bind="props">
             <v-btn
               class="my-0"
               color="primary"

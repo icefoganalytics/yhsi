@@ -2,18 +2,19 @@
   <v-autocomplete
     v-model="ownershipTypeValues"
     :items="ownershipTypes"
+    item-title="text"
     :loading="loading"
     label="Category of Property"
     :prepend-icon="filterTypeIcon"
     clearable
-    dense
-    outlined
-    small-chips
-    deletable-chips
+    density="compact"
+    variant="outlined"
+    chips
+    closable-chips
     multiple
-    background-color="white"
+    bg-color="white"
     @click:prepend="toggleFilterType"
-    @change="$emit('input', filter)"
+    @update:model-value="$emit('input', filter)"
   />
 </template>
 
@@ -32,6 +33,7 @@ export default {
     exclude: "excludingOwnershipTypes",
   },
   mixins: [restorableFilterMixin],
+  emits: ["input"],
   data: () => ({
     ownershipTypes: [],
     ownershipTypeValues: [],

@@ -6,14 +6,13 @@
       persistent
       max-width="800px"
     >
-      <template v-slot:activator="{ on, attrs }">
+      <template v-slot:activator="{ props }">
         <v-btn
           v-if="!typeGrid"
           color="primary"
-          outlined
+          variant="outlined"
           class="ml-auto mr-1"
-          v-bind="attrs"
-          v-on="on"
+          v-bind="props"
         >
           ADD ASSET
         </v-btn>
@@ -22,15 +21,14 @@
           color="primary"
           class="mx-2 my-0"
           style="height: 40px"
-          v-bind="attrs"
-          v-on="on"
+          v-bind="props"
         >
           Add Asset
         </v-btn>
       </template>
       <v-card>
         <v-card-title>
-          <span class="text-h5">New Asset</span>
+          <span class="text-headline-medium">New Asset</span>
         </v-card-title>
         <v-card-text>
           <v-form
@@ -41,15 +39,15 @@
               <v-col cols="6">
                 <v-autocomplete
                   v-if="typeGrid"
-                  outlined
-                  dense
+                  variant="outlined"
+                  density="compact"
                   clearable
                   @click="searchSites"
                   :items="siteList"
-                  :search-input.sync="siteSearch"
+                  v-model:search="siteSearch"
                   :loading="loadingSites"
                   name="Site"
-                  item-text="SiteName"
+                  item-title="SiteName"
                   item-value="SiteID"
                   label="Site"
                   v-model="fields.SiteID"
@@ -57,19 +55,19 @@
                 ></v-autocomplete>
                 <v-text-field
                   v-else
-                  outlined
-                  dense
+                  variant="outlined"
+                  density="compact"
                   readonly
                   name="Site Name"
                   label="Site Name"
-                  v-model="Site.SiteName"
+                  :model-value="Site.SiteName"
                 ></v-text-field>
 
                 <v-select
                   :items="availableCategories"
-                  outlined
-                  dense
-                  item-text="Category"
+                  variant="outlined"
+                  density="compact"
+                  item-title="Category"
                   item-value="Category"
                   name="Category"
                   label="Category"
@@ -79,12 +77,12 @@
                 ></v-select>
 
                 <v-select
-                  outlined
-                  dense
+                  variant="outlined"
+                  density="compact"
                   name="Maintained By"
                   label="Maintained By"
                   :items="maintainerOptions"
-                  item-text="MaintOwnName"
+                  item-title="MaintOwnName"
                   item-value="MaintOwnName"
                   :loading="loadingCatalogs"
                   v-model="fields.Maintainer"
@@ -92,11 +90,11 @@
               </v-col>
               <v-col cols="6">
                 <v-select
-                  outlined
-                  dense
+                  variant="outlined"
+                  density="compact"
                   name="Type"
                   label="Type"
-                  item-text="Type"
+                  item-title="Type"
                   item-value="Type"
                   :loading="loadingCatalogs"
                   :items="availableTypes"
@@ -107,13 +105,13 @@
                 <DateField
                   v-model="fields.InstallDate"
                   label="Installation Date"
-                  outlined
-                  dense
+                  variant="outlined"
+                  density="compact"
                 />
 
                 <v-radio-group
                   v-model="fields.Status"
-                  row
+                  inline
                   label="Active"
                   class="mt-0"
                 >
@@ -131,8 +129,8 @@
             <v-row>
               <v-col cols="6">
                 <v-textarea
-                  outlined
-                  dense
+                  variant="outlined"
+                  density="compact"
                   name="Description"
                   label="Description"
                   v-model="fields.Description"
@@ -141,8 +139,8 @@
               </v-col>
               <v-col cols="6">
                 <v-textarea
-                  outlined
-                  dense
+                  variant="outlined"
+                  density="compact"
                   name="Sign Text"
                   label="Sign Text"
                   v-model="fields.SignText"
@@ -154,14 +152,14 @@
                 <DateField
                   v-model="fields.DecommissionDate"
                   label="Decommission Date"
-                  outlined
-                  dense
+                  variant="outlined"
+                  density="compact"
                 />
               </v-col>
               <v-col cols="6">
                 <v-textarea
-                  outlined
-                  dense
+                  variant="outlined"
+                  density="compact"
                   name="DecommissionNotes"
                   label="Decommission Notes"
                   v-model="fields.DecommissionNotes"
@@ -173,7 +171,7 @@
         <v-card-actions>
           <v-btn
             color="warning"
-            outlined
+            variant="outlined"
             @click="dialog = false"
           >
             Cancel
@@ -196,16 +194,17 @@
       persistent
       max-width="800px"
     >
-      <template #activator="{ on: dialog }">
-        <v-tooltip bottom>
-          <template #activator="{ on: tooltip }">
+      <template #activator="{ props: dialogProps }">
+        <v-tooltip location="bottom">
+          <template #activator="{ props: tooltipProps }">
             <v-btn
-              v-on="{ ...tooltip, ...dialog }"
+              v-bind="{ ...dialogProps, ...tooltipProps }"
               icon
-              class="grey--text text--darken-2"
+              variant="text"
+              class="text-grey-darken-2"
               @click="openEditDialog()"
             >
-              <v-icon small>mdi-eye</v-icon>
+              <v-icon size="small">mdi-eye</v-icon>
             </v-btn>
           </template>
           <span>View</span>
@@ -218,7 +217,7 @@
             class="d-flex flex-row"
             cols="12"
           >
-            <span class="text-h5 mt-3">{{ textMode }} Asset</span>
+            <span class="text-headline-medium mt-3">{{ textMode }} Asset</span>
             <v-spacer></v-spacer>
             <DeleteDialog
               :type="'Asset'"
@@ -228,7 +227,7 @@
             <v-btn
               color="success"
               v-if="!internalEditMode"
-              text
+              variant="text"
               @click="editMode"
               >Edit</v-btn
             >
@@ -242,8 +241,8 @@
             <v-row>
               <v-col cols="6">
                 <v-text-field
-                  outlined
-                  dense
+                  variant="outlined"
+                  density="compact"
                   name="Site"
                   label="Site"
                   disabled
@@ -253,9 +252,9 @@
                 <v-select
                   :disabled="!internalEditMode"
                   :items="availableCategories"
-                  outlined
-                  dense
-                  item-text="Category"
+                  variant="outlined"
+                  density="compact"
+                  item-title="Category"
                   item-value="Category"
                   name="Category"
                   label="Category"
@@ -274,11 +273,11 @@
               <v-col cols="6">
                 <v-select
                   :disabled="!internalEditMode"
-                  outlined
-                  dense
+                  variant="outlined"
+                  density="compact"
                   name="Type"
                   label="Type"
-                  item-text="Type"
+                  item-title="Type"
                   item-value="Type"
                   :loading="loadingCatalogs"
                   :items="availableTypes"
@@ -290,14 +289,14 @@
                   v-model="editFields.InstallDate"
                   label="Installation Date"
                   :disabled="!internalEditMode"
-                  outlined
-                  dense
+                  variant="outlined"
+                  density="compact"
                 />
 
                 <v-radio-group
                   :disabled="!internalEditMode"
                   v-model="editFields.Status"
-                  row
+                  inline
                   class="mt-0"
                 >
                   <v-radio
@@ -315,8 +314,8 @@
               <v-col cols="6">
                 <v-textarea
                   :disabled="!internalEditMode"
-                  outlined
-                  dense
+                  variant="outlined"
+                  density="compact"
                   name="Description"
                   label="Description"
                   v-model="editFields.Description"
@@ -326,8 +325,8 @@
               <v-col cols="6">
                 <v-textarea
                   :disabled="!internalEditMode"
-                  outlined
-                  dense
+                  variant="outlined"
+                  density="compact"
                   name="Sign Text"
                   label="Sign Text"
                   v-model="editFields.SignText"
@@ -340,15 +339,15 @@
                   v-model="editFields.DecommissionDate"
                   label="Decommission Date"
                   :disabled="!internalEditMode"
-                  outlined
-                  dense
+                  variant="outlined"
+                  density="compact"
                 />
               </v-col>
               <v-col cols="6">
                 <v-textarea
                   :disabled="!internalEditMode"
-                  outlined
-                  dense
+                  variant="outlined"
+                  density="compact"
                   name="DecommissionNotes"
                   label="Decommission Notes"
                   v-model="editFields.DecommissionNotes"
@@ -371,7 +370,7 @@
         <v-card-actions>
           <v-btn
             color="warning"
-            outlined
+            variant="outlined"
             @click="closeDialog()"
           >
             {{ internalEditMode ? "Cancel" : "Close" }}
@@ -400,6 +399,7 @@ import catalogs from "../../../controllers/catalogs"
 import interpretiveSites from "../../../controllers/interpretive-sites"
 export default {
   props: ["type", "Site", "data", "mode", "dataToEdit"],
+  emits: ["deletedAsset", "gridAssetAdded", "newAsset", "gridAssetEdited", "editAsset"],
   components: { DateField, DocumentHandler, DeleteDialog, MaintainerList },
   data: () => ({
     //new Dialog

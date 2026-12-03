@@ -14,9 +14,9 @@
           <v-col cols="5">
             <DateTypesSelect
               v-model="date.type"
-              dense
-              outlined
-              background-color="white"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
               hide-details
             />
           </v-col>
@@ -25,9 +25,9 @@
               v-model="date.details"
               :readonly="!isEditing"
               label="Details"
-              dense
-              outlined
-              background-color="white"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
               hide-details
             />
           </v-col>
@@ -35,8 +35,8 @@
             <v-btn
               v-if="isEditing"
               color="warning"
-              x-small
-              fab
+              size="x-small"
+              icon
               class="my-0"
               @click="removeDate(i)"
             >
@@ -49,22 +49,20 @@
             <DateField
               v-model="date.fromDate"
               label="From date"
-              :menu-props="{ left: true, nudgeTop: 26 }"
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
               hide-details
-              background-color="white"
+              bg-color="white"
             />
           </v-col>
-          <v-col col="5">
+          <v-col>
             <DateField
               v-model="date.toDate"
               label="To date"
-              :menu-props="{ left: true, nudgeTop: 26 }"
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
               hide-details
-              background-color="white"
+              bg-color="white"
             />
           </v-col>
           <v-col cols="2" />
@@ -74,7 +72,7 @@
           class="my-0"
         >
           <v-col cols="10">
-            <v-divider class="black" />
+            <v-divider class="bg-black" />
           </v-col>
         </v-row>
       </div>
@@ -102,7 +100,7 @@ export default {
     DateTypesSelect,
   },
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
@@ -113,7 +111,7 @@ export default {
   },
   computed: {
     dates() {
-      return this.value
+      return this.modelValue
     },
     isEditing() {
       return this.$route.path.includes("/edit")

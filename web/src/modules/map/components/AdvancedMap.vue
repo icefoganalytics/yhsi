@@ -8,36 +8,36 @@
     >
       <v-tabs
         v-model="tab"
-        background-color="#fff2d5"
+        bg-color="#fff2d5"
         color="primary"
       >
-        <v-tab key="0">Layers</v-tab>
-        <v-tab key="1">Basemap</v-tab>
-        <v-tab key="2">Legend</v-tab>
+        <v-tab :value="0">Layers</v-tab>
+        <v-tab :value="1">Basemap</v-tab>
+        <v-tab :value="2">Legend</v-tab>
       </v-tabs>
-      <v-tabs-items
+      <v-window
         v-model="tab"
         style="padding: 20px"
       >
-        <v-tab-item
-          key="0"
+        <v-window-item
+          :value="0"
           eager
         >
           <div id="list"></div>
-        </v-tab-item>
-        <v-tab-item
-          key="1"
+        </v-window-item>
+        <v-window-item
+          :value="1"
           eager
         >
           <div id="gallery"></div>
-        </v-tab-item>
-        <v-tab-item
-          key="2"
+        </v-window-item>
+        <v-window-item
+          :value="2"
           eager
         >
           <div id="legend"></div>
-        </v-tab-item>
-      </v-tabs-items>
+        </v-window-item>
+      </v-window>
     </v-navigation-drawer>
 
     <div

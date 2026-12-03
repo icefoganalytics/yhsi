@@ -10,13 +10,13 @@
         <v-row>
           <v-col cols="6">
             <DateTypesSelect
-              :value="date.type"
+              :model-value="date.type"
               readonly
             ></DateTypesSelect>
           </v-col>
           <v-col cols="6">
             <v-text-field
-              :value="date.details"
+              :model-value="date.details"
               label="Details"
               readonly
             ></v-text-field>
@@ -29,10 +29,10 @@
               label="From date"
               append-icon="mdi-calendar"
               readonly
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
               hide-details
-              background-color="white"
+              bg-color="white"
             ></v-text-field>
           </v-col>
           <v-col cols="6">
@@ -41,10 +41,10 @@
               label="To date"
               append-icon="mdi-calendar"
               readonly
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
               hide-details
-              background-color="white"
+              bg-color="white"
             ></v-text-field>
           </v-col>
         </v-row>
@@ -53,7 +53,7 @@
           v-if="i < dates.length - 1"
         >
           <v-col cols="12">
-            <v-divider class="black"></v-divider>
+            <v-divider class="bg-black"></v-divider>
           </v-col>
         </v-row>
       </div>
@@ -68,14 +68,14 @@ export default {
   name: "DatesViewer",
   components: { DateTypesSelect },
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
   },
   computed: {
     dates() {
-      return this.value
+      return this.modelValue
     },
   },
 }

@@ -1,7 +1,7 @@
 <template>
   <div>
     <v-breadcrumbs
-      :items="[{ text: 'Home', to: '/', exact: true }, { text: 'Photos' }]"
+      :items="[{ title: 'Home', to: '/', exact: true }, { title: 'Photos' }]"
     ></v-breadcrumbs>
 
     <h1>Photos {{ this.filterText }} {{ this.photoCountText }}</h1>
@@ -9,33 +9,29 @@
     <div class="d-flex mb-4 mt-2">
       <v-menu
         transition="slide-y-transition"
-        bottom
+        location="bottom"
       >
-        <template v-slot:activator="{ on, attrs }">
+        <template v-slot:activator="{ props }">
           <v-btn
             color="transparent"
-            class="black--text my-0 mr-2"
+            class="text-black my-0 mr-2"
             style="height: 40px"
-            v-bind="attrs"
-            v-on="on"
+            v-bind="props"
           >
             <v-icon class="mr-1">mdi-swap-vertical</v-icon>
             Sort
           </v-btn>
         </template>
-        <v-list>
-          <v-list-item-group
-            v-model="selectedSorter"
-            color="primary"
+        <v-list color="primary">
+          <v-list-item
+            v-for="(item, i) in sortOptions"
+            :key="i"
+            link
+            :active="selectedSorter === i"
+            @click="selectedSorter = i"
           >
-            <v-list-item
-              v-for="(item, i) in sortOptions"
-              :key="i"
-              link
-            >
-              <v-list-item-title>{{ item.name }}</v-list-item-title>
-            </v-list-item>
-          </v-list-item-group>
+            <v-list-item-title>{{ item.name }}</v-list-item-title>
+          </v-list-item>
         </v-list>
       </v-menu>
       <v-spacer />
@@ -57,45 +53,37 @@
         <a @click="showHideFilters()"
           ><span>{{ showFiltersText }} </span></a
         >
-        <span>to refine results or choose from </span>
+        <span>&nbsp;to refine results or choose from </span>
         <v-menu
           transition="slide-y-transition"
-          offset-y
           class="ml-0"
         >
-          <template v-slot:activator="{ on, attrs }">
-            <a
-              v-bind="attrs"
-              v-on="on"
-            >
-              My Saved Filters <v-icon>mdi-menu-down</v-icon>
-            </a>
+          <template v-slot:activator="{ props }">
+            <a v-bind="props"> My Saved Filters <v-icon>mdi-menu-down</v-icon> </a>
           </template>
-          <v-list>
-            <v-list-item-group color="primary">
-              <div class="ml-3">My Saved Filters</div>
-              <v-list-item
-                link
-                v-for="(item, i) in savedFilters"
-                :title="item.name"
-                :key="i"
-                @click="handleFilterClick('load', item.id)"
-              >
-                <v-list-item-title>{{ item.name }}</v-list-item-title>
-              </v-list-item>
-              <v-divider />
-              <div class="mt-2 ml-3">Remove a Filter</div>
-              <v-list-item
-                link
-                v-for="(item, i) in savedFilters"
-                :title="item.name"
-                :key="`delete-${i}`"
-                @click="handleFilterClick('delete', item.id)"
-              >
-                <v-list-item-title>{{ item.name }} </v-list-item-title>
+          <v-list color="primary">
+            <div class="ml-3">My Saved Filters</div>
+            <v-list-item
+              link
+              v-for="(item, i) in savedFilters"
+              :key="i"
+              @click="handleFilterClick('load', item.id)"
+            >
+              <v-list-item-title>{{ item.name }}</v-list-item-title>
+            </v-list-item>
+            <v-divider />
+            <div class="mt-2 ml-3">Remove a Filter</div>
+            <v-list-item
+              link
+              v-for="(item, i) in savedFilters"
+              :key="`delete-${i}`"
+              @click="handleFilterClick('delete', item.id)"
+            >
+              <v-list-item-title>
+                {{ item.name }}
                 <v-icon class="ml-1">mdi-close</v-icon>
-              </v-list-item>
-            </v-list-item-group>
+              </v-list-item-title>
+            </v-list-item>
           </v-list>
         </v-menu>
       </v-card-text>
@@ -117,7 +105,7 @@
           </v-btn>
           <v-btn
             color="warning"
-            outlined
+            variant="outlined"
             class="mr-2"
             @click="clearFilters()"
           >
@@ -139,9 +127,9 @@
           v-model="search"
           @keyup.enter="getDataFromApi"
           prepend-inner-icon="mdi-magnify"
-          background-color="white"
-          outlined
-          dense
+          bg-color="white"
+          variant="outlined"
+          density="compact"
           hide-details
           label="Search"
           class="mr-2"
@@ -164,42 +152,40 @@
         cols="2"
       >
         <v-hover>
-          <template v-slot:default="{ hover }">
+          <template v-slot:default="{ isHovering, props: hoverProps }">
             <v-card
               class="mx-auto"
+              v-bind="hoverProps"
               @click="sortData()"
             >
               <v-img
                 :src="item.thumbFile.base64"
                 :lazy-src="item.thumbFile.base64"
-                class="white--text align-end"
+                class="text-white align-end"
                 aspect-ratio="1"
               />
 
               <v-card-actions>
-                <v-card-subtitle
-                  v-if="selectedSorter == 0"
-                  v-text="item.featureName"
-                />
-                <v-card-subtitle
-                  v-else-if="selectedSorter == 1"
-                  v-text="`Rating: ${item.rating}`"
-                />
+                <v-card-subtitle v-if="selectedSorter == 0">
+                  {{ item.featureName }}
+                </v-card-subtitle>
+                <v-card-subtitle v-else-if="selectedSorter == 1">
+                  {{ `Rating: ${item.rating}` }}
+                </v-card-subtitle>
                 <v-card-subtitle v-else>
-                  v-text="`Photo taken, ${new Date(item.datePhotoTaken).toLocaleDateString()}`"
-                  ></v-card-subtitle
-                >
+                  {{ `Photo taken, ${new Date(item.datePhotoTaken).toLocaleDateString()}` }}
+                </v-card-subtitle>
               </v-card-actions>
 
-              <v-fade-transition>
-                <v-overlay
-                  v-if="hover"
-                  absolute
-                  color="#036358"
-                >
-                  <v-btn @click="handleClick('view', item.rowId)">View Photo</v-btn>
-                </v-overlay>
-              </v-fade-transition>
+              <v-overlay
+                :model-value="!!isHovering"
+                contained
+                scroll-strategy="none"
+                scrim="#036358"
+                class="align-center justify-center"
+              >
+                <v-btn @click.stop="handleClick('view', item.rowId)">View Photo</v-btn>
+              </v-overlay>
             </v-card>
           </template>
         </v-hover>

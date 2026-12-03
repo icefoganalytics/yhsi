@@ -12,7 +12,7 @@
     </h3>
 
     <a
-      class="v-btn primary v-size--default mr-5"
+      class="v-btn bg-primary v-size--default mr-5"
       :href="loginLink"
     >
       Click here to sign in

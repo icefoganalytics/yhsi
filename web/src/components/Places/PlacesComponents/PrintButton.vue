@@ -1,6 +1,6 @@
 <template>
   <v-btn
-    class="black--text mx-1"
+    class="text-black mx-1"
     @click="exportPDF"
   >
     <v-icon class="mr-1">mdi-printer</v-icon>

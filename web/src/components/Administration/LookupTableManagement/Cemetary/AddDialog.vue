@@ -5,10 +5,9 @@
     max-width="600px"
     @click:outside="reset"
   >
-    <template v-slot:activator="{ on, attrs }">
+    <template v-slot:activator="{ props }">
       <v-btn
-        v-bind="attrs"
-        v-on="on"
+        v-bind="props"
         color="primary"
         class="my-0"
         style="height: 40px"
@@ -22,33 +21,32 @@
         <v-form
           ref="form"
           v-model="valid"
-          :lazy-validation="false"
         >
           <v-text-field
             label="Cemetery Name"
             v-model="cemetary"
             :rules="[(v) => !!v || 'Cemetery name is required']"
-            outlined
-            dense
+            variant="outlined"
+            density="compact"
             autofocus
           ></v-text-field>
           <v-text-field
             label="Community"
             v-model="community"
-            outlined
-            dense
+            variant="outlined"
+            density="compact"
           ></v-text-field>
           <v-text-field
             label="Address"
             v-model="address"
-            outlined
-            dense
+            variant="outlined"
+            density="compact"
           ></v-text-field>
           <v-text-field
             label="Notes"
             v-model="notes"
-            outlined
-            dense
+            variant="outlined"
+            density="compact"
           ></v-text-field>
           <CoordinateField
             axis="latitude"
@@ -72,7 +70,7 @@
       </v-card-text>
       <v-card-actions class="px-6">
         <v-btn
-          outlined
+          variant="outlined"
           color="warning"
           @click="reset"
           >Cancel</v-btn
@@ -97,6 +95,7 @@ import CoordinateField from "@/components/CoordinateField.vue"
 import { isFormValid } from "@/utils/is-form-valid"
 
 export default {
+  emits: ["saved"],
   components: { CoordinateField },
   data: () => ({
     dialog: false,

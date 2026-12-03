@@ -14,19 +14,19 @@
           <v-col cols="5">
             <RevisionLogTypeSelect
               v-model="item.revisionLogType"
-              outlined
-              dense
-              background-color="white"
+              variant="outlined"
+              density="compact"
+              bg-color="white"
             />
             <v-text-field
               :readonly="!isEditing"
               v-model="item.revisedBy"
               label="Revised By"
               required
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
               hide-details
-              background-color="white"
+              bg-color="white"
             />
           </v-col>
           <v-col cols="5">
@@ -35,31 +35,31 @@
               v-model="item.revisionDate"
               label="Date"
               required
-              outlined
-              dense
-              background-color="white"
+              variant="outlined"
+              density="compact"
+              bg-color="white"
             />
             <v-text-field
               :readonly="!isEditing"
               v-model="item.details"
               label="Details"
               required
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
               hide-details
-              background-color="white"
+              bg-color="white"
             />
           </v-col>
           <v-col cols="2">
             <v-btn
               class="my-0 float-right"
               color="warning"
-              x-small
-              fab
+              size="x-small"
+              icon
               title="Remove"
               @click="removeLog(i)"
             >
-              <v-icon dark>mdi-close</v-icon>
+              <v-icon>mdi-close</v-icon>
             </v-btn>
           </v-col>
         </v-row>
@@ -68,7 +68,7 @@
           v-if="i < revisionLogs.length - 1"
         >
           <v-col cols="10">
-            <v-divider class="my-1 black"></v-divider>
+            <v-divider class="my-1 bg-black"></v-divider>
           </v-col>
         </v-row>
       </div>
@@ -93,7 +93,7 @@ export default {
   name: "RevisionLogsEditor",
   components: { RevisionLogTypeSelect },
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
@@ -108,7 +108,7 @@ export default {
   },
   computed: {
     revisionLogs() {
-      return this.value
+      return this.modelValue
     },
     isEditing() {
       return this.$route.path.includes("/edit")

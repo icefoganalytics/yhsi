@@ -1,13 +1,12 @@
 <template>
   <v-text-field
-    v-model="display"
+    :model-value="display"
     v-bind="$attrs"
     :label="fieldLabel"
     :rules="fieldRules"
     :hint="fieldHint"
     :persistent-hint="persistentHint"
-    v-on="listeners"
-    @input="onInput"
+    @update:model-value="onInput"
     @blur="onBlur"
   />
 </template>
@@ -41,7 +40,7 @@ export default {
   name: "CoordinateField",
   inheritAttrs: false,
   props: {
-    value: {
+    modelValue: {
       type: [String, Number],
       default: null,
     },
@@ -93,18 +92,14 @@ export default {
       default: () => [],
     },
   },
+  emits: ["update:modelValue", "blur"],
   data() {
     return {
-      display: this.value === null || this.value === undefined ? "" : String(this.value),
+      display:
+        this.modelValue === null || this.modelValue === undefined ? "" : String(this.modelValue),
     }
   },
   computed: {
-    // `input` and `blur` are handled here; anything else passes through.
-    listeners() {
-      // eslint-disable-next-line no-unused-vars
-      const { input, blur, ...rest } = this.$listeners
-      return rest
-    },
     fieldLabel() {
       return this.label || AXES[this.axis].label
     },
@@ -151,7 +146,7 @@ export default {
     },
   },
   watch: {
-    value(next) {
+    modelValue(next) {
       // Ignore the echo of our own emit so normalization does not rewrite
       // the field out from under someone mid-keystroke.
       const incoming = parseCoordinate(next, this.axis)
@@ -166,18 +161,18 @@ export default {
       const result = parseCoordinate(text, this.axis)
 
       if (result.empty) {
-        this.$emit("input", null)
+        this.$emit("update:modelValue", null)
         return
       }
       if (!result.ok) {
         // Keep the raw text so the parent sees the field as dirty; the rule
         // blocks the save.
-        this.$emit("input", text)
+        this.$emit("update:modelValue", text)
         return
       }
 
       const normalized = formatCoordinate(result.value, this.axis, this.precision)
-      this.$emit("input", this.numeric ? Number(normalized) : normalized)
+      this.$emit("update:modelValue", this.numeric ? Number(normalized) : normalized)
     },
     onInput(text) {
       this.display = text

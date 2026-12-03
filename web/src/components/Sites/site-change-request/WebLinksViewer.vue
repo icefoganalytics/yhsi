@@ -10,21 +10,21 @@
         <v-row class="mb-2">
           <v-col cols="6">
             <WebLinkTypeSelect
-              :value="item.type"
+              :model-value="item.type"
               readonly
-              dense
-              outlined
+              density="compact"
+              variant="outlined"
               hide-details
             ></WebLinkTypeSelect>
           </v-col>
           <v-col cols="6">
             <v-text-field
-              :value="item.address"
+              :model-value="item.address"
               label="Web Address"
               readonly
               required
-              dense
-              outlined
+              density="compact"
+              variant="outlined"
               hide-details
             ></v-text-field>
           </v-col>
@@ -43,14 +43,14 @@ export default {
     WebLinkTypeSelect,
   },
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
   },
   computed: {
     webLinks() {
-      return this.value
+      return this.modelValue
     },
   },
 }

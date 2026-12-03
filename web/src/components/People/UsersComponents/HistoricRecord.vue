@@ -3,9 +3,9 @@
     <div class="d-flex mb-4">
       <v-text-field
         prepend-inner-icon="mdi-magnify"
-        background-color="white"
-        outlined
-        dense
+        bg-color="white"
+        variant="outlined"
+        density="compact"
         label="Search"
         v-model="search"
         hide-details
@@ -29,9 +29,8 @@
       :headers="headers"
       :items="data"
       :search="search"
-      @pagination="updatePagination"
-      :options="options"
-      :footer-props="{ 'items-per-page-options': [10, 20, 30, 100, 500] }"
+      v-model:items-per-page="itemsPerPage"
+      :items-per-page-options="[10, 20, 30, 100, 500]"
       :loading="loadingData"
     >
       <template
@@ -41,45 +40,45 @@
         <tr>
           <td>
             <v-textarea
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
               class="mt-3"
               v-model="historicRecordHelper"
             ></v-textarea>
           </td>
           <td>
             <v-textarea
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
               class="mt-3"
               v-model="referenceHelper"
             ></v-textarea>
           </td>
           <td>
-            <v-tooltip bottom>
-              <template v-slot:activator="{ on, attrs }">
+            <v-tooltip location="bottom">
+              <template v-slot:activator="{ props }">
                 <v-btn
-                  v-bind="attrs"
-                  v-on="on"
+                  v-bind="props"
                   :disabled="!referenceHelper && !historicRecordHelper"
                   icon
+                  variant="text"
                   color="success"
                   @click="newItem()"
                 >
-                  <v-icon small>mdi-check</v-icon>
+                  <v-icon size="small">mdi-check</v-icon>
                 </v-btn>
               </template>
               <span>Save changes</span>
             </v-tooltip>
-            <v-tooltip bottom>
-              <template v-slot:activator="{ on, attrs }">
+            <v-tooltip location="bottom">
+              <template v-slot:activator="{ props }">
                 <v-btn
-                  v-bind="attrs"
-                  v-on="on"
+                  v-bind="props"
                   icon
+                  variant="text"
                   @click="cancelItem()"
                 >
-                  <v-icon small>mdi-close</v-icon>
+                  <v-icon size="small">mdi-close</v-icon>
                 </v-btn>
               </template>
               <span>Cancel</span>
@@ -91,8 +90,8 @@
       <template v-slot:item.HistoryText="{ item, index }">
         <div v-if="editTable === index">
           <v-textarea
-            outlined
-            dense
+            variant="outlined"
+            density="compact"
             class="mt-3"
             v-model="historicRecordHelper"
           ></v-textarea>
@@ -103,8 +102,8 @@
       <template v-slot:item.Reference="{ item, index }">
         <div v-if="editTable === index">
           <v-textarea
-            outlined
-            dense
+            variant="outlined"
+            density="compact"
             class="mt-3"
             v-model="referenceHelper"
           ></v-textarea>
@@ -114,51 +113,51 @@
 
       <template v-slot:item.actions="{ index, item }">
         <v-tooltip
-          bottom
+          location="bottom"
           v-if="editTable === index"
         >
-          <template v-slot:activator="{ on, attrs }">
+          <template v-slot:activator="{ props }">
             <v-btn
-              v-bind="attrs"
-              v-on="on"
+              v-bind="props"
               :disabled="referenceHelper === '' || historicRecordHelper === ''"
               icon
+              variant="text"
               color="success"
               @click="saveTable(index)"
             >
-              <v-icon small>mdi-check</v-icon>
+              <v-icon size="small">mdi-check</v-icon>
             </v-btn>
           </template>
           <span>Save changes</span>
         </v-tooltip>
         <v-tooltip
-          bottom
+          location="bottom"
           v-if="editTable !== index"
         >
-          <template v-slot:activator="{ on, attrs }">
+          <template v-slot:activator="{ props }">
             <v-btn
-              v-bind="attrs"
-              v-on="on"
+              v-bind="props"
               icon
+              variant="text"
               @click="changeEditTable(index, item)"
             >
-              <v-icon small>mdi-pencil</v-icon>
+              <v-icon size="small">mdi-pencil</v-icon>
             </v-btn>
           </template>
           <span>Edit</span>
         </v-tooltip>
         <v-tooltip
-          bottom
+          location="bottom"
           v-if="editTable === index"
         >
-          <template v-slot:activator="{ on, attrs }">
+          <template v-slot:activator="{ props }">
             <v-btn
-              v-bind="attrs"
-              v-on="on"
+              v-bind="props"
               icon
+              variant="text"
               @click="closeEditTable()"
             >
-              <v-icon small>mdi-close</v-icon>
+              <v-icon size="small">mdi-close</v-icon>
             </v-btn>
           </template>
           <span>Cancel</span>
@@ -166,7 +165,7 @@
       </template>
     </v-data-table>
 
-    <v-overlay :value="overlay">
+    <v-overlay :model-value="overlay">
       <v-progress-circular
         indeterminate
         size="64"
@@ -181,12 +180,13 @@ import people from "../../../controllers/people"
 export default {
   name: "HistoricRecord",
   props: ["mode", "personID"],
+  emits: ["loadingHistoriesChange", "historicRecordChange"],
   data: () => ({
     search: "",
     headers: [
-      { text: "Historic Record", value: "HistoryText" },
-      { text: "Reference", value: "Reference" },
-      { text: "Actions", value: "actions", sortable: false },
+      { title: "Historic Record", key: "HistoryText" },
+      { title: "Reference", key: "Reference" },
+      { title: "Actions", key: "actions", sortable: false },
     ],
     editTable: -1,
     data: [],
@@ -195,16 +195,12 @@ export default {
     overlay: false,
     loadingData: false,
     addingItem: false,
-    options: { itemsPerPage: 50 },
-    pagination: { itemsLength: 0 },
+    itemsPerPage: 50,
   }),
   mounted() {
     this.getDataFromApi()
   },
   methods: {
-    updatePagination(pagination) {
-      this.pagination = pagination
-    },
     async getDataFromApi() {
       if (!this.personID || this.personID === "undefined") return
       this.loadingData = true
@@ -269,13 +265,6 @@ export default {
     },
     loadingHistoriesChange(val) {
       this.$emit("loadingHistoriesChange", val)
-    },
-  },
-  computed: {
-    numberOfResults() {
-      return this.pagination.itemsLength < this.pagination.itemsPerPage
-        ? this.pagination.itemsLength
-        : this.pagination.itemsPerPage
     },
   },
   watch: {

@@ -2,23 +2,25 @@
   <v-card
     class="mb-0"
     tag="section"
-    outlined
-    tile
+    border
+    rounded="0"
   >
     <v-card-title
-      class="mb-0 text-h4"
+      class="mb-0 text-headline-large"
       tag="h2"
       >Dates &amp; Condition</v-card-title
     >
     <v-card-text>
-      <DatesViewer :value="place.dates"></DatesViewer>
-      <ConstructionPeriodsViewer :value="place.constructionPeriods"></ConstructionPeriodsViewer>
+      <DatesViewer :model-value="place.dates"></DatesViewer>
+      <ConstructionPeriodsViewer
+        :model-value="place.constructionPeriods"
+      ></ConstructionPeriodsViewer>
       <v-card
         class="default"
         tag="section"
       >
         <v-card-title
-          class="mb-0 text-h6"
+          class="mb-0 text-headline-small"
           tag="h3"
           >Conditions</v-card-title
         >
@@ -26,69 +28,69 @@
           <v-row>
             <v-col cols="6">
               <ConditionTypesSelect
-                :value="place.floorCondition"
+                :model-value="place.floorCondition"
                 label="Floor condition"
                 readonly
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></ConditionTypesSelect>
               <ConditionTypesSelect
-                :value="place.roofCondition"
+                :model-value="place.roofCondition"
                 label="Roof condition"
                 readonly
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></ConditionTypesSelect>
               <ConditionTypesSelect
-                :value="place.wallCondition"
+                :model-value="place.wallCondition"
                 label="Wall condition"
                 readonly
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></ConditionTypesSelect>
               <ConditionTypesSelect
-                :value="place.doorCondition"
+                :model-value="place.doorCondition"
                 label="Door condition"
                 readonly
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></ConditionTypesSelect>
             </v-col>
             <v-col cols="6">
               <SiteStatusTypesSelect
-                :value="place.siteStatus"
+                :model-value="place.siteStatus"
                 readonly
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></SiteStatusTypesSelect>
               <v-text-field
-                :value="place.buildingSize"
+                :model-value="place.buildingSize"
                 readonly
                 label="Building size"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></v-text-field>
               <v-text-field
-                :value="place.resourceType"
+                :model-value="place.resourceType"
                 readonly
                 label="All other resource types"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></v-text-field>
               <v-textarea
-                :value="place.conditionComment"
+                :model-value="place.conditionComment"
                 readonly
                 label="Condition notes"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></v-textarea>
             </v-col>
           </v-row>
@@ -97,9 +99,9 @@
     </v-card-text>
     <v-card-actions>
       <v-spacer></v-spacer>
-      <v-tooltip left>
-        <template #activator="{ on, attrs }">
-          <div v-on="on">
+      <v-tooltip location="left">
+        <template #activator="{ props }">
+          <div v-bind="props">
             <v-btn
               class="my-0"
               v-if="isEditing"

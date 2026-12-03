@@ -12,12 +12,11 @@
       <v-card-text>
         <v-form
           ref="itemForm"
-          :lazy-validation="false"
           v-model="valid"
         >
           <v-text-field
-            outlined
-            dense
+            variant="outlined"
+            density="compact"
             placeholder="Enter a name"
             v-model="photoBatchAttributes.name"
             :rules="generalRules"
@@ -27,7 +26,7 @@
       <v-card-actions>
         <v-btn
           color="warning"
-          outlined
+          variant="outlined"
           @click="closeDialog"
         >
           Cancel
@@ -56,6 +55,7 @@ import { isFormValid } from "@/utils/is-form-valid"
 import { PHOTO_BATCH_URL } from "../../../urls"
 
 export default {
+  emits: ["created"],
   setup() {
     const { currentUserId, checkAuthentication } = useCurrentUser()
     const { batchId } = usePhotosUiState()

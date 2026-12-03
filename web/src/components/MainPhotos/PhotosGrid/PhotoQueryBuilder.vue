@@ -4,17 +4,16 @@
       <v-select
         v-model="selectedRuleId"
         :items="mergedRules"
-        item-text="label"
+        item-title="label"
         item-value="id"
         class="photo-query-builder__rule-select mr-2"
-        background-color="white"
-        outlined
-        dense
+        bg-color="white"
+        variant="outlined"
+        density="compact"
         hide-details
       />
       <v-btn
         color="#2196f3"
-        dark
         @click="addRule"
       >
         {{ mergedLabels.addRule }}
@@ -30,42 +29,42 @@
 
       <v-select
         v-if="row.rule.operators.length > 1"
-        :value="row.query.operator"
+        :model-value="row.query.operator"
         :items="row.rule.operators"
         class="photo-query-builder__operator mr-2"
-        background-color="white"
-        outlined
-        dense
+        bg-color="white"
+        variant="outlined"
+        density="compact"
         hide-details
-        @input="updateChildQuery(row.index, { operator: $event })"
+        @update:model-value="updateChildQuery(row.index, { operator: $event })"
       />
 
       <v-text-field
         v-if="row.rule.inputType === 'text'"
-        :value="row.query.value"
+        :model-value="row.query.value"
         :placeholder="mergedLabels.textInputPlaceholder"
         class="photo-query-builder__value"
-        background-color="white"
-        outlined
-        dense
+        bg-color="white"
+        variant="outlined"
+        density="compact"
         hide-details
-        @input="updateChildQuery(row.index, { value: $event })"
+        @update:model-value="updateChildQuery(row.index, { value: $event })"
       />
 
       <v-autocomplete
         v-else-if="row.rule.inputType === 'autocomplete'"
-        :value="row.query.value"
+        :model-value="row.query.value"
         :items="choicesByRule[row.rule.id] || []"
-        item-text="label"
+        item-title="label"
         item-value="value"
         class="photo-query-builder__value"
-        background-color="white"
-        outlined
-        dense
+        bg-color="white"
+        variant="outlined"
+        density="compact"
         multiple
         hide-details
         clearable
-        @input="updateChildQuery(row.index, { value: $event })"
+        @update:model-value="updateChildQuery(row.index, { value: $event })"
       />
 
       <v-spacer />
@@ -150,7 +149,7 @@ export default {
         }))
         .filter((row) => row.rule)
     },
-    // String key so the watcher fires on Vue 2 and Vue 3 alike, including in-place pushes.
+    // String key so the watcher fires on in-place pushes as well as replacements.
     usedRuleIdsKey() {
       return this.ruleRows.map((row) => row.rule.id).join("\n")
     },

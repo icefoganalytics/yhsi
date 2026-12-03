@@ -2,9 +2,9 @@
   <v-container fluid>
     <v-breadcrumbs
       :items="[
-        { text: 'Home', to: '/', exact: true },
-        { text: 'Burials', to: '/burials', exact: true },
-        { text: 'New Burial', disabled: true },
+        { title: 'Home', to: '/', exact: true },
+        { title: 'Burials', to: '/burials', exact: true },
+        { title: 'New Burial', disabled: true },
       ]"
       divider=">"
       class="px-0"

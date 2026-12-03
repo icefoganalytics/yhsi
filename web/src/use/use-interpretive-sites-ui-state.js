@@ -8,9 +8,9 @@ const state = reactive({
   siteSearch: "",
   actionSearch: "",
   assetSearch: "",
-  siteTableOptions: { sortBy: ["SiteName"], sortDesc: [false] },
-  actionTableOptions: { sortBy: ["ActionDesc"], sortDesc: [false] },
-  assetTableOptions: { sortBy: ["Description"], sortDesc: [false] },
+  siteTableOptions: { sortBy: [{ key: "SiteName", order: "asc" }] },
+  actionTableOptions: { sortBy: [{ key: "ActionDesc", order: "asc" }] },
+  assetTableOptions: { sortBy: [{ key: "Description", order: "asc" }] },
 })
 
 export function useInterpretiveSitesUiState() {

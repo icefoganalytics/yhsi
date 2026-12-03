@@ -2,9 +2,8 @@
   <div class="d-flex">
     <SiteFormsSidebar :site-id="id" />
     <div class="flex-grow-1">
-      <v-app-bar
+      <v-toolbar
         color="primary"
-        dark
         flat
       >
         <v-btn
@@ -52,18 +51,16 @@
           <v-icon class="mr-2">mdi-printer</v-icon>
           <div>Print Site</div>
         </v-btn>
-      </v-app-bar>
+      </v-toolbar>
       <PrintDialog
         :dialog="dialog"
         :sitename="siteName"
         :siteId="id"
         @closeDialog="closeDialog"
-        @showError="showError"
         @showSuccess="showSuccess"
-        @showAPIMessages="showAPIMessages"
       />
       <div>
-        <template v-if="loading">
+        <template v-if="loading || !isPlaceLoaded">
           <v-skeleton-loader
             v-for="n in 9"
             :key="n"
@@ -166,6 +163,7 @@ export default {
     const {
       hasPendingChanges,
       loading,
+      place,
       primaryName: siteName,
       isEditor,
       initialize: initializePlace,
@@ -175,6 +173,7 @@ export default {
     return {
       hasPendingChanges,
       loading,
+      place,
       siteName,
       isEditor,
       initializePlace,
@@ -182,6 +181,7 @@ export default {
       addSiteHistory,
     }
   },
+  emits: ["showError", "showSuccess", "showAPIMessages"],
   props: {
     id: {
       type: [Number, String],
@@ -194,6 +194,9 @@ export default {
   }),
   computed: {
     sitesTableRoute,
+    isPlaceLoaded() {
+      return String(this.place.id) === String(this.id)
+    },
     editSiteURL() {
       return `/sites/${this.$route.params.id}/edit`
     },

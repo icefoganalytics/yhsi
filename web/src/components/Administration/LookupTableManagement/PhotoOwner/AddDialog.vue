@@ -5,10 +5,9 @@
     max-width="600px"
     @click:outside="reset"
   >
-    <template v-slot:activator="{ on, attrs }">
+    <template v-slot:activator="{ props }">
       <v-btn
-        v-bind="attrs"
-        v-on="on"
+        v-bind="props"
         color="primary"
         class="my-0"
         style="height: 40px"
@@ -22,45 +21,44 @@
         <v-form
           ref="form"
           v-model="valid"
-          :lazy-validation="false"
         >
           <v-text-field
             label="Name"
             v-model="name"
             :rules="[(v) => !!v || 'Name is required']"
-            outlined
-            dense
+            variant="outlined"
+            density="compact"
             autofocus
           ></v-text-field>
           <v-text-field
             label="Contact Person"
             v-model="contactPerson"
-            outlined
-            dense
+            variant="outlined"
+            density="compact"
           ></v-text-field>
           <v-text-field
             label="Email"
             v-model="email"
-            outlined
-            dense
+            variant="outlined"
+            density="compact"
           ></v-text-field>
           <v-text-field
             label="Phone"
             v-model="telephone"
-            outlined
-            dense
+            variant="outlined"
+            density="compact"
           ></v-text-field>
           <v-text-field
             label="Address"
             v-model="address"
-            outlined
-            dense
+            variant="outlined"
+            density="compact"
           ></v-text-field>
         </v-form>
       </v-card-text>
       <v-card-actions class="px-6">
         <v-btn
-          outlined
+          variant="outlined"
           color="warning"
           @click="reset"
           >Cancel</v-btn
@@ -84,6 +82,7 @@ import catalogs from "../../../../controllers/catalogs"
 import { isFormValid } from "@/utils/is-form-valid"
 
 export default {
+  emits: ["saved"],
   data: () => ({
     dialog: false,
     valid: false,

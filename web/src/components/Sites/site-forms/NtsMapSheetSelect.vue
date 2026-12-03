@@ -2,16 +2,15 @@
   <v-autocomplete
     label="NTS map sheet"
     :items="ntsMapSheetOptions"
-    item-text="name"
+    item-title="name"
     item-value="name"
     :loading="loading"
     v-bind="$attrs"
-    v-on="$listeners"
     :readonly="!isEditing"
     clearable
   >
     <template
-      v-for="(_, slot) of $scopedSlots"
+      v-for="(_, slot) of $slots"
       v-slot:[slot]="scope"
     >
       <slot

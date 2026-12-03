@@ -1,7 +1,7 @@
 <template>
-  <v-row justify="center">
+  <v-row class="justify-center">
     <v-dialog
-      v-model="dialog"
+      v-model="isOpen"
       persistent
       max-width="500px"
       @click:outside="close"
@@ -12,30 +12,29 @@
           <v-form
             ref="form"
             v-model="valid"
-            :lazy-validation="false"
           >
             <v-text-field
               label="Category"
               v-model="category"
               :rules="[(v) => !!v || 'Category is required']"
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
             ></v-text-field>
             <v-select
               label="Status"
               v-model="status"
               :items="statuses"
-              item-text="text"
+              item-title="text"
               item-value="value"
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
             ></v-select>
           </v-form>
         </v-card-text>
         <v-card-actions class="px-6">
           <v-btn
             @click="close"
-            outlined
+            variant="outlined"
             color="warning"
             >Cancel</v-btn
           >
@@ -60,6 +59,17 @@ import { isFormValid } from "@/utils/is-form-valid"
 
 export default {
   props: ["dialog", "item"],
+  emits: ["update:dialog", "saved", "close"],
+  computed: {
+    isOpen: {
+      get() {
+        return this.dialog
+      },
+      set(value) {
+        this.$emit("update:dialog", value)
+      },
+    },
+  },
   data: () => ({
     valid: false,
     category: "",

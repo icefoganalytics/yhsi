@@ -4,13 +4,12 @@
     :items="communities"
     :loading="loading"
     item-value="id"
-    item-text="name"
+    item-title="name"
     v-bind="$attrs"
-    v-on="$listeners"
     :readonly="!isEditing"
   >
     <template
-      v-for="(_, slot) of $scopedSlots"
+      v-for="(_, slot) of $slots"
       v-slot:[slot]="scope"
     >
       <slot

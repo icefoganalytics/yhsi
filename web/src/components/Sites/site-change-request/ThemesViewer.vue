@@ -11,10 +11,10 @@
           <PlaceThemeSelect
             v-model="theme.placeThemeId"
             readonly
-            dense
+            density="compact"
             hide-details
-            outlined
-            background-color="white"
+            variant="outlined"
+            bg-color="white"
           ></PlaceThemeSelect>
         </v-col>
       </v-row>
@@ -31,14 +31,14 @@ export default {
     PlaceThemeSelect,
   },
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
   },
   computed: {
     themes() {
-      return this.value
+      return this.modelValue
     },
   },
   methods: {},

@@ -4,7 +4,7 @@
     tag="section"
   >
     <v-card-title
-      class="mb-0 text-h6"
+      class="mb-0 text-headline-small"
       tag="h3"
       >Contacts</v-card-title
     >
@@ -18,11 +18,11 @@
           <v-row>
             <v-col cols="6">
               <ContactTypeSelect
-                :value="item.contactType"
-                background-color="white"
+                :model-value="item.contactType"
+                bg-color="white"
                 readonly
-                dense
-                outlined
+                density="compact"
+                variant="outlined"
                 hide-details
               ></ContactTypeSelect>
             </v-col>
@@ -30,60 +30,60 @@
           <v-row>
             <v-col cols="6">
               <v-text-field
-                :value="item.firstName"
+                :model-value="item.firstName"
                 label="First Name"
                 readonly
                 required
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></v-text-field>
               <v-text-field
-                :value="item.phoneNumber"
+                :model-value="item.phoneNumber"
                 label="Phone"
                 readonly
                 required
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></v-text-field>
               <v-textarea
-                :value="item.mailingAddress"
+                :model-value="item.mailingAddress"
                 label="Mailing Address"
                 readonly
-                dense
-                outlined
+                density="compact"
+                variant="outlined"
                 hide-details
-                background-color="white"
+                bg-color="white"
               ></v-textarea>
             </v-col>
             <v-col cols="6">
               <v-text-field
-                :value="item.lastName"
+                :model-value="item.lastName"
                 label="Last Name"
                 readonly
                 required
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></v-text-field>
               <v-text-field
-                :value="item.email"
+                :model-value="item.email"
                 label="Email"
                 readonly
                 required
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></v-text-field>
               <v-textarea
-                :value="item.description"
+                :model-value="item.description"
                 label="Description"
                 readonly
-                dense
-                outlined
+                density="compact"
+                variant="outlined"
                 hide-details
-                background-color="white"
+                bg-color="white"
               ></v-textarea>
             </v-col>
           </v-row>
@@ -92,7 +92,7 @@
             v-if="i < contacts.length - 1"
           >
             <v-col cols="12">
-              <v-divider class="my-1 black"></v-divider>
+              <v-divider class="my-1 bg-black"></v-divider>
             </v-col>
           </v-row>
         </div>
@@ -110,14 +110,14 @@ export default {
     ContactTypeSelect,
   },
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
   },
   computed: {
     contacts() {
-      return this.value
+      return this.modelValue
     },
   },
 }

@@ -1,7 +1,7 @@
 <template>
   <div>
     <v-breadcrumbs
-      :items="[{ text: 'Administration', to: '/admin', exact: true }, { text: 'Categories' }]"
+      :items="[{ title: 'Administration', to: '/admin', exact: true }, { title: 'Categories' }]"
     ></v-breadcrumbs>
 
     <h1>Categories</h1>
@@ -12,9 +12,9 @@
           <div class="d-flex mb-6">
             <v-text-field
               prepend-inner-icon="mdi-magnify"
-              background-color="white"
-              outlined
-              dense
+              bg-color="white"
+              variant="outlined"
+              density="compact"
               label="Search"
               v-model="search"
               hide-details
@@ -29,7 +29,7 @@
             :loading="loading"
             :search="search"
             @click:row="handleClick"
-            :footer-props="{ 'items-per-page-options': [10, 30, 100] }"
+            :items-per-page-options="[10, 30, 100]"
             class="clickable-row mt-2"
           >
             <template v-slot:item.Status="{ item }">
@@ -41,7 +41,7 @@
     </div>
 
     <EditDialog
-      :dialog="editDialog"
+      v-model:dialog="editDialog"
       :item="selectedItem"
       @close="editDialog = false"
       @saved="load"
@@ -62,8 +62,8 @@ export default {
     items: [],
     search: "",
     headers: [
-      { text: "Category", value: "Category" },
-      { text: "Status", value: "Status" },
+      { title: "Category", key: "Category" },
+      { title: "Status", key: "Status" },
     ],
     editDialog: false,
     selectedItem: null,
@@ -90,7 +90,7 @@ export default {
         this.loading = false
       }
     },
-    handleClick(item) {
+    handleClick(_event, { item }) {
       this.selectedItem = { ...item }
       this.editDialog = true
     },

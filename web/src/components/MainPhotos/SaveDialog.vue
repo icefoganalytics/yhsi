@@ -5,11 +5,10 @@
     max-width="600px"
     @click:outside="reset()"
   >
-    <template v-slot:activator="{ on, attrs }">
+    <template v-slot:activator="{ props }">
       <v-btn
         v-if="itemType == 'filter'"
-        v-bind="attrs"
-        v-on="on"
+        v-bind="props"
         color="secondary"
         :disabled="isDisabled"
       >
@@ -18,10 +17,9 @@
       </v-btn>
       <v-btn
         v-if="itemType == 'photobatch'"
-        v-bind="attrs"
-        v-on="on"
+        v-bind="props"
         :disabled="isDisabled"
-        class="black--text mx-1"
+        class="text-black mx-1"
       >
         <v-icon class="mr-1">mdi-plus-circle-outline</v-icon>
         Add Batch
@@ -46,7 +44,6 @@
             <v-col cols="12">
               <v-form
                 ref="itemForm"
-                :lazy-validation="false"
                 v-model="valid"
               >
                 <v-text-field
@@ -61,16 +58,16 @@
       </v-card-text>
       <v-card-actions>
         <v-btn
-          text
+          variant="text"
           @click="closeDialog"
-          class="black--text"
+          class="text-black"
         >
           Close
         </v-btn>
         <v-spacer></v-spacer>
         <v-btn
           color="success"
-          text
+          variant="text"
           :disabled="!valid"
           @click="onSave"
         >
@@ -84,6 +81,7 @@
 <script>
 export default {
   props: ["itemType", "isDisabled"],
+  emits: ["saveDialog"],
   data: () => ({
     dialog: false,
     itemName: null,

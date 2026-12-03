@@ -12,8 +12,8 @@
         <h1 v-if="mode == 'view'">{{ fields.Name }}</h1>
         <v-text-field
           v-else-if="mode == 'edit'"
-          outlined
-          dense
+          variant="outlined"
+          density="compact"
           label="Boat name"
           v-model="fields.Name"
         ></v-text-field>
@@ -41,7 +41,7 @@
         </v-btn>
         <!-- buttons for the edit state -->
         <v-btn
-          outlined
+          variant="outlined"
           color="warning"
           class="mx-1"
           @click="cancelEdit"
@@ -61,7 +61,7 @@
         </v-btn>
         <!-- buttons for the new state -->
         <v-btn
-          outlined
+          variant="outlined"
           color="warning"
           class="mx-1"
           @click="cancelNew"
@@ -86,8 +86,8 @@
         <v-row>
           <v-col cols="6">
             <v-text-field
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
               v-model="fields.Name"
               v-if="mode == 'new'"
               label="Name"
@@ -95,86 +95,91 @@
             <!-- Names list -->
             <v-card>
               <v-list class="pa-0">
-                <v-subheader>Name/s:</v-subheader>
+                <v-list-subheader>Name/s:</v-list-subheader>
                 <v-divider></v-divider>
-                <template v-for="(item, index) in fields.pastNames">
-                  <v-list-item :key="`nl-${index}`">
-                    <v-list-item-content>
-                      <v-list-item-title v-if="index != editTableNames || mode == 'view'">{{
-                        item.BoatName
-                      }}</v-list-item-title>
-                      <v-form
-                        v-model="validName"
-                        v-if="mode != 'view'"
-                        v-on:submit.prevent
-                      >
-                        <v-text-field
-                          outlined
-                          dense
-                          v-if="editTableNames == index"
-                          label="Name"
-                          v-model="helperName"
-                          :rules="nameRules"
-                        ></v-text-field>
-                      </v-form>
-                    </v-list-item-content>
-                    <v-list-item-action class="d-flex flex-row">
-                      <v-tooltip
-                        bottom
-                        v-if="mode != 'view' && editTableNames != index"
-                      >
-                        <template v-slot:activator="{ on, attrs }">
-                          <v-btn
-                            v-bind="attrs"
-                            v-on="on"
-                            icon
-                            class="grey--text text--darken-2"
-                            @click="changeEditTableNames(item, index)"
-                          >
-                            <v-icon small> mdi-pencil</v-icon>
-                          </v-btn>
-                        </template>
-                        <span>Edit</span>
-                      </v-tooltip>
-                      <v-tooltip
-                        bottom
-                        v-if="mode != 'view' && editTableNames == index"
-                      >
-                        <template v-slot:activator="{ on, attrs }">
-                          <v-btn
-                            v-bind="attrs"
-                            v-on="on"
-                            :disabled="!validName"
-                            icon
-                            class="grey--text text--darken-2"
-                            color="success"
-                            @click="saveTableNames(index)"
-                          >
-                            <v-icon small>mdi-check</v-icon>
-                          </v-btn>
-                        </template>
-                        <span>Save changes</span>
-                      </v-tooltip>
-                      <v-tooltip
-                        bottom
-                        v-if="mode != 'view' && editTableNames == index"
-                      >
-                        <template v-slot:activator="{ on, attrs }">
-                          <v-btn
-                            v-bind="attrs"
-                            v-on="on"
-                            icon
-                            class="grey--text text--darken-2"
-                            @click="cancelEditTableNames()"
-                          >
-                            <v-icon small>mdi-close</v-icon>
-                          </v-btn>
-                        </template>
-                        <span>Cancel</span>
-                      </v-tooltip>
-                    </v-list-item-action>
+                <template
+                  v-for="(item, index) in fields.pastNames"
+                  :key="`nl-${index}`"
+                >
+                  <v-list-item>
+                    <v-list-item-title v-if="index != editTableNames || mode == 'view'">{{
+                      item.BoatName
+                    }}</v-list-item-title>
+                    <v-form
+                      :class="{ 'pt-2': editTableNames == index }"
+                      v-model="validName"
+                      v-if="mode != 'view'"
+                      v-on:submit.prevent
+                    >
+                      <v-text-field
+                        variant="outlined"
+                        density="compact"
+                        v-if="editTableNames == index"
+                        label="Name"
+                        v-model="helperName"
+                        :rules="nameRules"
+                      ></v-text-field>
+                    </v-form>
+
+                    <template #append>
+                      <div class="d-flex flex-row">
+                        <v-tooltip
+                          location="bottom"
+                          v-if="mode != 'view' && editTableNames != index"
+                        >
+                          <template v-slot:activator="{ props }">
+                            <v-btn
+                              v-bind="props"
+                              icon
+                              variant="text"
+                              class="text-grey-darken-2"
+                              @click="changeEditTableNames(item, index)"
+                            >
+                              <v-icon size="small"> mdi-pencil</v-icon>
+                            </v-btn>
+                          </template>
+                          <span>Edit</span>
+                        </v-tooltip>
+                        <v-tooltip
+                          location="bottom"
+                          v-if="mode != 'view' && editTableNames == index"
+                        >
+                          <template v-slot:activator="{ props }">
+                            <v-btn
+                              v-bind="props"
+                              :disabled="!validName"
+                              icon
+                              variant="text"
+                              class="text-grey-darken-2"
+                              color="success"
+                              @click="saveTableNames(index)"
+                            >
+                              <v-icon size="small">mdi-check</v-icon>
+                            </v-btn>
+                          </template>
+                          <span>Save changes</span>
+                        </v-tooltip>
+                        <v-tooltip
+                          location="bottom"
+                          v-if="mode != 'view' && editTableNames == index"
+                        >
+                          <template v-slot:activator="{ props }">
+                            <v-btn
+                              v-bind="props"
+                              icon
+                              variant="text"
+                              class="text-grey-darken-2"
+                              @click="cancelEditTableNames()"
+                            >
+                              <v-icon size="small">mdi-close</v-icon>
+                            </v-btn>
+                          </template>
+                          <span>Cancel</span>
+                        </v-tooltip>
+                      </div>
+                    </template>
                   </v-list-item>
-                  <v-divider :key="`ldiv-${index}`"></v-divider>
+                  <v-divider></v-divider>
                 </template>
               </v-list>
             </v-card>
@@ -185,7 +190,7 @@
               >
                 <v-spacer></v-spacer>
                 <v-btn
-                  class="mx-1 black--text align"
+                  class="mx-1 text-black align"
                   @click="addName"
                   v-if="mode != 'view' && editTableNames == -1"
                   >Add Name</v-btn
@@ -195,8 +200,8 @@
             <v-row>
               <v-col cols="12">
                 <v-text-field
-                  outlined
-                  dense
+                  variant="outlined"
+                  density="compact"
                   label="Registration Number"
                   v-model="fields.RegistrationNumber"
                   :readonly="mode == 'view'"
@@ -213,8 +218,8 @@
               :formatter="formatDate"
               :readonly="mode == 'view'"
               min="1800-01-01"
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
             />
             <DateField
               v-model="fields.ServiceStart"
@@ -222,8 +227,8 @@
               :formatter="formatDate"
               :readonly="mode == 'view'"
               min="1800-01-01"
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
             />
             <DateField
               v-model="fields.ServiceEnd"
@@ -231,8 +236,8 @@
               :formatter="formatDate"
               :readonly="mode == 'view'"
               min="1800-01-01"
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
             />
           </v-col>
         </v-row>
@@ -241,109 +246,114 @@
             <!-- Owners list -->
             <v-card>
               <v-list class="pa-0">
-                <v-subheader>Owner/s:</v-subheader>
+                <v-list-subheader>Owner/s:</v-list-subheader>
                 <v-divider></v-divider>
-                <template v-for="(item, index) in fields.owners">
-                  <v-list-item :key="`nl-${index}`">
-                    <v-list-item-content>
-                      <v-list-item-title v-if="editTableOwners != index || mode == 'view'">{{
-                        item.OwnerName
-                      }}</v-list-item-title>
-                      <v-form
-                        v-model="validOwner"
-                        v-if="mode != 'view'"
-                        v-on:submit.prevent
-                      >
-                        <v-autocomplete
-                          @click="getOwners"
-                          v-model="helperOwner"
-                          :items="owners"
-                          :loading="isLoadingOwner"
-                          clearable
-                          v-if="editTableOwners == index"
-                          label="Owner Name"
-                          :rules="ownerRules"
-                          item-text="OwnerName"
-                          return-object
-                          outlined
-                          dense
-                        ></v-autocomplete>
-                      </v-form>
-                    </v-list-item-content>
-                    <v-list-item-action class="d-flex flex-row">
-                      <v-tooltip
-                        bottom
-                        v-if="mode == 'view'"
-                      >
-                        <template v-slot:activator="{ on, attrs }">
-                          <v-btn
-                            v-bind="attrs"
-                            v-on="on"
-                            @click="goToOwner(item)"
-                            icon
-                            class="grey--text text--darken-2"
-                          >
-                            <v-icon small> mdi-information</v-icon>
-                          </v-btn>
-                        </template>
-                        <span>Details</span>
-                      </v-tooltip>
-                      <v-tooltip
-                        bottom
-                        v-if="mode != 'view' && editTableOwners != index"
-                      >
-                        <template v-slot:activator="{ on, attrs }">
-                          <v-btn
-                            v-bind="attrs"
-                            v-on="on"
-                            icon
-                            class="grey--text text--darken-2"
-                            @click="deleteOwner(item, index)"
-                          >
-                            <v-icon small> mdi-delete</v-icon>
-                          </v-btn>
-                        </template>
-                        <span>Delete</span>
-                      </v-tooltip>
-                      <v-tooltip
-                        bottom
-                        v-if="mode != 'view' && editTableOwners == index"
-                      >
-                        <template v-slot:activator="{ on, attrs }">
-                          <v-btn
-                            v-bind="attrs"
-                            v-on="on"
-                            :disabled="!validOwner"
-                            icon
-                            class="grey--text text--darken-2"
-                            color="success"
-                            @click="saveTableOwners(index)"
-                          >
-                            <v-icon small>mdi-check</v-icon>
-                          </v-btn>
-                        </template>
-                        <span>Save changes</span>
-                      </v-tooltip>
-                      <v-tooltip
-                        bottom
-                        v-if="mode != 'view' && editTableOwners == index"
-                      >
-                        <template v-slot:activator="{ on, attrs }">
-                          <v-btn
-                            v-bind="attrs"
-                            v-on="on"
-                            icon
-                            class="grey--text text--darken-2"
-                            @click="cancelEditTableOwners()"
-                          >
-                            <v-icon small>mdi-close</v-icon>
-                          </v-btn>
-                        </template>
-                        <span>Cancel</span>
-                      </v-tooltip>
-                    </v-list-item-action>
+                <template
+                  v-for="(item, index) in fields.owners"
+                  :key="`nl-${index}`"
+                >
+                  <v-list-item>
+                    <v-list-item-title v-if="editTableOwners != index || mode == 'view'">{{
+                      item.OwnerName
+                    }}</v-list-item-title>
+                    <v-form
+                      :class="{ 'pt-2': editTableOwners == index }"
+                      v-model="validOwner"
+                      v-if="mode != 'view'"
+                      v-on:submit.prevent
+                    >
+                      <v-autocomplete
+                        @click="getOwners"
+                        v-model="helperOwner"
+                        :items="owners"
+                        :loading="isLoadingOwner"
+                        clearable
+                        v-if="editTableOwners == index"
+                        label="Owner Name"
+                        :rules="ownerRules"
+                        item-title="OwnerName"
+                        return-object
+                        variant="outlined"
+                        density="compact"
+                      ></v-autocomplete>
+                    </v-form>
+
+                    <template #append>
+                      <div class="d-flex flex-row">
+                        <v-tooltip
+                          location="bottom"
+                          v-if="mode == 'view'"
+                        >
+                          <template v-slot:activator="{ props }">
+                            <v-btn
+                              v-bind="props"
+                              @click="goToOwner(item)"
+                              icon
+                              variant="text"
+                              class="text-grey-darken-2"
+                            >
+                              <v-icon size="small"> mdi-information</v-icon>
+                            </v-btn>
+                          </template>
+                          <span>Details</span>
+                        </v-tooltip>
+                        <v-tooltip
+                          location="bottom"
+                          v-if="mode != 'view' && editTableOwners != index"
+                        >
+                          <template v-slot:activator="{ props }">
+                            <v-btn
+                              v-bind="props"
+                              icon
+                              variant="text"
+                              class="text-grey-darken-2"
+                              @click="deleteOwner(item, index)"
+                            >
+                              <v-icon size="small"> mdi-delete</v-icon>
+                            </v-btn>
+                          </template>
+                          <span>Delete</span>
+                        </v-tooltip>
+                        <v-tooltip
+                          location="bottom"
+                          v-if="mode != 'view' && editTableOwners == index"
+                        >
+                          <template v-slot:activator="{ props }">
+                            <v-btn
+                              v-bind="props"
+                              :disabled="!validOwner"
+                              icon
+                              variant="text"
+                              class="text-grey-darken-2"
+                              color="success"
+                              @click="saveTableOwners(index)"
+                            >
+                              <v-icon size="small">mdi-check</v-icon>
+                            </v-btn>
+                          </template>
+                          <span>Save changes</span>
+                        </v-tooltip>
+                        <v-tooltip
+                          location="bottom"
+                          v-if="mode != 'view' && editTableOwners == index"
+                        >
+                          <template v-slot:activator="{ props }">
+                            <v-btn
+                              v-bind="props"
+                              icon
+                              variant="text"
+                              class="text-grey-darken-2"
+                              @click="cancelEditTableOwners()"
+                            >
+                              <v-icon size="small">mdi-close</v-icon>
+                            </v-btn>
+                          </template>
+                          <span>Cancel</span>
+                        </v-tooltip>
+                      </div>
+                    </template>
                   </v-list-item>
-                  <v-divider :key="`ldiv-${index}`"></v-divider>
+                  <v-divider></v-divider>
                 </template>
               </v-list>
             </v-card>
@@ -354,7 +364,7 @@
               >
                 <v-spacer></v-spacer>
                 <v-btn
-                  class="mx-1 black--text align"
+                  class="mx-1 text-black align"
                   @click="addOwner"
                   v-if="mode != 'view' && editTableOwners == -1"
                   >Add Owner</v-btn
@@ -368,29 +378,29 @@
         <v-row>
           <v-col cols="4">
             <v-select
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
               @click="getVesselTypes"
               :loading="isLoadingOwner"
               v-model="fields.VesselType"
               label="Vessel Type"
               :items="vesselTypeOptions"
-              item-text="Type"
+              item-title="Type"
               item-value="Type"
               :readonly="mode == 'view'"
             ></v-select>
 
             <v-textarea
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
               label="Current Location Description"
               v-model="fields.CurrentLocation"
               :readonly="mode == 'view'"
             ></v-textarea>
 
             <v-textarea
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
               label="Notes"
               v-model="fields.Notes"
               :readonly="mode == 'view'"
@@ -417,7 +427,10 @@
       :boatID="getBoatID"
     />
 
-    <v-overlay :value="overlay">
+    <v-overlay
+      :model-value="overlay"
+      class="align-center justify-center"
+    >
       <v-progress-circular
         indeterminate
         size="64"
@@ -799,20 +812,20 @@ export default {
     },
     breadcrumbItems() {
       const items = [
-        { text: "Home", to: "/", exact: true },
-        { text: "Boats", to: "/boats", exact: true },
+        { title: "Home", to: "/", exact: true },
+        { title: "Boats", to: "/boats", exact: true },
       ]
       if (this.mode === "new") {
-        items.push({ text: "New Boat", disabled: true })
+        items.push({ title: "New Boat", disabled: true })
       } else if (this.mode === "edit") {
         items.push({
-          text: this.fields.Name || "",
+          title: this.fields.Name || "",
           to: { name: "boatView", params: { id: this.$route.params.id } },
           exact: true,
         })
-        items.push({ text: "Edit", disabled: true })
+        items.push({ title: "Edit", disabled: true })
       } else {
-        items.push({ text: this.fields.Name || "", disabled: true })
+        items.push({ title: this.fields.Name || "", disabled: true })
       }
       return items
     },

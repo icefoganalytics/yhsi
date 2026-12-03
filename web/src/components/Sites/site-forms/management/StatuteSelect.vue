@@ -3,11 +3,11 @@
     :readonly="!isEditing"
     :label="$attrs.label || 'Statute: Recognition Authority / Recognition Type / Statute'"
     :items="statuteOptions"
+    item-title="text"
     v-bind="$attrs"
-    v-on="$listeners"
   >
     <template
-      v-for="(_, slot) of $scopedSlots"
+      v-for="(_, slot) of $slots"
       v-slot:[slot]="scope"
     >
       <slot

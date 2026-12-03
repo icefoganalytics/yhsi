@@ -21,6 +21,12 @@ export default createVuetify({
     VToolbar: {
       VBtn: { variant: "elevated" },
     },
+    // v-tab renders as a v-btn since Vuetify 3, so yk-style.css's page-button rule (white text,
+    // 15px margin) reaches tabs. Theme color and spacing utilities outrank that layer.
+    VTab: {
+      baseColor: "rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity))",
+      class: "ma-0",
+    },
   },
   // Vuetify 4 lowered the breakpoints; keep the ones every layout here was built against.
   display: {

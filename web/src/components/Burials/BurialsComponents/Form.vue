@@ -1121,9 +1121,6 @@ export default {
         this.fields.Sources[index] = val
       }
     },
-    save(date) {
-      this.$refs.menu.save(date)
-    },
     formatDate(date) {
       if (!date) return null
       //date = date.substr(0, 10);

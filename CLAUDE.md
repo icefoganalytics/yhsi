@@ -142,7 +142,6 @@ cd web && npm run lint
 - **Frontend state** lives in module-level composables in `/web/src/use/` (`use-current-user`, `use-snack`, `use-place`, …); components keep the Options API and pull them in through `setup()`
 - **Vuetify 4 look**: `web/src/assets/vuetify-legacy-compat.css` and the `defaults` in `web/src/plugins/vuetify.js` keep the Vuetify 2 look (reset, grid, button styles); `web/public/layers.css` fixes the CSS layer order and must load first
 - **Forms**: check validity with `isFormValid(this.$refs.form)` from `web/src/utils/is-form-valid.js`; Vuetify's `validate()` returns a Promise
-- **Local sign-in for testing**: `api/bin/dev-session-cookie.ts` prints a session cookie for an all-roles dev user; `web/scripts/smoke-routes.mjs` crawls every route with it
 - **File uploads** handled via Multer; image processing via Sharp
 - **PDF generation** uses Puppeteer (backend) and jsPDF (frontend)
 - **Static SPA serving**: The production build serves the compiled Vue app from the Express server with fallback to `index.html`

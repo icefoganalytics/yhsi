@@ -425,73 +425,35 @@
     </v-col>
     <v-col cols="5">
       <div>
-        <l-map
+        <div
+          ref="map"
           class="map"
-          ref="myMap"
-          :center="center"
-          :zoom="zoom"
           style="height: 350px; width: 100%"
+        ></div>
+        <div ref="homeControl">
+          <v-card class="pa-2">
+            <v-tooltip left>
+              <template v-slot:activator="{ on, attrs }">
+                <v-icon
+                  color="primary"
+                  dark
+                  v-bind="attrs"
+                  v-on="on"
+                  @click="recenterMap()"
+                >
+                  mdi-home
+                </v-icon>
+              </template>
+              <span>Home</span>
+            </v-tooltip>
+          </v-card>
+        </div>
+        <div
+          ref="watermarkControl"
+          class="custom-control-watermark"
         >
-          <l-control-layers position="topright"></l-control-layers>
-          <!-- <l-tile-layer
-                    :url="layer.url"
-                    :attribution="layer.attribution"
-                    /> -->
-          <l-tile-layer
-            v-for="map in maps"
-            :key="map.name"
-            :name="map.name"
-            :visible="map.visible"
-            :url="map.url"
-            :attribution="map.attribution"
-            layer-type="base"
-          />
-
-          <l-polygon
-            :lat-lngs="yukonPolygon.latlngs"
-            :color="yukonPolygon.color"
-            :fillOpacity="0.09"
-          >
-            <l-tooltip content="Yukon" />
-          </l-polygon>
-
-          <l-marker
-            :lat-lng="[63.6333308, -135.7666636]"
-            :visible="!marker.visible"
-          ></l-marker>
-          <l-marker
-            :visible="marker.visible"
-            :draggable="false"
-            :lat-lng="marker.latLng"
-          >
-            <l-popup :content="marker.tooltip" />
-            <l-tooltip :content="marker.tooltip" />
-          </l-marker>
-
-          <l-control :position="'bottomright'">
-            <v-card class="pa-2">
-              <v-tooltip left>
-                <template v-slot:activator="{ on, attrs }">
-                  <v-icon
-                    color="primary"
-                    dark
-                    v-bind="attrs"
-                    v-on="on"
-                    @click="recenterMap()"
-                  >
-                    mdi-home
-                  </v-icon>
-                </template>
-                <span>Home</span>
-              </v-tooltip>
-            </v-card>
-          </l-control>
-          <l-control
-            :position="'bottomleft'"
-            class="custom-control-watermark"
-            >{{ mapTypeNoun }}
-          </l-control>
-        </l-map>
+          {{ mapTypeNoun }}
+        </div>
       </div>
     </v-col>
   </v-row>
@@ -505,23 +467,23 @@
     the changes will be updated on the map to show the desired pin/marker.
 */
 /* eslint-disable */
-import { latLng, Icon } from "leaflet"
+import {
+  latLng,
+  Icon,
+  Control,
+  DomEvent,
+  control,
+  map as createMap,
+  marker as createMarker,
+  polygon as createPolygon,
+  tileLayer as createTileLayer,
+} from "leaflet"
 import "leaflet/dist/leaflet.css"
 import markerIcon2xUrl from "leaflet/dist/images/marker-icon-2x.png"
 import markerIconUrl from "leaflet/dist/images/marker-icon.png"
 import markerShadowUrl from "leaflet/dist/images/marker-shadow.png"
 import pointInPolygon from "point-in-polygon"
 import utmObj from "utm-latlng"
-import {
-  LMap,
-  LTileLayer,
-  LControl,
-  LPolygon,
-  LMarker,
-  LTooltip,
-  LPopup,
-  LControlLayers,
-} from "vue2-leaflet"
 import { yukonPolygon } from "../misc/yukon_territory_polygon"
 import proj4 from "proj4"
 import { YTPLACE_URL, STATIC_URL } from "../urls"
@@ -532,16 +494,6 @@ const utmVar = new utmObj()
 /* eslint-enable */
 export default {
   props: ["fields", "mode", "mapType"],
-  components: {
-    LMap,
-    LTileLayer,
-    LControl,
-    LPolygon,
-    LMarker,
-    LPopup,
-    LTooltip,
-    LControlLayers,
-  },
   data: () => ({
     flag: 1, // tells the component if it should accept new prop data
     mapTypeNoun: "", // shared noun based on map type
@@ -643,7 +595,6 @@ export default {
         visible: false,
       },
     ],
-    yukonPolygon,
     zoom: 8,
     center: [64.0, -135.0],
     routes: [],
@@ -652,6 +603,7 @@ export default {
     //this.getFields();
     this.fixMarkers()
     this.setSharedVerbage()
+    this.initMap()
     proj4.defs([
       [
         "EPSG:4326",
@@ -713,8 +665,58 @@ export default {
         shadowUrl: markerShadowUrl,
       })
     },
+    // Leaflet objects are stored on non-reactive instance fields (this.map, this.siteMarker, ...)
+    // so Vue never proxies them.
+    initMap() {
+      this.map = createMap(this.$refs.map, { center: this.center.slice(), zoom: this.zoom })
+
+      const layersControl = control.layers(null, null, { position: "topright" }).addTo(this.map)
+      this.maps.forEach((baseMap) => {
+        const layer = createTileLayer(baseMap.url, { attribution: baseMap.attribution })
+        layersControl.addBaseLayer(layer, baseMap.name)
+        if (baseMap.visible) layer.addTo(this.map)
+      })
+
+      createPolygon(yukonPolygon.latlngs, { color: yukonPolygon.color, fillOpacity: 0.09 })
+        .bindTooltip("Yukon")
+        .addTo(this.map)
+
+      this.defaultMarker = createMarker([63.6333308, -135.7666636])
+      this.siteMarker = createMarker([0, 0], { draggable: false })
+        .bindPopup(this.marker.tooltip)
+        .bindTooltip(this.marker.tooltip)
+      this.syncMarkers()
+
+      this.addElementControl(this.$refs.homeControl, "bottomright")
+      this.addElementControl(this.$refs.watermarkControl, "bottomleft")
+    },
+    addElementControl(element, position) {
+      const ElementControl = Control.extend({ onAdd: () => element })
+      DomEvent.disableClickPropagation(element)
+      new ElementControl({ position }).addTo(this.map)
+    },
+    setLayerVisible(layer, visible) {
+      if (visible) this.map.addLayer(layer)
+      else this.map.removeLayer(layer)
+    },
+    syncMarkers() {
+      if (!this.map) return
+
+      const { lat, lng } = latLng(this.marker.latLng)
+      this.siteMarker.setLatLng([lat, lng])
+      this.siteMarker.setPopupContent(this.marker.tooltip)
+      this.siteMarker.setTooltipContent(this.marker.tooltip)
+      this.setLayerVisible(this.siteMarker, this.marker.visible)
+      this.setLayerVisible(this.defaultMarker, !this.marker.visible)
+    },
+    destroyMap() {
+      if (!this.map) return
+
+      this.map.remove()
+      this.map = null
+    },
     recenterMap() {
-      this.$refs.myMap.mapObject.panTo(latLng(64.0, -135.0))
+      this.map.panTo(latLng(64.0, -135.0))
       //this.maps[ this.showTopographicMap ? 1 : 0].center = latLng(lat, lng);
     },
     // Determine any shared verbage based on mapType
@@ -917,6 +919,12 @@ export default {
       return lat == 0.0 && long == 0.0
     },
   },
+  beforeDestroy() {
+    this.destroyMap()
+  },
+  beforeUnmount() {
+    this.destroyMap()
+  },
   watch: {
     /*
             We use a watcher because the component is rendered before the data is available (the mounted() hook is ran before the parent component
@@ -953,6 +961,12 @@ export default {
       handler() {
         this.modifiableFields.inyukon = !this.isOutsideYukon
         this.$emit("modifiedDataCoordinates", this.modifiableFields)
+      },
+      deep: true,
+    },
+    marker: {
+      handler() {
+        this.syncMarkers()
       },
       deep: true,
     },

@@ -225,6 +225,7 @@ import { isNil } from "lodash"
 
 import { useCurrentUser } from "@/use/use-current-user"
 import { useSnack } from "@/use/use-snack"
+import { recordPhotosLinkUrl } from "@/utils/record-photos-link-url"
 
 import { PHOTO_URL, PLACE_URL, YTPLACE_URL } from "../../urls"
 
@@ -340,7 +341,7 @@ export default {
       try {
         this.loading = true
         const response = await axios.post(`${YTPLACE_URL}/search`, {
-          query: { search: query },
+          query: [{ field: "name", operator: "contains", value: query }],
           sortBy: [],
           sortDesc: [],
           page: 1,
@@ -516,7 +517,7 @@ export default {
       const { ThumbFile, ...photoData } = this.fields
 
       await api
-        .post(`/${this.record}/${id}/photos/link`, {
+        .post(recordPhotosLinkUrl(this.record, id), {
           linkPhotos: [photoData],
         })
         .then(() => {

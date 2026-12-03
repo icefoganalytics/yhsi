@@ -1,5 +1,4 @@
 import { renderFile } from "pug"
-import { difference } from "lodash"
 import express, { Request, Response } from "express"
 import { param, query } from "express-validator"
 const {
@@ -13,6 +12,7 @@ import db from "@/db/db-client"
 import { ReturnValidationErrors } from "../middleware"
 import { InterpretiveSiteService } from "../services"
 import { generatePDF } from "../utils/pdf-generator"
+import unlinkedPhotoRowIds from "../utils/unlinked-photo-row-ids"
 import { authorize } from "../middleware/authorization"
 import { UserRoles } from "../models"
 
@@ -301,16 +301,14 @@ intSitesRouter.post(
         .from("InterpretiveSite.Photos")
         .where("SiteId", id)
 
-      const filteredLinkPhotos = difference(
+      const rowIds = unlinkedPhotoRowIds(
         linkPhotos,
-        currentPhotos.map((x: any) => {
-          return x.Photo_RowID
-        })
+        currentPhotos.map((photo) => photo.Photo_RowID)
       )
 
-      for (const photo of filteredLinkPhotos) {
+      for (const rowId of rowIds) {
         await db
-          .insert({ SiteId: id, Photo_RowID: photo.rowId })
+          .insert({ SiteId: id, Photo_RowID: rowId })
           .into("InterpretiveSite.Photos")
           .returning("*")
           .then((rows: any) => {

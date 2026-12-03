@@ -1,4 +1,3 @@
-import { difference } from "lodash"
 import express, { Request, Response } from "express"
 import { param, query } from "express-validator"
 import { renderFile } from "pug"
@@ -12,6 +11,7 @@ import db from "@/db/db-client"
 import { ReturnValidationErrors } from "../middleware"
 import { BoatService } from "../services"
 import { generatePDF } from "../utils/pdf-generator"
+import unlinkedPhotoRowIds from "../utils/unlinked-photo-row-ids"
 import { authorize } from "../middleware/authorization"
 import { UserRoles } from "../models"
 
@@ -327,16 +327,14 @@ boatsRouter.post(
         .from("Boat.Photo")
         .where("BoatId", boatId)
 
-      const filteredLinkPhotos = difference(
+      const rowIds = unlinkedPhotoRowIds(
         linkPhotos,
-        currentPhotos.map((x: any) => {
-          return x.Photo_RowID
-        })
+        currentPhotos.map((photo) => photo.Photo_RowID)
       )
 
-      for (const photo of filteredLinkPhotos) {
+      for (const rowId of rowIds) {
         await db
-          .insert({ BoatId: boatId, Photo_RowID: photo.rowId })
+          .insert({ BoatId: boatId, Photo_RowID: rowId })
           .into("Boat.Photo")
           .returning("*")
           .then((rows: any) => {

@@ -218,6 +218,7 @@ Supported records:
             <v-row>
               <v-col class="d-flex">
                 <v-text-field
+                  v-model="search"
                   label="Search"
                   variant="outlined"
                   density="compact"
@@ -381,6 +382,7 @@ import photos from "@/controllers/photos"
 import { api } from "@/controllers/config"
 import { useSnack } from "@/use/use-snack"
 import { isFormValid } from "@/utils/is-form-valid"
+import { recordPhotosLinkUrl } from "@/utils/record-photos-link-url"
 
 export default {
   name: "GenericRecordAddOrLinkPhotoDialog",
@@ -580,7 +582,7 @@ export default {
         // eslint-disable-next-line no-unused-vars
         const { ThumbFile, ...photoData } = data.data[0]
 
-        await api.post(`/${this.record}/${this.recordId}/photos/link`, {
+        await api.post(recordPhotosLinkUrl(this.record, this.recordId), {
           linkPhotos: [photoData],
         })
 
@@ -598,7 +600,7 @@ export default {
     async searchForAvailablePhotos() {
       this.isLoadingPhotosForLink = true
 
-      let resp = await photos.getAll(this.page, this.searchPhotos)
+      let resp = await photos.getAll(this.page, this.search)
       if (resp) {
         this.availablePhotosForLink = resp.body.map((x) => {
           x.ThumbFile.base64 = `data:image/png;base64,${this.toBase64(x.ThumbFile.data)}`
@@ -636,7 +638,7 @@ export default {
             return { rowId: photo.RowId }
           })
 
-        await api.post(`/${this.record}/${this.recordId}/photos/link`, {
+        await api.post(recordPhotosLinkUrl(this.record, this.recordId), {
           linkPhotos: photosToLink,
         })
 

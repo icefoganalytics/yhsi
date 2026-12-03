@@ -1,7 +1,7 @@
 import express, { NextFunction, Request, Response } from "express"
 import { body, check, param, query, validationResult, matchedData } from "express-validator"
 import multer from "multer"
-import { isNil, isString, difference } from "lodash"
+import { isNil, isString } from "lodash"
 
 import db from "@/db/db-client"
 import { API_PORT } from "@/config"
@@ -17,6 +17,7 @@ import { generatePDF } from "@/utils/pdf-generator"
 import { createThumbnail } from "@/utils/image"
 import { coordinateBody } from "@/utils/coordinates"
 import { NotFoundError } from "@/utils/validation"
+import unlinkedPhotoRowIds from "@/utils/unlinked-photo-row-ids"
 import { Photo } from "@/data/photo-entities"
 
 const placeService = new PlaceService()
@@ -298,27 +299,14 @@ placeRouter.post(
         .from("dbo.Photo")
         .where("PlaceId", placeId)
 
-      const filteredLinkPhotos = difference(
+      const rowIds = unlinkedPhotoRowIds(
         linkPhotos,
-        currentPhotosForPlace.map((x: any) => {
-          return x.PhotoId
-        })
+        currentPhotosForPlace.map((photo) => photo.RowId)
       )
 
-      for (const photo of filteredLinkPhotos) {
-        if (isNil(photo)) {
-          throw new Error("photo in filteredLinkPhotos is null")
-        }
-
-        const { rowId } = photo
-        const rowIdString = String(rowId)
-
-        if (isNil(rowIdString)) {
-          throw new Error("rowId in photo from filteredLinkPhotos is null")
-        }
-
+      for (const rowId of rowIds) {
         try {
-          await photoService.associatePhotoToPlace(rowIdString, placeId)
+          await photoService.associatePhotoToPlace(rowId, placeId)
         } catch (error) {
           console.log(error)
         }

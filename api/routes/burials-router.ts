@@ -1,4 +1,4 @@
-import { difference, isEmpty } from "lodash"
+import { isEmpty } from "lodash"
 import express, { Request, Response } from "express"
 import { param, query } from "express-validator"
 import { renderFile } from "pug"
@@ -12,6 +12,7 @@ import db from "@/db/db-client"
 import { ReturnValidationErrors } from "../middleware"
 import { BurialService } from "../services"
 import { generatePDF } from "../utils/pdf-generator"
+import unlinkedPhotoRowIds from "../utils/unlinked-photo-row-ids"
 import { authorize } from "../middleware/authorization"
 import { UserRoles } from "../models"
 
@@ -575,16 +576,14 @@ burialsRouter.post(
         .from("Burial.Photo")
         .where("BurialID", burialId)
 
-      const filteredLinkPhotos = difference(
+      const rowIds = unlinkedPhotoRowIds(
         linkPhotos,
-        currentPhotos.map((x: any) => {
-          return x.Photo_RowID
-        })
+        currentPhotos.map((photo) => photo.Photo_RowID)
       )
 
-      for (const photo of filteredLinkPhotos) {
+      for (const rowId of rowIds) {
         await db
-          .insert({ BurialID: burialId, Photo_RowID: photo.rowId })
+          .insert({ BurialID: burialId, Photo_RowID: rowId })
           .into("Burial.Photo")
           .returning("*")
           .then((rows: any) => {

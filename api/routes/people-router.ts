@@ -1,4 +1,3 @@
-import { difference } from "lodash"
 import { param, query } from "express-validator"
 import { renderFile } from "pug"
 import express, { Request, Response } from "express"
@@ -8,6 +7,7 @@ import db from "@/db/db-client"
 import { ReturnValidationErrors } from "@/middleware"
 import { PeopleService } from "@/services"
 import { generatePDF } from "@/utils/pdf-generator"
+import unlinkedPhotoRowIds from "@/utils/unlinked-photo-row-ids"
 import { authorize } from "@/middleware/authorization"
 import { UserRoles } from "@/models"
 
@@ -251,16 +251,14 @@ peopleRouter.post(
         .from("Person.Photo")
         .where("PersonID", personId)
 
-      const filteredLinkPhotos = difference(
+      const rowIds = unlinkedPhotoRowIds(
         linkPhotos,
-        currentPhotos.map((x: any) => {
-          return x.PhotoID
-        })
+        currentPhotos.map((photo) => photo.PhotoID)
       )
 
-      for (const photo of filteredLinkPhotos) {
+      for (const rowId of rowIds) {
         await db
-          .insert({ PersonID: personId, PhotoID: photo.rowId })
+          .insert({ PersonID: personId, PhotoID: rowId })
           .into("Person.Photo")
           .returning("*")
           .then((rows: any) => {

@@ -1,6 +1,5 @@
 import { param, query } from "express-validator"
 import express, { Request, Response } from "express"
-import { difference } from "lodash"
 import { renderFile } from "pug"
 const {
   Parser,
@@ -12,6 +11,7 @@ import db from "@/db/db-client"
 import { ReturnValidationErrors } from "../middleware"
 import { AircrashService } from "../services"
 import { generatePDF } from "../utils/pdf-generator"
+import unlinkedPhotoRowIds from "../utils/unlinked-photo-row-ids"
 import { UserRoles } from "../models/user-roles"
 import { authorize } from "../middleware/authorization"
 
@@ -292,16 +292,14 @@ aircrashRouter.post(
         .from("AirCrash.Photo")
         .where("YACSINumber", yacsiNumber)
 
-      const filteredLinkPhotos = difference(
+      const rowIds = unlinkedPhotoRowIds(
         linkPhotos,
-        currentPhotos.map((x: any) => {
-          return x.Photo_RowID
-        })
+        currentPhotos.map((photo) => photo.Photo_RowID)
       )
 
-      for (const photo of filteredLinkPhotos) {
+      for (const rowId of rowIds) {
         await db
-          .insert({ YACSINumber: yacsiNumber, Photo_RowID: photo.rowId })
+          .insert({ YACSINumber: yacsiNumber, Photo_RowID: rowId })
           .into("AirCrash.Photo")
           .returning("*")
           .then((rows: any) => {

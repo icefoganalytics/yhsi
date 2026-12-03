@@ -1,10 +1,10 @@
-import { difference } from "lodash"
 import express, { Request, Response } from "express"
 import { body, check, param, query, validationResult } from "express-validator"
 
 import { authorize } from "@/middleware/authorization"
 import { UserRoles } from "@/models"
 import db from "@/db/db-client"
+import unlinkedPhotoRowIds from "@/utils/unlinked-photo-row-ids"
 
 import { YtPlaceService, SortDirection, SortStatement, StaticService } from "../services"
 import { AlternateName, PlaceType, FnAssociation, FirstNationName } from "../data"
@@ -375,16 +375,14 @@ ytPlaceRouter.post(
         .from("Place.Photo")
         .where("PlaceId", placeId)
 
-      const filteredLinkPhotos = difference(
+      const rowIds = unlinkedPhotoRowIds(
         linkPhotos,
-        currentPhotos.map((x: any) => {
-          return x.Photo_RowID
-        })
+        currentPhotos.map((photo) => photo.Photo_RowID)
       )
 
-      for (const photo of filteredLinkPhotos) {
+      for (const rowId of rowIds) {
         await db
-          .insert({ PlaceId: placeId, Photo_RowID: photo.rowId })
+          .insert({ PlaceId: placeId, Photo_RowID: rowId })
           .into("Place.Photo")
           .returning("*")
           .then((rows: any) => {

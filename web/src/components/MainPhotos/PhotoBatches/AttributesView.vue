@@ -2,9 +2,9 @@
   <div>
     <v-breadcrumbs
       :items="[
-        { text: 'Home', to: '/', exact: true },
-        { text: 'Photo Batches', to: '/photobatches', exact: true },
-        { text: displayName || 'Attributes' },
+        { title: 'Home', to: '/', exact: true },
+        { title: 'Photo Batches', to: '/photobatches', exact: true },
+        { title: displayName || 'Attributes' },
       ]"
     ></v-breadcrumbs>
     <h1>Batch Attributes</h1>
@@ -16,7 +16,7 @@
         <h1>{{ displayName }}</h1>
         <v-spacer></v-spacer>
         <v-btn
-          class="black--text mx-1 form-header"
+          class="text-black mx-1 form-header"
           @click="goBack"
         >
           <v-icon class="mr-1">mdi-arrow-left</v-icon>
@@ -55,13 +55,13 @@
           <v-img
             :src="item.thumbFile.base64"
             :lazy-src="item.thumbFile.base64"
-            class="white--text align-end"
+            class="text-white align-end"
             aspect-ratio="1"
           >
           </v-img>
 
           <v-card-actions>
-            <v-card-subtitle v-text="item.photoFileName"></v-card-subtitle>
+            <v-card-subtitle>{{ item.photoFileName }}</v-card-subtitle>
           </v-card-actions>
         </v-card>
       </v-col>
@@ -125,19 +125,24 @@
 
 <script>
 import axios from "axios"
-import { mapGetters } from "vuex"
+
+import { usePhotosUiState } from "@/use/use-photos-ui-state"
 
 import { PHOTO_BATCH_URL } from "../../../urls"
 
-import PhotoBatchProcessBatchDialog from "./PhotoBatchProcessBatchDialog"
-import Feature from "../PhotosComponents/Feature"
-import SiteRecord from "../PhotosComponents/SiteRecord"
-import HistoricSites from "../PhotosComponents/HistoricSites"
-import Photo from "../PhotosComponents/Photo"
+import PhotoBatchProcessBatchDialog from "./PhotoBatchProcessBatchDialog.vue"
+import Feature from "../PhotosComponents/Feature.vue"
+import SiteRecord from "../PhotosComponents/SiteRecord.vue"
+import HistoricSites from "../PhotosComponents/HistoricSites.vue"
+import Photo from "../PhotosComponents/Photo.vue"
 
 export default {
   name: "PhotoBatchAttributes",
   components: { Feature, SiteRecord, HistoricSites, Photo, PhotoBatchProcessBatchDialog },
+  setup() {
+    const { batchId } = usePhotosUiState()
+    return { batchId }
+  },
   data: () => ({
     photos: [],
     displayName: null,
@@ -254,9 +259,6 @@ export default {
     },
   },
   computed: {
-    ...mapGetters({
-      batchId: "photos/batchId",
-    }),
     mode() {
       return "view"
     },

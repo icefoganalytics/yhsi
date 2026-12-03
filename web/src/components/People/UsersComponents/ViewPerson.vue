@@ -30,55 +30,55 @@
             <v-row>
               <v-col cols="4">
                 <v-text-field
-                  outlined
-                  dense
-                  background-color="white"
+                  variant="outlined"
+                  density="compact"
+                  bg-color="white"
                   label="Surname"
-                  :value="fields.Surname"
+                  :model-value="fields.Surname"
                   readonly
                 ></v-text-field>
                 <v-text-field
-                  outlined
-                  dense
-                  background-color="white"
+                  variant="outlined"
+                  density="compact"
+                  bg-color="white"
                   label="Given Name"
-                  :value="fields.GivenName"
+                  :model-value="fields.GivenName"
                   readonly
                 ></v-text-field>
               </v-col>
               <v-col cols="4">
                 <v-text-field
-                  outlined
-                  dense
-                  background-color="white"
+                  variant="outlined"
+                  density="compact"
+                  bg-color="white"
                   label="Birth Year"
-                  :value="fields.BirthYear"
+                  :model-value="fields.BirthYear"
                   readonly
                 ></v-text-field>
                 <v-text-field
-                  outlined
-                  dense
-                  background-color="white"
+                  variant="outlined"
+                  density="compact"
+                  bg-color="white"
                   label="Death Year"
-                  :value="fields.DeathYear"
+                  :model-value="fields.DeathYear"
                   readonly
                 ></v-text-field>
               </v-col>
               <v-col cols="4">
                 <v-text-field
-                  outlined
-                  dense
-                  background-color="white"
+                  variant="outlined"
+                  density="compact"
+                  bg-color="white"
                   label="Birth Accuracy"
-                  :value="accuracyLabel(fields.BirthAccuracy)"
+                  :model-value="accuracyLabel(fields.BirthAccuracy)"
                   readonly
                 ></v-text-field>
                 <v-text-field
-                  outlined
-                  dense
-                  background-color="white"
+                  variant="outlined"
+                  density="compact"
+                  bg-color="white"
                   label="Death Accuracy"
-                  :value="accuracyLabel(fields.DeathAccuracy)"
+                  :model-value="accuracyLabel(fields.DeathAccuracy)"
                   readonly
                 ></v-text-field>
               </v-col>
@@ -86,11 +86,11 @@
             <v-row>
               <v-col cols="12">
                 <v-textarea
-                  outlined
-                  dense
-                  background-color="white"
+                  variant="outlined"
+                  density="compact"
+                  bg-color="white"
                   label="Notes"
-                  :value="fields.Notes"
+                  :model-value="fields.Notes"
                   readonly
                 ></v-textarea>
               </v-col>
@@ -120,7 +120,7 @@
       </v-card-text>
     </v-card>
 
-    <v-overlay :value="loading">
+    <v-overlay :model-value="loading">
       <v-progress-circular
         indeterminate
         size="64"
@@ -131,7 +131,7 @@
 
 <script>
 import people from "../../../controllers/people"
-import HistoricRecord from "./HistoricRecord"
+import HistoricRecord from "./HistoricRecord.vue"
 import GenericRecordPhotosCard from "@/components/photos/GenericRecordPhotosCard.vue"
 
 export default {
@@ -183,11 +183,11 @@ export default {
   computed: {
     breadcrumbs() {
       const items = [
-        { text: "Home", to: "/", exact: true },
-        { text: "People", to: "/people", exact: true },
+        { title: "Home", to: "/", exact: true },
+        { title: "People", to: "/people", exact: true },
       ]
       if (this.fields.GivenName) {
-        items.push({ text: `${this.fields.GivenName} ${this.fields.Surname}` })
+        items.push({ title: `${this.fields.GivenName} ${this.fields.Surname}` })
       }
       return items
     },

@@ -1,8 +1,7 @@
 <template>
   <div>
-    <v-app-bar
+    <v-toolbar
       color="primary"
-      dark
       flat
     >
       <v-btn
@@ -24,27 +23,27 @@
 
       <div class="d-flex">
         <v-text-field
-          dense
-          filled
-          solo-inverted
+          density="compact"
+          variant="solo-inverted"
           flat
           class="mx-1"
           hide-details
           v-model="searchText"
           label="Search photos"
           @keyup.enter="searchPhotos"
-          style="margin: 4px"
+          style="margin: 4px; min-width: 250px"
         >
         </v-text-field>
         <v-btn
           @click="searchPhotos"
           icon
+          variant="text"
           class="mt-auto mb-auto"
         >
           <v-icon>mdi-magnify</v-icon>
         </v-btn>
       </div>
-    </v-app-bar>
+    </v-toolbar>
 
     <div>
       <div class="page-header d-flex">
@@ -58,17 +57,17 @@
               v-model="fields.originalFileName"
               label="Original File Name"
               readonly
-              outlined
-              dense
-              background-color="white"
+              variant="outlined"
+              density="compact"
+              bg-color="white"
             />
             <v-text-field
               v-model="fields.datePhotoTaken"
               label="Date Photo Taken"
               readonly
-              outlined
-              dense
-              background-color="white"
+              variant="outlined"
+              density="compact"
+              bg-color="white"
               hide-details
             />
           </v-col>
@@ -81,32 +80,32 @@
               v-model="displayCommunity"
               label="Community"
               readonly
-              outlined
-              dense
-              background-color="white"
+              variant="outlined"
+              density="compact"
+              bg-color="white"
             />
             <v-text-field
               v-model="displayResolution"
               label="Resolution"
               readonly
-              outlined
-              dense
-              background-color="white"
+              variant="outlined"
+              density="compact"
+              bg-color="white"
               hide-details
             />
           </v-col>
           <v-col class="d-flex">
             <div v-if="mode != 'add'">
               <p
-                class="mt-auto mb-auto grey--text text--darken-2"
+                class="mt-auto mb-auto text-grey-darken-2"
                 style="font-size: 12px"
               >
                 Rating
               </p>
               <v-rating
                 v-model="fields.rating"
-                background-color="orange lighten-3"
-                color="orange"
+                color="orange-lighten-3"
+                active-color="orange"
                 length="5"
                 readonly
               />
@@ -128,8 +127,8 @@
                 class="d-block mt-0"
                 color="error"
                 block
-                small
-                outlined
+                size="small"
+                variant="outlined"
                 @click="deletePhoto"
               >
                 <v-icon class="mr-1">mdi-delete</v-icon>
@@ -162,8 +161,8 @@
                 v-if="mode == 'edit'"
                 class="d-block mt-0"
                 color="warning"
-                small
-                outlined
+                size="small"
+                variant="outlined"
                 block
                 @click="cancelEdit"
                 style="border: 1px #c9c9c9 solid"
@@ -188,8 +187,8 @@
                 v-if="mode == 'add'"
                 class="d-block mt-0"
                 color="warning"
-                outlined
-                small
+                variant="outlined"
+                size="small"
                 block
                 @click="cancelNew"
                 style="border: 1px #c9c9c9 solid"
@@ -267,21 +266,20 @@
 
 <script>
 import axios from "axios"
-import Vue from "vue"
-import Affix from "vue-affix"
 
 import { PHOTO_URL, STATIC_URL } from "../../urls"
 
-//import Search from "./PhotosComponents/Search";
-import Feature from "./PhotosComponents/Feature"
-import SiteRecord from "./PhotosComponents/SiteRecord"
-import HistoricSites from "./PhotosComponents/HistoricSites"
-import Photo from "./PhotosComponents/Photo"
+//import Search from "./PhotosComponents/Search.vue";
+import Feature from "./PhotosComponents/Feature.vue"
+import SiteRecord from "./PhotosComponents/SiteRecord.vue"
+import HistoricSites from "./PhotosComponents/HistoricSites.vue"
+import Photo from "./PhotosComponents/Photo.vue"
 
-import PrintDialog from "./PrintDialog"
-import PhotoRecordAssociateDialog from "./PhotoRecordAssociateDialog"
+import PrintDialog from "./PrintDialog.vue"
+import PhotoRecordAssociateDialog from "./PhotoRecordAssociateDialog.vue"
 
-Vue.use(Affix)
+import { usePhotosUiState } from "@/use/use-photos-ui-state"
+import { useSnack } from "@/use/use-snack"
 
 export default {
   name: "Photos",
@@ -292,6 +290,11 @@ export default {
     HistoricSites,
     Photo,
     PhotoRecordAssociateDialog,
+  },
+  setup() {
+    const { rowId, searchText: photosSearchText } = usePhotosUiState()
+    const { notify } = useSnack()
+    return { rowId, photosSearchText, notify }
   },
   data: () => ({
     menuItems: null,
@@ -351,8 +354,8 @@ export default {
   },
   methods: {
     storeRowId() {
-      if (this.$store.getters["photos/rowId"]) {
-        localStorage.currentRowId = this.$store.getters["photos/rowId"]
+      if (this.rowId) {
+        localStorage.currentRowId = this.rowId
       }
     },
     loadItem() {
@@ -475,10 +478,7 @@ export default {
           this.loadImgFile()
         })
         .catch((err) => {
-          this.$store.commit("alerts/setText", err)
-          this.$store.commit("alerts/setType", "warning")
-          this.$store.commit("alerts/setTimeout", 5000)
-          this.$store.commit("alerts/setAlert", true)
+          this.notify(err, { type: "warning", timeout: 5000 })
         })
     },
     setBody() {
@@ -528,10 +528,7 @@ export default {
     saveChanges() {
       if (!this.valid) {
         this.runFormValidations()
-        this.$store.commit("alerts/setText", "Fill in all required fields")
-        this.$store.commit("alerts/setType", "warning")
-        this.$store.commit("alerts/setTimeout", 5000)
-        this.$store.commit("alerts/setAlert", true)
+        this.notify("Fill in all required fields", { type: "warning", timeout: 5000 })
         return null
       }
       this.imageLoaded = false
@@ -555,36 +552,24 @@ export default {
           this.$router.push(`/photos/view`)
           this.loadItem()
           this.loadImgFile()
-          this.$store.commit("alerts/setText", "Changes saved")
-          this.$store.commit("alerts/setType", "success")
-          this.$store.commit("alerts/setTimeout", 5000)
-          this.$store.commit("alerts/setAlert", true)
+          this.notify("Changes saved", { type: "success", timeout: 5000 })
         })
         .catch((err) => {
-          this.$store.commit("alerts/setText", err)
-          this.$store.commit("alerts/setType", "warning")
-          this.$store.commit("alerts/setTimeout", 5000)
-          this.$store.commit("alerts/setAlert", true)
+          this.notify(err, { type: "warning", timeout: 5000 })
         })
     },
     createPhoto() {
       if (!this.valid) {
         this.runFormValidations()
-        this.$store.commit("alerts/setText", "Fill in all required fields")
-        this.$store.commit("alerts/setType", "warning")
-        this.$store.commit("alerts/setTimeout", 5000)
-        this.$store.commit("alerts/setAlert", true)
+        this.notify("Fill in all required fields", { type: "warning", timeout: 5000 })
       } else if (!this.fields.file) {
-        this.$store.commit("alerts/setText", "Select a photo to upload")
-        this.$store.commit("alerts/setType", "warning")
-        this.$store.commit("alerts/setTimeout", 5000)
-        this.$store.commit("alerts/setAlert", true)
+        this.notify("Select a photo to upload", { type: "warning", timeout: 5000 })
       } else {
         this.imageLoaded = false
         this.infoLoaded = false
         this.setBody()
 
-        this.$store.commit("photos/setRowId", null)
+        this.rowId = null
         localStorage.currentRowId = null
 
         const formData = new FormData()
@@ -602,20 +587,14 @@ export default {
           .post(`${PHOTO_URL}/`, formData)
           .then((resp) => {
             this.$router.push(`/photos/view`)
-            this.$store.commit("photos/setRowId", resp.data.data[0].rowId)
+            this.rowId = resp.data.data[0].rowId
             localStorage.currentRowId = resp.data.data[0].rowId
             this.loadItem()
             this.loadImgFile()
-            this.$store.commit("alerts/setText", "Photo created")
-            this.$store.commit("alerts/setType", "success")
-            this.$store.commit("alerts/setTimeout", 5000)
-            this.$store.commit("alerts/setAlert", true)
+            this.notify("Photo created", { type: "success", timeout: 5000 })
           })
           .catch((err) => {
-            this.$store.commit("alerts/setText", err)
-            this.$store.commit("alerts/setType", "warning")
-            this.$store.commit("alerts/setTimeout", 5000)
-            this.$store.commit("alerts/setAlert", true)
+            this.notify(err, { type: "warning", timeout: 5000 })
           })
       }
     },
@@ -635,7 +614,7 @@ export default {
       this.$router.push(`/photos`)
     },
     searchPhotos() {
-      this.$store.commit("photos/setSearchText", this.searchText)
+      this.photosSearchText = this.searchText
       this.$router.push(`/photos/`)
     },
     runFormValidations() {
@@ -649,19 +628,13 @@ export default {
         axios
           .delete(`${PHOTO_URL}/${localStorage.currentRowId}`)
           .then(() => {
-            this.$store.commit("photos/setRowId", null)
+            this.rowId = null
             localStorage.currentRowId = null
             this.$router.push(`/photos`)
-            this.$store.commit("alerts/setText", "Photo deleted")
-            this.$store.commit("alerts/setType", "success")
-            this.$store.commit("alerts/setTimeout", 5000)
-            this.$store.commit("alerts/setAlert", true)
+            this.notify("Photo deleted", { type: "success", timeout: 5000 })
           })
           .catch((err) => {
-            this.$store.commit("alerts/setText", err)
-            this.$store.commit("alerts/setType", "warning")
-            this.$store.commit("alerts/setTimeout", 5000)
-            this.$store.commit("alerts/setAlert", true)
+            this.notify(err, { type: "warning", timeout: 5000 })
           })
       }
     },

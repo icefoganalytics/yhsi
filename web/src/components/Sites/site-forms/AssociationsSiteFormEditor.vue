@@ -2,11 +2,11 @@
   <v-card
     class="mb-0"
     tag="section"
-    outlined
-    tile
+    border
+    rounded="0"
   >
     <v-card-title
-      class="mb-0 text-h4"
+      class="mb-0 text-headline-large"
       tag="h2"
     >
       Associations
@@ -36,11 +36,11 @@
 </template>
 
 <script>
-import { mapActions, mapGetters } from "vuex"
 import { pick } from "lodash"
 
-import AssociationsEditor from "@/components/Sites/site-forms/associations/AssociationsEditor"
-import FirstNationAssociationsEditor from "@/components/Sites/site-forms/associations/FirstNationAssociationsEditor"
+import AssociationsEditor from "@/components/Sites/site-forms/associations/AssociationsEditor.vue"
+import FirstNationAssociationsEditor from "@/components/Sites/site-forms/associations/FirstNationAssociationsEditor.vue"
+import { usePlace } from "@/use/use-place"
 
 export default {
   name: "AssociationsSiteFormEditor",
@@ -51,20 +51,18 @@ export default {
       required: true,
     },
   },
+  setup() {
+    const { place, save: savePlace } = usePlace()
+    return { place, savePlace }
+  },
   data: () => ({}),
   computed: {
-    ...mapGetters({
-      place: "places/place",
-    }),
     isEditing() {
       return this.$route.path.includes("/edit")
     },
   },
   mounted() {},
   methods: {
-    ...mapActions({
-      savePlace: "places/save",
-    }),
     saveChanges() {
       const data = pick(this.place, ["associations", "firstNationAssociations"])
 

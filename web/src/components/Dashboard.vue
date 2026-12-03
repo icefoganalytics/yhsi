@@ -16,7 +16,7 @@
           elevation="2"
           @click="navigateTo(tile.route)"
         >
-          <v-icon large>{{ tile.icon }}</v-icon>
+          <v-icon size="large">{{ tile.icon }}</v-icon>
           <span class="mt-2">{{ tile.title }}</span>
         </v-card>
       </v-col>
@@ -36,21 +36,20 @@
         >
           <v-badge
             :content="String(pendingCount)"
-            :value="pendingCount > 0"
+            :model-value="pendingCount > 0"
             color="error"
-            overlap
           >
-            <v-icon large>mdi-account-clock</v-icon>
+            <v-icon size="large">mdi-account-clock</v-icon>
           </v-badge>
           <span class="mt-2">Pending User Requests</span>
           <span
             v-if="pendingCount > 0"
-            class="caption red--text"
+            class="caption text-red"
             >{{ pendingCount }} pending</span
           >
           <span
             v-else
-            class="caption grey--text"
+            class="caption text-grey"
             >None pending</span
           >
         </v-card>
@@ -61,11 +60,15 @@
 
 <script>
 import { api } from "../controllers/config"
-import { mapGetters } from "vuex"
 import { UserRoles } from "../authorization"
+import { useCurrentUser } from "../use/use-current-user"
 
 export default {
   name: "Home",
+  setup() {
+    const { user, userInRole } = useCurrentUser()
+    return { user, userInRole }
+  },
   data: () => ({
     pendingCount: 0,
     tiles: [
@@ -136,7 +139,6 @@ export default {
     ],
   }),
   computed: {
-    ...mapGetters(["user", "userInRole"]),
     relevantTiles() {
       return this.tiles.filter((t) => this.canShow(t))
     },

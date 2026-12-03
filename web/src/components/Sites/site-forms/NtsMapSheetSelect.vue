@@ -1,23 +1,24 @@
-<template lang="pug">
-v-autocomplete(
-  label="NTS map sheet",
-  :items="ntsMapSheetOptions"
-  item-text="name"
-  item-value="name",
-  :loading="loading"
-  v-bind="$attrs"
-  v-on="$listeners",
-  :readonly="!isEditing"
-  clearable
-)
-  template(
-    v-for="(_, slot) of $scopedSlots"
-    v-slot:[slot]="scope"
-  )
-    slot(
-      :name="slot"
-      v-bind="scope"
-    )
+<template>
+  <v-autocomplete
+    label="NTS map sheet"
+    :items="ntsMapSheetOptions"
+    item-title="name"
+    item-value="name"
+    :loading="loading"
+    v-bind="$attrs"
+    :readonly="!isEditing"
+    clearable
+  >
+    <template
+      v-for="(_, slot) of $slots"
+      v-slot:[slot]="scope"
+    >
+      <slot
+        :name="slot"
+        v-bind="scope"
+      ></slot>
+    </template>
+  </v-autocomplete>
 </template>
 
 <script>

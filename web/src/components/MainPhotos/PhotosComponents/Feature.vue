@@ -2,18 +2,12 @@
   <div>
     <Accordion>
       <template #title>
-        <v-card-title
-          primary-title
-          style="display: inline-block"
-        >
-          Feature
-        </v-card-title>
+        <v-card-title style="display: inline-block"> Feature </v-card-title>
       </template>
       <template #content>
         <v-form
           v-model="valid"
           ref="featureForm"
-          :lazy-validation="false"
         >
           <v-row class="my-1">
             <v-col cols="6">
@@ -23,9 +17,9 @@
                 label="Feature Name"
                 :rules="generalRules"
                 required
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="mode == 'view'"
               ></v-text-field>
               <v-text-field
@@ -35,9 +29,9 @@
                 label="Batch Name"
                 :rules="generalRules"
                 required
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="mode == 'view'"
               ></v-text-field>
 
@@ -45,9 +39,9 @@
                 v-model="fields.address"
                 label="Address"
                 required
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="mode == 'view'"
                 rows="3"
               ></v-textarea>
@@ -59,13 +53,13 @@
                 :items="availableCommunities"
                 :rules="generalRules"
                 clearable
-                item-text="name"
+                item-title="name"
                 item-value="id"
                 label="Community"
                 class="default"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="mode == 'view'"
                 :class="{ 'read-only-form-item': mode == 'view' }"
               ></v-select>
@@ -75,9 +69,9 @@
                 class="default"
                 label="Location"
                 required
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="mode == 'view'"
               ></v-text-field>
 
@@ -88,11 +82,11 @@
                 :class="{ 'read-only-form-item': mode == 'view' }"
                 clearable
                 label="Mapsheet"
-                item-text="name"
+                item-title="name"
                 item-value="id"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 hide-details
               ></v-autocomplete>
             </v-col>
@@ -104,7 +98,7 @@
 </template>
 
 <script>
-import Accordion from "../Accordion"
+import Accordion from "../Accordion.vue"
 import axios from "axios"
 import { STATIC_URL } from "../../../urls"
 
@@ -112,6 +106,7 @@ export default {
   name: "feature",
   components: { Accordion },
   props: ["fields", "mode", "itemType"],
+  emits: ["featureChange", "featureValidChange"],
   data: () => ({
     valid: false,
     generalRules: [(v) => !!v || "This field is required"],

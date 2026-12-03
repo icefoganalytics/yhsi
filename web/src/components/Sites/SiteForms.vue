@@ -2,9 +2,8 @@
   <div class="d-flex">
     <SiteFormsSidebar :site-id="id" />
     <div class="flex-grow-1">
-      <v-app-bar
+      <v-toolbar
         color="primary"
-        dark
         flat
       >
         <v-btn
@@ -52,18 +51,16 @@
           <v-icon class="mr-2">mdi-printer</v-icon>
           <div>Print Site</div>
         </v-btn>
-      </v-app-bar>
+      </v-toolbar>
       <PrintDialog
         :dialog="dialog"
         :sitename="siteName"
         :siteId="id"
         @closeDialog="closeDialog"
-        @showError="showError"
         @showSuccess="showSuccess"
-        @showAPIMessages="showAPIMessages"
       />
       <div>
-        <template v-if="loading">
+        <template v-if="loading || !isPlaceLoaded">
           <v-skeleton-loader
             v-for="n in 9"
             :key="n"
@@ -118,29 +115,28 @@
 </template>
 
 <script>
-import { mapActions, mapGetters } from "vuex"
-import goTo from "vuetify/lib/services/goto"
-
 import { sitesTableRoute } from "@/utils/sites-search-context"
+import { usePlace } from "@/use/use-place"
+import { useSiteHistory } from "@/use/use-site-history"
 
-import AssociationsSiteFormEditor from "@/components/Sites/site-forms/AssociationsSiteFormEditor"
-//import AssociationsSiteFormViewer from '@/components/Sites/site-forms/AssociationsSiteFormViewer';
-import DatesAndConditions from "@/components/Sites/site-forms/DatesAndConditions"
-//import DatesAndConditionsViewer from '@/components/Sites/site-forms/DatesAndConditionsViewer';
-import Description from "@/components/Sites/site-forms/Description"
-//import DescriptionViewer from '@/components/Sites/site-forms/DescriptionViewer';
-import LegalAndZoning from "@/components/Sites/site-forms/LegalAndZoning"
-//import LegalAndZoningViewer from '@/components/Sites/site-forms/LegalAndZoningViewer';
-import Location from "@/components/Sites/site-forms/Location"
-//import LocationReadonly from '@/components/Sites/site-forms/LocationReadonly';
-import Management from "@/components/Sites/site-forms/Management"
-//import ManagementViewer from '@/components/Sites/site-forms/ManagementViewer';
-import PrintDialog from "@/components/Sites/SiteFormsPrintDialog"
-import SiteFormsSidebar from "@/components/Sites/SiteFormsSidebar"
-import Summary from "@/components/Sites/site-forms/Summary"
-//import SummaryReadonly from '@/components/Sites/site-forms/SummaryReadonly';
-import ThemesAndFunctions from "@/components/Sites/site-forms/ThemesAndFunctions"
-//import ThemesAndFunctionsViewer from '@/components/Sites/site-forms/ThemesAndFunctionsViewer';
+import AssociationsSiteFormEditor from "@/components/Sites/site-forms/AssociationsSiteFormEditor.vue"
+//import AssociationsSiteFormViewer from '@/components/Sites/site-forms/AssociationsSiteFormViewer.vue';
+import DatesAndConditions from "@/components/Sites/site-forms/DatesAndConditions.vue"
+//import DatesAndConditionsViewer from '@/components/Sites/site-forms/DatesAndConditionsViewer.vue';
+import Description from "@/components/Sites/site-forms/Description.vue"
+//import DescriptionViewer from '@/components/Sites/site-forms/DescriptionViewer.vue';
+import LegalAndZoning from "@/components/Sites/site-forms/LegalAndZoning.vue"
+//import LegalAndZoningViewer from '@/components/Sites/site-forms/LegalAndZoningViewer.vue';
+import Location from "@/components/Sites/site-forms/Location.vue"
+//import LocationReadonly from '@/components/Sites/site-forms/LocationReadonly.vue';
+import Management from "@/components/Sites/site-forms/Management.vue"
+//import ManagementViewer from '@/components/Sites/site-forms/ManagementViewer.vue';
+import PrintDialog from "@/components/Sites/SiteFormsPrintDialog.vue"
+import SiteFormsSidebar from "@/components/Sites/SiteFormsSidebar.vue"
+import Summary from "@/components/Sites/site-forms/Summary.vue"
+//import SummaryReadonly from '@/components/Sites/site-forms/SummaryReadonly.vue';
+import ThemesAndFunctions from "@/components/Sites/site-forms/ThemesAndFunctions.vue"
+//import ThemesAndFunctionsViewer from '@/components/Sites/site-forms/ThemesAndFunctionsViewer.vue';
 
 export default {
   name: "SiteForms",
@@ -163,6 +159,29 @@ export default {
     ThemesAndFunctions,
     //ThemesAndFunctionsViewer,
   },
+  setup() {
+    const {
+      hasPendingChanges,
+      loading,
+      place,
+      primaryName: siteName,
+      isEditor,
+      initialize: initializePlace,
+      delete: deletePlace,
+    } = usePlace()
+    const { addSiteHistory } = useSiteHistory()
+    return {
+      hasPendingChanges,
+      loading,
+      place,
+      siteName,
+      isEditor,
+      initializePlace,
+      deletePlace,
+      addSiteHistory,
+    }
+  },
+  emits: ["showError", "showSuccess", "showAPIMessages"],
   props: {
     id: {
       type: [Number, String],
@@ -175,12 +194,9 @@ export default {
   }),
   computed: {
     sitesTableRoute,
-    ...mapGetters("places", {
-      hasPendingChanges: "hasPendingChanges",
-      loading: "loading",
-      siteName: "primaryName",
-      isEditor: "isEditor",
-    }),
+    isPlaceLoaded() {
+      return String(this.place.id) === String(this.id)
+    },
     editSiteURL() {
       return `/sites/${this.$route.params.id}/edit`
     },
@@ -239,17 +255,18 @@ export default {
     },
   },
   methods: {
-    ...mapActions({
-      initializePlace: "places/initialize",
-      addSiteHistory: "addSiteHistory",
-      deletePlace: "places/delete",
-    }),
     loadPlace(id) {
       this.initializePlace(id)
         .then((place) => {
           this.addSiteHistory(place)
           if (this.$route.hash) {
-            goTo(this.$route.hash, { offset: 75 })
+            this.$nextTick(() => {
+              const target = document.querySelector(this.$route.hash)
+              if (!target) return
+
+              const top = target.getBoundingClientRect().top + window.scrollY - 75
+              window.scrollTo({ top, behavior: "smooth" })
+            })
           }
         })
         .catch((error) => {

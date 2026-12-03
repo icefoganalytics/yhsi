@@ -2,12 +2,7 @@
   <div>
     <Accordion>
       <template v-slot:title>
-        <v-card-title
-          primary-title
-          style="display: inline-block"
-        >
-          Historic Sites
-        </v-card-title>
+        <v-card-title style="display: inline-block"> Historic Sites </v-card-title>
       </template>
       <template v-slot:content>
         <v-form
@@ -19,11 +14,12 @@
               <v-select
                 v-model="fields.program"
                 :items="programOptions"
+                item-title="text"
                 :rules="generalRules"
                 label="Program Type"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="mode == 'view'"
                 :class="{ 'read-only-form-item': mode == 'view' }"
               ></v-select>
@@ -32,12 +28,12 @@
                 v-model="fields.photoProjectId"
                 :items="projectOptions"
                 :rules="generalRules"
-                item-text="name"
+                item-title="name"
                 item-value="id"
                 label="Project"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="mode == 'view'"
                 :class="{ 'read-only-form-item': mode == 'view' }"
               ></v-select>
@@ -46,9 +42,9 @@
                 v-model="fields.creator"
                 label="Creator"
                 required
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="mode == 'view'"
               ></v-text-field>
 
@@ -58,54 +54,31 @@
                   v-model="fields.dateCreated"
                   label="Date Uploaded"
                   readonly
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                 ></v-text-field>
 
-                <v-menu
+                <DateField
                   v-if="mode != 'view'"
-                  ref="menu"
-                  v-model="menu"
-                  :close-on-content-click="false"
-                  transition="scale-transition"
-                  offset-y
-                  min-width="auto"
-                >
-                  <template v-slot:activator="{ on, attrs }">
-                    <v-text-field
-                      v-model="fields.datePhotoTaken"
-                      label="Date Photo Taken"
-                      append-icon="mdi-calendar"
-                      readonly
-                      v-bind="attrs"
-                      v-on="on"
-                      dense
-                      outlined
-                      background-color="white"
-                    ></v-text-field>
-                  </template>
-                  <v-date-picker
-                    v-if="mode != 'view'"
-                    ref="picker"
-                    v-model="fields.datePhotoTaken"
-                    :max="new Date().toISOString().substr(0, 10)"
-                    min="1950-01-01"
-                    @change="save"
-                    dense
-                    outlined
-                    background-color="white"
-                  ></v-date-picker>
-                </v-menu>
+                  v-model="fields.datePhotoTaken"
+                  label="Date Photo Taken"
+                  :max="new Date().toISOString().substr(0, 10)"
+                  min="1950-01-01"
+                  initial-view-mode="year"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
+                />
 
                 <v-text-field
                   v-else
                   v-model="fields.datePhotoTaken"
                   label="Date Photo Taken"
                   readonly
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                 ></v-text-field>
               </div>
             </v-col>
@@ -115,10 +88,11 @@
                 v-model="fields.mediaStorage"
                 label="Office Location"
                 :items="storageOptions"
+                item-title="text"
                 :rules="generalRules"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="mode == 'view'"
                 :class="{ 'read-only-form-item': mode == 'view' }"
               ></v-select>
@@ -127,12 +101,12 @@
                 v-model="fields.originalMediaId"
                 :items="origMediaOptions"
                 :rules="generalRules"
-                item-text="type"
+                item-title="type"
                 item-value="id"
                 label="Original Media Type"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="mode == 'view'"
                 :class="{ 'read-only-form-item': mode == 'view' }"
               ></v-select>
@@ -142,9 +116,9 @@
                 label="Original Media Record"
                 rows="3"
                 required
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="mode == 'view'"
               ></v-textarea>
             </v-col>
@@ -156,19 +130,20 @@
 </template>
 
 <script>
-import Accordion from "../Accordion"
+import DateField from "@/components/DateField.vue"
+import Accordion from "../Accordion.vue"
 import axios from "axios"
 import { STATIC_URL } from "../../../urls"
 
 export default {
   name: "historicSites",
-  components: { Accordion },
+  components: { Accordion, DateField },
   props: ["fields", "mode", "itemType"],
+  emits: ["historicSiteChange", "siteValidChange"],
   data: () => ({
     valid: false,
     generalRules: [(v) => !!v || "This field is required"],
     date: null,
-    menu: false,
     programOptions: [],
     projectOptions: [],
     storageOptions: [],
@@ -201,9 +176,6 @@ export default {
     })
   },
   methods: {
-    save(date) {
-      this.$refs.menu.save(date)
-    },
     validate() {
       this.$refs.historicSiteForm.validate()
     },
@@ -220,9 +192,6 @@ export default {
         this.$emit("siteValidChange", this.valid)
       },
       immediate: true,
-    },
-    menu(val) {
-      val && setTimeout(() => (this.$refs.picker.activePicker = "YEAR"))
     },
   },
 }

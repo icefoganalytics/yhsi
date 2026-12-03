@@ -2,9 +2,9 @@
   <div>
     <v-breadcrumbs
       :items="[
-        { text: 'Home', to: '/', exact: true },
-        { text: 'Photo Batches', to: '/photobatches', exact: true },
-        { text: displayName || 'Edit' },
+        { title: 'Home', to: '/', exact: true },
+        { title: 'Photo Batches', to: '/photobatches', exact: true },
+        { title: displayName || 'Edit' },
       ]"
     ></v-breadcrumbs>
     <h1>Edit Batch Attributes</h1>
@@ -16,7 +16,7 @@
         <h1>{{ displayName }}</h1>
         <v-spacer></v-spacer>
         <v-btn
-          class="black--text mx-1 form-header"
+          class="text-black mx-1 form-header"
           @click="goBack"
         >
           <v-icon class="mr-1">mdi-arrow-left</v-icon>
@@ -58,11 +58,11 @@
           label="Choose photo to upload"
           prepend-icon="mdi-camera"
           accept="image/*"
-          @change="onFileSelection"
+          @update:model-value="onFileSelection"
           class="default mb-5"
-          dense
-          outlined
-          background-color="white"
+          density="compact"
+          variant="outlined"
+          bg-color="white"
           hide-details
           multiple
         ></v-file-input>
@@ -81,6 +81,7 @@
       >
         <v-btn
           icon
+          variant="text"
           color="orange"
           @click="deletePhoto(item.id)"
           class="delete-photo-btn"
@@ -91,12 +92,12 @@
           <v-img
             :src="item.thumbFile.base64"
             :lazy-src="item.thumbFile.base64"
-            class="white--text align-end"
+            class="text-white align-end"
             aspect-ratio="1"
           >
           </v-img>
           <v-card-actions>
-            <v-card-subtitle v-text="item.photoFileName"></v-card-subtitle>
+            <v-card-subtitle>{{ item.photoFileName }}</v-card-subtitle>
           </v-card-actions>
         </v-card>
       </v-col>
@@ -158,19 +159,26 @@
 
 <script>
 import axios from "axios"
-import { mapGetters } from "vuex"
+
+import { usePhotosUiState } from "@/use/use-photos-ui-state"
+import { useSnack } from "@/use/use-snack"
 
 import addPhotoImageUrl from "../../../assets/add_photo.png"
 import { PHOTO_BATCH_URL } from "../../../urls"
 
-import Feature from "../PhotosComponents/Feature"
-import SiteRecord from "../PhotosComponents/SiteRecord"
-import HistoricSites from "../PhotosComponents/HistoricSites"
-import Photo from "../PhotosComponents/Photo"
+import Feature from "../PhotosComponents/Feature.vue"
+import SiteRecord from "../PhotosComponents/SiteRecord.vue"
+import HistoricSites from "../PhotosComponents/HistoricSites.vue"
+import Photo from "../PhotosComponents/Photo.vue"
 
 export default {
   name: "PhotoBatchAttributes",
   components: { Feature, SiteRecord, HistoricSites, Photo },
+  setup() {
+    const { batchId } = usePhotosUiState()
+    const { notify } = useSnack()
+    return { batchId, notify }
+  },
   data: () => ({
     addPhotoImageUrl,
     photos: [],
@@ -230,10 +238,7 @@ export default {
           .delete(`${PHOTO_BATCH_URL}/photo/${photoId}`)
           .then(() => {
             this.loadPhotos()
-            this.$store.commit("alerts/setText", "Photo deleted")
-            this.$store.commit("alerts/setType", "success")
-            this.$store.commit("alerts/setTimeout", 5000)
-            this.$store.commit("alerts/setAlert", true)
+            this.notify("Photo deleted", { type: "success", timeout: 5000 })
           })
           .catch((error) => console.error(error))
       }
@@ -244,10 +249,7 @@ export default {
           .delete(`${PHOTO_BATCH_URL}/${this.batchId}`)
           .then(() => {
             this.$router.push("/photobatches")
-            this.$store.commit("alerts/setText", "Batch deleted")
-            this.$store.commit("alerts/setType", "success")
-            this.$store.commit("alerts/setTimeout", 5000)
-            this.$store.commit("alerts/setAlert", true)
+            this.notify("Batch deleted", { type: "success", timeout: 5000 })
           })
           .catch((error) => console.error(error))
       }
@@ -346,10 +348,7 @@ export default {
         if (!this.siteValid) missing.push("Historic Sites")
         if (!this.photoValid) missing.push("Photo")
         const detail = missing.length > 0 ? ` (check: ${missing.join(", ")})` : ""
-        this.$store.commit("alerts/setText", `Fill in all required fields${detail}`)
-        this.$store.commit("alerts/setType", "warning")
-        this.$store.commit("alerts/setTimeout", 8000)
-        this.$store.commit("alerts/setAlert", true)
+        this.notify(`Fill in all required fields${detail}`, { type: "warning", timeout: 8000 })
         return null
       }
       //this.imagesLoaded = false;
@@ -362,16 +361,10 @@ export default {
           this.$router.push(`/photobatches/attributes`)
           this.loadBatch()
           this.loadPhotos()
-          this.$store.commit("alerts/setText", "Batch attributes saved")
-          this.$store.commit("alerts/setType", "success")
-          this.$store.commit("alerts/setTimeout", 5000)
-          this.$store.commit("alerts/setAlert", true)
+          this.notify("Batch attributes saved", { type: "success", timeout: 5000 })
         })
         .catch((err) => {
-          this.$store.commit("alerts/setText", err)
-          this.$store.commit("alerts/setType", "warning")
-          this.$store.commit("alerts/setTimeout", 5000)
-          this.$store.commit("alerts/setAlert", true)
+          this.notify(err, { type: "warning", timeout: 5000 })
         })
     },
     cancelEdit() {
@@ -414,16 +407,10 @@ export default {
             photo.thumbFile.base64 = `data:image/png;base64,${this.toBase64(photo.thumbFile.data)}`
             this.photos.push(photo)
             this.$refs.fileupload.reset()
-            this.$store.commit("alerts/setText", "Photo added")
-            this.$store.commit("alerts/setType", "success")
-            this.$store.commit("alerts/setTimeout", 5000)
-            this.$store.commit("alerts/setAlert", true)
+            this.notify("Photo added", { type: "success", timeout: 5000 })
           })
           .catch(() => {
-            this.$store.commit("alerts/setText", "Error during photo upload")
-            this.$store.commit("alerts/setType", "warning")
-            this.$store.commit("alerts/setTimeout", 5000)
-            this.$store.commit("alerts/setAlert", true)
+            this.notify("Error during photo upload", { type: "warning", timeout: 5000 })
           })
       }
     },
@@ -435,9 +422,6 @@ export default {
     valid() {
       return this.featureValid && this.photoValid && this.siteValid && this.changesMade > 0
     },
-    ...mapGetters({
-      batchId: "photos/batchId",
-    }),
   },
 }
 </script>

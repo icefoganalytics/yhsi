@@ -13,10 +13,10 @@
         <v-col cols="5">
           <AssociationTypesSelect
             v-model="association.type"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             hide-details
-            background-color="white"
+            bg-color="white"
           />
         </v-col>
         <v-col cols="5">
@@ -24,10 +24,10 @@
             :readonly="!isEditing"
             v-model="association.description"
             label="Association name"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             hide-details
-            background-color="white"
+            bg-color="white"
             required
           />
         </v-col>
@@ -36,8 +36,8 @@
             v-if="isEditing"
             class="my-0 float-right"
             color="warning"
-            x-small
-            fab
+            size="x-small"
+            icon
             title="Remove"
             @click="removeAssociation(i)"
           >
@@ -59,7 +59,7 @@
 </template>
 
 <script>
-import AssociationTypesSelect from "@/components/Sites/site-forms/associations/AssociationTypesSelect"
+import AssociationTypesSelect from "@/components/Sites/site-forms/associations/AssociationTypesSelect.vue"
 
 export default {
   name: "AssociationsEditor",
@@ -67,7 +67,7 @@ export default {
     AssociationTypesSelect,
   },
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
@@ -78,7 +78,7 @@ export default {
   },
   computed: {
     associations() {
-      return this.value
+      return this.modelValue
     },
     isEditing() {
       return this.$route.path.includes("/edit")

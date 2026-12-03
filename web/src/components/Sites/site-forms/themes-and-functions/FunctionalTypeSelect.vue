@@ -1,22 +1,23 @@
-<template lang="pug">
-v-autocomplete(
-  :readonly="!isEditing"
-  label="Functional Category / Type",
-  :items="functionalTypeOptions"
-  item-value="id"
-  item-text="description",
-  :loading="loading"
-  v-bind="$attrs"
-  v-on="$listeners"
-)
-  template(
-    v-for="(_, slot) of $scopedSlots"
-    v-slot:[slot]="scope"
-  )
-    slot(
-      :name="slot"
-      v-bind="scope"
-    )
+<template>
+  <v-autocomplete
+    :readonly="!isEditing"
+    label="Functional Category / Type"
+    :items="functionalTypeOptions"
+    item-value="id"
+    item-title="description"
+    :loading="loading"
+    v-bind="$attrs"
+  >
+    <template
+      v-for="(_, slot) of $slots"
+      v-slot:[slot]="scope"
+    >
+      <slot
+        :name="slot"
+        v-bind="scope"
+      ></slot>
+    </template>
+  </v-autocomplete>
 </template>
 
 <script>

@@ -1,39 +1,49 @@
-<template lang="pug">
-v-card.default.mb-0(tag="section")
-  v-card-title.mb-0.text-h6(tag="h3")
-    | Ownerships
-  v-card-text(tag="form")
-    template(v-if="ownerships.length === 0")
-      span No ownerships
-    template(v-else)
-      v-row(
-        v-for="(ownership, i) in ownerships",
-        :key="i"
-      )
-        v-col(cols="6")
-          OwnershipTypesSelect(
-            v-model="ownership.ownershipType"
-            readonly
-            dense
-            outlined
-            background-color="white"
-            hide-details
-          )
-        v-col(cols="6")
-          v-text-field(
-            :readonly="!isEditing"
-            v-model="ownership.comments"
-            label="Comments"
-            readonly
-            dense
-            outlined
-            background-color="white"
-            hide-details
-          )
+<template>
+  <v-card
+    class="default mb-0"
+    tag="section"
+  >
+    <v-card-title
+      class="mb-0 text-headline-small"
+      tag="h3"
+      >Ownerships</v-card-title
+    >
+    <v-card-text tag="form">
+      <template v-if="ownerships.length === 0"><span>No ownerships</span></template>
+      <template v-else>
+        <v-row
+          v-for="(ownership, i) in ownerships"
+          :key="i"
+        >
+          <v-col cols="6">
+            <OwnershipTypesSelect
+              v-model="ownership.ownershipType"
+              readonly
+              density="compact"
+              variant="outlined"
+              bg-color="white"
+              hide-details
+            ></OwnershipTypesSelect>
+          </v-col>
+          <v-col cols="6">
+            <v-text-field
+              v-model="ownership.comments"
+              label="Comments"
+              readonly
+              density="compact"
+              variant="outlined"
+              bg-color="white"
+              hide-details
+            ></v-text-field>
+          </v-col>
+        </v-row>
+      </template>
+    </v-card-text>
+  </v-card>
 </template>
 
 <script>
-import OwnershipTypesSelect from "@/components/Sites/site-forms/legal-and-zoning/OwnershipTypesSelect"
+import OwnershipTypesSelect from "@/components/Sites/site-forms/legal-and-zoning/OwnershipTypesSelect.vue"
 
 export default {
   name: "OwnershipsEditor",
@@ -41,14 +51,14 @@ export default {
     OwnershipTypesSelect,
   },
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
   },
   computed: {
     ownerships() {
-      return this.value
+      return this.modelValue
     },
   },
 }

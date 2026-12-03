@@ -6,7 +6,7 @@
       <h1>{{ fields.GivenName }} {{ fields.Surname }}</h1>
       <v-spacer></v-spacer>
       <v-btn
-        outlined
+        variant="outlined"
         color="warning"
         class="mr-2"
         @click="cancel"
@@ -29,54 +29,54 @@
             <v-row>
               <v-col cols="4">
                 <v-text-field
-                  outlined
-                  dense
-                  background-color="white"
+                  variant="outlined"
+                  density="compact"
+                  bg-color="white"
                   label="Surname"
                   v-model="fields.Surname"
                 ></v-text-field>
                 <v-text-field
-                  outlined
-                  dense
-                  background-color="white"
+                  variant="outlined"
+                  density="compact"
+                  bg-color="white"
                   label="Given Name"
                   v-model="fields.GivenName"
                 ></v-text-field>
               </v-col>
               <v-col cols="4">
                 <v-text-field
-                  outlined
-                  dense
-                  background-color="white"
+                  variant="outlined"
+                  density="compact"
+                  bg-color="white"
                   label="Birth Year"
                   v-model="fields.BirthYear"
                 ></v-text-field>
                 <v-text-field
-                  outlined
-                  dense
-                  background-color="white"
+                  variant="outlined"
+                  density="compact"
+                  bg-color="white"
                   label="Death Year"
                   v-model="fields.DeathYear"
                 ></v-text-field>
               </v-col>
               <v-col cols="4">
                 <v-select
-                  outlined
-                  dense
-                  background-color="white"
+                  variant="outlined"
+                  density="compact"
+                  bg-color="white"
                   :items="accuracyList"
                   v-model="fields.BirthAccuracy"
-                  item-text="name"
+                  item-title="name"
                   item-value="val"
                   label="Birth Accuracy"
                 ></v-select>
                 <v-select
-                  outlined
-                  dense
-                  background-color="white"
+                  variant="outlined"
+                  density="compact"
+                  bg-color="white"
                   :items="accuracyList"
                   v-model="fields.DeathAccuracy"
-                  item-text="name"
+                  item-title="name"
                   item-value="val"
                   label="Death Accuracy"
                 ></v-select>
@@ -85,9 +85,9 @@
             <v-row>
               <v-col cols="12">
                 <v-textarea
-                  outlined
-                  dense
-                  background-color="white"
+                  variant="outlined"
+                  density="compact"
+                  bg-color="white"
                   label="Notes"
                   v-model="fields.Notes"
                 ></v-textarea>
@@ -118,7 +118,7 @@
       </v-card-text>
     </v-card>
 
-    <v-overlay :value="loading">
+    <v-overlay :model-value="loading">
       <v-progress-circular
         indeterminate
         size="64"
@@ -129,7 +129,7 @@
 
 <script>
 import people from "../../../controllers/people"
-import HistoricRecord from "./HistoricRecord"
+import HistoricRecord from "./HistoricRecord.vue"
 import GenericRecordPhotosCard from "@/components/photos/GenericRecordPhotosCard.vue"
 
 export default {
@@ -174,17 +174,17 @@ export default {
   computed: {
     breadcrumbs() {
       const items = [
-        { text: "Home", to: "/", exact: true },
-        { text: "People", to: "/people", exact: true },
+        { title: "Home", to: "/", exact: true },
+        { title: "People", to: "/people", exact: true },
       ]
       if (this.fields.GivenName) {
         items.push({
-          text: `${this.fields.GivenName} ${this.fields.Surname}`,
+          title: `${this.fields.GivenName} ${this.fields.Surname}`,
           to: { name: "personView", params: { id: this.$route.params.id } },
           exact: true,
         })
       }
-      items.push({ text: "Edit" })
+      items.push({ title: "Edit" })
       return items
     },
   },

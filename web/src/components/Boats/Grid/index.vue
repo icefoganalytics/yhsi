@@ -1,7 +1,7 @@
 <template>
   <div>
     <v-breadcrumbs
-      :items="[{ text: 'Home', to: '/', exact: true }, { text: 'Boats' }]"
+      :items="[{ title: 'Home', to: '/', exact: true }, { title: 'Boats' }]"
     ></v-breadcrumbs>
 
     <h1>Boats</h1>
@@ -31,48 +31,47 @@
             <v-text-field
               v-if="$route.path.includes('owner')"
               prepend-inner-icon="mdi-magnify"
-              background-color="white"
-              outlined
-              dense
+              bg-color="white"
+              variant="outlined"
+              density="compact"
               label="Search"
               v-model="searchOwner"
               hide-details
               class="mr-5"
               @keyup.enter="ownerSearchChange()"
-              v-on:input="ownerSearchChange()"
+              v-on:update:model-value="ownerSearchChange()"
             />
 
             <v-text-field
               v-else
               prepend-inner-icon="mdi-magnify"
-              background-color="white"
-              outlined
-              dense
+              bg-color="white"
+              variant="outlined"
+              density="compact"
               label="Search"
               v-model="searchBoat"
               hide-details
               class="mr-5"
               @keyup.enter="boatSearchChange()"
-              v-on:input="boatSearchChange()"
+              v-on:update:model-value="boatSearchChange()"
             />
 
             <v-menu
               v-if="!$route.path.includes('owner')"
               transition="slide-y-transition"
-              bottom
+              location="bottom"
               :close-on-content-click="false"
             >
-              <template v-slot:activator="{ on, attrs }">
+              <template v-slot:activator="{ props }">
                 <v-btn
                   color="transparent"
-                  class="black--text my-0 mr-2"
+                  class="text-black my-0 mr-2"
                   style="height: 40px"
-                  v-bind="attrs"
-                  v-on="on"
+                  v-bind="props"
                 >
-                  <v-icon class="black--text mr-1">mdi-filter</v-icon>
+                  <v-icon class="text-black mr-1">mdi-filter</v-icon>
                   Filter
-                  <v-icon class="black--text">mdi-chevron-right</v-icon>
+                  <v-icon class="text-black">mdi-chevron-right</v-icon>
                 </v-btn>
               </template>
               <v-list>
@@ -171,11 +170,26 @@ import _ from "lodash"
 import boats from "../../../controllers/boats"
 import owners from "../../../controllers/owners"
 import { UserRoles } from "../../../authorization"
+import { useBoatsUiState } from "@/use/use-boats-ui-state"
+import { useCurrentUser } from "@/use/use-current-user"
 
 //import jsPDF from "jspdf";
 export default {
   name: "boatsgrid-index",
   components: {},
+  setup() {
+    const { ownerSearch, boatSearch, selectedFilters, boatTableOptions, ownerTableOptions } =
+      useBoatsUiState()
+    const { userInRole } = useCurrentUser()
+    return {
+      ownerSearch,
+      boatSearch,
+      selectedFilters,
+      boatTableOptions,
+      ownerTableOptions,
+      userInRole,
+    }
+  },
   data: () => ({
     route: "",
     active_tab: "",
@@ -228,15 +242,15 @@ export default {
       this.$router.push(`/boats/owner/new`)
     },
     ownerSearchChange: _.debounce(function () {
-      this.$store.commit("boats/setOwnerSearch", this.searchOwner)
+      this.ownerSearch = this.searchOwner
       //this.getOwnerExport();
     }, 400),
     boatSearchChange: _.debounce(function () {
-      this.$store.commit("boats/setBoatSearch", this.searchBoat)
+      this.boatSearch = this.searchBoat
       //this.getBoatExport();
     }, 400),
     filterChange() {
-      this.$store.commit("boats/setSelectedFilters", this.filterOptions)
+      this.selectedFilters = this.filterOptions
       //this.getBoatExport();
     },
     isActive(route) {
@@ -245,11 +259,11 @@ export default {
     },
     async getOwnerExport() {
       this.loadingExport = true
-      let o = this.ownerTableOptions
+      const sort = this.ownerTableOptions.sortBy[0]
       let data = await owners.getExport(
         this.searchOwner,
-        o.sortBy[0] ? o.sortBy[0] : "OwnerName",
-        o.sortDesc[0] ? "desc" : "asc"
+        sort ? sort.key : "OwnerName",
+        sort && sort.order === "desc" ? "desc" : "asc"
       )
       downloadCsv(data, "owners")
       this.loadingExport = false
@@ -258,14 +272,14 @@ export default {
       this.loadingExport = true
       let textToMatch = this.searchBoat
       const prefilters = {}
-      let b = this.boatTableOptions
+      const sort = this.boatTableOptions.sortBy[0]
       this.filterOptions.map((x) => {
         prefilters[x.dataAccess] = x.value
       })
       let data = await boats.getExport(
         textToMatch,
-        b.sortBy[0] ? b.sortBy[0] : "Name",
-        b.sortDesc[0] ? "desc" : "asc",
+        sort ? sort.key : "Name",
+        sort && sort.order === "desc" ? "desc" : "asc",
         prefilters.Owner,
         prefilters.ConstructionDate,
         prefilters.ServiceStart,
@@ -278,23 +292,23 @@ export default {
     },
     async downloadPdf() {
       this.loadingPdf = true
-      let b = this.boatTableOptions
+      const sort = this.boatTableOptions.sortBy[0]
 
       let res = await boats.getGridPdf(
         this.searchBoat,
-        b.sortBy[0] ? b.sortBy[0] : "Name",
-        b.sortDesc[0] ? "desc" : "asc"
+        sort ? sort.key : "Name",
+        sort && sort.order === "desc" ? "desc" : "asc"
       )
       downloadPdf(res, "Boats")
       this.loadingPdf = false
     },
     async downloadPdfOwners() {
       this.loadingPdf = true
-      let o = this.ownerTableOptions
+      const sort = this.ownerTableOptions.sortBy[0]
       let res = await owners.getGridPdf(
         this.searchOwner,
-        o.sortBy[0] ? o.sortBy[0] : "OwnerName",
-        o.sortDesc[0] ? "desc" : "asc"
+        sort ? sort.key : "OwnerName",
+        sort && sort.order === "desc" ? "desc" : "asc"
       )
       downloadPdf(res, "Owners")
       this.loadingPdf = false
@@ -302,13 +316,7 @@ export default {
   },
   computed: {
     userIsEditor() {
-      return this.$store.getters.userInRole([UserRoles.BOATS_EDITOR])
-    },
-    boatTableOptions() {
-      return this.$store.getters["boats/boatTableOptions"]
-    },
-    ownerTableOptions() {
-      return this.$store.getters["boats/ownerTableOptions"]
+      return this.userInRole([UserRoles.BOATS_EDITOR])
     },
   },
   watch: {},

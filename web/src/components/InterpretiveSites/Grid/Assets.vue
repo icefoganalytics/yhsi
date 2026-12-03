@@ -1,13 +1,14 @@
 <template>
-  <v-data-table
+  <v-data-table-server
     :items="filteredData"
     :headers="headers"
     :loading="loading"
     :search="search"
-    :options.sync="options"
-    :server-items-length="totalLength"
+    v-model:items-per-page="options.itemsPerPage"
+    :items-length="totalLength"
+    @update:options="updateOptions"
     @click:row="handleClick"
-    :footer-props="{ 'items-per-page-options': [10, 30, 50, 100] }"
+    :items-per-page-options="[10, 30, 50, 100]"
   >
     <template v-slot:item="{ item, index }">
       <tr>
@@ -34,29 +35,39 @@
         </td>
       </tr>
     </template>
-  </v-data-table>
+  </v-data-table-server>
 </template>
 
 <script>
 import AssetDialog from "../Dialogs/AssetDialog.vue"
 import interpretiveSites from "../../../controllers/interpretive-sites"
+import { useInterpretiveSitesUiState } from "@/use/use-interpretive-sites-ui-state"
+
 export default {
   name: "assetsGrid",
   components: { AssetDialog },
+  setup() {
+    const {
+      assetTableOptions,
+      assetSearch: search,
+      selectedAssetFilters: selectedFilters,
+    } = useInterpretiveSitesUiState()
+    return { assetTableOptions, search, selectedFilters }
+  },
   data: () => ({
     loading: false,
     list: [],
     headers: [
-      { text: "Category", value: "Category" },
-      { text: "Type", value: "Type" },
-      { text: "Size", value: "Size" },
-      { text: "Description", value: "Description" },
-      { text: "SignText", value: "SignText" },
-      { text: "InstallDate", value: "InstallDate" },
-      { text: "DecommissionDate", value: "DecommissionDate" },
-      { text: "DecommissionNotes", value: "DecommissionNotes" },
-      { text: "Status", value: "Status" },
-      { text: "", value: "actions" },
+      { title: "Category", key: "Category" },
+      { title: "Type", key: "Type" },
+      { title: "Size", key: "Size" },
+      { title: "Description", key: "Description" },
+      { title: "SignText", key: "SignText" },
+      { title: "InstallDate", key: "InstallDate" },
+      { title: "DecommissionDate", key: "DecommissionDate" },
+      { title: "DecommissionNotes", key: "DecommissionNotes" },
+      { title: "Status", key: "Status" },
+      { title: "", key: "actions" },
     ],
     filterOptions: [
       { text: "Category", value: "", dataAccess: "Category" },
@@ -70,14 +81,9 @@ export default {
       { text: "Status", value: "", dataAccess: "Status" },
     ],
     //table options
-    page: 0,
-    pageCount: 6,
-    options: { itemsPerPage: 50 },
+    options: { page: 1, itemsPerPage: 50, sortBy: [] },
     totalLength: 100,
   }),
-  mounted() {
-    this.getDataFromApi()
-  },
   methods: {
     formatDate(date) {
       if (!date) return ""
@@ -85,6 +91,10 @@ export default {
     },
     editAsset() {
       this.$router.go()
+    },
+    updateOptions(options) {
+      this.options = options
+      this.getDataFromApi()
     },
     handleClick() {
       //Redirects the user to the edit user form
@@ -95,7 +105,8 @@ export default {
     },
     async getDataFromApi() {
       this.loading = true
-      let { page, itemsPerPage, sortBy, sortDesc } = this.options
+      let { page, itemsPerPage, sortBy } = this.options
+      const sort = sortBy[0]
       page = page > 0 ? page - 1 : 0
       itemsPerPage = itemsPerPage === undefined ? 10 : itemsPerPage
       const prefilters = {}
@@ -113,8 +124,8 @@ export default {
         prefilters.DecommissionDate,
         prefilters.DecommissionNotes,
         prefilters.Status,
-        sortBy[0],
-        sortDesc[0] ? "desc" : "asc",
+        sort ? sort.key : undefined,
+        sort && sort.order === "desc" ? "desc" : "asc",
         page,
         itemsPerPage
       )
@@ -125,30 +136,17 @@ export default {
       })
       this.totalLength = data.count
       //console.log(data);
-      //this.$store.commit("boats/setOwners", this.owners);
-      this.$store.commit("interpretiveSites/setAssetTableOptions", this.options)
+      this.assetTableOptions = this.options
       this.loading = false
     },
   },
   computed: {
-    search() {
-      return this.$store.getters["interpretiveSites/assetSearch"]
-    },
     filteredData() {
       // returns a filtered users array depending on the selected filters
       return this.list
     },
-    selectedFilters() {
-      return this.$store.getters["interpretiveSites/selectedAssetFilters"]
-    },
   },
   watch: {
-    options: {
-      handler() {
-        this.getDataFromApi()
-      },
-      deep: true,
-    },
     /* eslint-disable */
     selectedFilters: {
       handler(newv) {
@@ -156,10 +154,6 @@ export default {
         this.getDataFromApi()
       },
       deep: true,
-    },
-    search(newv, oldv) {
-      //this.search = newv;
-      this.getDataFromApi()
     } /* eslint-enable */,
   },
 }

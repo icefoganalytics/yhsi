@@ -1,20 +1,21 @@
-<template lang="pug">
-v-autocomplete(
-  label="First Nation",
-  :items="firstNationsOptions"
-  item-value="id"
-  item-text="description"
-  v-bind="$attrs"
-  v-on="$listeners"
-)
-  template(
-    v-for="(_, slot) of $scopedSlots"
-    v-slot:[slot]="scope"
-  )
-    slot(
-      :name="slot"
-      v-bind="scope"
-    )
+<template>
+  <v-autocomplete
+    label="First Nation"
+    :items="firstNationsOptions"
+    item-value="id"
+    item-title="description"
+    v-bind="$attrs"
+  >
+    <template
+      v-for="(_, slot) of $slots"
+      v-slot:[slot]="scope"
+    >
+      <slot
+        :name="slot"
+        v-bind="scope"
+      ></slot>
+    </template>
+  </v-autocomplete>
 </template>
 
 <script>

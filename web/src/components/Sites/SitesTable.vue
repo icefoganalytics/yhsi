@@ -1,7 +1,7 @@
 <template>
   <div>
     <v-breadcrumbs
-      :items="[{ text: 'Home', to: '/', exact: true }, { text: 'Sites' }]"
+      :items="[{ title: 'Home', to: '/', exact: true }, { title: 'Sites' }]"
     ></v-breadcrumbs>
 
     <h1>YHSI Sites</h1>
@@ -14,9 +14,9 @@
               v-model="searchTerm"
               label="Search"
               prepend-inner-icon="mdi-magnify"
-              background-color="white"
-              dense
-              outlined
+              bg-color="white"
+              density="compact"
+              variant="outlined"
               clearable
               hide-details
               class="mr-5"
@@ -52,21 +52,24 @@
             @search="doAdvancedSearch"
           />
 
-          <v-data-table
-            dense
+          <v-data-table-server
+            v-model:page="page"
+            v-model:items-per-page="itemsPerPage"
+            v-model:sort-by="sortBy"
+            density="compact"
             :items="items"
             :headers="headers"
-            :options.sync="options"
             :loading="loading"
-            :server-items-length="totalLength"
-            :footer-props="{ 'items-per-page-options': [20, 50, 100] }"
-            @click:row="goToSiteDetails"
+            :items-length="totalLength"
+            :items-per-page-options="[20, 50, 100]"
             class="clickable-row"
+            @update:options="updateOptions"
+            @click:row="goToSiteDetails"
           >
             <template #item.communityId="{ value }">
               <CommunityCell :community-id="value" />
             </template>
-          </v-data-table>
+          </v-data-table-server>
         </v-card-text>
       </v-card>
     </div>
@@ -75,7 +78,6 @@
 
 <script>
 import { cloneDeep, isEqual, uniqueId } from "lodash"
-import { mapActions, mapGetters } from "vuex"
 
 import api from "@/apis/places-api"
 import {
@@ -83,36 +85,44 @@ import {
   rememberSitesSearchQuery,
   serializeSitesSearchQuery,
 } from "@/utils/sites-search-context"
+import { useCommunities } from "@/use/use-communities"
+import { usePlace } from "@/use/use-place"
 
-import AdvancedSearchForm from "@/components/Sites/sites-table/AdvancedSearchForm"
-import CommunityCell from "@/components/Sites/sites-table/CommunityCell"
+import AdvancedSearchForm from "@/components/Sites/sites-table/AdvancedSearchForm.vue"
+import CommunityCell from "@/components/Sites/sites-table/CommunityCell.vue"
 
 export default {
   name: "SitesTable",
   components: { AdvancedSearchForm, CommunityCell },
+  setup() {
+    const { isEditor } = usePlace()
+    const { initialize: initializeCommunities } = useCommunities()
+    return { isEditor, initializeCommunities }
+  },
   data: () => ({
     advancedSearchQuery: {},
     items: [],
     loading: false,
     options: {},
     page: 1,
+    itemsPerPage: 10,
+    sortBy: [],
     pageCount: 0,
     searchTerm: "",
     isShowingAdvancedSearch: false,
     totalLength: 0,
   }),
   computed: {
-    ...mapGetters("places", ["isEditor"]),
     advancedSearchId() {
       return uniqueId("advanced-search-")
     },
     headers() {
       return [
-        { text: "YHSI ID", value: "yHSIId" },
-        { text: "Primary name", value: "primaryName" },
-        { text: "Community", value: "communityId" },
-        { text: "Category", value: "siteCategories" },
-        { text: "Status", value: "status" },
+        { title: "YHSI ID", key: "yHSIId" },
+        { title: "Primary name", key: "primaryName" },
+        { title: "Community", key: "communityId" },
+        { title: "Category", key: "siteCategories" },
+        { title: "Status", key: "status" },
       ]
     },
     searchQuery() {
@@ -123,14 +133,6 @@ export default {
       return { search: this.searchTerm }
     },
   },
-  watch: {
-    options: {
-      handler() {
-        this.doSearch()
-      },
-      deep: true,
-    },
-  },
   created() {
     // Restores search term, filters, sorting and page from the URL so
     // that returning to the table keeps the previous context.
@@ -139,14 +141,30 @@ export default {
     this.advancedSearchQuery = filters
     this.isShowingAdvancedSearch = showAdvanced
     this.options = { ...this.options, ...options }
+    if (options.page) this.page = options.page
+    if (options.itemsPerPage) this.itemsPerPage = options.itemsPerPage
+    if (options.sortBy) {
+      this.sortBy = options.sortBy.map((key, index) => ({
+        key,
+        order: options.sortDesc && options.sortDesc[index] ? "desc" : "asc",
+      }))
+    }
   },
   mounted() {
     this.initializeCommunities()
   },
   methods: {
-    ...mapActions({ initializeCommunities: "communities/initialize" }),
-    goToSiteDetails(value) {
-      this.$router.push(`/sites/${value.id}`)
+    goToSiteDetails(_event, { item }) {
+      this.$router.push(`/sites/${item.id}`)
+    },
+    updateOptions({ page, itemsPerPage, sortBy }) {
+      this.options = {
+        page,
+        itemsPerPage,
+        sortBy: sortBy.map(({ key }) => key),
+        sortDesc: sortBy.map(({ order }) => order === "desc"),
+      }
+      this.doSearch()
     },
     keyUp(event) {
       if (event.key == "Enter") this.doSearch()

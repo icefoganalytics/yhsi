@@ -11,9 +11,9 @@
           <v-col cols="6">
             <DescriptionTypeSelect
               v-model="description.type"
-              dense
-              outlined
-              background-color="white"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
               hide-details
             />
           </v-col>
@@ -22,8 +22,8 @@
               v-if="isEditing"
               class="my-0 float-right"
               color="warning"
-              x-small
-              fab
+              size="x-small"
+              icon
               title="Remove"
               @click="removeDescription(i)"
             >
@@ -37,9 +37,9 @@
               :readonly="!isEditing"
               v-model="description.descriptionText"
               label="Description"
-              dense
-              outlined
-              background-color="white"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
               hide-details
             />
           </v-col>
@@ -50,9 +50,9 @@
               :readonly="!isEditing"
               v-model="description.fR_DescriptionText"
               label="Description (French)"
-              dense
-              outlined
-              background-color="white"
+              density="compact"
+              variant="outlined"
+              bg-color="white"
               hide-details
             />
           </v-col>
@@ -62,7 +62,7 @@
           class="mt-0"
         >
           <v-col cols="12">
-            <v-divider class="my-1 black"></v-divider>
+            <v-divider class="my-1 bg-black"></v-divider>
           </v-col>
         </v-row>
       </div>
@@ -80,7 +80,7 @@
 </template>
 
 <script>
-import DescriptionTypeSelect from "@/components/Sites/site-forms/descriptions/DescriptionTypeSelect"
+import DescriptionTypeSelect from "@/components/Sites/site-forms/descriptions/DescriptionTypeSelect.vue"
 
 export default {
   name: "DescriptionsEditor",
@@ -90,14 +90,14 @@ export default {
       type: [Number, String],
       required: true,
     },
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
   },
   computed: {
     descriptions() {
-      return this.value
+      return this.modelValue
     },
     isEditing() {
       return this.$route.path.includes("/edit")

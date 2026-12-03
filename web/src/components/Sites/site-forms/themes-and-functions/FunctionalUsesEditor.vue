@@ -15,19 +15,19 @@
             <v-col cols="4">
               <FunctionalUseTypeSelect
                 v-model="functionalUse.functionalUseType"
-                dense
-                outlined
+                density="compact"
+                variant="outlined"
                 hide-details
-                background-color="white"
+                bg-color="white"
               />
             </v-col>
             <v-col cols="8">
               <FunctionalTypeSelect
                 v-model="functionalUse.functionalTypeId"
-                dense
-                outlined
+                density="compact"
+                variant="outlined"
                 hide-details
-                background-color="white"
+                bg-color="white"
               />
             </v-col>
           </v-row>
@@ -37,8 +37,8 @@
             class="my-0 float-right"
             v-if="isEditing"
             color="warning"
-            x-small
-            fab
+            size="x-small"
+            icon
             title="Remove"
             @click="removeUse(i)"
           >
@@ -60,8 +60,8 @@
 </template>
 
 <script>
-import FunctionalTypeSelect from "@/components/Sites/site-forms/themes-and-functions/FunctionalTypeSelect"
-import FunctionalUseTypeSelect from "@/components/Sites/site-forms/themes-and-functions/FunctionalUseTypeSelect"
+import FunctionalTypeSelect from "@/components/Sites/site-forms/themes-and-functions/FunctionalTypeSelect.vue"
+import FunctionalUseTypeSelect from "@/components/Sites/site-forms/themes-and-functions/FunctionalUseTypeSelect.vue"
 
 export default {
   name: "FunctionalUsesEditor",
@@ -70,7 +70,7 @@ export default {
     FunctionalUseTypeSelect,
   },
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
@@ -81,7 +81,7 @@ export default {
   },
   computed: {
     functionalUses() {
-      return this.value
+      return this.modelValue
     },
     isEditing() {
       return this.$route.path.includes("/edit")

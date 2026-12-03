@@ -2,17 +2,17 @@
 
 ## Project Overview
 
-**YHSI (Yukon Heritage Sites Initiative)** is a heritage site management web application for tracking historical and cultural records in the Yukon. It is a monorepo with three components: an Express/TypeScript API, a Vue 2 frontend, and a SQL Server database.
+**YHSI (Yukon Heritage Sites Initiative)** is a heritage site management web application for tracking historical and cultural records in the Yukon. It is a monorepo with three components: an Express/TypeScript API, a Vue 3 frontend, and a SQL Server database.
 
 ## Tech Stack
 
 - **API** (`/api`): Node.js 24 + Express 4 + TypeScript, port 3000
-- **Frontend** (`/web`): Vue 2.7 + Vuetify 2.6 + Vuex 3 + Vue Router 3, built with Vite, port 8080
+- **Frontend** (`/web`): Vue 3.5 + Vuetify 4 + Vue Router 5, built with Vite 8, port 8080
 - **Database**: Microsoft SQL Server (MSSQL) via Knex.js 3 query builder (`tedious` driver)
 - **Auth**: OIDC/OAuth via `express-openid-connect`
 - **Maps**: Leaflet + ESRI ArcGIS (esri-loader)
 - **Monitoring**: Sentry / GlitchTip
-- **Templates**: Pug
+- **Templates**: Pug for API PDF/report templates; Vue components use HTML templates
 
 ## Architecture
 
@@ -46,7 +46,7 @@ Routes (Express routers, input validation via express-validator)
     db-migration-client.ts # Knex client for migrations and seeds
     migrations/         # Knex migrations
     seeds/              # Seeds grouped by environment
-    scripts/            # One-off SQL scripts not yet in migrations 
+    scripts/            # One-off SQL scripts not yet in migrations
   utils/                # Helpers (PDF, images, spatial)
   @types/               # Custom type definitions
 
@@ -55,7 +55,7 @@ Routes (Express routers, input validation via express-validator)
     components/         # Vue components organized by domain
     pages/              # Page-level views
     views/              # Auth views (sign-in, sign-up)
-    store/              # Vuex modules (auth, places, photos, boats, etc.)
+    use/                # Composables holding shared state (current user, snack, places, grid state)
     modules/            # Feature modules (AirplaneCrashes, maps)
     apis/               # ~30 API client modules (Axios)
     router.js           # Vue Router config
@@ -139,8 +139,13 @@ cd web && npm run lint
 - **Services** extend a `BaseService` class with a `perform()` method
 - **Entity field definitions** are arrays (e.g., `PLACE_FIELDS`) in `/api/data/*-entities.ts`
 - **Frontend API clients** are in `/web/src/apis/` — one per domain, using Axios
-- **Vuex store modules** mirror backend domains (places, photos, boats, etc.)
-- **Pug** is used for Vue templates (not HTML `<template>` syntax)
+- **Frontend state** lives in module-level composables in `/web/src/use/` (`use-current-user`, `use-snack`, `use-place`, …); Options API components pull them in through `setup()`
+- **Component style**: new components use `<script setup>` (Composition API); existing Options API components stay as they are and are converted only when largely rewritten, not for small fixes. When converting:
+  - add `defineExpose` for any method a parent calls through `$refs` (e.g. `App.vue` calls `$refs.notifier.showError()`)
+  - declare every emitted event with `defineEmits`
+  - turn mixins into composables; convert all users of `restorableFilterMixin` together
+- **Vuetify 4 look**: `web/src/assets/vuetify-legacy-compat.css` and the `defaults` in `web/src/plugins/vuetify.js` keep the Vuetify 2 look (reset, grid, button styles); `web/public/layers.css` fixes the CSS layer order and must load first
+- **Forms**: check validity with `isFormValid(this.$refs.form)` from `web/src/utils/is-form-valid.js`; Vuetify's `validate()` returns a Promise
 - **File uploads** handled via Multer; image processing via Sharp
 - **PDF generation** uses Puppeteer (backend) and jsPDF (frontend)
 - **Static SPA serving**: The production build serves the compiled Vue app from the Express server with fallback to `index.html`

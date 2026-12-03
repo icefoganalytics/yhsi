@@ -4,26 +4,26 @@
     :items="communities"
     :loading="loading"
     label="Communities"
-    item-text="name"
+    item-title="name"
     item-value="id"
     :prepend-icon="filterTypeIcon"
     clearable
-    dense
-    outlined
-    small-chips
-    deletable-chips
+    density="compact"
+    variant="outlined"
+    chips
+    closable-chips
     multiple
-    background-color="white"
+    bg-color="white"
     @click:prepend="toggleFilterType"
-    @change="$emit('input', filter)"
+    @update:model-value="$emit('input', filter)"
   />
 </template>
 
 <script>
 import { isEmpty } from "lodash"
-import { mapGetters } from "vuex"
 
 import restorableFilterMixin from "@/components/Sites/sites-table/restorable-filter-mixin"
+import { useCommunities } from "@/use/use-communities"
 
 export default {
   name: "CommunitiesFilter",
@@ -33,12 +33,16 @@ export default {
     exclude: "excludingCommunityIds",
   },
   mixins: [restorableFilterMixin],
+  emits: ["input"],
+  setup() {
+    const { communities, loading } = useCommunities()
+    return { communities, loading }
+  },
   data: () => ({
     communityIds: [],
     includeFilter: true,
   }),
   computed: {
-    ...mapGetters("communities", ["communities", "loading"]),
     filter() {
       if (isEmpty(this.communityIds)) return {}
 

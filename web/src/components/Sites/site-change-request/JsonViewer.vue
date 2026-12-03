@@ -1,12 +1,12 @@
-<template lang="pug">
-pre {{ value }}
+<template>
+  <pre>{{ modelValue }}</pre>
 </template>
 
 <script>
 export default {
   name: "JsonViewer",
   props: {
-    value: {
+    modelValue: {
       type: [Object, Array, Number, String],
       default: () => undefined,
     },

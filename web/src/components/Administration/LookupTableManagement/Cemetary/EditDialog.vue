@@ -1,7 +1,7 @@
 <template>
-  <v-row justify="center">
+  <v-row class="justify-center">
     <v-dialog
-      v-model="dialog"
+      v-model="isOpen"
       persistent
       max-width="600px"
       @click:outside="close"
@@ -12,32 +12,31 @@
           <v-form
             ref="form"
             v-model="valid"
-            :lazy-validation="false"
           >
             <v-text-field
               label="Cemetery Name"
               v-model="cemetary"
               :rules="[(v) => !!v || 'Cemetery name is required']"
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
             ></v-text-field>
             <v-text-field
               label="Community"
               v-model="community"
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
             ></v-text-field>
             <v-text-field
               label="Address"
               v-model="address"
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
             ></v-text-field>
             <v-text-field
               label="Notes"
               v-model="notes"
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
             ></v-text-field>
             <CoordinateField
               axis="latitude"
@@ -62,7 +61,7 @@
         <v-card-actions class="px-6">
           <v-btn
             @click="close"
-            outlined
+            variant="outlined"
             color="warning"
             >Cancel</v-btn
           >
@@ -85,10 +84,22 @@
 import { isNil } from "lodash"
 import catalogs from "../../../../controllers/catalogs"
 import CoordinateField from "@/components/CoordinateField.vue"
+import { isFormValid } from "@/utils/is-form-valid"
 
 export default {
   components: { CoordinateField },
   props: ["dialog", "item"],
+  emits: ["update:dialog", "saved", "close"],
+  computed: {
+    isOpen: {
+      get() {
+        return this.dialog
+      },
+      set(value) {
+        this.$emit("update:dialog", value)
+      },
+    },
+  },
   data: () => ({
     valid: false,
     cemetary: "",
@@ -117,7 +128,7 @@ export default {
   },
   methods: {
     async save() {
-      if (!this.$refs.form.validate()) return
+      if (!(await isFormValid(this.$refs.form))) return
       this.saving = true
       try {
         await catalogs.putCemetary(this.item.CemetaryLUpID, {

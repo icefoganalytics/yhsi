@@ -12,12 +12,11 @@
       <v-card-text>
         <v-form
           ref="itemForm"
-          :lazy-validation="false"
           v-model="valid"
         >
           <v-text-field
-            outlined
-            dense
+            variant="outlined"
+            density="compact"
             placeholder="Enter a name"
             v-model="photoBatchAttributes.name"
             :rules="generalRules"
@@ -27,7 +26,7 @@
       <v-card-actions>
         <v-btn
           color="warning"
-          outlined
+          variant="outlined"
           @click="closeDialog"
         >
           Cancel
@@ -47,11 +46,22 @@
 
 <script>
 import axios from "axios"
-import { mapActions, mapGetters } from "vuex"
+
+import { useCurrentUser } from "@/use/use-current-user"
+import { usePhotosUiState } from "@/use/use-photos-ui-state"
+import { useSnack } from "@/use/use-snack"
+import { isFormValid } from "@/utils/is-form-valid"
 
 import { PHOTO_BATCH_URL } from "../../../urls"
 
 export default {
+  emits: ["created"],
+  setup() {
+    const { currentUserId, checkAuthentication } = useCurrentUser()
+    const { batchId } = usePhotosUiState()
+    const { notify } = useSnack()
+    return { currentUserId, checkAuthentication, batchId, notify }
+  },
   data: () => ({
     dialog: false,
     photoBatchAttributes: {
@@ -61,12 +71,7 @@ export default {
     generalRules: [(v) => !!v || "This field is required"],
   }),
   mounted() {
-    this.loadProfile()
-  },
-  computed: {
-    ...mapGetters({
-      currentUserId: "profile/id",
-    }),
+    this.checkAuthentication()
   },
   methods: {
     openDialog() {
@@ -77,9 +82,8 @@ export default {
       this.reset()
       this.resetValidation()
     },
-    onSave() {
-      this.validate()
-      if (!this.valid) return
+    async onSave() {
+      if (!(await isFormValid(this.$refs.itemForm))) return
 
       let body = { name: this.photoBatchAttributes.name, userId: this.currentUserId }
       console.log("Creating photo batch")
@@ -87,11 +91,8 @@ export default {
       axios
         .post(`${PHOTO_BATCH_URL}`, body)
         .then((resp) => {
-          this.$store.commit("photos/setBatchId", resp.data.data[0].id)
-          this.$store.commit("alerts/setText", "Batch added")
-          this.$store.commit("alerts/setType", "success")
-          this.$store.commit("alerts/setTimeout", 5000)
-          this.$store.commit("alerts/setAlert", true)
+          this.batchId = resp.data.data[0].id
+          this.notify("Batch added", { type: "success", timeout: 5000 })
           this.$emit("created", resp.data.data[0].id)
         })
         .catch((err) => {
@@ -103,14 +104,8 @@ export default {
             data.message ||
             (err && err.message) ||
             "Failed to create batch"
-          this.$store.commit("alerts/setText", msg)
-          this.$store.commit("alerts/setType", "warning")
-          this.$store.commit("alerts/setTimeout", 5000)
-          this.$store.commit("alerts/setAlert", true)
+          this.notify(msg, { type: "warning", timeout: 5000 })
         })
-    },
-    validate() {
-      this.$refs.itemForm.validate()
     },
     reset() {
       this.photoBatchAttributes.name = null
@@ -120,9 +115,6 @@ export default {
     resetValidation() {
       this.$refs.itemForm.resetValidation()
     },
-    ...mapActions({
-      loadProfile: "profile/loadProfile",
-    }),
   },
 }
 </script>

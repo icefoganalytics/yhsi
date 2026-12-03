@@ -1,7 +1,7 @@
 <template>
   <div>
     <v-breadcrumbs
-      :items="[{ text: 'Home', to: '/', exact: true }, { text: 'Interpretive Sites' }]"
+      :items="[{ title: 'Home', to: '/', exact: true }, { title: 'Interpretive Sites' }]"
     ></v-breadcrumbs>
 
     <h1>Interpretive Sites</h1>
@@ -38,61 +38,60 @@
             <v-text-field
               v-if="actionRoute"
               prepend-inner-icon="mdi-magnify"
-              background-color="white"
-              outlined
-              dense
+              bg-color="white"
+              variant="outlined"
+              density="compact"
               hide-details
               label="Search"
               v-model="searchAction"
               class="mr-5"
               @keyup.enter="actionSearchChange()"
-              v-on:input="actionSearchChange()"
+              v-on:update:model-value="actionSearchChange()"
             />
 
             <v-text-field
               v-else-if="assetRoute"
               prepend-inner-icon="mdi-magnify"
-              background-color="white"
-              outlined
-              dense
+              bg-color="white"
+              variant="outlined"
+              density="compact"
               hide-details
               label="Search by description"
               v-model="searchAsset"
               class="mr-5"
               @keyup.enter="assetSearchChange()"
-              v-on:input="assetSearchChange()"
+              v-on:update:model-value="assetSearchChange()"
             />
 
             <v-text-field
               v-else
               prepend-inner-icon="mdi-magnify"
-              background-color="white"
-              outlined
-              dense
+              bg-color="white"
+              variant="outlined"
+              density="compact"
               hide-details
               label="Search by site name"
               v-model="searchSite"
               class="mr-5"
               @keyup.enter="siteSearchChange()"
-              v-on:input="siteSearchChange()"
+              v-on:update:model-value="siteSearchChange()"
             />
 
             <v-menu
               transition="slide-y-transition"
-              bottom
+              location="bottom"
               :close-on-content-click="false"
             >
-              <template v-slot:activator="{ on, attrs }">
+              <template v-slot:activator="{ props }">
                 <v-btn
                   color="transparent"
-                  class="black--text my-0 mr-2"
+                  class="text-black my-0 mr-2"
                   style="height: 40px"
-                  v-bind="attrs"
-                  v-on="on"
+                  v-bind="props"
                 >
-                  <v-icon class="black--text mr-1">mdi-filter</v-icon>
+                  <v-icon class="text-black mr-1">mdi-filter</v-icon>
                   Filter
-                  <v-icon class="black--text">mdi-chevron-right</v-icon>
+                  <v-icon class="text-black">mdi-chevron-right</v-icon>
                 </v-btn>
               </template>
               <v-list v-if="siteRoute">
@@ -145,7 +144,7 @@
                     ]"
                     label="Status"
                     name="Status"
-                    item-text="text"
+                    item-title="text"
                     item-value="value"
                     v-model="assetFilterOptions[8].value"
                   >
@@ -157,7 +156,7 @@
                     :items="assetTypes"
                     label="Type"
                     name="Type"
-                    item-text="Type"
+                    item-title="Type"
                     item-value="Type"
                     v-model="assetFilterOptions[1].value"
                   >
@@ -272,10 +271,36 @@ import downloadCsv from "../../../utils/dataToCsv"
 import downloadPdf from "../../../utils/dataToPdf"
 import _ from "lodash"
 import interpretiveSites from "../../../controllers/interpretive-sites"
+import { useInterpretiveSitesUiState } from "@/use/use-interpretive-sites-ui-state"
+
 //import jsPDF from "jspdf";
 export default {
   name: "int-sites-grid-index",
   components: { ActionDialog, AssetDialog },
+  setup() {
+    const {
+      siteSearch,
+      actionSearch,
+      assetSearch,
+      selectedSiteFilters,
+      selectedActionFilters,
+      selectedAssetFilters,
+      siteTableOptions,
+      actionTableOptions,
+      assetTableOptions,
+    } = useInterpretiveSitesUiState()
+    return {
+      siteSearch,
+      actionSearch,
+      assetSearch,
+      selectedSiteFilters,
+      selectedActionFilters,
+      selectedAssetFilters,
+      siteTableOptions,
+      actionTableOptions,
+      assetTableOptions,
+    }
+  },
   data: () => ({
     route: "",
     active_tab: "",
@@ -348,22 +373,22 @@ export default {
       this.$router.push(`/interpretive-sites/asset/new`)
     },
     siteSearchChange: _.debounce(function () {
-      this.$store.commit("interpretiveSites/setSiteSearch", this.searchSite)
+      this.siteSearch = this.searchSite
     }, 400),
     actionSearchChange: _.debounce(function () {
-      this.$store.commit("interpretiveSites/setActionSearch", this.searchAction)
+      this.actionSearch = this.searchAction
     }, 400),
     assetSearchChange: _.debounce(function () {
-      this.$store.commit("interpretiveSites/setAssetSearch", this.searchAsset)
+      this.assetSearch = this.searchAsset
     }, 400),
     siteFilterChange() {
-      this.$store.commit("interpretiveSites/setSiteFilters", this.siteFilterOptions)
+      this.selectedSiteFilters = this.siteFilterOptions
     },
     actionFilterChange() {
-      this.$store.commit("interpretiveSites/setActionFilters", this.actionFilterOptions)
+      this.selectedActionFilters = this.actionFilterOptions
     },
     assetFilterChange() {
-      this.$store.commit("interpretiveSites/setAssetFilters", this.assetFilterOptions)
+      this.selectedAssetFilters = this.assetFilterOptions
     },
     gridAssetAdded() {
       this.$router.go()
@@ -373,15 +398,15 @@ export default {
     },
     async getSitesExport() {
       this.loadingExport = true
-      let { sortBy, sortDesc } = this.siteTableOptions
+      const sort = this.siteTableOptions.sortBy[0]
       let textToMatch = this.searchSite
       const prefilters = {}
       this.siteFilterOptions.map((x) => {
         prefilters[x.dataAccess] = x.value
       })
       let data = await interpretiveSites.getSitesExport(
-        sortBy[0],
-        sortDesc[0] ? "desc" : "asc",
+        sort ? sort.key : undefined,
+        sort && sort.order === "desc" ? "desc" : "asc",
         textToMatch, //prefilters.SiteName,
         prefilters.LocationDesc,
         prefilters.RouteName,
@@ -398,14 +423,14 @@ export default {
     },
     async downloadSitesPdf() {
       this.loadingPdf = true
-      let { sortBy, sortDesc } = this.siteTableOptions
+      const sort = this.siteTableOptions.sortBy[0]
       const prefilters = {}
       this.siteFilterOptions.map((x) => {
         prefilters[x.dataAccess] = x.value
       })
       let res = await interpretiveSites.getGridPdf(
-        sortBy[0],
-        sortDesc[0] ? "desc" : "asc",
+        sort ? sort.key : undefined,
+        sort && sort.order === "desc" ? "desc" : "asc",
         this.searchSite, //prefilters.SiteName,
         prefilters.LocationDesc,
         prefilters.RouteName,
@@ -422,7 +447,7 @@ export default {
     },
     async getActionsExport() {
       this.loadingExport = true
-      let { sortBy, sortDesc } = this.actionTableOptions
+      const sort = this.actionTableOptions.sortBy[0]
       let textToMatch = this.searchAction
       const prefilters = {}
       this.actionFilterOptions.map((x) => {
@@ -437,8 +462,8 @@ export default {
         prefilters.CreatedBy,
         prefilters.CreatedDate,
         prefilters.CompletedBy,
-        sortBy[0],
-        sortDesc[0] ? "desc" : "asc"
+        sort ? sort.key : undefined,
+        sort && sort.order === "desc" ? "desc" : "asc"
       )
       // let data = await interpretiveSites.getExport(
       // 	sortBy[0],
@@ -459,7 +484,7 @@ export default {
     },
     async downloadActionsPdf() {
       this.loadingPdf = true
-      let { sortBy, sortDesc } = this.actionTableOptions
+      const sort = this.actionTableOptions.sortBy[0]
 
       const prefilters = {}
       this.actionFilterOptions.map((x) => {
@@ -474,15 +499,15 @@ export default {
         prefilters.CreatedBy,
         prefilters.CreatedDate,
         prefilters.CompletedBy,
-        sortBy[0],
-        sortDesc[0] ? "desc" : "asc"
+        sort ? sort.key : undefined,
+        sort && sort.order === "desc" ? "desc" : "asc"
       )
       downloadPdf(res, "actions")
       this.loadingPdf = false
     },
     async getAssetsExport() {
       this.loadingExport = true
-      let { sortBy, sortDesc } = this.assetTableOptions
+      const sort = this.assetTableOptions.sortBy[0]
       let textToMatch = this.searchAsset
       const prefilters = {}
       this.assetFilterOptions.map((x) => {
@@ -500,15 +525,15 @@ export default {
         prefilters.DecommissionDate,
         prefilters.DecommissionNotes,
         prefilters.Status,
-        sortBy[0],
-        sortDesc[0] ? "desc" : "asc"
+        sort ? sort.key : undefined,
+        sort && sort.order === "desc" ? "desc" : "asc"
       )
       downloadCsv(data, "assets")
       this.loadingExport = false
     },
     async downloadAssetsPdf() {
       this.loadingPdf = true
-      let { sortBy, sortDesc } = this.assetTableOptions
+      const sort = this.assetTableOptions.sortBy[0]
       const prefilters = {}
       this.assetFilterOptions.map((x) => {
         prefilters[x.dataAccess] = x.value
@@ -525,8 +550,8 @@ export default {
         prefilters.DecommissionDate,
         prefilters.DecommissionNotes,
         prefilters.Status,
-        sortBy[0],
-        sortDesc[0] ? "desc" : "asc"
+        sort ? sort.key : undefined,
+        sort && sort.order === "desc" ? "desc" : "asc"
       )
       downloadPdf(res, "assets")
       this.loadingPdf = false
@@ -567,15 +592,6 @@ export default {
         return true
       }
       return false
-    },
-    siteTableOptions() {
-      return this.$store.getters["interpretiveSites/siteTableOptions"]
-    },
-    actionTableOptions() {
-      return this.$store.getters["interpretiveSites/actionTableOptions"]
-    },
-    assetTableOptions() {
-      return this.$store.getters["interpretiveSites/assetTableOptions"]
     },
   },
   watch: {},

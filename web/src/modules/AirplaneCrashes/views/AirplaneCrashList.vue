@@ -1,7 +1,7 @@
 <template>
   <div>
     <v-breadcrumbs
-      :items="[{ text: 'Home', to: '/', exact: true }, { text: 'Airplane Crash Sites' }]"
+      :items="[{ title: 'Home', to: '/', exact: true }, { title: 'Airplane Crash Sites' }]"
     ></v-breadcrumbs>
 
     <h1>Airplane Crash Sites</h1>
@@ -12,32 +12,31 @@
           <div class="d-flex mb-6">
             <v-text-field
               prepend-inner-icon="mdi-magnify"
-              background-color="white"
-              outlined
-              dense
+              bg-color="white"
+              variant="outlined"
+              density="compact"
               hide-details
               label="Search YASCI"
               v-model="search"
               class="mr-5"
-              v-on:input="crashsiteSearchChange()"
+              v-on:update:model-value="crashsiteSearchChange()"
             ></v-text-field>
 
             <v-menu
               transition="slide-y-transition"
-              bottom
+              location="bottom"
               :close-on-content-click="false"
             >
-              <template v-slot:activator="{ on, attrs }">
+              <template v-slot:activator="{ props }">
                 <v-btn
                   color="transparent"
-                  class="black--text my-0 mr-2"
+                  class="text-black my-0 mr-2"
                   style="height: 40px"
-                  v-bind="attrs"
-                  v-on="on"
+                  v-bind="props"
                 >
-                  <v-icon class="black--text mr-1">mdi-filter</v-icon>
+                  <v-icon class="text-black mr-1">mdi-filter</v-icon>
                   Filter
-                  <v-icon class="black--text">mdi-chevron-right</v-icon>
+                  <v-icon class="text-black">mdi-chevron-right</v-icon>
                 </v-btn>
               </template>
               <v-list>
@@ -88,15 +87,16 @@
             </v-btn>
           </div>
 
-          <v-data-table
+          <v-data-table-server
             :items="filteredData"
             :headers="headers"
             :loading="loading"
             :search="search"
-            :options.sync="options"
-            :server-items-length="totalLength"
+            :items-per-page="options.itemsPerPage"
+            :items-length="totalLength"
+            @update:options="updateOptions"
             @click:row="handleClick"
-            :footer-props="{ 'items-per-page-options': [10, 30, 50, 100] }"
+            :items-per-page-options="[10, 30, 50, 100]"
             class="clickable-row"
           >
             <template v-slot:item.crashlocation="{ item }">
@@ -104,7 +104,7 @@
                 {{ item.crashlocation }}
               </div>
             </template>
-          </v-data-table>
+          </v-data-table-server>
         </v-card-text>
       </v-card>
     </div>
@@ -124,18 +124,18 @@ export default {
     crashsites: [],
     search: "",
     headers: [
-      { text: "YACSI Number", value: "yacsinumber" },
-      { text: "Crash Date", value: "crashdate" },
-      { text: "Aircraft Type", value: "aircrafttype" },
-      { text: "Aircraft Registration", value: "aircraftregistration" },
-      { text: "Country of Registration", value: "nation" },
-      { text: "Registration Type", value: "militarycivilian" },
-      { text: "Location Description", value: "crashlocation" },
-      { text: "Pilot First Name", value: "pilotfirstname" },
-      { text: "Pilot Last Name", value: "pilotlastname" },
-      { text: "Souls Onboard", value: "soulsonboard" },
-      { text: "Injuries", value: "injuries" },
-      { text: "Fatalities", value: "fatalities" },
+      { title: "YACSI Number", key: "yacsinumber" },
+      { title: "Crash Date", key: "crashdate" },
+      { title: "Aircraft Type", key: "aircrafttype" },
+      { title: "Aircraft Registration", key: "aircraftregistration" },
+      { title: "Country of Registration", key: "nation" },
+      { title: "Registration Type", key: "militarycivilian" },
+      { title: "Location Description", key: "crashlocation" },
+      { title: "Pilot First Name", key: "pilotfirstname" },
+      { title: "Pilot Last Name", key: "pilotlastname" },
+      { title: "Souls Onboard", key: "soulsonboard" },
+      { title: "Injuries", key: "injuries" },
+      { title: "Fatalities", key: "fatalities" },
     ],
     //table options
     page: 1,
@@ -167,9 +167,6 @@ export default {
     loadingPdf: false,
     loadingExport: false,
   }),
-  mounted() {
-    this.getDataFromApi()
-  },
   methods: {
     addNewBoat() {
       this.$router.push(`/airplane/new`)
@@ -177,7 +174,15 @@ export default {
     crashsiteSearchChange: _.debounce(function () {
       this.getDataFromApi()
     }, 400),
-    handleClick(value) {
+    updateOptions({ page, itemsPerPage, sortBy }) {
+      this.options = {
+        page,
+        itemsPerPage,
+        sortBy: sortBy.map((s) => s.key),
+        sortDesc: sortBy.map((s) => s.order === "desc"),
+      }
+    },
+    handleClick(_event, { item: value }) {
       //Redirects the user to the airplane form component
       this.$router.push({
         name: "airplaneView",
@@ -306,9 +311,6 @@ export default {
     },
   },
   computed: {
-    selectedFilters() {
-      return this.$store.getters["boats/selectedFilters"]
-    },
     filteredData() {
       return this.crashsites
     },

@@ -1,6 +1,6 @@
 <template>
   <v-dialog
-    v-model="dialog"
+    v-model="isOpen"
     persistent
     max-width="500px"
     @click:outside="close"
@@ -11,26 +11,25 @@
         <v-form
           ref="form"
           v-model="valid"
-          :lazy-validation="false"
         >
           <v-text-field
             label="Community Name"
             v-model="input"
             :rules="[(v) => !!v || 'Name is required']"
-            outlined
-            dense
+            variant="outlined"
+            density="compact"
           ></v-text-field>
           <v-text-field
             label="Community Name (French)"
             v-model="inputFR"
-            outlined
-            dense
+            variant="outlined"
+            density="compact"
           ></v-text-field>
         </v-form>
       </v-card-text>
       <v-card-actions class="px-6">
         <v-btn
-          outlined
+          variant="outlined"
           color="warning"
           @click="close"
           >Cancel</v-btn
@@ -51,9 +50,21 @@
 
 <script>
 import catalogs from "../../../../controllers/catalogs"
+import { isFormValid } from "@/utils/is-form-valid"
 
 export default {
   props: ["dialog", "data"],
+  emits: ["update:dialog", "saved", "closeEditDialog"],
+  computed: {
+    isOpen: {
+      get() {
+        return this.dialog
+      },
+      set(value) {
+        this.$emit("update:dialog", value)
+      },
+    },
+  },
   data: () => ({
     valid: false,
     input: null,
@@ -73,7 +84,7 @@ export default {
   },
   methods: {
     async save() {
-      if (!this.$refs.form.validate()) return
+      if (!(await isFormValid(this.$refs.form))) return
       this.saving = true
       try {
         await catalogs.putCommunity(this.data.Id, {

@@ -1,8 +1,7 @@
 <template>
   <div>
-    <v-app-bar
+    <v-toolbar
       color="primary"
-      dark
       flat
     >
       <v-btn
@@ -13,7 +12,7 @@
         <div class="ml-2">Back to Photo Owners</div>
       </v-btn>
       <v-spacer></v-spacer>
-    </v-app-bar>
+    </v-toolbar>
     <div>
       <v-container>
         <v-row>

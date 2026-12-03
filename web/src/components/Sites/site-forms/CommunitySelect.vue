@@ -1,40 +1,41 @@
-<template lang="pug">
-v-select(
-  label="Community",
-  :items="communities",
-  :loading="loading"
-  item-value="id"
-  item-text="name"
-  v-bind="$attrs"
-  v-on="$listeners",
-  :readonly="!isEditing"
-)
-  template(
-    v-for="(_, slot) of $scopedSlots"
-    v-slot:[slot]="scope"
-  )
-    slot(
-      :name="slot"
-      v-bind="scope"
-    )
+<template>
+  <v-select
+    label="Community"
+    :items="communities"
+    :loading="loading"
+    item-value="id"
+    item-title="name"
+    v-bind="$attrs"
+    :readonly="!isEditing"
+  >
+    <template
+      v-for="(_, slot) of $slots"
+      v-slot:[slot]="scope"
+    >
+      <slot
+        :name="slot"
+        v-bind="scope"
+      ></slot>
+    </template>
+  </v-select>
 </template>
 
 <script>
-import { mapActions, mapGetters } from "vuex"
+import { useCommunities } from "@/use/use-communities"
 
 export default {
   name: "CommunitySelect",
+  setup() {
+    const { communities, loading, initialize } = useCommunities()
+    return { communities, loading, initialize }
+  },
   computed: {
-    ...mapGetters("communities", ["communities", "loading"]),
     isEditing() {
       return this.$route.path.includes("/edit") || this.$route.path.includes("/create")
     },
   },
   mounted() {
     this.initialize()
-  },
-  methods: {
-    ...mapActions("communities", ["initialize"]),
   },
 }
 </script>

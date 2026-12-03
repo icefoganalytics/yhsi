@@ -2,8 +2,8 @@
   <div>
     <v-breadcrumbs
       :items="[
-        { text: 'Administration', to: '/admin', exact: true },
-        { text: 'Interpretive Site Owners' },
+        { title: 'Administration', to: '/admin', exact: true },
+        { title: 'Interpretive Site Owners' },
       ]"
     ></v-breadcrumbs>
 
@@ -15,9 +15,9 @@
           <div class="d-flex mb-6">
             <v-text-field
               prepend-inner-icon="mdi-magnify"
-              background-color="white"
-              outlined
-              dense
+              bg-color="white"
+              variant="outlined"
+              density="compact"
               label="Search"
               v-model="search"
               hide-details
@@ -32,7 +32,7 @@
             :loading="loading"
             :search="search"
             @click:row="handleClick"
-            :footer-props="{ 'items-per-page-options': [10, 30, 100] }"
+            :items-per-page-options="[10, 30, 100]"
             class="clickable-row mt-2"
           >
           </v-data-table>
@@ -41,7 +41,7 @@
     </div>
 
     <EditDialog
-      :dialog="editDialog"
+      v-model:dialog="editDialog"
       :item="selectedItem"
       @close="editDialog = false"
       @saved="load"
@@ -51,8 +51,8 @@
 
 <script>
 import catalogs from "../../../../controllers/catalogs"
-import EditDialog from "./EditDialog"
-import AddDialog from "./AddDialog"
+import EditDialog from "./EditDialog.vue"
+import AddDialog from "./AddDialog.vue"
 
 export default {
   name: "IntSiteOwnerGrid",
@@ -62,8 +62,8 @@ export default {
     items: [],
     search: "",
     headers: [
-      { text: "Name", value: "MaintOwnName" },
-      { text: "Notes", value: "MaintOwnNotes" },
+      { title: "Name", key: "MaintOwnName" },
+      { title: "Notes", key: "MaintOwnNotes" },
     ],
     editDialog: false,
     selectedItem: null,
@@ -90,7 +90,7 @@ export default {
         this.loading = false
       }
     },
-    handleClick(item) {
+    handleClick(_event, { item }) {
       this.selectedItem = { ...item }
       this.editDialog = true
     },

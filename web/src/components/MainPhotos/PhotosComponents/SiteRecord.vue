@@ -2,12 +2,7 @@
   <div>
     <Accordion>
       <template v-slot:title>
-        <v-card-title
-          primary-title
-          style="display: inline-block"
-        >
-          Site Record
-        </v-card-title>
+        <v-card-title style="display: inline-block"> Site Record </v-card-title>
       </template>
       <template v-slot:content>
         <v-form
@@ -21,9 +16,9 @@
                 class="default"
                 label="Borden Record"
                 required
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="mode == 'view'"
               ></v-text-field>
 
@@ -31,9 +26,9 @@
                 v-model="fields.paleoRecord"
                 label="Paleo Record"
                 required
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="mode == 'view'"
               ></v-text-field>
 
@@ -41,27 +36,23 @@
                 v-model="fields.archivalRecord"
                 label="Archival Record"
                 required
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="mode == 'view'"
               ></v-text-field>
 
               <v-checkbox
                 v-model="fields.isOtherRecord"
                 :label="'Other or No Record?'"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
                 :readonly="mode == 'view'"
               ></v-checkbox>
 
               <v-checkbox
                 v-model="fields.isSiteDefault"
                 :label="'Is Site Default?'"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
                 :readonly="mode == 'view'"
               ></v-checkbox>
             </v-col>
@@ -77,8 +68,8 @@
                   <v-btn
                     v-if="mode == 'edit'"
                     color="warning"
-                    x-small
-                    fab
+                    size="x-small"
+                    icon
                     title="Remove"
                     class="float-right"
                     style="margin-top: -6px !important; margin-bottom: 0px !important"
@@ -93,9 +84,9 @@
                   label="Primary Name"
                   class="mx-3"
                   readonly
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                 ></v-text-field>
                 <v-row class="mx-3">
                   <v-text-field
@@ -103,9 +94,9 @@
                     label="YHSI Id"
                     class="mb-4"
                     readonly
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                     hide-details
                   ></v-text-field>
                   <v-text-field
@@ -113,9 +104,9 @@
                     label="Community"
                     class="ml-3 mb-4"
                     readonly
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                     hide-details
                   ></v-text-field>
                 </v-row>
@@ -136,8 +127,8 @@
                   <v-btn
                     v-if="mode == 'edit'"
                     color="warning"
-                    x-small
-                    fab
+                    size="x-small"
+                    icon
                     title="Remove"
                     class="float-right"
                     style="margin-top: -6px !important; margin-bottom: 0px !important"
@@ -153,9 +144,9 @@
                       v-model="item.name"
                       label="Name"
                       readonly
-                      dense
-                      outlined
-                      background-color="white"
+                      density="compact"
+                      variant="outlined"
+                      bg-color="white"
                       hide-details
                     ></v-text-field
                   ></v-col>
@@ -164,9 +155,9 @@
                       v-model="item.firstNationNames"
                       label="First Nation Name"
                       readonly
-                      dense
-                      outlined
-                      background-color="white"
+                      density="compact"
+                      variant="outlined"
+                      bg-color="white"
                       hide-details
                     ></v-text-field>
                   </v-col>
@@ -175,9 +166,9 @@
                       v-model="item.placeTypes"
                       label="Place Types"
                       readonly
-                      dense
-                      outlined
-                      background-color="white"
+                      density="compact"
+                      variant="outlined"
+                      bg-color="white"
                       hide-details
                     ></v-text-field>
                   </v-col>
@@ -199,8 +190,8 @@
                   <v-btn
                     v-if="mode == 'edit'"
                     color="warning"
-                    x-small
-                    fab
+                    size="x-small"
+                    icon
                     title="Remove"
                     class="float-right"
                     style="margin-top: -6px !important; margin-bottom: 0px !important"
@@ -215,18 +206,18 @@
                     v-model="item.name"
                     label="Name"
                     readonly
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                   ></v-text-field>
                   <v-text-field
                     v-model="item.vesseltype"
                     label="Vessel Type"
                     class="ml-3"
                     readonly
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                     hide-details
                   ></v-text-field>
                 </v-row>
@@ -235,9 +226,9 @@
                   label="Owner"
                   class="mx-3 mb-4"
                   readonly
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                   hide-details
                 ></v-text-field>
                 <div class="mx-3 mb-3">
@@ -257,8 +248,8 @@
                   <v-btn
                     v-if="mode == 'edit'"
                     color="warning"
-                    x-small
-                    fab
+                    size="x-small"
+                    icon
                     title="Remove"
                     class="float-right"
                     style="margin-top: -6px !important; margin-bottom: 0px !important"
@@ -273,18 +264,18 @@
                     v-model="item.yacsinumber"
                     label="YACSI Number"
                     readonly
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                   ></v-text-field>
                   <v-text-field
                     v-model="item.aircraftRegistration"
                     label="Aircraft Registration"
                     class="ml-3"
                     readonly
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                     hide-details
                   ></v-text-field>
                 </v-row>
@@ -293,9 +284,9 @@
                   label="Aircraft Type"
                   class="mx-3 mb-4"
                   readonly
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                   hide-details
                 ></v-text-field>
                 <div class="mx-3 mb-3">
@@ -315,8 +306,8 @@
                   <v-btn
                     v-if="mode == 'edit'"
                     color="warning"
-                    x-small
-                    fab
+                    size="x-small"
+                    icon
                     title="Remove"
                     class="float-right"
                     style="margin-top: -6px !important; margin-bottom: 0px !important"
@@ -331,9 +322,9 @@
                     v-model="item.name"
                     label="Name"
                     readonly
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                     hide-details
                   ></v-text-field>
                 </v-row>
@@ -342,18 +333,18 @@
                     v-model="item.birthYear"
                     label="Birth Year"
                     readonly
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                   ></v-text-field>
                   <v-text-field
                     v-model="item.deathYear"
                     label="Death Year"
                     class="ml-3"
                     readonly
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                     hide-details
                   ></v-text-field>
                 </v-row>
@@ -374,8 +365,8 @@
                   <v-btn
                     v-if="mode == 'edit'"
                     color="warning"
-                    x-small
-                    fab
+                    size="x-small"
+                    icon
                     title="Remove"
                     class="float-right"
                     style="margin-top: -6px !important; margin-bottom: 0px !important"
@@ -390,9 +381,9 @@
                     v-model="item.name"
                     label="Name"
                     readonly
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                     hide-details
                   ></v-text-field>
                 </v-row>
@@ -401,18 +392,18 @@
                     v-model="item.birthYear"
                     label="Birth Year"
                     readonly
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                   ></v-text-field>
                   <v-text-field
                     v-model="item.deathYear"
                     label="Death Year"
                     class="ml-3"
                     readonly
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                     hide-details
                   ></v-text-field>
                 </v-row>
@@ -433,8 +424,8 @@
                   <v-btn
                     v-if="mode == 'edit'"
                     color="warning"
-                    x-small
-                    fab
+                    size="x-small"
+                    icon
                     title="Remove"
                     class="float-right"
                     style="margin-top: -6px !important; margin-bottom: 0px !important"
@@ -449,9 +440,9 @@
                     v-model="item.siteName"
                     label="Site Name"
                     readonly
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                     hide-details
                   ></v-text-field>
                 </v-row>
@@ -460,18 +451,18 @@
                     v-model="item.routeName"
                     label="Route Name"
                     readonly
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                   ></v-text-field>
                   <v-text-field
                     v-model="item.kmNum"
                     label="KM Number"
                     class="ml-3"
                     readonly
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                     hide-details
                   ></v-text-field>
                 </v-row>
@@ -490,14 +481,20 @@
 </template>
 
 <script>
-import Accordion from "../Accordion"
+import Accordion from "../Accordion.vue"
 import axios from "axios"
 import { PHOTO_URL } from "../../../urls"
+import { useSnack } from "@/use/use-snack"
 
 export default {
   name: "siteRecord",
   components: { Accordion },
   props: ["fields", "mode", "itemType"],
+  emits: ["siteRecordChange"],
+  setup() {
+    const { notify } = useSnack()
+    return { notify }
+  },
   data: () => ({
     valid: false,
     generalRules: [(v) => !!v || "This field is required"],
@@ -607,10 +604,7 @@ export default {
         }
         this.$emit("siteRecordChange", this.fields)
 
-        this.$store.commit("alerts/setText", "Association removed")
-        this.$store.commit("alerts/setType", "success")
-        this.$store.commit("alerts/setTimeout", 5000)
-        this.$store.commit("alerts/setAlert", true)
+        this.notify("Association removed", { type: "success", timeout: 5000 })
       })
     },
   },

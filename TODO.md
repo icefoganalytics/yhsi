@@ -114,13 +114,10 @@ These are discrepancies between the production database schema (the Knex baselin
 
 ## 4. High: EOL Libraries
 
-### 4.1 Vue 2 — EOL December 2023
+### 4.1 Vue 2 — EOL December 2023 (resolved)
 
-- **File:** `web/package.json`
-- **Current:** Vue 2.7.16, Vue Router 3.2.0, Vuex 3.4.0, Vuetify 2.6.4, built with Vite 7
-- **Target:** Vue 3 + Vue Router 4 + Pinia + Vuetify 3 + Vite
-- **Impact:** Major migration effort. No security patches on Vue 2.
-- **See:** [Upgrade Plan 9.3](#93-vue-3-migration)
+- **Now:** Vue 3.5, Vuetify 4, Vue Router 5, composables instead of Vuex, Vite 8
+- **Left over:** Options API everywhere; `<script setup>` for new components only
 
 ### 4.2 Moment.js — Maintenance Mode
 
@@ -221,12 +218,11 @@ Four different response wrapper patterns are used across the API:
 
 ### 6.2 Frontend Dependencies
 
-| Package           | Current    | Latest | Notes                  |
-| ----------------- | ---------- | ------ | ---------------------- |
-| html2canvas       | 1.0.0-rc.7 | 1.4+   | RC build in production |
-| jspdf             | 2.3.1      | 2.5+   | Minor behind           |
-| eslint (web)      | 8.57.1     | 9+     | 1 major version behind |
-| eslint-plugin-vue | 9.33.0     | 10+    | 1 major version behind |
+| Package      | Current    | Latest | Notes                  |
+| ------------ | ---------- | ------ | ---------------------- |
+| html2canvas  | 1.0.0-rc.7 | 1.4+   | RC build in production |
+| jspdf        | 2.3.1      | 2.5+   | Minor behind           |
+| eslint (web) | 8.57.1     | 9+     | 1 major version behind |
 
 ### 6.3 ESLint Version Fragmentation
 
@@ -248,9 +244,9 @@ Four different response wrapper patterns are used across the API:
 ### 7.2 Inconsistent API Call Patterns
 
 - Some components call API services directly (e.g., `BoatsForm.vue`)
-- Some components dispatch Vuex actions
-- Some components import the store and call actions on it
-- **Fix:** Standardize: components → Vuex actions → API services
+- Some components call shared composables in `web/src/use/`
+- Some import the composables at module level
+- **Fix:** Standardize: components → composables → API services
 
 ### 7.3 Typo in Directory Name
 
@@ -315,33 +311,14 @@ Remove these commented-out blocks:
 
 **Risk:** Low for dev containers. Prod upgrade is a separate infrastructure task.
 
-### 9.3 Vue 3 Migration
+### 9.3 Vue 3 Migration (done)
 
-**Scope:** Entire `web/` directory — this is the largest single effort
-
-**Phase 1 — Preparation (while still on Vue 2):**
-
-1. Install `@vue/compat` to enable Vue 2.7 compatibility mode
-2. Replace Vuex with Pinia (Pinia supports both Vue 2.7 and Vue 3)
-3. Upgrade axios to 1.7+
-4. Eliminate all `this.$refs` anti-patterns
-5. Standardize all components to use consistent Options API patterns
-
-**Phase 2 — Vue 3 Migration:**
-
-1. Upgrade to Vue 3 + `@vue/compat`
-2. Migrate Vue Router 3 → 4
-3. Upgrade Vuetify 2 → 3 (this is the hardest part — significant API changes)
-4. Convert Pug templates to HTML (optional)
-5. Remove `@vue/compat` once all warnings are resolved
-
-**Phase 3 — Modernization:**
+Shipped: Vue 3.5 + Vuetify 4 + Vue Router 5, Vuex replaced by composables, Pug converted to HTML,
+Vue-2-only packages replaced. Remaining modernization:
 
 1. Adopt Composition API + `<script setup>` for new components
 2. Replace html2canvas + jsPDF with modern alternatives if needed
-3. Upgrade Leaflet / mapping stack
-
-**Risk:** High — Vuetify 2 → 3 has extensive breaking changes. Budget significant time.
+3. Retire the Vuetify 2 look overrides in `web/src/assets/vuetify-legacy-compat.css` page by page
 
 ### 9.4 API Normalization
 

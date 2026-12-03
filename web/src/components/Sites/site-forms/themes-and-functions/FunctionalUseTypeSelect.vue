@@ -1,20 +1,22 @@
-<template lang="pug">
-v-select(
-  :readonly="!isEditing"
-  label="Use type",
-  :items="functionalUseTypeOptions",
-  :loading="loading"
-  v-bind="$attrs"
-  v-on="$listeners"
-)
-  template(
-    v-for="(_, slot) of $scopedSlots"
-    v-slot:[slot]="scope"
-  )
-    slot(
-      :name="slot"
-      v-bind="scope"
-    )
+<template>
+  <v-select
+    :readonly="!isEditing"
+    label="Use type"
+    :items="functionalUseTypeOptions"
+    :loading="loading"
+    item-title="text"
+    v-bind="$attrs"
+  >
+    <template
+      v-for="(_, slot) of $slots"
+      v-slot:[slot]="scope"
+    >
+      <slot
+        :name="slot"
+        v-bind="scope"
+      ></slot>
+    </template>
+  </v-select>
 </template>
 
 <script>

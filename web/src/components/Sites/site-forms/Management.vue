@@ -1,13 +1,13 @@
 <template>
   <v-card
     tag="section"
-    outlined
-    tile
+    border
+    rounded="0"
     class="mb-0"
   >
     <v-card-title
       tag="h2"
-      class="mb-0 text-h4"
+      class="mb-0 text-headline-large"
     >
       Management
     </v-card-title>
@@ -39,52 +39,31 @@
                 <v-col cols="12">
                   <JurisdictionTypeSelect
                     v-model="place.jurisdiction"
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                   />
-                  <v-menu
-                    ref="recognitionDateMenu"
-                    :close-on-content-click="false"
-                    transition="scale-transition"
-                    nudge-top="26"
-                    offset-y
-                    min-width="auto"
-                  >
-                    <template v-slot:activator="{ on, attrs }">
-                      <v-text-field
-                        v-model="place.recognitionDate"
-                        label="Recognition Date"
-                        append-icon="mdi-calendar"
-                        readonly
-                        dense
-                        outlined
-                        background-color="white"
-                        v-bind="attrs"
-                        v-on="on"
-                      />
-                    </template>
-                    <v-date-picker
-                      ref="picker"
-                      v-model="place.recognitionDate"
-                      :max="todaysDate"
-                      min="1950-01-01"
-                      @input="recognitionDateMenu = false"
-                      :readonly="!isEditing"
-                    />
-                  </v-menu>
+                  <DateField
+                    v-model="place.recognitionDate"
+                    label="Recognition Date"
+                    :readonly="!isEditing"
+                    :max="todaysDate"
+                    min="1950-01-01"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
+                  />
                   <OwnerConsentTypeSelect
                     v-model="place.ownerConsent"
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                   />
                   <div class="rounded py-0">
                     <v-checkbox
                       v-model="place.isPubliclyAccessible"
                       label="Publicly Accessible?"
-                      dense
-                      outlined
+                      density="compact"
                       hide-details
                       class="my-0 py-0"
                       :readonly="!isEditing"
@@ -99,32 +78,32 @@
           <v-text-field
             v-model="place.yGBuildingNumber"
             label="YG Building Number"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             required
             :readonly="!isEditing"
           />
           <v-text-field
             v-model="place.yGReserveNumber"
             label="YG Reserve Number"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             required
             :readonly="!isEditing"
           />
           <v-text-field
             v-model="place.cIHBNumber"
             label="CIHB Number"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             required
             :readonly="!isEditing"
           />
           <v-text-field
             v-model="place.fHBRONumber"
             label="FHBRO Number"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             required
             :readonly="!isEditing"
           />
@@ -135,14 +114,14 @@
           <StatuteSelect
             v-model="place.statuteId"
             label="Statute - Recognition Authority / Recognition Type / Statute"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
           />
           <StatuteSelect
             v-model="place.statute2Id"
             label="Secondary Statute - Recognition Authority / Recognition Type / Statute"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             hide-details
           />
         </v-col>
@@ -163,20 +142,22 @@
 </template>
 
 <script>
-import { mapActions, mapGetters } from "vuex"
 import { pick } from "lodash"
 
-import ContactsEditor from "@/components/Sites/site-forms/management/ContactsEditor"
-import JurisdictionTypeSelect from "@/components/Sites/site-forms/management/JurisdictionTypeSelect"
-import OwnerConsentTypeSelect from "@/components/Sites/site-forms/management/OwnerConsentTypeSelect"
-import RevisionLogsEditor from "@/components/Sites/site-forms/management/RevisionLogsEditor"
-import StatuteSelect from "@/components/Sites/site-forms/management/StatuteSelect"
-import WebLinksEditor from "@/components/Sites/site-forms/management/WebLinksEditor"
+import DateField from "@/components/DateField.vue"
+import ContactsEditor from "@/components/Sites/site-forms/management/ContactsEditor.vue"
+import JurisdictionTypeSelect from "@/components/Sites/site-forms/management/JurisdictionTypeSelect.vue"
+import OwnerConsentTypeSelect from "@/components/Sites/site-forms/management/OwnerConsentTypeSelect.vue"
+import RevisionLogsEditor from "@/components/Sites/site-forms/management/RevisionLogsEditor.vue"
+import StatuteSelect from "@/components/Sites/site-forms/management/StatuteSelect.vue"
+import WebLinksEditor from "@/components/Sites/site-forms/management/WebLinksEditor.vue"
+import { usePlace } from "@/use/use-place"
 
 export default {
   name: "Management",
   components: {
     ContactsEditor,
+    DateField,
     JurisdictionTypeSelect,
     OwnerConsentTypeSelect,
     RevisionLogsEditor,
@@ -189,13 +170,11 @@ export default {
       required: true,
     },
   },
-  data: () => ({
-    recognitionDateMenu: false,
-  }),
+  setup() {
+    const { place, save: savePlace } = usePlace()
+    return { place, savePlace }
+  },
   computed: {
-    ...mapGetters({
-      place: "places/place",
-    }),
     isEditing() {
       return this.$route.path.includes("/edit")
     },
@@ -204,9 +183,6 @@ export default {
     },
   },
   methods: {
-    ...mapActions({
-      savePlace: "places/save",
-    }),
     saveChanges() {
       const data = pick(this.place, [
         "cIHBNumber",

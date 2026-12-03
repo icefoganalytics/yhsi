@@ -5,9 +5,9 @@
     > -->
     <v-breadcrumbs
       :items="[
-        { text: 'Adminstration', to: '/admin', exact: true },
-        { text: 'User Management', to: '/admin/users', exact: true },
-        { text: `${user.first_name}  ${user.last_name}` },
+        { title: 'Adminstration', to: '/admin', exact: true },
+        { title: 'User Management', to: '/admin/users', exact: true },
+        { title: `${user.first_name}  ${user.last_name}` },
       ]"
     ></v-breadcrumbs>
     <h1>
@@ -41,9 +41,9 @@
                   <v-text-field
                     v-model="user.first_name"
                     label="First name"
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                     required
                     hide-details
                   ></v-text-field>
@@ -55,9 +55,9 @@
                   <v-text-field
                     v-model="user.last_name"
                     label="Last name"
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                     required
                     hide-details
                   ></v-text-field>
@@ -69,9 +69,9 @@
                   <v-text-field
                     v-model="user.email"
                     label="Email"
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                     required
                     hide-details
                   ></v-text-field>
@@ -80,61 +80,24 @@
                   cols="12"
                   sm="6"
                 >
-                  <v-menu
-                    ref="menu"
-                    v-model="menu"
-                    :close-on-content-click="false"
-                    :return-value.sync="user.expire_date_display"
-                    transition="scale-transition"
-                    offset-y
-                    min-width="auto"
-                  >
-                    <template v-slot:activator="{ on, attrs }">
-                      <v-text-field
-                        v-model="user.expire_date_display"
-                        label="Expiration date"
-                        append-icon="mdi-calendar"
-                        dense
-                        outlined
-                        background-color="white"
-                        readonly
-                        hide-details
-                        v-bind="attrs"
-                        v-on="on"
-                        clearable
-                      ></v-text-field>
-                    </template>
-                    <v-date-picker
-                      v-model="user.expire_date_display"
-                      no-title
-                      scrollable
-                    >
-                      <v-spacer></v-spacer>
-                      <v-btn
-                        text
-                        color="primary"
-                        @click="menu = false"
-                      >
-                        Cancel
-                      </v-btn>
-                      <v-btn
-                        text
-                        color="primary"
-                        @click="$refs.menu.save(user.expire_date_display)"
-                      >
-                        OK
-                      </v-btn>
-                    </v-date-picker>
-                  </v-menu>
+                  <DateField
+                    v-model="user.expire_date_display"
+                    label="Expiration date"
+                    clearable
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
+                    hide-details
+                  />
                 </v-col>
                 <v-col cols="12">
                   <v-select
                     label="Status"
                     :items="statusOptions"
-                    dense
-                    outlined
+                    density="compact"
+                    variant="outlined"
                     v-model="user.status"
-                    background-color="white"
+                    bg-color="white"
                     hide-details
                   ></v-select>
                 </v-col>
@@ -142,12 +105,12 @@
                   <v-autocomplete
                     label="Roles"
                     :items="roles"
-                    outlined
+                    variant="outlined"
                     multiple
-                    small-chips
+                    chips
                     clearable
                     v-model="user.role_list"
-                    background-color="white"
+                    bg-color="white"
                     hide-details
                   ></v-autocomplete>
                 </v-col>
@@ -187,8 +150,8 @@
           <v-card-text>
             <v-data-table
               :headers="[
-                { text: 'Access type', value: 'access_type_name' },
-                { text: 'Value', value: 'access_text_name' },
+                { title: 'Access type', key: 'access_type_name' },
+                { title: 'Value', key: 'access_text_name' },
               ]"
               :items="user.site_access"
               hide-default-footer
@@ -214,7 +177,7 @@
       </v-col>
     </v-row>
 
-    <v-overlay :value="overlay">
+    <v-overlay :model-value="overlay">
       <v-progress-circular
         indeterminate
         size="64"
@@ -230,46 +193,47 @@
         <v-card-title>Add site access</v-card-title>
         <v-card-text class="pt-5">
           <v-select
-            dense
-            outlined
-            background-color="white"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
             label="Access type"
             v-model="accessItem.access_type_id"
             :items="accessOptions"
-            @change="accessItem.access_text = ''"
+            item-title="text"
+            @update:model-value="accessItem.access_text = ''"
           ></v-select>
 
           <v-autocomplete
             v-model="accessItem.access_text"
             :items="ntsMapSheets"
             :loading="ntsMapSheetsLoading"
-            item-text="name"
+            item-title="name"
             item-value="name"
-            dense
-            outlined
-            background-color="white"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
             label="Map sheet"
             v-if="accessItem.access_type_id == 1"
           ></v-autocomplete>
           <v-select
             v-model="accessItem.access_text"
             :items="communities"
-            item-text="name"
+            item-title="name"
             item-value="id"
-            dense
-            outlined
-            background-color="white"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
             label="Community"
             v-if="accessItem.access_type_id == 2"
           ></v-select>
           <v-select
             v-model="accessItem.access_text"
             :items="firstNations"
-            item-text="description"
+            item-title="description"
             item-value="id"
-            dense
-            outlined
-            background-color="white"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
             label="First Nation"
             v-if="accessItem.access_type_id == 3"
           ></v-select>
@@ -305,11 +269,47 @@
 </template>
 
 <script>
-import { mapActions, mapGetters } from "vuex"
+import DateField from "@/components/DateField.vue"
 import Notifications from "../../../Notifications.vue"
+import { useNtsMapSheets } from "@/use/use-nts-map-sheets"
+import { useUserAdministration } from "@/use/use-user-administration"
 
 export default {
-  components: { Notifications },
+  components: { DateField, Notifications },
+  setup() {
+    const {
+      ntsMapSheets,
+      loading: ntsMapSheetsLoading,
+      initialize: loadNtsMapSheets,
+    } = useNtsMapSheets()
+    const {
+      roles,
+      communities,
+      firstNations,
+      loadUser,
+      loadRoles,
+      loadFirstNations,
+      loadCommunities,
+      updateUser,
+      saveUserAccess,
+      removeUserAccess,
+    } = useUserAdministration()
+    return {
+      ntsMapSheets,
+      ntsMapSheetsLoading,
+      loadNtsMapSheets,
+      roles,
+      communities,
+      firstNations,
+      loadUser,
+      loadRoles,
+      loadFirstNations,
+      loadCommunities,
+      updateUser,
+      saveUserAccess,
+      removeUserAccess,
+    }
+  },
   data: () => ({
     overlay: false,
     accessOptions: [
@@ -322,7 +322,6 @@ export default {
     accessItem: {},
 
     dataAccessValidation: false,
-    menu: null,
 
     user: { roles: [], site_access: [] },
 
@@ -336,11 +335,6 @@ export default {
     this.doLoad()
   },
   computed: {
-    ...mapGetters("ntsMapSheets", {
-      ntsMapSheets: "ntsMapSheets",
-      ntsMapSheetsLoading: "loading",
-    }),
-    ...mapGetters("users", ["roles", "communities", "firstNations"]),
     canSaveAccess: function () {
       if (this.accessItem.access_type_id == 4) return false
       if (this.accessItem.access_text) return false
@@ -348,16 +342,6 @@ export default {
     },
   },
   methods: {
-    ...mapActions("ntsMapSheets", { loadNtsMapSheets: "initialize" }),
-    ...mapActions("users", [
-      "loadUser",
-      "loadRoles",
-      "loadFirstNations",
-      "loadCommunities",
-      "updateUser",
-      "saveUserAccess",
-      "removeUserAccess",
-    ]),
     doLoad() {
       this.loadUser(this.$route.params.id)
         .then((resp) => {
@@ -395,7 +379,7 @@ export default {
       this.doLoad()
       this.showAccessDialog = false
     },
-    openAccess(item) {
+    openAccess(_event, { item }) {
       if (item.AccessType != 1) item.AccessText = parseInt(item.AccessText)
 
       this.accessItem = item

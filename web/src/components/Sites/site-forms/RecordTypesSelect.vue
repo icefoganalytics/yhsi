@@ -1,21 +1,23 @@
-<template lang="pug">
-v-select(
-  label="Records",
-  :items="recordTypeOptions",
-  :loading="loading"
-  multiple
-  v-bind="$attrs"
-  v-on="$listeners",
-  :readonly="!isEditing"
-)
-  template(
-    v-for="(_, slot) of $scopedSlots"
-    v-slot:[slot]="scope"
-  )
-    slot(
-      :name="slot"
-      v-bind="scope"
-    )
+<template>
+  <v-select
+    label="Records"
+    :items="recordTypeOptions"
+    :loading="loading"
+    multiple
+    item-title="text"
+    v-bind="$attrs"
+    :readonly="!isEditing"
+  >
+    <template
+      v-for="(_, slot) of $slots"
+      v-slot:[slot]="scope"
+    >
+      <slot
+        :name="slot"
+        v-bind="scope"
+      ></slot>
+    </template>
+  </v-select>
 </template>
 
 <script>

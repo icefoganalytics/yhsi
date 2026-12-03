@@ -2,11 +2,11 @@
   <v-card
     class="mb-0"
     tag="section"
-    outlined
-    tile
+    border
+    rounded="0"
   >
     <v-card-title
-      class="mb-0 text-h4"
+      class="mb-0 text-headline-large"
       tag="h2"
     >
       Dates &amp; Condition
@@ -31,64 +31,64 @@
               <ConditionTypesSelect
                 v-model="place.floorCondition"
                 label="Floor condition"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               />
               <ConditionTypesSelect
                 v-model="place.roofCondition"
                 label="Roof condition"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               />
               <ConditionTypesSelect
                 v-model="place.wallCondition"
                 label="Wall condition"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               />
               <ConditionTypesSelect
                 v-model="place.doorCondition"
                 label="Door condition"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               />
             </v-col>
             <v-col cols="6">
               <SiteStatusTypesSelect
                 v-model="place.siteStatus"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               />
 
               <v-text-field
                 v-model="place.buildingSize"
                 label="Building size"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="!isEditing"
               />
 
               <v-text-field
                 v-model="place.resourceType"
                 label="All other resource types"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="!isEditing"
               />
 
               <v-textarea
                 v-model="place.conditionComment"
                 label="Condition notes"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 :readonly="!isEditing"
               />
             </v-col>
@@ -111,13 +111,13 @@
 </template>
 
 <script>
-import { mapActions, mapGetters } from "vuex"
 import { pick } from "lodash"
 
-import ConditionTypesSelect from "@/components/Sites/site-forms/ConditionTypesSelect"
-import ConstructionPeriodsEditor from "@/components/Sites/site-forms/dates-and-conditions/ConstructionPeriodsEditor"
-import DatesEditor from "@/components/Sites/site-forms/dates-and-conditions/DatesEditor"
-import SiteStatusTypesSelect from "@/components/Sites/site-forms/SiteStatusTypesSelect"
+import ConditionTypesSelect from "@/components/Sites/site-forms/ConditionTypesSelect.vue"
+import ConstructionPeriodsEditor from "@/components/Sites/site-forms/dates-and-conditions/ConstructionPeriodsEditor.vue"
+import DatesEditor from "@/components/Sites/site-forms/dates-and-conditions/DatesEditor.vue"
+import SiteStatusTypesSelect from "@/components/Sites/site-forms/SiteStatusTypesSelect.vue"
+import { usePlace } from "@/use/use-place"
 
 export default {
   name: "DatesAndConditions",
@@ -133,20 +133,18 @@ export default {
       required: true,
     },
   },
+  setup() {
+    const { place, save: savePlace } = usePlace()
+    return { place, savePlace }
+  },
   data: () => ({}),
   computed: {
-    ...mapGetters({
-      place: "places/place",
-    }),
     isEditing() {
       return this.$route.path.includes("/edit")
     },
   },
   mounted() {},
   methods: {
-    ...mapActions({
-      savePlace: "places/save",
-    }),
     saveChanges() {
       const data = pick(this.place, [
         "buildingSize",

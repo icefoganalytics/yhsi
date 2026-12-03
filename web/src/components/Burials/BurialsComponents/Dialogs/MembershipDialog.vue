@@ -6,20 +6,19 @@
       persistent
       max-width="600px"
     >
-      <template v-slot:activator="{ on, attrs }">
+      <template v-slot:activator="{ props }">
         <v-btn
           color="primary"
-          outlined
+          variant="outlined"
           class="ml-auto mr-1"
-          v-bind="attrs"
-          v-on="on"
+          v-bind="props"
         >
           ADD MEMBERSHIP
         </v-btn>
       </template>
       <v-card>
         <v-card-title>
-          <span class="text-h5">New Membership</span>
+          <span class="text-headline-medium">New Membership</span>
         </v-card-title>
         <v-card-text>
           <v-container>
@@ -30,11 +29,11 @@
               <v-row>
                 <v-col cols="6">
                   <v-select
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     :items="data"
                     name="Membership"
-                    item-text="Membership"
+                    item-title="Membership"
                     return-object
                     label="Membership"
                     v-model="Membership"
@@ -43,8 +42,8 @@
                 </v-col>
                 <v-col cols="6">
                   <v-text-field
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     name="Chapter"
                     label="Chapter"
                     v-model="Chapter"
@@ -55,8 +54,8 @@
               <v-row>
                 <v-col cols="12">
                   <v-text-field
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     name="Notes"
                     label="Notes"
                     v-model="Notes"
@@ -70,15 +69,15 @@
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn
-            color="blue darken-1"
-            text
+            color="blue-darken-1"
+            variant="text"
             @click="dialog = false"
           >
             Close
           </v-btn>
           <v-btn
-            color="blue darken-1"
-            text
+            color="blue-darken-1"
+            variant="text"
             :disabled="!valid"
             @click="saveNew"
           >
@@ -94,16 +93,17 @@
       persistent
       max-width="600px"
     >
-      <template #activator="{ on: dialog }">
-        <v-tooltip bottom>
-          <template #activator="{ on: tooltip }">
+      <template #activator="{ props: dialogProps }">
+        <v-tooltip location="bottom">
+          <template #activator="{ props: tooltipProps }">
             <v-btn
-              v-on="{ ...tooltip, ...dialog }"
+              v-bind="{ ...dialogProps, ...tooltipProps }"
               icon
-              class="grey--text text--darken-2"
+              variant="text"
+              class="text-grey-darken-2"
               @click="openEditDialog()"
             >
-              <v-icon small>mdi-pencil</v-icon>
+              <v-icon size="small">mdi-pencil</v-icon>
             </v-btn>
           </template>
           <span>Edit</span>
@@ -112,7 +112,7 @@
 
       <v-card>
         <v-card-title>
-          <span class="text-h5">Edit Membership</span>
+          <span class="text-headline-medium">Edit Membership</span>
         </v-card-title>
         <v-card-text>
           <v-container>
@@ -123,11 +123,11 @@
               <v-row>
                 <v-col cols="6">
                   <v-select
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     :items="data"
                     name="Membership"
-                    item-text="Membership"
+                    item-title="Membership"
                     return-object
                     label="Membership"
                     v-model="MembershipEdit"
@@ -136,8 +136,8 @@
                 </v-col>
                 <v-col cols="6">
                   <v-text-field
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     name="Chapter"
                     label="Chapter"
                     v-model="ChapterEdit"
@@ -148,8 +148,8 @@
               <v-row>
                 <v-col cols="12">
                   <v-text-field
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     name="Notes"
                     label="Notes"
                     v-model="NotesEdit"
@@ -163,15 +163,15 @@
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn
-            color="blue darken-1"
-            text
+            color="blue-darken-1"
+            variant="text"
             @click="editDialog = false"
           >
             Close
           </v-btn>
           <v-btn
-            color="blue darken-1"
-            text
+            color="blue-darken-1"
+            variant="text"
             @click="saveEdit()"
             :disabled="!form2"
           >
@@ -186,6 +186,7 @@
 <script>
 export default {
   props: ["action", "data", "mode", "membershipToEdit"],
+  emits: ["newMembership", "editMembership"],
   data: () => ({
     //new Dialog
     dialog: false,

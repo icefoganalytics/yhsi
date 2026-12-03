@@ -1,26 +1,29 @@
-<template lang="pug">
-.px-5.py-3
-  h3 Themes
-  template(v-if="themes.length === 0")
-    span No themes
-  template(v-else)
-    v-row(
-      v-for="(theme, i) in themes",
-      :key="i"
-    )
-      v-col
-        PlaceThemeSelect(
-          v-model="theme.placeThemeId"
-          readonly
-          dense
-          hide-details
-          outlined
-          background-color="white"
-        )
+<template>
+  <div class="px-5 py-3">
+    <h3>Themes</h3>
+    <template v-if="themes.length === 0"><span>No themes</span></template>
+    <template v-else>
+      <v-row
+        v-for="(theme, i) in themes"
+        :key="i"
+      >
+        <v-col>
+          <PlaceThemeSelect
+            v-model="theme.placeThemeId"
+            readonly
+            density="compact"
+            hide-details
+            variant="outlined"
+            bg-color="white"
+          ></PlaceThemeSelect>
+        </v-col>
+      </v-row>
+    </template>
+  </div>
 </template>
 
 <script>
-import PlaceThemeSelect from "@/components/Sites/site-forms/themes-and-functions/PlaceThemeSelect"
+import PlaceThemeSelect from "@/components/Sites/site-forms/themes-and-functions/PlaceThemeSelect.vue"
 
 export default {
   name: "ThemesViewer",
@@ -28,14 +31,14 @@ export default {
     PlaceThemeSelect,
   },
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
   },
   computed: {
     themes() {
-      return this.value
+      return this.modelValue
     },
   },
   methods: {},

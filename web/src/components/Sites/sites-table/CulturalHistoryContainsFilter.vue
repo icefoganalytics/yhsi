@@ -3,11 +3,11 @@
     v-model="culturalHistoryTerm"
     label="Cultural History"
     prepend-icon="mdi-magnify"
-    dense
-    outlined
+    density="compact"
+    variant="outlined"
     clearable
-    background-color="white"
-    @change="$emit('input', filter)"
+    bg-color="white"
+    @update:model-value="$emit('input', filter)"
   />
 </template>
 
@@ -20,6 +20,7 @@ export default {
   name: "CulturalHistoryContainsFilter",
   restoreFilter: { model: "culturalHistoryTerm", key: "culturalHistoryContains" },
   mixins: [restorableFilterMixin],
+  emits: ["input"],
   data: () => ({
     culturalHistoryTerm: "",
   }),

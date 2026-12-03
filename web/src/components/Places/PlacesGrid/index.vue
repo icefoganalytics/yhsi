@@ -1,7 +1,7 @@
 <template>
   <div>
     <v-breadcrumbs
-      :items="[{ text: 'Home', to: '/', exact: true }, { text: 'Places' }]"
+      :items="[{ title: 'Home', to: '/', exact: true }, { title: 'Places' }]"
     ></v-breadcrumbs>
 
     <h1>Places</h1>
@@ -12,31 +12,30 @@
           <div class="d-flex mb-6">
             <v-text-field
               prepend-inner-icon="mdi-magnify"
-              background-color="white"
-              outlined
-              dense
+              bg-color="white"
+              variant="outlined"
+              density="compact"
               label="Search"
               v-model="search"
               hide-details
               class="mr-5"
-              v-on:input="placeSearchChange()"
+              v-on:update:model-value="placeSearchChange()"
             />
             <v-menu
               transition="slide-y-transition"
-              bottom
+              location="bottom"
               :close-on-content-click="false"
             >
-              <template v-slot:activator="{ on, attrs }">
+              <template v-slot:activator="{ props }">
                 <v-btn
                   color="transparent"
-                  class="black--text my-0 mr-2"
-                  v-bind="attrs"
-                  v-on="on"
+                  class="text-black my-0 mr-2"
+                  v-bind="props"
                   style="height: 40px"
                 >
-                  <v-icon class="black--text mr-1">mdi-filter</v-icon>
+                  <v-icon class="text-black mr-1">mdi-filter</v-icon>
                   Filter
-                  <v-icon class="black--text">mdi-chevron-right</v-icon>
+                  <v-icon class="text-black">mdi-chevron-right</v-icon>
                 </v-btn>
               </template>
               <v-list>
@@ -67,20 +66,17 @@
               :disabled="places.length === 0"
               class="my-0 mr-2"
             />
-            <JsonCSV
-              :data="placesCsv"
+            <v-btn
               v-if="!loading"
+              color="info"
+              class="my-0"
+              style="height: 40px"
+              :disabled="places.length === 0"
+              title="Export CSV"
+              @click="exportCsv"
             >
-              <v-btn
-                color="info"
-                class="my-0"
-                style="height: 40px"
-                :disabled="places.length === 0"
-                title="Export CSV"
-              >
-                <v-icon>mdi-export</v-icon>
-              </v-btn>
-            </JsonCSV>
+              <v-icon>mdi-export</v-icon>
+            </v-btn>
             <v-btn
               color="info"
               class="my-0"
@@ -93,15 +89,15 @@
             </v-btn>
           </div>
 
-          <v-data-table
+          <v-data-table-server
             :items="filteredData"
             :headers="headers"
             :loading="loading"
             :search="search"
-            :options.sync="options"
-            :server-items-length="totalLength"
+            :items-length="totalLength"
+            @update:options="updateOptions"
             @click:row="handleClick"
-            :footer-props="{ 'items-per-page-options': [10, 30, 100] }"
+            :items-per-page-options="[10, 30, 100]"
             class="clickable-row"
           >
             <template v-slot:item.alternateNames="{ item }">
@@ -119,7 +115,7 @@
                 getPlaceTypeNames(item.placeTypes)
               }}</span>
             </template>
-          </v-data-table>
+          </v-data-table-server>
         </v-card-text>
       </v-card>
     </div>
@@ -127,29 +123,29 @@
 </template>
 
 <script>
-import JsonCSV from "vue-json-csv"
-import PrintButton from "./PrintButton"
+import { downloadCsv } from "@/utils/csv"
+import PrintButton from "./PrintButton.vue"
 import _ from "lodash"
 import axios from "axios"
 import { YTPLACE_URL } from "../../../urls"
 
 export default {
   name: "PlacesGrid",
-  components: { JsonCSV, PrintButton },
+  components: { PrintButton },
   data: () => ({
     loading: false,
     places: [],
     placesCsv: [],
     search: "",
     headers: [
-      { text: "Name", value: "name" },
-      { text: "Alternate Name", value: "alternateNames", sortable: false },
-      { text: "First Nation Name", value: "firstNationNames", sortable: false },
-      { text: "Place Type", value: "placeTypes", sortable: false },
-      { text: "Location Description", value: "locationDesc" },
-      { text: "Latitude", value: "latitude" },
-      { text: "Longitude", value: "longitude" },
-      { text: "Mapsheet", value: "mapSheet" },
+      { title: "Name", key: "name" },
+      { title: "Alternate Name", key: "alternateNames", sortable: false },
+      { title: "First Nation Name", key: "firstNationNames", sortable: false },
+      { title: "Place Type", key: "placeTypes", sortable: false },
+      { title: "Location Description", key: "locationDesc" },
+      { title: "Latitude", key: "latitude" },
+      { title: "Longitude", key: "longitude" },
+      { title: "Mapsheet", key: "mapSheet" },
     ],
     page: 0,
     totalLength: 0,
@@ -160,15 +156,23 @@ export default {
       { name: "Mapsheet", value: "" },
     ],
   }),
-  mounted() {
-    this.getDataFromApi()
-  },
   methods: {
+    exportCsv() {
+      downloadCsv(this.placesCsv)
+    },
     placeSearchChange: _.debounce(function () {
       this.getDataFromApi()
     }, 400),
-    handleClick(value) {
-      this.$router.push({ name: "placeView", params: { id: value.id } })
+    updateOptions({ page, itemsPerPage, sortBy }) {
+      this.options = {
+        page,
+        itemsPerPage,
+        sortBy: sortBy.map((s) => s.key),
+        sortDesc: sortBy.map((s) => s.order === "desc"),
+      }
+    },
+    handleClick(_event, { item }) {
+      this.$router.push({ name: "placeView", params: { id: item.id } })
     },
     async getDataFromApi() {
       this.loading = true

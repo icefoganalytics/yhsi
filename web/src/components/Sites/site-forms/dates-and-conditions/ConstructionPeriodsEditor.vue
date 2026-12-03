@@ -13,10 +13,10 @@
           <ConstructionPeriodTypesSelect
             v-model="constructionPeriod.type"
             label=""
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             hide-details
-            background-color="white"
+            bg-color="white"
           />
         </v-col>
         <v-col cols="2">
@@ -24,8 +24,8 @@
             v-if="isEditing"
             title="Remove"
             color="warning"
-            x-small
-            fab
+            size="x-small"
+            icon
             class="my-0"
             @click="removePeriod(i)"
           >
@@ -48,7 +48,7 @@
 </template>
 
 <script>
-import ConstructionPeriodTypesSelect from "@/components/Sites/site-forms/ConstructionPeriodTypesSelect"
+import ConstructionPeriodTypesSelect from "@/components/Sites/site-forms/ConstructionPeriodTypesSelect.vue"
 
 export default {
   name: "ConstructionPeriodsEditor",
@@ -56,7 +56,7 @@ export default {
     ConstructionPeriodTypesSelect,
   },
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
@@ -68,7 +68,7 @@ export default {
   data: () => ({}),
   computed: {
     constructionPeriods() {
-      return this.value
+      return this.modelValue
     },
     isEditing() {
       return this.$route.path.includes("/edit")

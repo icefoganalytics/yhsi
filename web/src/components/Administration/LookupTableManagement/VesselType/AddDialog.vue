@@ -5,10 +5,9 @@
     max-width="500px"
     @click:outside="reset"
   >
-    <template v-slot:activator="{ on, attrs }">
+    <template v-slot:activator="{ props }">
       <v-btn
-        v-bind="attrs"
-        v-on="on"
+        v-bind="props"
         color="primary"
         class="my-0"
         style="height: 40px"
@@ -22,21 +21,20 @@
         <v-form
           ref="form"
           v-model="valid"
-          :lazy-validation="false"
         >
           <v-text-field
             label="Type"
             v-model="input"
             :rules="[(v) => !!v || 'Type is required']"
-            outlined
-            dense
+            variant="outlined"
+            density="compact"
             autofocus
           ></v-text-field>
         </v-form>
       </v-card-text>
       <v-card-actions class="px-6">
         <v-btn
-          outlined
+          variant="outlined"
           color="warning"
           @click="reset"
           >Cancel</v-btn
@@ -57,8 +55,10 @@
 
 <script>
 import catalogs from "../../../../controllers/catalogs"
+import { isFormValid } from "@/utils/is-form-valid"
 
 export default {
+  emits: ["saved"],
   data: () => ({
     dialog: false,
     valid: false,
@@ -67,7 +67,7 @@ export default {
   }),
   methods: {
     async save() {
-      if (!this.$refs.form.validate()) return
+      if (!(await isFormValid(this.$refs.form))) return
       this.saving = true
       try {
         await catalogs.postVesselType({ vesselType: { Type: this.input } })

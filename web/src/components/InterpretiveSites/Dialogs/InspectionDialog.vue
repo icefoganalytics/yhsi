@@ -6,12 +6,11 @@
       persistent
       max-width="600px"
     >
-      <template v-slot:activator="{ on, attrs }">
+      <template v-slot:activator="{ props }">
         <v-btn
           color="primary"
-          v-bind="attrs"
-          v-on="on"
-          outlined
+          v-bind="props"
+          variant="outlined"
           class="ml-auto mr-1"
           @click="openNewDialog"
         >
@@ -20,7 +19,7 @@
       </template>
       <v-card>
         <v-card-title>
-          <span class="text-h5">New Inspection</span>
+          <span class="text-headline-medium">New Inspection</span>
         </v-card-title>
         <v-card-text>
           <v-container>
@@ -32,15 +31,15 @@
                 <v-col cols="12">
                   <v-autocomplete
                     v-if="typeGrid"
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     clearable
                     @click="searchSites"
                     :items="siteList"
-                    :search-input.sync="siteSearch"
+                    v-model:search="siteSearch"
                     :loading="loadingSites"
                     name="Site"
-                    item-text="SiteName"
+                    item-title="SiteName"
                     item-value="SiteID"
                     label="Site"
                     v-model="fields.SiteID"
@@ -52,47 +51,26 @@
                 </v-col>
                 <v-col cols="6">
                   <v-text-field
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     v-model="fields.InspectedBy"
                     label="Inspected By"
                     :rules="rules"
                   ></v-text-field>
                 </v-col>
                 <v-col cols="6">
-                  <v-menu
-                    ref="newInspectionDateMenu"
-                    v-model="newInspectionDateMenu"
-                    :close-on-content-click="false"
-                    transition="scale-transition"
-                    offset-y
-                    min-width="auto"
-                  >
-                    <template v-slot:activator="{ on, attrs }">
-                      <v-text-field
-                        outlined
-                        dense
-                        v-model="fields.InspectionDate"
-                        label="Inspection Date"
-                        append-icon="mdi-calendar"
-                        readonly
-                        v-bind="attrs"
-                        v-on="on"
-                        :rules="rules"
-                      ></v-text-field>
-                    </template>
-                    <v-date-picker
-                      v-model="fields.InspectionDate"
-                      no-title
-                      scrollable
-                      @input="newInspectionDateMenu = false"
-                    ></v-date-picker>
-                  </v-menu>
+                  <DateField
+                    v-model="fields.InspectionDate"
+                    label="Inspection Date"
+                    :rules="rules"
+                    variant="outlined"
+                    density="compact"
+                  />
                 </v-col>
                 <v-col cols="12">
                   <v-textarea
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     v-model="fields.Description"
                     label="Description"
                     :rules="rules"
@@ -106,15 +84,15 @@
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn
-            color="grey darken-1"
-            text
+            color="grey-darken-1"
+            variant="text"
             @click="dialog = false"
           >
             Close
           </v-btn>
           <v-btn
-            color="blue darken-1"
-            text
+            color="blue-darken-1"
+            variant="text"
             @click="saveNew()"
           >
             Save
@@ -130,16 +108,17 @@
       persistent
       max-width="700px"
     >
-      <template #activator="{ on: dialog }">
-        <v-tooltip bottom>
-          <template #activator="{ on: tooltip }">
+      <template #activator="{ props: dialogProps }">
+        <v-tooltip location="bottom">
+          <template #activator="{ props: tooltipProps }">
             <v-btn
-              v-on="{ ...tooltip, ...dialog }"
+              v-bind="{ ...dialogProps, ...tooltipProps }"
               icon
-              class="grey--text text--darken-2"
+              variant="text"
+              class="text-grey-darken-2"
               @click="openEditDialog()"
             >
-              <v-icon small>mdi-eye</v-icon>
+              <v-icon size="small">mdi-eye</v-icon>
             </v-btn>
           </template>
           <span>View</span>
@@ -152,7 +131,7 @@
             class="d-flex flex-row"
             cols="12"
           >
-            <span class="text-h5 mt-3">{{ textMode }} Inspection</span>
+            <span class="text-headline-medium mt-3">{{ textMode }} Inspection</span>
             <v-spacer></v-spacer>
             <DeleteDialog
               :type="'Inspection'"
@@ -161,7 +140,7 @@
             />
             <v-btn
               color="success"
-              text
+              variant="text"
               @click="editMode"
               >Edit</v-btn
             >
@@ -177,50 +156,28 @@
                 <v-col cols="6">
                   <v-text-field
                     :readonly="!internalEditMode"
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     v-model="editFields.InspectedBy"
                     label="Inspected By"
                     :rules="rules"
                   ></v-text-field>
                 </v-col>
                 <v-col cols="6">
-                  <v-menu
-                    ref="editInspectionDateMenu"
-                    v-model="editInspectionDateMenu"
-                    :close-on-content-click="false"
-                    transition="scale-transition"
-                    offset-y
-                    min-width="auto"
+                  <DateField
+                    v-model="editFields.InspectionDate"
+                    label="Inspection Date"
+                    :rules="rules"
                     :disabled="!internalEditMode"
-                  >
-                    <template v-slot:activator="{ on, attrs }">
-                      <v-text-field
-                        :disabled="!internalEditMode"
-                        outlined
-                        dense
-                        v-model="editFields.InspectionDate"
-                        label="Inspection Date"
-                        append-icon="mdi-calendar"
-                        readonly
-                        v-bind="attrs"
-                        v-on="on"
-                        :rules="rules"
-                      ></v-text-field>
-                    </template>
-                    <v-date-picker
-                      v-model="editFields.InspectionDate"
-                      no-title
-                      scrollable
-                      @input="editInspectionDateMenu = false"
-                    ></v-date-picker>
-                  </v-menu>
+                    variant="outlined"
+                    density="compact"
+                  />
                 </v-col>
                 <v-col cols="12">
                   <v-textarea
                     :readonly="!internalEditMode"
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     v-model="editFields.Description"
                     label="Description"
                     :rules="rules"
@@ -278,16 +235,16 @@
         </v-card-text>
         <v-card-actions>
           <v-btn
-            color="grey darken-1"
-            text
+            color="grey-darken-1"
+            variant="text"
             @click="closeDialog()"
           >
             Close{{ cancelActive }}
           </v-btn>
           <v-spacer></v-spacer>
           <v-btn
-            color="blue darken-1"
-            text
+            color="blue-darken-1"
+            variant="text"
             @click="saveEdit()"
             :disabled="!form2"
             :loading="loading"
@@ -301,14 +258,20 @@
 </template>
 
 <script>
+import DateField from "@/components/DateField.vue"
 import DeleteDialog from "./DeleteDialog.vue"
-import { mapGetters } from "vuex"
+import { useCurrentUser } from "@/use/use-current-user"
 import ActionDialog from "./ActionDialog.vue"
 import interpretiveSites from "../../../controllers/interpretive-sites"
 import DocumentHandler from "./DocumentHandler.vue"
 export default {
   props: ["mode", "Site", "dataToEdit"],
-  components: { DocumentHandler, ActionDialog, DeleteDialog },
+  emits: ["deletedInspection", "newInspection", "editInspection"],
+  components: { DateField, DocumentHandler, ActionDialog, DeleteDialog },
+  setup() {
+    const { fullName: username } = useCurrentUser()
+    return { username }
+  },
   data: () => ({
     dialog: false,
     loading: false,
@@ -321,14 +284,12 @@ export default {
     editDialog: false,
     form2: false,
     actionHeaders: [
-      { text: "Action Required", value: "ActionDesc" },
-      { text: "To be Completed by", value: "CompletedBy" },
-      { text: "Priority", value: "Priority" },
-      { text: "Completed date", value: "ActionCompleteDate" },
-      { text: "Completion Notes", value: "CompletionDesc" },
+      { title: "Action Required", key: "ActionDesc" },
+      { title: "To be Completed by", key: "CompletedBy" },
+      { title: "Priority", key: "Priority" },
+      { title: "Completed date", key: "ActionCompleteDate" },
+      { title: "Completion Notes", key: "CompletionDesc" },
     ],
-    newInspectionDateMenu: false,
-    editInspectionDateMenu: false,
     siteList: [],
     documments: [],
     siteSearch: "",
@@ -452,7 +413,6 @@ export default {
     },
   },
   computed: {
-    ...mapGetters({ username: "fullName" }),
     docs() {
       return this.documments ? this.documments : []
     },

@@ -4,18 +4,18 @@
     :items="ntsMapSheets"
     :loading="loading"
     label="NTS Map Sheet"
-    item-text="name"
+    item-title="name"
     item-value="name"
     :prepend-icon="filterTypeIcon"
     clearable
-    dense
-    outlined
-    small-chips
-    deletable-chips
+    density="compact"
+    variant="outlined"
+    chips
+    closable-chips
     multiple
-    background-color="white"
+    bg-color="white"
     @click:prepend="toggleFilterType"
-    @change="$emit('input', filter)"
+    @update:model-value="$emit('input', filter)"
   />
 </template>
 
@@ -34,6 +34,7 @@ export default {
     exclude: "excludingNtsMapSheets",
   },
   mixins: [restorableFilterMixin],
+  emits: ["input"],
   data: () => ({
     ntsMapSheets: [],
     ntsMapSheetValues: [],

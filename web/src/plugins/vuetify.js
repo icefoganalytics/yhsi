@@ -1,41 +1,53 @@
-import Vue from "vue"
-import Vuetify from "vuetify"
-import "vuetify/dist/vuetify.min.css"
-import "../assets/yk-style.css"
-import "../assets/yhsi.css"
+import "@mdi/font/css/materialdesignicons.css"
+import "vuetify/styles"
+import "@/assets/vuetify-legacy-compat.css"
+import "@/assets/app-styles.css"
 
-Vue.use(Vuetify)
-export default new Vuetify({
+import { createVuetify } from "vuetify"
+import { aliases, mdi } from "vuetify/iconsets/mdi"
+
+export default createVuetify({
+  icons: {
+    defaultSet: "mdi",
+    aliases,
+    sets: { mdi },
+  },
+  defaults: {
+    // Vuetify 3+ makes buttons inside card actions and toolbars text-only; Vuetify 2 kept them
+    // elevated unless marked `text`, and the autofix already turned those into variant="text".
+    VCardActions: {
+      VBtn: { variant: "elevated" },
+    },
+    VToolbar: {
+      VBtn: { variant: "elevated" },
+    },
+    // v-tab renders as a v-btn since Vuetify 3, so yk-style.css's page-button rule (white text,
+    // 15px margin) reaches tabs. Theme color and spacing utilities outrank that layer.
+    VTab: {
+      baseColor: "rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity))",
+      class: "ma-0",
+    },
+  },
+  // Vuetify 4 lowered the breakpoints; keep the ones every layout here was built against.
+  display: {
+    thresholds: {
+      md: 960,
+      lg: 1280,
+      xl: 1920,
+      xxl: 2560,
+    },
+  },
   theme: {
+    defaultTheme: "light",
     themes: {
       light: {
-        primary: "#0097a9",
-        secondary: "#fff",
-        anchor: "#00818f",
+        dark: false,
+        colors: {
+          primary: "#0097a9",
+          secondary: "#fff",
+          anchor: "#00818f",
+        },
       },
     },
   },
 })
-
-/* --blue:#007bff;
---indigo:#6610f2;
---purple:#6f42c1;
---pink:#e83e8c;
---red:#dc3545;
---orange:#fd7e14;
---yellow:#ffc107;
---green:#28a745;
---teal:#20c997;
---cyan:#17a2b8;
---white:#fff;
---gray:#6c757d;
---gray-dark:#343a40;
---primary:#007bff;
---secondary:#6c757d;
---success:#28a745;
---info:#17a2b8;
---warning:#ffc107;
---danger:#dc3545;
---light:#f8f9fa;
---dark:#343a40;
- */

@@ -2,9 +2,9 @@
   <div>
     <v-breadcrumbs
       :items="[
-        { text: 'Home', to: '/', exact: true },
-        { text: 'Airplane Crash Sites', to: '/airplane', exact: true },
-        { text: isNewCrash ? 'New' : fields.yacsinumber || '' },
+        { title: 'Home', to: '/', exact: true },
+        { title: 'Airplane Crash Sites', to: '/airplane', exact: true },
+        { title: isNewCrash ? 'New' : fields.yacsinumber || '' },
       ]"
     ></v-breadcrumbs>
 
@@ -44,7 +44,7 @@
         <!-- buttons for the edit state -->
         <v-btn
           color="warning"
-          outlined
+          variant="outlined"
           class="mx-1"
           @click="cancelEdit()"
           v-if="isEditingCrash"
@@ -63,7 +63,7 @@
         <!-- buttons for the new state -->
         <v-btn
           color="warning"
-          outlined
+          variant="outlined"
           class="mx-1"
           @click="cancelNew"
           v-if="action == 'new'"
@@ -89,8 +89,8 @@
             <v-col>
               <!-- YASCI number -->
               <v-text-field
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
                 label="YASCI number"
                 v-model="fields.yacsinumber"
                 :readonly="isViewingCrash"
@@ -101,8 +101,8 @@
             <v-col>
               <!-- Aircraft Maker -->
               <v-text-field
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
                 label="Aircraft Make/Model"
                 v-model="fields.aircrafttype"
                 :readonly="isViewingCrash"
@@ -111,8 +111,8 @@
             <v-col>
               <!-- Aircraft Registration -->
               <v-text-field
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
                 label="Aircraft Registration"
                 v-model="fields.aircraftregistration"
                 :readonly="isViewingCrash"
@@ -124,39 +124,18 @@
               <v-row>
                 <v-col cols="6">
                   <!-- Crash Date -->
-                  <v-menu
-                    ref="menu"
-                    v-model="menu"
-                    :close-on-content-click="false"
-                    transition="scale-transition"
-                    offset-y
-                    min-width="auto"
-                    :disabled="isViewingCrash"
-                  >
-                    <template v-slot:activator="{ on, attrs }">
-                      <v-text-field
-                        outlined
-                        dense
-                        v-model="fields.crashdate"
-                        label="Crash Date"
-                        append-icon="mdi-calendar"
-                        readonly
-                        v-bind="attrs"
-                        v-on="on"
-                      ></v-text-field>
-                    </template>
-                    <v-date-picker
-                      v-model="fields.crashdate"
-                      no-title
-                      scrollable
-                      @input="menu = false"
-                    ></v-date-picker>
-                  </v-menu>
+                  <DateField
+                    v-model="fields.crashdate"
+                    label="Crash Date"
+                    :readonly="isViewingCrash"
+                    variant="outlined"
+                    density="compact"
+                  />
                 </v-col>
                 <v-col cols="6">
                   <v-select
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     v-model="fields.datedescriptor"
                     :items="dateDescriptorOptions"
                     :readonly="isViewingCrash"
@@ -167,8 +146,8 @@
               <v-row>
                 <v-col cols="12">
                   <v-text-field
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     v-model="fields.datenote"
                     label="Date Note"
                     :readonly="isViewingCrash"
@@ -183,6 +162,7 @@
                   <v-checkbox
                     label="Canadian"
                     value="Canadian"
+                    :false-value="null"
                     class="mt-1 mb-0"
                     hide-details
                     v-model="fields.nation"
@@ -191,6 +171,7 @@
                   <v-checkbox
                     label="American"
                     value="American"
+                    :false-value="null"
                     class="my-0"
                     hide-details
                     v-model="fields.nation"
@@ -204,8 +185,8 @@
                     :readonly="isViewingCrash"
                   ></v-checkbox>
                   <v-text-field
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     v-if="otherNation"
                     v-model="fields.nation"
                     label="Other"
@@ -217,6 +198,7 @@
                   <v-checkbox
                     label="Civilian"
                     value="Civilian"
+                    :false-value="null"
                     class="mt-1 mb-0"
                     hide-details
                     v-model="fields.militarycivilian"
@@ -225,6 +207,7 @@
                   <v-checkbox
                     label="Military"
                     value="Military"
+                    :false-value="null"
                     class="my-0"
                     hide-details
                     v-model="fields.militarycivilian"
@@ -237,15 +220,15 @@
           <v-row>
             <v-col cols="12">
               <v-alert
-                outlined
+                variant="outlined"
                 color="primary"
               >
                 <div class="sub-title">Pilot</div>
                 <v-row>
                   <v-col>
                     <v-text-field
-                      outlined
-                      dense
+                      variant="outlined"
+                      density="compact"
                       v-model="fields.pilotfirstname"
                       label="First Name"
                       :readonly="isViewingCrash"
@@ -253,8 +236,8 @@
                   </v-col>
                   <v-col>
                     <v-text-field
-                      outlined
-                      dense
+                      variant="outlined"
+                      density="compact"
                       v-model="fields.pilotlastname"
                       label="Last Name"
                       :readonly="isViewingCrash"
@@ -262,8 +245,8 @@
                   </v-col>
                   <v-col>
                     <v-text-field
-                      outlined
-                      dense
+                      variant="outlined"
+                      density="compact"
                       v-model="fields.pilotrank"
                       label="Rank"
                       :readonly="isViewingCrash"
@@ -292,7 +275,7 @@
         ref="mapLoaderRef"
         :mode="action"
         :mapType="'planeCrash'"
-        :airCrashLocation.sync="crashMapData"
+        v-model:airCrashLocation="crashMapData"
       />
       <!-- <MapLoader
 				:mode="action"
@@ -303,20 +286,20 @@
 			/> -->
 
       <v-row>
-        <v-col col="6">
+        <v-col>
           <v-row>
             <v-col>
               <v-text-field
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
                 v-model.number="fields.remainsonsite"
                 label="Remains on Site"
                 :readonly="isViewingCrash"
                 :rules="numberRules"
               ></v-text-field>
               <v-textarea
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
                 rows="5"
                 class="mt-0 pt-0"
                 v-model="fields.extentofremainsonsite"
@@ -326,8 +309,8 @@
             </v-col>
             <v-col>
               <v-textarea
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
                 rows="7"
                 v-model="fields.otherlocationsofremains"
                 label="Other Location of Remains"
@@ -336,28 +319,28 @@
             </v-col>
           </v-row>
         </v-col>
-        <v-col col="6">
+        <v-col>
           <v-row>
             <v-col cols="3">
               <v-text-field
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
                 v-model="fields.soulsonboard"
                 label="Souls on Board"
                 :readonly="isViewingCrash"
                 :rules="numberRules"
               ></v-text-field>
               <v-text-field
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
                 v-model="fields.injuries"
                 label="Injuries"
                 :readonly="isViewingCrash"
                 :rules="numberRules"
               ></v-text-field>
               <v-text-field
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
                 v-model="fields.fatalities"
                 label="Fatalities"
                 :readonly="isViewingCrash"
@@ -367,8 +350,8 @@
             <v-col cols="9">
               <v-textarea
                 rows="7"
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
                 v-model="fields.descriptionofcrashevent"
                 label="Description of Crash Event"
                 :readonly="isViewingCrash"
@@ -381,8 +364,8 @@
       <v-row>
         <v-col cols="12">
           <v-textarea
-            outlined
-            dense
+            variant="outlined"
+            density="compact"
             v-model="fields.comments"
             label="Additional Information"
             :readonly="isViewingCrash"
@@ -396,8 +379,8 @@
         </v-col>
         <v-col cols="7">
           <v-textarea
-            outlined
-            dense
+            variant="outlined"
+            density="compact"
             label="Significance of Aircraft"
             v-model="fields.significanceofaircraft"
             :readonly="isViewingCrash"
@@ -406,7 +389,7 @@
       </v-row>
     </v-form>
 
-    <v-overlay :value="overlay">
+    <v-overlay :model-value="overlay">
       <v-progress-circular
         indeterminate
         size="64"
@@ -418,15 +401,15 @@
       max-width="490"
     >
       <v-card>
-        <v-card-title class="text-h5"> Double check your field data </v-card-title>
+        <v-card-title class="text-headline-medium"> Double check your field data </v-card-title>
         <v-card-text
           >Make sure your YACSI number has not been entered previously, The YACSI number must be
           unique.</v-card-text
         >
         <v-card-actions>
           <v-btn
-            color="green darken-1"
-            text
+            color="green-darken-1"
+            variant="text"
             @click="dataDialog = false"
           >
             Ok
@@ -439,20 +422,46 @@
 
 <script>
 import _ from "lodash"
-import { mapActions, mapGetters, mapState } from "vuex"
 
 import { AirCrashLocation } from "../models/AircrashModels"
+import { useAirCrash } from "../use/use-air-crash"
 
-import MapLoader from "../components/MapLoader"
-import InfoSources from "../components/InfoSources"
+import MapLoader from "../components/MapLoader.vue"
+import InfoSources from "../components/InfoSources.vue"
 
 import aircrash from "@/controllers/aircrash"
+import DateField from "@/components/DateField.vue"
 import GenericRecordPhotosCard from "@/components/photos/GenericRecordPhotosCard.vue"
 import EmptyPhotosCard from "@/components/photos/EmptyPhotosCard.vue"
+import { useCurrentUser } from "@/use/use-current-user"
+import { useSnack } from "@/use/use-snack"
+import { isFormValid } from "@/utils/is-form-valid"
 
 export default {
   name: "crashForm",
-  components: { MapLoader, InfoSources, GenericRecordPhotosCard, EmptyPhotosCard },
+  components: { MapLoader, InfoSources, DateField, GenericRecordPhotosCard, EmptyPhotosCard },
+  setup() {
+    const {
+      getAircrashByID,
+      setEmptyAircrash,
+      editedInfoSources,
+      newInfoSources,
+      removedInfoSources,
+      deletedSources,
+    } = useAirCrash()
+    const { roles: currentUserRoles } = useCurrentUser()
+    const { notify } = useSnack()
+    return {
+      getAircrashByID,
+      setEmptyAircrash,
+      editedInfoSources,
+      newInfoSources,
+      removedInfoSources,
+      deletedSources,
+      currentUserRoles,
+      notify,
+    }
+  },
   props: {
     action: {
       type: String,
@@ -476,8 +485,6 @@ export default {
     edit: false,
     showSave: 0,
     //input fields, datatable, etc
-    menu: "",
-    activePicker: null,
     fields: {},
     fieldsHistory: null,
     // vessel typle select options
@@ -517,7 +524,6 @@ export default {
     this.overlay = false
   },
   methods: {
-    ...mapActions("aircrash", ["getAircrashByID", "setEmptyAircrash"]),
     updateSelectedImage(val) {
       this.selectedImage = val
     },
@@ -562,7 +568,7 @@ export default {
     },
 
     async saveChanges() {
-      const valid = this.$refs.mapLoaderRef.validate()
+      const valid = await isFormValid(this.$refs.mapLoaderRef)
       if (!valid) return
 
       this.overlay = true
@@ -600,10 +606,7 @@ export default {
         let resp = await aircrash.post(data)
         if (resp.response) {
           if (resp.status == 409) {
-            this.$store.commit("alerts/setText", "The Yacsi number already exists.")
-            this.$store.commit("alerts/setType", "warning")
-            this.$store.commit("alerts/setTimeout", 5000)
-            this.$store.commit("alerts/setAlert", true)
+            this.notify("The Yacsi number already exists.", { type: "warning", timeout: 5000 })
             this.overlay = false
           }
         } else {
@@ -670,19 +673,6 @@ export default {
     },
   },
   computed: {
-    ...mapGetters("aircrash", ["editedInfoSources", "newInfoSources", "removedInfoSources", ""]),
-    ...mapState("aircrash", ["deletedSources"]),
-
-    // airCrash: {
-    // 	get() {
-    // 		return this.$store.state.aircrash.airCrash;
-    // 	},
-    // 	set(value) {
-    // 		console.log(value);
-    // 		this.$store.commit('SET_AIRCRASH', value);
-    // 	},
-    // },
-
     otherNation() {
       if (!["Canadian", "American"].includes(this.fields.nation)) {
         return true
@@ -705,10 +695,10 @@ export default {
       },
     },
     isAircrashEditor() {
-      return this.$store.state.auth.user.roles.includes("Airplane Crash Editor")
+      return this.currentUserRoles.includes("Airplane Crash Editor")
     },
     isAdministrator() {
-      return this.$store.state.auth.user.roles.includes("Administrator")
+      return this.currentUserRoles.includes("Administrator")
     },
     canEdit() {
       return this.isAircrashEditor || this.isAdministrator
@@ -740,9 +730,7 @@ export default {
       } /* eslint-enable */,
       deep: true,
     },
-    menu1(val) {
-      val && setTimeout(() => (this.activePicker = "YEAR"))
-    } /* eslint-disable */,
+    /* eslint-disable */
     "fields.crashdate": function (val) {
       this.dateFormatted = this.formatDate(this.fields.crashdate)
     } /* eslint-enable */,

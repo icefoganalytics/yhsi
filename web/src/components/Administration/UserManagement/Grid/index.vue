@@ -4,7 +4,7 @@
       ><v-icon class="mr-2" small>mdi-arrow-left</v-icon> Back to Administration</v-btn
     > -->
     <v-breadcrumbs
-      :items="[{ text: 'Adminstration', to: '/admin', exact: true }, { text: 'User Management' }]"
+      :items="[{ title: 'Adminstration', to: '/admin', exact: true }, { title: 'User Management' }]"
     ></v-breadcrumbs>
 
     <h1>User Management</h1>
@@ -19,9 +19,9 @@
             >
               <v-text-field
                 prepend-inner-icon="mdi-magnify"
-                background-color="white"
-                outlined
-                dense
+                bg-color="white"
+                variant="outlined"
+                density="compact"
                 label="Search"
                 v-model="search"
                 hide-details
@@ -32,14 +32,14 @@
               class="d-flex"
             >
               <v-select
-                small-chips
+                chips
                 multiple
                 :items="filterOptions"
                 v-model="selectedFilter"
                 label="Status filter"
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
                 hide-details
               ></v-select>
             </v-col>
@@ -53,7 +53,7 @@
             :loading="loading"
             :search="search"
             @click:row="handleClick"
-            :footer-props="{ 'items-per-page-options': [10, 30, 100] }"
+            :items-per-page-options="[10, 30, 100]"
             class="clickable-row"
           >
           </v-data-table
@@ -65,11 +65,16 @@
 </template>
 
 <script>
-import { mapActions } from "vuex"
 import Notifications from "../../../Notifications.vue"
+import { useUserAdministration } from "@/use/use-user-administration"
+
 export default {
   components: { Notifications },
   name: "usersgrid",
+  setup() {
+    const { loadUsers } = useUserAdministration()
+    return { loadUsers }
+  },
   data: () => ({
     loading: false,
     users: [],
@@ -77,11 +82,11 @@ export default {
     options: {},
     totalLength: 0,
     headers: [
-      { text: "Email", value: "email" },
-      { text: "First Name", value: "first_name" },
-      { text: "Last Name", value: "last_name" },
-      { text: "Status", value: "status" },
-      { text: "Last Login", value: "last_login_date_display" },
+      { title: "Email", key: "email" },
+      { title: "First Name", key: "first_name" },
+      { title: "Last Name", key: "last_name" },
+      { title: "Status", key: "status" },
+      { title: "Last Login", key: "last_login_date_display" },
     ],
     page: 1,
     pageCount: 0,
@@ -109,9 +114,7 @@ export default {
       })
   },
   methods: {
-    ...mapActions("users", ["loadUsers"]),
-
-    handleClick(value) {
+    handleClick(_event, { item: value }) {
       //Redirects the user to the edit user form
       this.$router.push(`/admin/users/${value.id}`)
     },

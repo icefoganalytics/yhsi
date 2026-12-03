@@ -2,11 +2,11 @@
   <v-card
     class="mb-0"
     tag="section"
-    outlined
-    tile
+    border
+    rounded="0"
   >
     <v-card-title
-      class="mb-0 text-h4"
+      class="mb-0 text-headline-large"
       tag="h2"
     >
       Location
@@ -16,16 +16,16 @@
         <v-col cols="3">
           <CommunitySelect
             v-model="place.communityId"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             hide-details
           />
         </v-col>
         <v-col cols="3">
           <v-text-field
             v-model="place.otherCommunity"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             label="Other community"
             hide-details
             :readonly="!isEditing"
@@ -34,8 +34,8 @@
         <v-col cols="6">
           <v-text-field
             v-model="place.otherLocality"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             label="Other locality"
             hide-details
             :readonly="!isEditing"
@@ -50,29 +50,29 @@
               <h3>Physical Address</h3>
               <v-textarea
                 v-model="place.physicalAddress"
-                dense
-                outlined
+                density="compact"
+                variant="outlined"
                 label="Address"
-                background-color="white"
+                bg-color="white"
                 :readonly="!isEditing"
               />
 
               <v-text-field
                 v-model="place.physicalProvince"
-                dense
-                outlined
+                density="compact"
+                variant="outlined"
                 label="Province"
-                background-color="white"
+                bg-color="white"
                 :readonly="!isEditing"
               />
               <v-row>
                 <v-col cols="6">
                   <v-text-field
                     v-model="place.physicalCountry"
-                    dense
-                    outlined
+                    density="compact"
+                    variant="outlined"
                     label="Country"
-                    background-color="white"
+                    bg-color="white"
                     hide-details
                     :readonly="!isEditing"
                   />
@@ -80,10 +80,10 @@
                 <v-col cols="6">
                   <v-text-field
                     v-model="place.physicalPostalCode"
-                    dense
-                    outlined
+                    density="compact"
+                    variant="outlined"
                     label="Postal code"
-                    background-color="white"
+                    bg-color="white"
                     hide-details
                     :readonly="!isEditing"
                   />
@@ -95,15 +95,15 @@
         <v-col cols="6">
           <v-textarea
             v-model="place.previousAddress"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             label="Previous address"
             :readonly="!isEditing"
           />
           <v-textarea
             v-model="place.locationContext"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             label="Context"
             :readonly="!isEditing"
           />
@@ -112,8 +112,8 @@
           <CoordinateField
             v-model="place.latitude"
             axis="latitude"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             :readonly="!isEditing"
             warn-outside-yukon
             :paired-longitude="place.longitude"
@@ -122,16 +122,16 @@
           <CoordinateField
             v-model="place.longitude"
             axis="longitude"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             :readonly="!isEditing"
             warn-outside-yukon
             :paired-latitude="place.latitude"
           />
           <CoordinateDeterminationTypesSelect
             v-model="place.coordinateDetermination"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             hide-details
           />
 
@@ -150,15 +150,15 @@
             <v-col cols="6">
               <NtsMapSheetSelect
                 v-model="place.nTSMapSheet"
-                dense
-                outlined
+                density="compact"
+                variant="outlined"
               />
             </v-col>
             <v-col cols="6">
               <v-text-field
                 v-model="place.hectareArea"
-                dense
-                outlined
+                density="compact"
+                variant="outlined"
                 label="Area(m2)"
                 :readonly="!isEditing"
               />
@@ -166,15 +166,15 @@
           </v-row>
           <v-text-field
             v-model="place.bordenNumber"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             label="Borden number"
             :readonly="!isEditing"
           />
           <v-textarea
             v-model="place.locationComment"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             label="Misc. info"
             :readonly="!isEditing"
           />
@@ -198,13 +198,13 @@
 </template>
 
 <script>
-import { mapActions, mapGetters } from "vuex"
 import { pick } from "lodash"
 
-import CommunitySelect from "@/components/Sites/site-forms/CommunitySelect"
-import CoordinateDeterminationTypesSelect from "@/components/Sites/site-forms/CoordinateDeterminationTypesSelect"
-import CoordinateField from "@/components/CoordinateField"
-import NtsMapSheetSelect from "@/components/Sites/site-forms/NtsMapSheetSelect"
+import CommunitySelect from "@/components/Sites/site-forms/CommunitySelect.vue"
+import CoordinateDeterminationTypesSelect from "@/components/Sites/site-forms/CoordinateDeterminationTypesSelect.vue"
+import CoordinateField from "@/components/CoordinateField.vue"
+import NtsMapSheetSelect from "@/components/Sites/site-forms/NtsMapSheetSelect.vue"
+import { usePlace } from "@/use/use-place"
 
 export default {
   name: "Location",
@@ -220,11 +220,12 @@ export default {
       required: true,
     },
   },
+  setup() {
+    const { place, save: savePlace } = usePlace()
+    return { place, savePlace }
+  },
   data: () => ({}),
   computed: {
-    ...mapGetters({
-      place: "places/place",
-    }),
     isEditing() {
       return this.$route.path.includes("/edit")
     },
@@ -237,9 +238,6 @@ export default {
   },
   mounted() {},
   methods: {
-    ...mapActions({
-      savePlace: "places/save",
-    }),
     saveChanges() {
       const data = pick(this.place, [
         "bordenNumber",

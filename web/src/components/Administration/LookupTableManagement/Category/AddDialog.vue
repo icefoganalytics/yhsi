@@ -5,10 +5,9 @@
     max-width="500px"
     @click:outside="reset"
   >
-    <template v-slot:activator="{ on, attrs }">
+    <template v-slot:activator="{ props }">
       <v-btn
-        v-bind="attrs"
-        v-on="on"
+        v-bind="props"
         color="primary"
         class="my-0"
         style="height: 40px"
@@ -22,30 +21,29 @@
         <v-form
           ref="form"
           v-model="valid"
-          :lazy-validation="false"
         >
           <v-text-field
             label="Category"
             v-model="category"
             :rules="[(v) => !!v || 'Category is required']"
-            outlined
-            dense
+            variant="outlined"
+            density="compact"
             autofocus
           ></v-text-field>
           <v-select
             label="Status"
             v-model="status"
             :items="statuses"
-            item-text="text"
+            item-title="text"
             item-value="value"
-            outlined
-            dense
+            variant="outlined"
+            density="compact"
           ></v-select>
         </v-form>
       </v-card-text>
       <v-card-actions class="px-6">
         <v-btn
-          outlined
+          variant="outlined"
           color="warning"
           @click="reset"
           >Cancel</v-btn
@@ -66,8 +64,10 @@
 
 <script>
 import catalogs from "../../../../controllers/catalogs"
+import { isFormValid } from "@/utils/is-form-valid"
 
 export default {
+  emits: ["saved"],
   data: () => ({
     dialog: false,
     valid: false,
@@ -81,7 +81,7 @@ export default {
   }),
   methods: {
     async save() {
-      if (!this.$refs.form.validate()) return
+      if (!(await isFormValid(this.$refs.form))) return
       this.saving = true
       try {
         await catalogs.postCategory({ data: { Category: this.category, Status: this.status } })

@@ -1,12 +1,10 @@
 <template>
   <v-navigation-drawer
-    app
     permanent
-    clipped
     color="#f1f1f1"
   >
     <v-list
-      dense
+      density="compact"
       nav
       class="mt-4"
     >
@@ -15,16 +13,11 @@
         :key="section.name"
         link
         nav
+        :prepend-icon="section.icon"
         :title="section.name"
         :to="section.to"
-      >
-        <v-list-item-icon>
-          <v-icon>{{ section.icon }}</v-icon>
-        </v-list-item-icon>
-        <v-list-item-content>
-          <v-list-item-title>{{ section.name }}</v-list-item-title>
-        </v-list-item-content>
-      </v-list-item>
+        :active="section.to.endsWith($route.hash || '#none')"
+      />
     </v-list>
   </v-navigation-drawer>
 </template>

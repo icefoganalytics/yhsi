@@ -6,12 +6,11 @@
       persistent
       max-width="600px"
     >
-      <template v-slot:activator="{ on, attrs }">
+      <template v-slot:activator="{ props }">
         <v-btn
           color="primary"
-          v-bind="attrs"
-          v-on="on"
-          outlined
+          v-bind="props"
+          variant="outlined"
           class="ml-auto mr-1"
         >
           ADD OCUPATION
@@ -19,7 +18,7 @@
       </template>
       <v-card>
         <v-card-title>
-          <span class="text-h5">New Occupation</span>
+          <span class="text-headline-medium">New Occupation</span>
         </v-card-title>
         <v-card-text>
           <v-container>
@@ -32,7 +31,7 @@
                   <v-select
                     :items="data"
                     return-object
-                    item-text="Occupation"
+                    item-title="Occupation"
                     v-model="occupation"
                     label="Occupation"
                     :rules="rules"
@@ -45,15 +44,15 @@
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn
-            color="blue darken-1"
-            text
+            color="blue-darken-1"
+            variant="text"
             @click="dialog = false"
           >
             Close
           </v-btn>
           <v-btn
-            color="blue darken-1"
-            text
+            color="blue-darken-1"
+            variant="text"
             @click="saveNew"
             :disabled="!form1"
           >
@@ -70,16 +69,17 @@
       persistent
       max-width="600px"
     >
-      <template #activator="{ on: dialog }">
-        <v-tooltip bottom>
-          <template #activator="{ on: tooltip }">
+      <template #activator="{ props: dialogProps }">
+        <v-tooltip location="bottom">
+          <template #activator="{ props: tooltipProps }">
             <v-btn
-              v-on="{ ...tooltip, ...dialog }"
+              v-bind="{ ...dialogProps, ...tooltipProps }"
               icon
-              class="grey--text text--darken-2"
+              variant="text"
+              class="text-grey-darken-2"
               @click="openEditDialog()"
             >
-              <v-icon small>mdi-pencil</v-icon>
+              <v-icon size="small">mdi-pencil</v-icon>
             </v-btn>
           </template>
           <span>Edit</span>
@@ -88,7 +88,7 @@
 
       <v-card>
         <v-card-title>
-          <span class="text-h5">Edit Occupation</span>
+          <span class="text-headline-medium">Edit Occupation</span>
         </v-card-title>
         <v-card-text>
           <v-container>
@@ -101,7 +101,7 @@
                   <v-select
                     :items="data"
                     return-object
-                    item-text="Occupation"
+                    item-title="Occupation"
                     v-model="occupationEdit"
                     label="Occupation"
                     :rules="rules"
@@ -114,15 +114,15 @@
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn
-            color="blue darken-1"
-            text
+            color="blue-darken-1"
+            variant="text"
             @click="editDialog = false"
           >
             Close
           </v-btn>
           <v-btn
-            color="blue darken-1"
-            text
+            color="blue-darken-1"
+            variant="text"
             @click="saveEdit()"
             :disabled="!form2"
           >
@@ -137,6 +137,7 @@
 <script>
 export default {
   props: ["data", "mode", "occupationToEdit"],
+  emits: ["newOccupation", "editOccupation"],
   data: () => ({
     dialog: false,
     editDialog: false,

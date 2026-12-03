@@ -1,7 +1,7 @@
 <template>
   <div>
     <v-breadcrumbs
-      :items="[{ text: 'Home', to: '/', exact: true }, { text: 'Burials' }]"
+      :items="[{ title: 'Home', to: '/', exact: true }, { title: 'Burials' }]"
     ></v-breadcrumbs>
 
     <h1>Burials</h1>
@@ -12,33 +12,32 @@
           <div class="d-flex mb-6">
             <v-text-field
               prepend-inner-icon="mdi-magnify"
-              background-color="white"
-              outlined
-              dense
+              bg-color="white"
+              variant="outlined"
+              density="compact"
               label="Search"
               v-model="search"
               hide-details
               class="mr-5"
               @keyup.enter="searchChange()"
-              v-on:input="searchChange()"
+              v-on:update:model-value="searchChange()"
             />
 
             <v-menu
               transition="slide-y-transition"
-              bottom
+              location="bottom"
               :close-on-content-click="false"
             >
-              <template v-slot:activator="{ on, attrs }">
+              <template v-slot:activator="{ props }">
                 <v-btn
                   color="transparent"
-                  class="black--text my-0 mr-2"
+                  class="text-black my-0 mr-2"
                   style="height: 40px"
-                  v-bind="attrs"
-                  v-on="on"
+                  v-bind="props"
                 >
-                  <v-icon class="black--text mr-1">mdi-filter</v-icon>
+                  <v-icon class="text-black mr-1">mdi-filter</v-icon>
                   Filter
-                  <v-icon class="black--text">mdi-chevron-right</v-icon>
+                  <v-icon class="text-black">mdi-chevron-right</v-icon>
                 </v-btn>
               </template>
               <v-list>
@@ -51,7 +50,7 @@
                     clearable
                     v-model="item.value"
                     :label="item.text"
-                    @change="searchChange()"
+                    @update:model-value="searchChange()"
                   ></v-text-field>
                 </v-list-item>
               </v-list>
@@ -89,18 +88,19 @@
             </v-btn>
           </div>
 
-          <v-data-table
+          <v-data-table-server
             :items="filteredData"
             :headers="headers"
             :loading="loading"
-            :search="search"
-            :options.sync="options"
-            :server-items-length="totalLength"
+            v-model:page="options.page"
+            v-model:items-per-page="options.itemsPerPage"
+            :items-length="totalLength"
+            @update:options="updateOptions"
             @click:row="handleClick"
-            :footer-props="{ 'items-per-page-options': [10, 30, 50, 100] }"
+            :items-per-page-options="[10, 30, 50, 100]"
             class="clickable-row"
           >
-          </v-data-table>
+          </v-data-table-server>
         </v-card-text>
       </v-card>
     </div>
@@ -112,35 +112,38 @@ import _ from "lodash"
 import downloadCsv from "../../../utils/dataToCsv"
 import burials from "../../../controllers/burials"
 import { UserRoles } from "../../../authorization"
+import { useCurrentUser } from "@/use/use-current-user"
 
 export default {
   name: "boatsgrid-index",
   components: {},
+  setup() {
+    const { userInRole } = useCurrentUser()
+    return { userInRole }
+  },
   data: () => ({
     route: "",
     loading: false,
     burials: [],
     search: "",
     headers: [
-      { text: "LastName", value: "LastName" },
-      { text: "FirstName", value: "FirstName" },
-      { text: "Gender", value: "Gender" },
-      { text: "BirthYear", value: "BirthYear" },
-      { text: "DeathYear", value: "DeathYear" },
-      { text: "Manner", value: "Manner" },
-      { text: "Cause", value: "Cause" },
-      { text: "Cemetery", value: "Cemetary" },
-      { text: "OtherCemetaryDesc", value: "OtherCemetaryDesc" },
-      { text: "OriginCity", value: "OriginCity" },
-      { text: "OriginState", value: "OriginState" },
-      { text: "OriginCountry", value: "OriginCountry" },
-      { text: "OtherCountry", value: "OtherCountry" },
+      { title: "LastName", key: "LastName" },
+      { title: "FirstName", key: "FirstName" },
+      { title: "Gender", key: "Gender" },
+      { title: "BirthYear", key: "BirthYear" },
+      { title: "DeathYear", key: "DeathYear" },
+      { title: "Manner", key: "Manner" },
+      { title: "Cause", key: "Cause" },
+      { title: "Cemetery", key: "Cemetary" },
+      { title: "OtherCemetaryDesc", key: "OtherCemetaryDesc" },
+      { title: "OriginCity", key: "OriginCity" },
+      { title: "OriginState", key: "OriginState" },
+      { title: "OriginCountry", key: "OriginCountry" },
+      { title: "OtherCountry", key: "OtherCountry" },
     ],
     //table options
-    page: 0,
-    pageCount: 6,
     totalLength: 0,
-    options: { itemsPerPage: 50 },
+    options: { page: 1, itemsPerPage: 50, sortBy: [] },
     // filter by names, birth and death dates, gender, cause and manner of death, cemetery, other location, country of origin
     filterOptions: [
       { text: "Birth Year", value: "", dataAccess: "BirthYear" },
@@ -164,25 +167,29 @@ export default {
     burialsData: [],
     loadingPdf: false,
   }),
-  mounted() {
-    this.getDataFromApi()
-  },
   methods: {
     addNew() {
       this.$router.push(`/burials/new`)
     },
     searchChange: _.debounce(function () {
-      this.getDataFromApi()
+      // Changing the page emits update:options, which reloads the data.
+      if (this.options.page !== 1) this.options.page = 1
+      else this.getDataFromApi()
     }, 400),
-    handleClick(value) {
+    updateOptions(options) {
+      this.options = options
+      this.getDataFromApi()
+    },
+    handleClick(_event, { item }) {
       this.$router.push({
         name: "BurialsViewForm",
-        params: { id: value.BurialID },
+        params: { id: item.BurialID },
       })
     },
     async getDataFromApi() {
       this.loading = true
-      let { page, itemsPerPage, sortBy, sortDesc } = this.options
+      let { page, itemsPerPage, sortBy } = this.options
+      const sort = sortBy[0]
       page = page > 0 ? page - 1 : 0
       itemsPerPage = itemsPerPage === undefined ? 10 : itemsPerPage
       let textToMatch = this.search
@@ -194,8 +201,8 @@ export default {
         page,
         itemsPerPage,
         textToMatch,
-        sortBy[0],
-        sortDesc[0] ? "desc" : "asc",
+        sort ? sort.key : undefined,
+        sort && sort.order === "desc" ? "desc" : "asc",
         prefilters.BirthYear,
         prefilters.BirthMonth,
         prefilters.BirthDay,
@@ -220,7 +227,7 @@ export default {
     async getBurialExport() {
       this.loadingExport = true
 
-      let { sortBy, sortDesc } = this.options
+      const sort = this.options.sortBy[0]
 
       let textToMatch = this.search
       const prefilters = {}
@@ -230,8 +237,8 @@ export default {
 
       let data = await burials.getExport(
         textToMatch,
-        sortBy[0],
-        sortDesc[0] ? "desc" : "asc",
+        sort ? sort.key : undefined,
+        sort && sort.order === "desc" ? "desc" : "asc",
         prefilters.BirthYear,
         prefilters.BirthMonth,
         prefilters.BirthDay,
@@ -250,15 +257,15 @@ export default {
     },
     async downloadPdf() {
       this.loadingPdf = true
-      let { sortBy, sortDesc } = this.options
+      const sort = this.options.sortBy[0]
       const prefilters = {}
       this.filterOptions.map((x) => {
         prefilters[x.dataAccess] = x.value
       })
       let res = await burials.getGridPdf(
         this.search,
-        sortBy[0],
-        sortDesc[0] ? "desc" : "asc",
+        sort ? sort.key : undefined,
+        sort && sort.order === "desc" ? "desc" : "asc",
         prefilters.BirthYear,
         prefilters.BirthMonth,
         prefilters.BirthDay,
@@ -294,16 +301,7 @@ export default {
       return this.burials
     },
     userIsEditor() {
-      return this.$store.getters.userInRole([UserRoles.BURIALS_EDITOR])
-    },
-  },
-  watch: {
-    /* eslint-disable */
-    options: {
-      handler() {
-        this.getDataFromApi()
-      },
-      deep: true,
+      return this.userInRole([UserRoles.BURIALS_EDITOR])
     },
   },
 }

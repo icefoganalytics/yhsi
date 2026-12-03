@@ -12,19 +12,18 @@
             persistent
             max-width="490"
           >
-            <template v-slot:activator="{ on, attrs }">
+            <template v-slot:activator="{ props }">
               <v-btn
                 color="primary"
-                outlined
+                variant="outlined"
                 v-if="!isDefault"
-                v-bind="attrs"
-                v-on="on"
+                v-bind="props"
               >
                 ADD DOCUMENT
               </v-btn>
             </template>
             <v-card>
-              <v-card-title class="text-h5"> New Documment </v-card-title>
+              <v-card-title class="text-headline-medium"> New Documment </v-card-title>
               <v-card-text>
                 <v-form
                   v-model="form"
@@ -32,8 +31,8 @@
                 >
                   <v-text-field
                     :readonly="loading"
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     name="Description"
                     label="Description"
                     v-model="fields.DocDesc"
@@ -42,12 +41,12 @@
 
                   <v-file-input
                     :disabled="loading"
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     accept="/*"
                     label="Choose document for upload"
                     prepend-icon="mdi-file"
-                    @change="onFileSelected"
+                    @update:model-value="onFileSelected"
                     :rules="rules"
                   ></v-file-input>
                 </v-form>
@@ -55,7 +54,7 @@
               <v-card-actions>
                 <v-btn
                   color="warning"
-                  outlined
+                  variant="outlined"
                   @click="dialog = false"
                 >
                   Cancel
@@ -105,6 +104,7 @@
                   <v-btn
                     v-else
                     icon
+                    variant="text"
                     @click="downloadDoc(item.DocID)"
                     :loading="downloading"
                   >
@@ -124,19 +124,24 @@
 import { downloadFileFromJSON } from "../../../utils/dataToFile"
 
 import DeleteDialog from "./DeleteDialog.vue"
-import { mapGetters } from "vuex"
+import { useCurrentUser } from "@/use/use-current-user"
 import interpretiveSites from "../../../controllers/interpretive-sites"
 export default {
   name: "DocumentHandler",
   props: ["doclist", "default", "objID", "displayDelete"], // objID :{ key: AssetID, value: 1, doctype: 'assets' }
+  emits: ["newDocumment", "deletedItem"],
   components: { DeleteDialog },
+  setup() {
+    const { fullName: username } = useCurrentUser()
+    return { username }
+  },
   data: () => ({
     loading: false,
     headers: [
-      { text: "Document Description", value: "DocDesc" },
-      { text: "Date Uploaded", value: "UploadDate" },
-      { text: "Uploader", value: "UploadedBy" },
-      { text: "", value: "actions" },
+      { title: "Document Description", key: "DocDesc" },
+      { title: "Date Uploaded", key: "UploadDate" },
+      { title: "Uploader", key: "UploadedBy" },
+      { title: "", key: "actions" },
     ],
     dialog: false,
     fields: {},
@@ -197,7 +202,6 @@ export default {
     isDefault() {
       return this.default
     },
-    ...mapGetters({ username: "fullName" }),
   },
 }
 </script>

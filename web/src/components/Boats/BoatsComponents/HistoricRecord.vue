@@ -6,8 +6,8 @@
         class="d-flex"
       >
         <v-text-field
-          outlined
-          dense
+          variant="outlined"
+          density="compact"
           prepend-icon="mdi-magnify"
           class="mx-4"
           hide-details
@@ -19,7 +19,7 @@
         <v-spacer></v-spacer>
 
         <v-btn
-          class="black--text"
+          class="text-black"
           v-if="mode != 'view'"
           :disabled="addingItem"
           @click="addRecord"
@@ -30,79 +30,80 @@
     <v-row>
       <v-col cols="12">
         <v-card>
-          <h2 class="mx-4 mt-2">
-            {{ numberOfResults }} results out of {{ pagination.itemsLength }}
-          </h2>
-          <v-divider inset></v-divider>
           <v-data-table
             :headers="headers"
             :items="data"
             :search="search"
-            @pagination="updatePagination"
-            :options="options"
-            :footer-props="{ 'items-per-page-options': [10, 20, 30, 100] }"
+            v-model:items-per-page="itemsPerPage"
+            :items-per-page-options="[10, 20, 30, 100]"
           >
+            <template #top="{ itemsLength }">
+              <h2 class="mx-4 mt-2">
+                {{ Math.min(itemsLength, itemsPerPage) }} results out of {{ itemsLength }}
+              </h2>
+              <v-divider inset></v-divider>
+            </template>
             <template
-              v-slot:body.prepend="{}"
+              v-slot:body.prepend
               v-if="addingItem"
             >
               <tr>
                 <td>
                   <v-textarea
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     class="mt-3"
                     v-model="historicRecordHelper"
                   ></v-textarea>
                 </td>
                 <td>
                   <v-textarea
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     class="mt-3"
                     v-model="referenceHelper"
                   ></v-textarea>
                 </td>
                 <td>
-                  <v-tooltip top>
-                    <template v-slot:activator="{ on, attrs }">
+                  <v-tooltip location="top">
+                    <template v-slot:activator="{ props }">
                       <v-btn
                         v-if="boatID"
-                        v-bind="attrs"
-                        v-on="on"
+                        v-bind="props"
                         :disabled="!referenceHelper && !historicRecordHelper"
                         icon
-                        class="black--text"
+                        variant="text"
+                        class="text-black"
                         color="success"
                         @click="newBoatItem()"
                       >
-                        <v-icon small>mdi-check</v-icon>
+                        <v-icon size="small">mdi-check</v-icon>
                       </v-btn>
                       <v-btn
                         v-else
-                        v-bind="attrs"
-                        v-on="on"
+                        v-bind="props"
                         :disabled="!referenceHelper && !historicRecordHelper"
                         icon
-                        class="black--text"
+                        variant="text"
+                        class="text-black"
                         color="success"
                         @click="newOwnerItem()"
                       >
-                        <v-icon small>mdi-check</v-icon>
+                        <v-icon size="small">mdi-check</v-icon>
                       </v-btn>
                     </template>
                     <span>Save changes</span>
                   </v-tooltip>
-                  <v-tooltip bottom>
-                    <template v-slot:activator="{ on, attrs }">
+                  <v-tooltip location="bottom">
+                    <template v-slot:activator="{ props }">
                       <v-btn
-                        v-bind="attrs"
-                        v-on="on"
+                        v-bind="props"
                         icon
-                        class="black--text"
+                        variant="text"
+                        class="text-black"
                         @click="cancelItem()"
                       >
-                        <v-icon small>mdi-close</v-icon>
+                        <v-icon size="small">mdi-close</v-icon>
                       </v-btn>
                     </template>
                     <span>Cancel</span>
@@ -113,8 +114,8 @@
             <template v-slot:item.HistoryText="{ item, index }">
               <div v-if="editTable == index">
                 <v-textarea
-                  outlined
-                  dense
+                  variant="outlined"
+                  density="compact"
                   class="mt-3"
                   v-model="historicRecordHelper"
                 ></v-textarea>
@@ -124,8 +125,8 @@
             <template v-slot:item.Reference="{ item, index }">
               <div v-if="editTable == index">
                 <v-textarea
-                  outlined
-                  dense
+                  variant="outlined"
+                  density="compact"
                   class="mt-3"
                   v-model="referenceHelper"
                 ></v-textarea>
@@ -134,68 +135,68 @@
             </template>
             <template v-slot:item.actions="{ index, item }">
               <v-tooltip
-                bottom
+                location="bottom"
                 v-if="editTable == index"
               >
-                <template v-slot:activator="{ on, attrs }">
+                <template v-slot:activator="{ props }">
                   <v-btn
                     v-if="boatID"
-                    v-bind="attrs"
-                    v-on="on"
+                    v-bind="props"
                     :disabled="referenceHelper === '' || historicRecordHelper === ''"
                     icon
-                    class="black--text"
+                    variant="text"
+                    class="text-black"
                     color="success"
                     @click="saveTableToBoat(index)"
                   >
-                    <v-icon small>mdi-check</v-icon>
+                    <v-icon size="small">mdi-check</v-icon>
                   </v-btn>
                   <v-btn
                     v-else
-                    v-bind="attrs"
-                    v-on="on"
+                    v-bind="props"
                     :disabled="referenceHelper === '' || historicRecordHelper === ''"
                     icon
-                    class="black--text"
+                    variant="text"
+                    class="text-black"
                     color="success"
                     @click="saveTableToOwner(index)"
                   >
-                    <v-icon small>mdi-check</v-icon>
+                    <v-icon size="small">mdi-check</v-icon>
                   </v-btn>
                 </template>
                 <span>Save changes</span>
               </v-tooltip>
               <v-tooltip
-                bottom
+                location="bottom"
                 v-if="editTable != index && mode != 'view'"
               >
-                <template v-slot:activator="{ on, attrs }">
+                <template v-slot:activator="{ props }">
                   <v-btn
-                    v-bind="attrs"
-                    v-on="on"
+                    v-bind="props"
                     icon
-                    class="black--text"
+                    variant="text"
+                    class="text-black"
                     @click="changeEditTable(index, item)"
                   >
-                    <v-icon small> mdi-pencil</v-icon>
+                    <v-icon size="small"> mdi-pencil</v-icon>
                   </v-btn>
                 </template>
                 <span>Edit</span>
               </v-tooltip>
 
               <v-tooltip
-                bottom
+                location="bottom"
                 v-if="editTable == index"
               >
-                <template v-slot:activator="{ on, attrs }">
+                <template v-slot:activator="{ props }">
                   <v-btn
-                    v-bind="attrs"
-                    v-on="on"
+                    v-bind="props"
                     icon
-                    class="black--text"
+                    variant="text"
+                    class="text-black"
                     @click="closeEditTable(index)"
                   >
-                    <v-icon small>mdi-close</v-icon>
+                    <v-icon size="small">mdi-close</v-icon>
                   </v-btn>
                 </template>
                 <span>Cancel</span>
@@ -205,7 +206,10 @@
         </v-card>
       </v-col>
     </v-row>
-    <v-overlay :value="overlay">
+    <v-overlay
+      :model-value="overlay"
+      class="align-center justify-center"
+    >
       <v-progress-circular
         indeterminate
         size="64"
@@ -219,12 +223,13 @@ import histories from "../../../controllers/histories"
 export default {
   name: "historicRecord",
   props: ["historicRecords", "mode", "boatID", "ownerID"],
+  emits: ["historicRecordChange"],
   data: () => ({
     search: "",
     headers: [
-      { text: "Historic Record", value: "HistoryText" },
-      { text: "Reference", value: "Reference" },
-      { text: "Actions", value: "actions", sortable: false },
+      { title: "Historic Record", key: "HistoryText" },
+      { title: "Reference", key: "Reference" },
+      { title: "Actions", key: "actions", sortable: false },
     ],
     editTable: -1,
     data: [],
@@ -233,16 +238,12 @@ export default {
     referenceHelper: "",
     overlay: false,
     addingItem: false,
-    options: { itemsPerPage: 50 },
-    pagination: { itemsLength: 0 },
+    itemsPerPage: 50,
   }),
   mounted() {
     this.data = this.historicRecords
   },
   methods: {
-    updatePagination(pagination) {
-      this.pagination = pagination
-    },
     //functions for editing the table values
     changeEditTable(index, item) {
       this.editTable = index
@@ -337,18 +338,14 @@ export default {
       this.addingItem = false
     },
   },
-  computed: {
-    numberOfResults() {
-      return this.pagination.itemsLength < this.pagination.itemsPerPage
-        ? this.pagination.itemsLength
-        : this.pagination.itemsPerPage
-    },
-  },
   watch: {
-    data(val) {
-      if (val != undefined) {
-        this.$emit("historicRecordChange", val)
-      }
+    data: {
+      handler(val) {
+        if (val != undefined) {
+          this.$emit("historicRecordChange", val)
+        }
+      },
+      deep: true,
     },
   },
 }

@@ -8,19 +8,20 @@
 </template>
 
 <script>
-import { mapGetters } from "vuex"
 import { UserRoles } from "../../../authorization"
+import { useCurrentUser } from "../../../use/use-current-user"
 import AdvancedMap from "../components/AdvancedMap.vue"
 
 export default {
   components: { AdvancedMap },
+  setup() {
+    const { userInRole, user } = useCurrentUser()
+    return { userInRole, user }
+  },
   data: () => {
     return {
       showAdvanced: true,
     }
-  },
-  computed: {
-    ...mapGetters(["userInRole", "user"]),
   },
   mounted: function () {
     this.showAdvanced = this.userInRole(UserRoles.ADVANCED_MAPS)

@@ -1,6 +1,6 @@
 <template>
   <v-dialog
-    v-model="dialog"
+    v-model="dialogOpen"
     max-width="600"
     scrollable
   >
@@ -15,10 +15,10 @@
           >
             <v-checkbox
               v-model="selectAll"
-              dense
+              density="compact"
               label="Include all sections"
               hide-details
-              @click="toggleAll()"
+              @update:model-value="toggleAll"
             />
           </v-col>
           <v-col
@@ -29,7 +29,7 @@
           >
             <v-checkbox
               v-model="item.print"
-              dense
+              density="compact"
               hide-details
               :label="`Include ${item.name}`"
             />
@@ -64,6 +64,7 @@ import { PLACE_URL } from "@/urls"
 //import _ from 'lodash';
 export default {
   props: ["dialog", "sitename", "siteId"],
+  emits: ["closeDialog", "showSuccess"],
   data: () => ({
     selectAll: false,
     sections: [
@@ -79,15 +80,21 @@ export default {
     ],
   }),
   computed: {
+    dialogOpen: {
+      get() {
+        return this.dialog
+      },
+      set(value) {
+        if (!value) this.$emit("closeDialog")
+      },
+    },
     hasChecks: function () {
       let test = this.sections.filter((s) => s.print)
       return test.length == 0
     },
   },
   methods: {
-    toggleAll() {
-      let newVal = this.selectAll
-
+    toggleAll(newVal) {
       this.sections.forEach((s) => (s.print = newVal))
     },
     doPrint() {

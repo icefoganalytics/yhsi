@@ -1,16 +1,12 @@
 <template>
   <v-navigation-drawer
     v-model="drawer"
-    absolute
-    right
+    location="right"
     temporary
     width="400"
-    loading
   >
-    <v-list-item loading>
-      <v-list-item-content>
-        <v-list-item-title>Recently Views Sites</v-list-item-title>
-      </v-list-item-content>
+    <v-list-item>
+      <v-list-item-title>Recently Views Sites</v-list-item-title>
     </v-list-item>
 
     <v-divider></v-divider>
@@ -18,8 +14,8 @@
     <v-data-table
       hide-default-footer
       :headers="[
-        { text: 'YHSI Id', value: 'yHSIId' },
-        { text: 'Primary Name', value: 'primaryName' },
+        { title: 'YHSI Id', key: 'yHSIId' },
+        { title: 'Primary Name', key: 'primaryName' },
       ]"
       :items="history"
       @click:row="openSite"
@@ -28,20 +24,24 @@
 </template>
 
 <script>
-import store from "../store"
+import { useSiteHistory } from "../use/use-site-history"
 
 export default {
   name: "Home",
+  setup() {
+    const { siteHistory } = useSiteHistory()
+    return { siteHistory }
+  },
   data: () => ({
-    drawer: null,
+    drawer: false,
     history: [],
   }),
   methods: {
     show() {
       this.drawer = true
-      this.history = store.getters.siteHistory
+      this.history = this.siteHistory
     },
-    openSite(item) {
+    openSite(_event, { item }) {
       this.drawer = false
       this.$router.push(`/sites/${item.id}`)
     },

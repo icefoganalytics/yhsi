@@ -6,12 +6,11 @@
       persistent
       max-width="600px"
     >
-      <template v-slot:activator="{ on, attrs }">
+      <template v-slot:activator="{ props }">
         <v-btn
           color="primary"
-          v-bind="attrs"
-          v-on="on"
-          outlined
+          v-bind="props"
+          variant="outlined"
           class="ml-auto mr-1"
         >
           ADD NEXT OF KIN
@@ -19,7 +18,7 @@
       </template>
       <v-card>
         <v-card-title>
-          <span class="text-h5">New Next of Kin</span>
+          <span class="text-headline-medium">New Next of Kin</span>
         </v-card-title>
         <v-card-text>
           <v-container>
@@ -30,8 +29,8 @@
               <v-row>
                 <v-col cols="6">
                   <v-text-field
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     name="Name"
                     label="Name"
                     v-model="Name"
@@ -40,10 +39,10 @@
                 </v-col>
                 <v-col cols="6">
                   <v-select
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     :items="data"
-                    item-text="Relationship"
+                    item-title="Relationship"
                     return-object
                     name="Relationship"
                     label="Relationship"
@@ -55,8 +54,8 @@
               <v-row>
                 <v-col cols="6">
                   <v-text-field
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     name="Location"
                     label="Location"
                     v-model="Location"
@@ -65,8 +64,8 @@
                 </v-col>
                 <v-col cols="6">
                   <v-text-field
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     name="Quantity"
                     label="Quantity"
                     v-model="Quantity"
@@ -81,15 +80,15 @@
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn
-            color="blue darken-1"
-            text
+            color="blue-darken-1"
+            variant="text"
             @click="dialog = false"
           >
             Close
           </v-btn>
           <v-btn
-            color="blue darken-1"
-            text
+            color="blue-darken-1"
+            variant="text"
             @click="saveNew"
           >
             Save
@@ -105,16 +104,17 @@
       persistent
       max-width="600px"
     >
-      <template #activator="{ on: dialog }">
-        <v-tooltip bottom>
-          <template #activator="{ on: tooltip }">
+      <template #activator="{ props: dialogProps }">
+        <v-tooltip location="bottom">
+          <template #activator="{ props: tooltipProps }">
             <v-btn
-              v-on="{ ...tooltip, ...dialog }"
+              v-bind="{ ...dialogProps, ...tooltipProps }"
               icon
-              class="grey--text text--darken-2"
+              variant="text"
+              class="text-grey-darken-2"
               @click="openEditDialog()"
             >
-              <v-icon small>mdi-pencil</v-icon>
+              <v-icon size="small">mdi-pencil</v-icon>
             </v-btn>
           </template>
           <span>Edit</span>
@@ -123,7 +123,7 @@
 
       <v-card>
         <v-card-title>
-          <span class="text-h5">Edit Kin</span>
+          <span class="text-headline-medium">Edit Kin</span>
         </v-card-title>
         <v-card-text>
           <v-container>
@@ -134,8 +134,8 @@
               <v-row>
                 <v-col cols="6">
                   <v-text-field
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     name="Name"
                     label="Name"
                     v-model="NameEdit"
@@ -144,10 +144,10 @@
                 </v-col>
                 <v-col cols="6">
                   <v-select
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     :items="data"
-                    item-text="Relationship"
+                    item-title="Relationship"
                     return-object
                     name="Relationship"
                     label="Relationship"
@@ -159,8 +159,8 @@
               <v-row>
                 <v-col cols="6">
                   <v-text-field
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     name="Location"
                     label="Location"
                     v-model="LocationEdit"
@@ -169,8 +169,8 @@
                 </v-col>
                 <v-col cols="6">
                   <v-text-field
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     name="Quantity"
                     label="Quantity"
                     v-model="QuantityEdit"
@@ -185,15 +185,15 @@
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn
-            color="blue darken-1"
-            text
+            color="blue-darken-1"
+            variant="text"
             @click="editDialog = false"
           >
             Close
           </v-btn>
           <v-btn
-            color="blue darken-1"
-            text
+            color="blue-darken-1"
+            variant="text"
             @click="saveEdit()"
             :disabled="!form2"
           >
@@ -208,6 +208,7 @@
 <script>
 export default {
   props: ["data", "BurialID", "mode", "kinToEdit"],
+  emits: ["newKinship", "editKinship"],
   data: () => ({
     dialog: false,
     valid: false,

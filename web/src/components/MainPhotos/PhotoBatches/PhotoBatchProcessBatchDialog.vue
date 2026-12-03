@@ -15,10 +15,11 @@
             <v-select
               v-model="record"
               :items="records"
+              item-title="text"
               label="Select Record"
               required
               clearable
-              @change="onRecordChange()"
+              @update:model-value="onRecordChange()"
             ></v-select>
 
             <v-autocomplete
@@ -26,13 +27,13 @@
               :items="items"
               :loading="loading"
               :label="'Search ' + (record ? record : 'Record')"
-              item-text="text"
+              item-title="text"
               item-value="value"
-              outlined
+              variant="outlined"
               clearable
               hide-details
               return-object
-              @update:search-input="runSearch"
+              @update:search="runSearch"
             />
           </v-col>
         </v-row>
@@ -44,8 +45,8 @@
             <v-card-text>
               <v-btn
                 color="warning"
-                x-small
-                fab
+                size="x-small"
+                icon
                 title="Remove"
                 class="float-right"
                 style="margin-top: -6px !important; margin-bottom: 0px !important"
@@ -62,9 +63,9 @@
                 label="Primary Name"
                 class="mx-3"
                 readonly
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></v-text-field>
               <v-row class="mx-3">
                 <v-text-field
@@ -72,9 +73,9 @@
                   label="YHSI Id"
                   class="mb-4"
                   readonly
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                   hide-details
                 ></v-text-field>
                 <v-text-field
@@ -82,9 +83,9 @@
                   label="Community"
                   class="ml-3 mb-4"
                   readonly
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                   hide-details
                 ></v-text-field>
               </v-row>
@@ -95,9 +96,9 @@
                 label="Name"
                 class="mx-3"
                 readonly
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></v-text-field>
             </div>
             <div v-if="record === 'aircrash'">
@@ -106,27 +107,27 @@
                 label="YACSI Number"
                 class="mx-3"
                 readonly
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></v-text-field>
               <v-text-field
                 v-model="selectedRecord.aircrafttype"
                 label="Aircraft Type"
                 class="mx-3"
                 readonly
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></v-text-field>
               <v-text-field
                 v-model="selectedRecord.aircrafttype"
                 label="Aircraft Type"
                 class="mx-3"
                 readonly
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></v-text-field>
             </div>
             <div v-if="record === 'ytplace'">
@@ -135,9 +136,9 @@
                 label="Name"
                 class="mx-3"
                 readonly
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></v-text-field>
             </div>
             <div v-if="record === 'burial'">
@@ -146,18 +147,18 @@
                 label="First Name"
                 class="mx-3"
                 readonly
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></v-text-field>
               <v-text-field
                 v-model="selectedRecord.LastName"
                 label="Last Name"
                 class="mx-3"
                 readonly
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></v-text-field>
             </div>
             <div v-if="record === 'interpretive-sites'">
@@ -166,9 +167,9 @@
                 label="Site Name"
                 class="mx-3"
                 readonly
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></v-text-field>
             </div>
             <div v-if="record === 'people'">
@@ -177,18 +178,18 @@
                 label="Given Name"
                 class="mx-3"
                 readonly
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></v-text-field>
               <v-text-field
                 v-model="selectedRecord.Surname"
                 label="Surname"
                 class="mx-3"
                 readonly
-                dense
-                outlined
-                background-color="white"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
               ></v-text-field>
             </div>
           </v-card>
@@ -197,7 +198,7 @@
       <v-card-actions>
         <v-btn
           color="warning"
-          outlined
+          variant="outlined"
           @click="closeDialog"
         >
           Cancel
@@ -217,13 +218,22 @@
 
 <script>
 import axios from "axios"
-import { mapActions, mapGetters } from "vuex"
+
+import { useCurrentUser } from "@/use/use-current-user"
+import { usePhotosUiState } from "@/use/use-photos-ui-state"
+import { useSnack } from "@/use/use-snack"
 
 import { PHOTO_BATCH_URL, PLACE_URL, YTPLACE_URL } from "../../../urls"
 
 import { api } from "../../../controllers/config"
 
 export default {
+  setup() {
+    const { currentUserId, checkAuthentication } = useCurrentUser()
+    const { batchId } = usePhotosUiState()
+    const { notify } = useSnack()
+    return { currentUserId, checkAuthentication, batchId, notify }
+  },
   data: () => ({
     dialog: false,
     fields: {},
@@ -237,21 +247,15 @@ export default {
       { text: "Interpretive Sites", value: "interpretive-sites" },
       { text: "People", value: "people" },
     ],
-    query: "",
+    query: null,
     search: null,
     items: [],
     loading: false,
     selectedRecord: null,
   }),
   created() {
-    this.loadProfile()
+    this.checkAuthentication()
     this.loadBatch()
-  },
-  computed: {
-    ...mapGetters({
-      currentUserId: "profile/id",
-      batchId: "photos/batchId",
-    }),
   },
   methods: {
     openDialog() {
@@ -262,7 +266,7 @@ export default {
       this.reset()
     },
     onRecordChange() {
-      this.query = ""
+      this.query = null
       this.items = []
       this.selectedRecord = null
     },
@@ -472,13 +476,10 @@ export default {
     async processBatch() {
       // Use community to check that fields have been filled in (user can't save without filling out all required fields)
       if (!this.fields.communityId) {
-        this.$store.commit(
-          "alerts/setText",
-          "Batch attributes must be filled in before processing the batch"
-        )
-        this.$store.commit("alerts/setType", "warning")
-        this.$store.commit("alerts/setTimeout", 5000)
-        this.$store.commit("alerts/setAlert", true)
+        this.notify("Batch attributes must be filled in before processing the batch", {
+          type: "warning",
+          timeout: 5000,
+        })
         return
       }
 
@@ -522,24 +523,15 @@ export default {
         })
         .then(() => {
           this.$router.push(`/photobatches`)
-          this.$store.commit("alerts/setText", "Batch processed successfully")
-          this.$store.commit("alerts/setType", "success")
-          this.$store.commit("alerts/setTimeout", 5000)
-          this.$store.commit("alerts/setAlert", true)
+          this.notify("Batch processed successfully", { type: "success", timeout: 5000 })
         })
         .catch((err) => {
-          this.$store.commit("alerts/setText", err)
-          this.$store.commit("alerts/setType", "warning")
-          this.$store.commit("alerts/setTimeout", 5000)
-          this.$store.commit("alerts/setAlert", true)
+          this.notify(err, { type: "warning", timeout: 5000 })
         })
     },
     reset() {
       this.dialog = false
     },
-    ...mapActions({
-      loadProfile: "profile/loadProfile",
-    }),
   },
   watch: {
     query(newVal) {

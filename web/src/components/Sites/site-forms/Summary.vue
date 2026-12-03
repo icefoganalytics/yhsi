@@ -2,11 +2,11 @@
   <v-card
     class="mb-0"
     tag="section"
-    outlined
-    tile
+    border
+    rounded="0"
   >
     <v-card-title
-      class="mb-0 text-h4"
+      class="mb-0 text-headline-large"
       tag="h2"
     >
       Summary
@@ -16,8 +16,8 @@
         <v-col cols="6">
           <v-text-field
             v-model="place.yHSIId"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             label="YHSI ID"
             required
             :append-icon="isSystemAdmin ? '' : 'mdi-lock'"
@@ -26,14 +26,14 @@
 
           <RecordStatusTypesSelect
             v-model="place.recordStatus"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
           />
 
           <v-text-field
             v-model="place.primaryName"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             label="Primary name"
             required
             :readonly="!isEditing"
@@ -41,58 +41,57 @@
 
           <v-text-field
             v-model="place.fR_PrimaryName"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             label="Primary name (French)"
             :readonly="!isEditing"
           />
 
           <DesignationTypesSelect
             v-model="place.designations"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             clearable
           />
 
           <v-text-field
             v-model="place.fR_Designations"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             label="Designations (French)"
             :readonly="!isEditing"
           />
 
           <CategoryTypesSelect
             v-model="place.category"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
           />
 
           <SiteCategoryTypesSelect
             v-model="place.siteCategories"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             clearable
           />
 
           <RecordTypesSelect
             v-model="place.records"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             clearable
           />
 
           <ContributingResourceTypesSelect
             v-model="place.contributingResources"
-            dense
-            outlined
+            density="compact"
+            variant="outlined"
             required
           />
 
           <v-checkbox
             v-model="place.showInRegister"
-            dense
-            outlined
+            density="compact"
             label="Show in Register?"
           />
         </v-col>
@@ -114,9 +113,9 @@
                 <v-col cols="10">
                   <v-text-field
                     v-model="item.description"
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                     label="Secondary name"
                     hide-details
                     :readonly="!isEditing"
@@ -125,8 +124,8 @@
                 <v-col cols="2">
                   <v-btn
                     color="warning"
-                    x-small
-                    fab
+                    size="x-small"
+                    icon
                     title="Remove"
                     class="my-0 float-right"
                     :readonly="!isEditing"
@@ -157,20 +156,19 @@
               <v-row
                 v-for="(item, i) of place.historicalPatterns"
                 :key="i"
-                class="row"
               >
                 <v-col cols="10">
                   <HistoricalPatternTypesSelect
                     v-model="item.historicalPatternType"
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                   />
                   <v-text-field
                     v-model="item.comments"
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                     label="Comments"
                     required
                     hide-details
@@ -182,8 +180,8 @@
                   <v-btn
                     v-if="isEditing"
                     color="warning"
-                    x-small
-                    fab
+                    size="x-small"
+                    icon
                     title="Remove"
                     class="my-0 float-right"
                     @click="removePattern(i)"
@@ -228,16 +226,17 @@
 
 <script>
 import { pick } from "lodash"
-import { mapActions, mapGetters } from "vuex"
 
-import CategoryTypesSelect from "@/components/Sites/site-forms/CategoryTypesSelect"
-import ContributingResourceTypesSelect from "@/components/Sites/site-forms/ContributingResourceTypesSelect"
-import DesignationTypesSelect from "@/components/Sites/site-forms/DesignationTypesSelect"
-import HistoricalPatternTypesSelect from "@/components/Sites/site-forms/HistoricalPatternTypesSelect"
-import RecordStatusTypesSelect from "@/components/Sites/site-forms/RecordStatusTypesSelect"
-import RecordTypesSelect from "@/components/Sites/site-forms/RecordTypesSelect"
-import SiteCategoryTypesSelect from "@/components/Sites/site-forms/SiteCategoryTypesSelect"
+import CategoryTypesSelect from "@/components/Sites/site-forms/CategoryTypesSelect.vue"
+import ContributingResourceTypesSelect from "@/components/Sites/site-forms/ContributingResourceTypesSelect.vue"
+import DesignationTypesSelect from "@/components/Sites/site-forms/DesignationTypesSelect.vue"
+import HistoricalPatternTypesSelect from "@/components/Sites/site-forms/HistoricalPatternTypesSelect.vue"
+import RecordStatusTypesSelect from "@/components/Sites/site-forms/RecordStatusTypesSelect.vue"
+import RecordTypesSelect from "@/components/Sites/site-forms/RecordTypesSelect.vue"
+import SiteCategoryTypesSelect from "@/components/Sites/site-forms/SiteCategoryTypesSelect.vue"
 import GenericRecordPhotosCard from "@/components/photos/GenericRecordPhotosCard.vue"
+import { usePlace } from "@/use/use-place"
+import { useUserAdministration } from "@/use/use-user-administration"
 
 export default {
   name: "Summary",
@@ -257,21 +256,19 @@ export default {
       required: true,
     },
   },
+  setup() {
+    const { place, save: savePlace } = usePlace()
+    const { isSystemAdmin } = useUserAdministration()
+    return { place, savePlace, isSystemAdmin }
+  },
   data: () => ({}),
   computed: {
-    ...mapGetters({
-      place: "places/place",
-      isSystemAdmin: "users/isSystemAdmin",
-    }),
     isEditing() {
       return this.$route.path.includes("/edit")
     },
   },
   mounted() {},
   methods: {
-    ...mapActions({
-      savePlace: "places/save",
-    }),
     addName() {
       this.place.names.push({ description: "", placeId: this.placeId })
     },

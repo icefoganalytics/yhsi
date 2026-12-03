@@ -12,7 +12,7 @@
     </h3>
 
     <a
-      class="v-btn primary v-size--default mr-5"
+      class="v-btn bg-primary v-size--default mr-5"
       :href="loginLink"
     >
       Click here to sign in
@@ -25,18 +25,22 @@
 
 <script>
 import { applicationName, apiBaseUrl } from "../config"
-import store from "../store"
+import { useCurrentUser } from "../use/use-current-user"
 
 export default {
   name: "Login",
+  setup() {
+    const { isAuthenticated, checkAuthentication } = useCurrentUser()
+    return { isAuthenticated, checkAuthentication }
+  },
   data: () => ({
     loginLink: `${apiBaseUrl}/api/auth/login`,
     title: `Welcome to ${applicationName}`,
     applicationName: applicationName,
   }),
   async created() {
-    await store.dispatch("checkAuthentication")
-    var isAuthenticated = store.getters.isAuthenticated
+    await this.checkAuthentication()
+    var isAuthenticated = this.isAuthenticated
 
     if (isAuthenticated) {
       this.$router.push("/dashboard")

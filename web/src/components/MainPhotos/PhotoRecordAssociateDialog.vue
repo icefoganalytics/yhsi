@@ -16,10 +16,11 @@
               <v-select
                 v-model="record"
                 :items="records"
+                item-title="text"
                 label="Select Record"
                 required
                 clearable
-                @change="onRecordChange()"
+                @update:model-value="onRecordChange()"
               ></v-select>
 
               <v-autocomplete
@@ -27,13 +28,13 @@
                 :items="items"
                 :loading="loading"
                 :label="'Search ' + (record ? record : 'Record')"
-                item-text="text"
+                item-title="text"
                 item-value="value"
-                outlined
+                variant="outlined"
                 clearable
                 hide-details
                 return-object
-                @update:search-input="runSearch"
+                @update:search="runSearch"
               />
             </v-col>
           </v-row>
@@ -45,8 +46,8 @@
               <v-card-text>
                 <v-btn
                   color="warning"
-                  x-small
-                  fab
+                  size="x-small"
+                  icon
                   title="Remove"
                   class="float-right"
                   style="margin-top: -6px !important; margin-bottom: 0px !important"
@@ -63,9 +64,9 @@
                   label="Primary Name"
                   class="mx-3"
                   readonly
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                 ></v-text-field>
                 <v-row class="mx-3">
                   <v-text-field
@@ -73,9 +74,9 @@
                     label="YHSI Id"
                     class="mb-4"
                     readonly
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                     hide-details
                   ></v-text-field>
                   <v-text-field
@@ -83,9 +84,9 @@
                     label="Community"
                     class="ml-3 mb-4"
                     readonly
-                    dense
-                    outlined
-                    background-color="white"
+                    density="compact"
+                    variant="outlined"
+                    bg-color="white"
                     hide-details
                   ></v-text-field>
                 </v-row>
@@ -96,9 +97,9 @@
                   label="Name"
                   class="mx-3"
                   readonly
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                 ></v-text-field>
               </div>
               <div v-if="record === 'aircrash'">
@@ -107,27 +108,27 @@
                   label="YACSI Number"
                   class="mx-3"
                   readonly
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                 ></v-text-field>
                 <v-text-field
                   v-model="selectedRecord.aircrafttype"
                   label="Aircraft Type"
                   class="mx-3"
                   readonly
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                 ></v-text-field>
                 <v-text-field
                   v-model="selectedRecord.aircrafttype"
                   label="Aircraft Type"
                   class="mx-3"
                   readonly
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                 ></v-text-field>
               </div>
               <div v-if="record === 'ytplace'">
@@ -136,9 +137,9 @@
                   label="Name"
                   class="mx-3"
                   readonly
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                 ></v-text-field>
               </div>
               <div v-if="record === 'burial'">
@@ -147,18 +148,18 @@
                   label="First Name"
                   class="mx-3"
                   readonly
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                 ></v-text-field>
                 <v-text-field
                   v-model="selectedRecord.LastName"
                   label="Last Name"
                   class="mx-3"
                   readonly
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                 ></v-text-field>
               </div>
               <div v-if="record === 'interpretive-sites'">
@@ -167,9 +168,9 @@
                   label="Site Name"
                   class="mx-3"
                   readonly
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                 ></v-text-field>
               </div>
               <div v-if="record === 'people'">
@@ -178,18 +179,18 @@
                   label="Given Name"
                   class="mx-3"
                   readonly
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                 ></v-text-field>
                 <v-text-field
                   v-model="selectedRecord.Surname"
                   label="Surname"
                   class="mx-3"
                   readonly
-                  dense
-                  outlined
-                  background-color="white"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
                 ></v-text-field>
               </div>
             </v-card>
@@ -198,9 +199,9 @@
       </v-card-text>
       <v-card-actions>
         <v-btn
-          text
+          variant="text"
           @click="close"
-          class="black--text"
+          class="text-black"
         >
           Close
         </v-btn>
@@ -221,13 +222,20 @@
 <script>
 import axios from "axios"
 import { isNil } from "lodash"
-import { mapActions, mapGetters } from "vuex"
+
+import { useCurrentUser } from "@/use/use-current-user"
+import { useSnack } from "@/use/use-snack"
 
 import { PHOTO_URL, PLACE_URL, YTPLACE_URL } from "../../urls"
 
 import { api } from "../../controllers/config"
 
 export default {
+  setup() {
+    const { currentUserId, checkAuthentication } = useCurrentUser()
+    const { notify } = useSnack()
+    return { currentUserId, checkAuthentication, notify }
+  },
   data: () => ({
     dialog: false,
     fields: {},
@@ -241,20 +249,15 @@ export default {
       { text: "Interpretive Sites", value: "interpretive-sites" },
       { text: "People", value: "people" },
     ],
-    query: "",
+    query: null,
     search: null,
     items: [],
     loading: false,
     selectedRecord: null,
   }),
   created() {
-    this.loadProfile()
+    this.checkAuthentication()
     this.loadPhoto()
-  },
-  computed: {
-    ...mapGetters({
-      currentUserId: "profile/id",
-    }),
   },
   methods: {
     show() {
@@ -262,7 +265,7 @@ export default {
     },
     close() {
       this.record = undefined
-      this.query = ""
+      this.query = null
       this.search = null
       this.items = []
       this.selectedRecord = null
@@ -270,7 +273,7 @@ export default {
       this.reset()
     },
     onRecordChange() {
-      this.query = ""
+      this.query = null
       this.items = []
       this.selectedRecord = null
     },
@@ -467,10 +470,10 @@ export default {
     },
     async associatePhoto() {
       if (isNil(this.selectedRecord)) {
-        this.$store.commit("alerts/setText", "You must pick a record to associate with this photo")
-        this.$store.commit("alerts/setType", "warning")
-        this.$store.commit("alerts/setTimeout", 5000)
-        this.$store.commit("alerts/setAlert", true)
+        this.notify("You must pick a record to associate with this photo", {
+          type: "warning",
+          timeout: 5000,
+        })
         return
       }
 
@@ -517,16 +520,13 @@ export default {
           linkPhotos: [photoData],
         })
         .then(() => {
-          this.$store.commit("alerts/setText", "Photo associated with record successfully")
-          this.$store.commit("alerts/setType", "success")
-          this.$store.commit("alerts/setTimeout", 5000)
-          this.$store.commit("alerts/setAlert", true)
+          this.notify("Photo associated with record successfully", {
+            type: "success",
+            timeout: 5000,
+          })
         })
         .catch((err) => {
-          this.$store.commit("alerts/setText", err)
-          this.$store.commit("alerts/setType", "warning")
-          this.$store.commit("alerts/setTimeout", 5000)
-          this.$store.commit("alerts/setAlert", true)
+          this.notify(err, { type: "warning", timeout: 5000 })
         })
 
       this.close()
@@ -535,9 +535,6 @@ export default {
     reset() {
       this.dialog = false
     },
-    ...mapActions({
-      loadProfile: "profile/loadProfile",
-    }),
   },
   watch: {
     query(newVal) {

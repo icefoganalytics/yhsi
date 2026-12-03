@@ -1,7 +1,7 @@
 <template>
   <div>
     <v-breadcrumbs
-      :items="[{ text: 'Administration', to: '/admin', exact: true }, { text: 'Community' }]"
+      :items="[{ title: 'Administration', to: '/admin', exact: true }, { title: 'Community' }]"
     ></v-breadcrumbs>
 
     <h1>Community</h1>
@@ -12,9 +12,9 @@
           <div class="d-flex mb-6">
             <v-text-field
               prepend-inner-icon="mdi-magnify"
-              background-color="white"
-              outlined
-              dense
+              bg-color="white"
+              variant="outlined"
+              density="compact"
               label="Search"
               v-model="search"
               hide-details
@@ -29,7 +29,7 @@
             :loading="loading"
             :search="search"
             @click:row="handleClick"
-            :footer-props="{ 'items-per-page-options': [10, 30, 100] }"
+            :items-per-page-options="[10, 30, 100]"
             class="clickable-row"
           ></v-data-table>
         </v-card-text>
@@ -37,7 +37,7 @@
     </div>
 
     <EditDialog
-      :dialog="editDialog"
+      v-model:dialog="editDialog"
       :data="displayCommunity"
       @closeEditDialog="editDialog = false"
       @saved="load"
@@ -47,8 +47,8 @@
 
 <script>
 import catalogs from "../../../../controllers/catalogs"
-import EditDialog from "./EditDialog"
-import AddDialog from "./AddDialog"
+import EditDialog from "./EditDialog.vue"
+import AddDialog from "./AddDialog.vue"
 
 export default {
   name: "communitygrid",
@@ -58,8 +58,8 @@ export default {
     communities: [],
     search: "",
     headers: [
-      { text: "Name", value: "Name" },
-      { text: "Name (French)", value: "FR_Name" },
+      { title: "Name", key: "Name" },
+      { title: "Name (French)", key: "FR_Name" },
     ],
     displayCommunity: {},
     editDialog: false,

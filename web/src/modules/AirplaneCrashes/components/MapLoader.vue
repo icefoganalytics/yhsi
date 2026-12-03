@@ -2,19 +2,20 @@
   <v-row>
     <v-col cols="5">
       <v-alert
-        outlined
+        variant="outlined"
         color="primary"
       >
-        <div class="subtitle-1 pb-3">Location</div>
+        <div class="text-body-large pb-3">Location</div>
 
         <v-row>
           <v-col>
             <v-select
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
               :items="coordinateSystemOptions"
               return-object
-              item-text="text"
+              item-title="text"
+              item-value="id"
               label="Coordinate System"
               :disabled="mode !== 'view'"
               v-model="selectedSystem"
@@ -22,12 +23,13 @@
           </v-col>
           <v-col>
             <v-select
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
               disabled
               :items="projectionOptions"
               return-object
-              item-text="name"
+              item-title="name"
+              item-value="id"
               label="Projection"
               v-model="selectedProjection"
             ></v-select>
@@ -39,7 +41,7 @@
           :disabled="mode == 'view'"
         >
           <v-row>
-            <div class="subtitle-1 pl-4">Coordinate</div>
+            <div class="text-body-large pl-4">Coordinate</div>
           </v-row>
 
           <v-row>
@@ -47,8 +49,8 @@
             <v-col cols="9">
               <v-text-field
                 v-model="lat"
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
                 label="Latitude"
                 :rules="[requiredCoordinateRule]"
               >
@@ -60,8 +62,8 @@
             <v-col cols="9">
               <v-text-field
                 v-model="long"
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
                 label="Longitude"
                 :rules="[requiredCoordinateRule]"
               >
@@ -72,8 +74,8 @@
           <v-row v-if="isEmpty">
             <v-col>
               <v-alert
-                dense
-                outlined
+                density="compact"
+                variant="outlined"
                 type="warning"
               >
                 No coordinates...
@@ -83,8 +85,8 @@
           <v-row v-else-if="isOutsideYukon">
             <v-col>
               <v-alert
-                dense
-                outlined
+                density="compact"
+                variant="outlined"
                 type="warning"
               >
                 The location you entered is not in the <strong>Yukon</strong>
@@ -101,21 +103,21 @@
         :disabled="mode == 'view'"
       >
         <v-textarea
-          outlined
-          dense
+          variant="outlined"
+          density="compact"
           label="Crash Location Description"
           v-model="locationDescription"
           :readonly="mode == 'view'"
         ></v-textarea>
         <v-select
-          outlined
-          dense
+          variant="outlined"
+          density="compact"
           label="Location Accuracy"
           v-model="accuracy"
           :items="locationAccuracyOptions"
         ></v-select>
         <v-checkbox
-          :value="!isOutsideYukon"
+          :model-value="!isOutsideYukon"
           :readonly="true"
           label="Crash site within Yukon"
         >
@@ -125,90 +127,33 @@
 
     <v-col cols="5">
       <div>
-        <l-map
+        <div
+          ref="map"
           class="map"
-          ref="myMap"
-          :center="center"
-          :zoom="zoom"
           style="height: 350px; width: 100%"
+        ></div>
+        <div ref="homeControl">
+          <v-card class="pa-2">
+            <v-tooltip location="left">
+              <template v-slot:activator="{ props }">
+                <v-icon
+                  color="primary"
+                  v-bind="props"
+                  @click="recenterMap()"
+                >
+                  mdi-home
+                </v-icon>
+              </template>
+              <span>Home</span>
+            </v-tooltip>
+          </v-card>
+        </div>
+        <div
+          ref="watermarkControl"
+          class="custom-control-watermark"
         >
-          <l-control-layers position="topright"></l-control-layers>
-          <!-- <l-tile-layer
-                    :url="layer.url"
-                    :attribution="layer.attribution"
-                    /> -->
-          <l-tile-layer
-            v-for="map in maps"
-            :key="map.name"
-            :name="map.name"
-            :visible="map.visible"
-            :url="map.url"
-            :attribution="map.attribution"
-            layer-type="base"
-          />
-
-          <!-- <l-polygon
-						:lat-lngs="yukonPolygon.latlngs"
-						:color="yukonPolygon.color"
-						:fillOpacity="0.09"
-					>
-						<l-tooltip content="Yukon" />
-					</l-polygon> -->
-
-          <l-marker
-            :lat-lng="this.siteLocation"
-            :visible="!marker.visible"
-          ></l-marker>
-          <l-marker
-            :visible="marker.visible"
-            :draggable="false"
-            :lat-lng="marker.latLng"
-          >
-            <l-popup :content="marker.tooltip" />
-            <l-tooltip :content="marker.tooltip" />
-          </l-marker>
-          <!-- <l-control :position="'topright'">
-                        <v-card class="pa-2">
-                            <v-tooltip left>
-                                <template v-slot:activator="{ on, attrs }">
-                                    <v-icon
-                                    color="primary"
-                                    dark
-                                    v-bind="attrs"
-                                    v-on="on"
-                                    @click="showTopographicMap = !showTopographicMap"
-                                    >
-                                     {{ showTopographicMap ? 'mdi-image' : 'mdi-image-off' }}
-                                    </v-icon>
-                                </template>
-                                <span>Topographic Map</span>
-                            </v-tooltip>
-                        </v-card>
-                    </l-control> -->
-          <l-control :position="'bottomright'">
-            <v-card class="pa-2">
-              <v-tooltip left>
-                <template v-slot:activator="{ on, attrs }">
-                  <v-icon
-                    color="primary"
-                    dark
-                    v-bind="attrs"
-                    v-on="on"
-                    @click="recenterMap()"
-                  >
-                    mdi-home
-                  </v-icon>
-                </template>
-                <span>Home</span>
-              </v-tooltip>
-            </v-card>
-          </l-control>
-          <l-control
-            :position="'bottomleft'"
-            class="custom-control-watermark"
-            >Crash Site
-          </l-control>
-        </l-map>
+          Crash Site
+        </div>
       </div>
     </v-col>
   </v-row>
@@ -222,22 +167,21 @@
     the changes will be updated on the map to show the desired pin/marker.
 */
 /* eslint-disable */
-import { latLng, Icon } from "leaflet"
+import {
+  latLng,
+  Icon,
+  Control,
+  DomEvent,
+  control,
+  map as createMap,
+  marker as createMarker,
+  tileLayer as createTileLayer,
+} from "leaflet"
 import "leaflet/dist/leaflet.css"
 import markerIcon2xUrl from "leaflet/dist/images/marker-icon-2x.png"
 import markerIconUrl from "leaflet/dist/images/marker-icon.png"
 import markerShadowUrl from "leaflet/dist/images/marker-shadow.png"
-import {
-  LMap,
-  LTileLayer,
-  LControl,
-  LPolygon,
-  LMarker,
-  LTooltip,
-  LPopup,
-  LControlLayers,
-} from "vue2-leaflet"
-import { yukonPolygon, inYukon } from "../../../misc/yukon_territory_polygon"
+import { inYukon } from "../../../misc/yukon_territory_polygon"
 import { AirCrashLocation } from "../models/AircrashModels"
 import proj4 from "proj4"
 
@@ -267,16 +211,7 @@ export default {
       default: "aircrash",
     },
   },
-  components: {
-    LMap,
-    LTileLayer,
-    LControl,
-    // LPolygon,
-    LMarker,
-    LPopup,
-    LTooltip,
-    LControlLayers,
-  },
+  emits: ["update:airCrashLocation"],
   data: () => ({
     flag: 1, // tells the component if it should accept new prop data
     //showTopographicMap: false,
@@ -348,7 +283,6 @@ export default {
         visible: false,
       },
     ],
-    yukonPolygon,
     zoom: 6,
     center: [64.0, -135.0],
     requiredCoordinateRule: (value) => {
@@ -365,7 +299,11 @@ export default {
   mounted() {
     // this.getFields();
     this.fixMarkers()
+    this.initMap()
     ////console.log(proj4);
+  },
+  beforeUnmount() {
+    this.destroyMap()
   },
   methods: {
     fixMarkers() {
@@ -377,8 +315,57 @@ export default {
         shadowUrl: markerShadowUrl,
       })
     },
+    // Leaflet objects are stored on non-reactive instance fields (this.map, this.siteMarker, ...)
+    // so Vue never proxies them.
+    initMap() {
+      this.map = createMap(this.$refs.map, { center: this.center.slice(), zoom: this.zoom })
+
+      const layersControl = control.layers(null, null, { position: "topright" }).addTo(this.map)
+      this.maps.forEach((baseMap) => {
+        const layer = createTileLayer(baseMap.url, { attribution: baseMap.attribution })
+        layersControl.addBaseLayer(layer, baseMap.name)
+        if (baseMap.visible) layer.addTo(this.map)
+      })
+
+      this.defaultMarker = createMarker([0, 0])
+      this.siteMarker = createMarker([0, 0], { draggable: false })
+        .bindPopup(this.marker.tooltip)
+        .bindTooltip(this.marker.tooltip)
+      this.syncMarkers()
+
+      this.addElementControl(this.$refs.homeControl, "bottomright")
+      this.addElementControl(this.$refs.watermarkControl, "bottomleft")
+    },
+    addElementControl(element, position) {
+      const ElementControl = Control.extend({ onAdd: () => element })
+      DomEvent.disableClickPropagation(element)
+      new ElementControl({ position }).addTo(this.map)
+    },
+    setLayerVisible(layer, visible) {
+      if (visible) this.map.addLayer(layer)
+      else this.map.removeLayer(layer)
+    },
+    syncMarkers() {
+      if (!this.map) return
+
+      const [siteLat, siteLng] = this.siteLocation.map(Number)
+      if (!isNaN(siteLat) && !isNaN(siteLng)) this.defaultMarker.setLatLng([siteLat, siteLng])
+
+      const { lat, lng } = latLng(this.marker.latLng)
+      this.siteMarker.setLatLng([lat, lng])
+      this.siteMarker.setPopupContent(this.marker.tooltip)
+      this.siteMarker.setTooltipContent(this.marker.tooltip)
+      this.setLayerVisible(this.siteMarker, this.marker.visible)
+      this.setLayerVisible(this.defaultMarker, !this.marker.visible)
+    },
+    destroyMap() {
+      if (!this.map) return
+
+      this.map.remove()
+      this.map = null
+    },
     recenterMap() {
-      this.$refs.myMap.mapObject.panTo(this.siteLocation)
+      this.map.panTo(this.siteLocation)
       //this.maps[ this.showTopographicMap ? 1 : 0].center = latLng(lat, lng);
     },
     setCenter(lat, lng) {
@@ -506,6 +493,15 @@ export default {
     isOutsideYukon: function () {
       this.airCrashLocation.inYukon = !this.isOutsideYukon || false
       this.$emit("update:airCrashLocation", this.airCrashLocation)
+    },
+    siteLocation() {
+      this.syncMarkers()
+    },
+    marker: {
+      handler() {
+        this.syncMarkers()
+      },
+      deep: true,
     },
   },
 }

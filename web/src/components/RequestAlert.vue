@@ -1,11 +1,10 @@
 <template>
   <v-snackbar
     v-model="alert"
-    :multi-line="true"
+    min-height="68"
     :timeout="timeout == 0 ? -1 : timeout"
     :color="type"
-    outline
-    text
+    variant="tonal"
   >
     <v-icon
       v-if="type == 'success'"
@@ -21,11 +20,10 @@
     >
     {{ text }}
 
-    <template v-slot:action="{ attrs }">
+    <template v-slot:actions>
       <v-btn
         :color="type == 'success' ? 'success' : 'warning'"
-        text
-        v-bind="attrs"
+        variant="text"
         @click="closeAlert()"
       >
         Close
@@ -35,53 +33,12 @@
 </template>
 
 <script>
+import { useSnack } from "@/use/use-snack"
+
 export default {
-  created() {},
-  methods: {
-    closeAlert() {
-      this.$store.commit("alerts/setAlert", false)
-    },
-  },
-  computed: {
-    alert: {
-      get() {
-        return this.$store.getters["alerts/alert"]
-      },
-      set(val) {
-        this.$store.commit("alerts/setAlert", val)
-      },
-    },
-    text: {
-      get() {
-        return this.$store.getters["alerts/text"]
-      },
-      set(val) {
-        this.$store.commit("alerts/setText", val)
-      },
-    },
-    type: {
-      get() {
-        return this.$store.getters["alerts/type"]
-      },
-      set(val) {
-        this.$store.commit("alerts/setType", val)
-      },
-    },
-    timeout: {
-      get() {
-        return this.$store.getters["alerts/timeout"]
-      },
-      set(val) {
-        this.$store.commit("alerts/setTimeout", val)
-      },
-    },
-  },
-  watch: {
-    alert(_old, newv) {
-      if (newv == true) {
-        this.$store.commit("alerts/setAlert", false)
-      }
-    },
+  setup() {
+    const { alert, text, type, timeout, close } = useSnack()
+    return { alert, text, type, timeout, closeAlert: close }
   },
 }
 </script>

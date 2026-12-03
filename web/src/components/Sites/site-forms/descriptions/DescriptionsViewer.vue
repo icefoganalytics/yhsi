@@ -1,67 +1,84 @@
-<template lang="pug">
-v-card.default
-  v-card-title.mb-0.text-h6(tag="h3")
-    | Descriptions
-  v-card-text(tag="form")
-    template(v-if="descriptions.length === 0")
-      span No descriptions
-    template(v-else)
-      div(
-        v-for="(description, i) in descriptions",
-        :key="`description-${i + 1}`"
-      )
-        v-row
-          v-col(cols="6")
-            DescriptionTypeSelect(
-              :value="description.type"
-              readonly
-              dense
-              outlined
-              background-color="white"
-              hide-details
-            )
-        v-row
-          v-col(cols="12")
-            v-textarea(
-              :value="description.descriptionText"
-              readonly
-              label="Description"
-              dense
-              outlined
-              background-color="white"
-              hide-details
-            )
-        v-row
-          v-col(cols="12")
-            v-textarea(
-              :value="description.fR_DescriptionText"
-              readonly
-              label="Description (French)"
-              dense
-              outlined
-              background-color="white"
-              hide-details
-            )
-        v-row.mt-0(v-if="i < descriptions.length - 1")
-          v-col(cols="12")
-            v-divider.my-1.black
+<template>
+  <v-card class="default">
+    <v-card-title
+      class="mb-0 text-headline-small"
+      tag="h3"
+      >Descriptions</v-card-title
+    >
+    <v-card-text tag="form">
+      <template v-if="descriptions.length === 0"><span>No descriptions</span></template>
+      <template v-else>
+        <div
+          v-for="(description, i) in descriptions"
+          :key="`description-${i + 1}`"
+        >
+          <v-row>
+            <v-col cols="6">
+              <DescriptionTypeSelect
+                :model-value="description.type"
+                readonly
+                density="compact"
+                variant="outlined"
+                bg-color="white"
+                hide-details
+              ></DescriptionTypeSelect>
+            </v-col>
+          </v-row>
+          <v-row>
+            <v-col cols="12">
+              <v-textarea
+                :model-value="description.descriptionText"
+                readonly
+                label="Description"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
+                hide-details
+              ></v-textarea>
+            </v-col>
+          </v-row>
+          <v-row>
+            <v-col cols="12">
+              <v-textarea
+                :model-value="description.fR_DescriptionText"
+                readonly
+                label="Description (French)"
+                density="compact"
+                variant="outlined"
+                bg-color="white"
+                hide-details
+              ></v-textarea>
+            </v-col>
+          </v-row>
+          <v-row
+            class="mt-0"
+            v-if="i < descriptions.length - 1"
+          >
+            <v-col cols="12">
+              <v-divider class="my-1 bg-black"></v-divider>
+            </v-col>
+          </v-row>
+        </div>
+      </template>
+    </v-card-text>
+  </v-card>
 </template>
 
 <script>
-import DescriptionTypeSelect from "@/components/Sites/site-forms/descriptions/DescriptionTypeSelect"
+import DescriptionTypeSelect from "@/components/Sites/site-forms/descriptions/DescriptionTypeSelect.vue"
 
 export default {
   name: "DescriptionsViewer",
   components: { DescriptionTypeSelect },
   props: {
-    value: {
+    modelValue: {
       type: Array,
       default: () => [],
     },
   },
   computed: {
     descriptions() {
-      return this.value
+      return this.modelValue
     },
   },
 }

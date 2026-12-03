@@ -3,11 +3,11 @@
     v-model="revisedDateTerm"
     label="Revised Date"
     prepend-icon="mdi-magnify"
-    dense
-    outlined
+    density="compact"
+    variant="outlined"
     clearable
-    background-color="white"
-    @change="$emit('input', filter)"
+    bg-color="white"
+    @update:model-value="$emit('input', filter)"
   />
 </template>
 
@@ -20,6 +20,7 @@ export default {
   name: "RevisedDateContainsFilter",
   restoreFilter: { model: "revisedDateTerm", key: "revisedDateContains" },
   mixins: [restorableFilterMixin],
+  emits: ["input"],
   data: () => ({
     revisedDateTerm: "",
   }),

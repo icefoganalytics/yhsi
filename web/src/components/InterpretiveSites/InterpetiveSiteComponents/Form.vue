@@ -35,7 +35,7 @@
         </v-btn>
         <!-- buttons for the edit state -->
         <v-btn
-          outlined
+          variant="outlined"
           color="warning"
           class="mx-1"
           @click="cancelEdit"
@@ -59,7 +59,6 @@
     <v-row>
       <v-col cols="12">
         <v-form
-          lazy-validation
           v-model="valid"
           ref="intSiteForm"
         >
@@ -68,10 +67,10 @@
             multiple
           >
             <v-expansion-panel>
-              <v-expansion-panel-header>
+              <v-expansion-panel-title>
                 <h2>Site Information</h2>
-              </v-expansion-panel-header>
-              <v-expansion-panel-content>
+              </v-expansion-panel-title>
+              <v-expansion-panel-text>
                 <v-row>
                   <v-col cols="8">
                     <v-row>
@@ -79,16 +78,16 @@
                         <v-text-field
                           name="SiteName"
                           label="Site Name"
-                          outlined
-                          dense
+                          variant="outlined"
+                          density="compact"
                           v-model="fields.SiteName"
                           :readonly="isView"
                         ></v-text-field>
                         <v-text-field
                           name="EstablishedYear"
                           label="Established Year"
-                          outlined
-                          dense
+                          variant="outlined"
+                          density="compact"
                           v-model="fields.EstablishedYear"
                           :readonly="isView"
                         ></v-text-field>
@@ -104,7 +103,7 @@
                         <label> Advanced Notification Signs?</label>
                         <v-radio-group
                           v-model="fields.AdvancedNotification"
-                          row
+                          inline
                         >
                           <v-radio
                             label="Yes"
@@ -118,8 +117,8 @@
 
                         <v-textarea
                           name="NotificationDesc"
-                          outlined
-                          dense
+                          variant="outlined"
+                          density="compact"
                           label="Advanced Notification Description"
                           :readonly="isView"
                           v-model="fields.NotificationDesc"
@@ -137,13 +136,13 @@
                     <EmptyPhotosCard v-else />
                   </v-col>
                 </v-row>
-              </v-expansion-panel-content>
+              </v-expansion-panel-text>
             </v-expansion-panel>
             <v-expansion-panel>
-              <v-expansion-panel-header>
+              <v-expansion-panel-title>
                 <h2>Location</h2>
-              </v-expansion-panel-header>
-              <v-expansion-panel-content>
+              </v-expansion-panel-title>
+              <v-expansion-panel-text>
                 <v-row>
                   <v-col cols="12">
                     <MapLoader
@@ -162,13 +161,13 @@
                     />
                   </v-col>
                 </v-row>
-              </v-expansion-panel-content>
+              </v-expansion-panel-text>
             </v-expansion-panel>
             <v-expansion-panel v-if="!isNew">
-              <v-expansion-panel-header>
+              <v-expansion-panel-title>
                 <h2>Assets</h2>
-              </v-expansion-panel-header>
-              <v-expansion-panel-content>
+              </v-expansion-panel-title>
+              <v-expansion-panel-text>
                 <v-row>
                   <v-col
                     cols="12"
@@ -185,8 +184,7 @@
                       @newAsset="newAsset"
                     />
                     <v-btn
-                      outlined
-                      dense
+                      variant="outlined"
                       color="primary"
                       @click="showAssetDisabled"
                       >{{ showAllAssets ? "SHOW LESS" : "SHOW MORE" }}</v-btn
@@ -234,13 +232,13 @@
                     </v-data-table>
                   </v-col>
                 </v-row>
-              </v-expansion-panel-content>
+              </v-expansion-panel-text>
             </v-expansion-panel>
             <v-expansion-panel v-if="!isNew">
-              <v-expansion-panel-header>
+              <v-expansion-panel-title>
                 <h2>Actions</h2>
-              </v-expansion-panel-header>
-              <v-expansion-panel-content>
+              </v-expansion-panel-title>
+              <v-expansion-panel-text>
                 <v-row>
                   <v-col
                     cols="12"
@@ -257,8 +255,7 @@
                       @newAction="newAction"
                     />
                     <v-btn
-                      outlined
-                      dense
+                      variant="outlined"
                       color="primary"
                       @click="showActionDisabled"
                       >{{ showAllActions ? "SHOW LESS" : "SHOW MORE" }}</v-btn
@@ -302,13 +299,13 @@
                     </v-data-table>
                   </v-col>
                 </v-row>
-              </v-expansion-panel-content>
+              </v-expansion-panel-text>
             </v-expansion-panel>
             <v-expansion-panel v-if="!isNew">
-              <v-expansion-panel-header>
+              <v-expansion-panel-title>
                 <h2>Inspections</h2>
-              </v-expansion-panel-header>
-              <v-expansion-panel-content>
+              </v-expansion-panel-title>
+              <v-expansion-panel-text>
                 <v-row>
                   <v-col
                     cols="12"
@@ -358,13 +355,16 @@
                     </v-data-table>
                   </v-col>
                 </v-row>
-              </v-expansion-panel-content>
+              </v-expansion-panel-text>
             </v-expansion-panel>
           </v-expansion-panels>
         </v-form>
       </v-col>
     </v-row>
-    <v-overlay :value="overlay">
+    <v-overlay
+      :model-value="overlay"
+      class="align-center justify-center"
+    >
       <v-progress-circular
         indeterminate
         size="64"
@@ -377,7 +377,7 @@
 import GenericRecordPhotosCard from "@/components/photos/GenericRecordPhotosCard.vue"
 import EmptyPhotosCard from "@/components/photos/EmptyPhotosCard.vue"
 
-import MaintainerList from "./MaintainerList"
+import MaintainerList from "./MaintainerList.vue"
 import interpretiveSites from "../../../controllers/interpretive-sites"
 import catalogs from "../../../controllers/catalogs"
 import InspectionDialog from "../Dialogs/InspectionDialog.vue"
@@ -415,27 +415,27 @@ export default {
     menu2: false,
     showSave: 0,
     actionHeaders: [
-      { text: "Action Required", value: "ActionDesc" },
-      { text: "To be Completed by", value: "CompletedBy" },
-      { text: "Priority", value: "Priority" },
-      { text: "Completed date", value: "ActionCompleteDate" },
-      { text: "Completion Notes", value: "CompletionDesc" },
+      { title: "Action Required", key: "ActionDesc" },
+      { title: "To be Completed by", key: "CompletedBy" },
+      { title: "Priority", key: "Priority" },
+      { title: "Completed date", key: "ActionCompleteDate" },
+      { title: "Completion Notes", key: "CompletionDesc" },
     ],
     inspectionHeaders: [
-      { text: "Inspection Date", value: "InspectionDate" },
-      { text: "Description", value: "Description" },
-      { text: "Inspected by", value: "InspectedBy" },
-      { text: "", value: "actions" },
+      { title: "Inspection Date", key: "InspectionDate" },
+      { title: "Description", key: "Description" },
+      { title: "Inspected by", key: "InspectedBy" },
+      { title: "", key: "actions" },
     ],
     assetHeaders: [
-      { text: "Category", value: "Category" },
-      { text: "Type", value: "Type" },
-      { text: "Size", value: "Size" },
-      { text: "Sign Text", value: "SignText" },
-      { text: "Description", value: "Description" },
-      { text: "Maintained", value: "Maintained" },
-      { text: "Install Date", value: "InstallDate" },
-      { text: "Status", value: "Status" },
+      { title: "Category", key: "Category" },
+      { title: "Type", key: "Type" },
+      { title: "Size", key: "Size" },
+      { title: "Sign Text", key: "SignText" },
+      { title: "Description", key: "Description" },
+      { title: "Maintained", key: "Maintained" },
+      { title: "Install Date", key: "InstallDate" },
+      { title: "Status", key: "Status" },
     ],
     //rules
     notifRules: [
@@ -670,7 +670,7 @@ export default {
       if (index > -1) {
         let val = this.fields.Occupations[index]
         val.deleted = true
-        this.$set(this.fields.Occupations, index, val)
+        this.fields.Occupations[index] = val
       }
     },
     editOccupation(val, index) {
@@ -679,7 +679,7 @@ export default {
         delete val.edit
         val.new = true
       }
-      this.$set(this.fields.Occupations, index, val)
+      this.fields.Occupations[index] = val
     },
     save(date) {
       this.$refs.menu.save(date)
@@ -731,20 +731,20 @@ export default {
     },
     breadcrumbs() {
       const crumbs = [
-        { text: "Home", to: "/", exact: true },
-        { text: "Interpretive Sites", to: "/interpretive-sites", exact: true },
+        { title: "Home", to: "/", exact: true },
+        { title: "Interpretive Sites", to: "/interpretive-sites", exact: true },
       ]
       if (this.isNew) {
-        crumbs.push({ text: "New Site", disabled: true })
+        crumbs.push({ title: "New Site", disabled: true })
       } else if (this.isEdit) {
         crumbs.push({
-          text: this.fields.SiteName || "Site",
+          title: this.fields.SiteName || "Site",
           to: `/interpretive-sites/${this.$route.params.id}/view`,
           exact: true,
         })
-        crumbs.push({ text: "Edit", disabled: true })
+        crumbs.push({ title: "Edit", disabled: true })
       } else {
-        crumbs.push({ text: this.fields.SiteName || "Site", disabled: true })
+        crumbs.push({ title: this.fields.SiteName || "Site", disabled: true })
       }
       return crumbs
     },

@@ -1,6 +1,6 @@
 <template>
   <v-btn
-    class="black--text mx-1"
+    class="text-black mx-1"
     @click="exportPDF"
   >
     <v-icon class="mr-1">mdi-printer</v-icon>
@@ -49,7 +49,7 @@ export default {
     mapData() {
       let props = Object.getOwnPropertyNames(this.data)
       props = _.filter(props, (x) => x != "photos" && x != "historicRecords")
-      this.toPrint.general = _.pickBy(this.data, (_, key) => _.includes(props, key))
+      this.toPrint.general = _.pickBy(this.data, (_value, key) => _.includes(props, key))
       this.toPrint.photos = this.data.photos
 
       this.toPrint.historicRecords = []

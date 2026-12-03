@@ -1,18 +1,13 @@
 <template>
   <v-app>
     <v-app-bar
-      app
       color="#fff"
       flat
       height="70"
       style="left: 0; border-bottom: 3px #f3b228 solid"
     >
-      <!-- <v-icon color="#f3b228" class="mr-5">{{ applicationIcon }}</v-icon> -->
-      <img
-        src="/yukon.svg"
-        style="margin: -8px 85px 0 0"
-        height="44"
-      />
+      <AppLogo />
+
       <v-toolbar-title
         tag="h1"
         class="mb-0"
@@ -31,23 +26,19 @@
       <v-spacer></v-spacer>
 
       <div v-if="isAuthenticated">
-        <v-menu
-          offset-y
-          class="ml-0"
-        >
-          <template v-slot:activator="{ on, attrs }">
+        <v-menu class="ml-0">
+          <template v-slot:activator="{ props }">
             <v-btn
-              text
+              variant="text"
               color="primary"
-              v-bind="attrs"
-              v-on="on"
+              v-bind="props"
             >
               Navigation <v-icon>mdi-menu-down</v-icon>
             </v-btn>
           </template>
 
           <v-list
-            dense
+            density="compact"
             style="min-width: 200px"
           >
             <v-list-item to="/dashboard">
@@ -135,6 +126,7 @@
 
         <v-btn
           icon
+          variant="text"
           color="primary"
           class="mr-2"
           title="Recently visited"
@@ -145,46 +137,43 @@
 
         <span>{{ username }}</span>
         <v-menu
-          bottom
-          left
+          location="bottom end"
           class="ml-0"
         >
-          <template v-slot:activator="{ on, attrs }">
+          <template v-slot:activator="{ props }">
             <v-btn
               icon
+              variant="text"
               color="primary"
-              v-bind="attrs"
-              v-on="on"
+              v-bind="props"
             >
               <v-icon>mdi-dots-vertical</v-icon>
             </v-btn>
           </template>
 
           <v-list
-            dense
+            density="compact"
             style="min-width: 200px"
           >
-            <v-list-item to="/profile">
-              <v-list-item-icon>
-                <v-icon>mdi-account</v-icon>
-              </v-list-item-icon>
+            <v-list-item
+              to="/profile"
+              prepend-icon="mdi-account"
+            >
               <v-list-item-title>My profile</v-list-item-title>
             </v-list-item>
             <v-list-item
               to="/admin"
               v-if="userInRole([UserRoles.ADMINISTRATOR])"
+              prepend-icon="mdi-cogs"
             >
-              <v-list-item-icon>
-                <v-icon>mdi-cogs</v-icon>
-              </v-list-item-icon>
               <v-list-item-title>Administration</v-list-item-title>
             </v-list-item>
 
             <v-divider />
-            <v-list-item @click="signOut">
-              <v-list-item-icon>
-                <v-icon>mdi-exit-run</v-icon>
-              </v-list-item-icon>
+            <v-list-item
+              prepend-icon="mdi-exit-run"
+              @click="signOut"
+            >
               <v-list-item-title>Sign out</v-list-item-title>
             </v-list-item>
           </v-list>
@@ -219,18 +208,22 @@
 </template>
 
 <script>
-import { mapGetters } from "vuex"
 import { UserRoles } from "./authorization"
 
-import store from "./store"
 import * as config from "./config"
 import { LOGOUT_URL } from "./urls"
+import { useCurrentUser } from "./use/use-current-user"
 
+import AppLogo from "@/layouts/logo/AppLogo.vue"
 import RequestAlert from "./components/RequestAlert.vue"
 
 export default {
   name: "App",
-  components: { RequestAlert },
+  components: { AppLogo, RequestAlert },
+  setup() {
+    const { isAuthenticated, userInRole, fullName, checkAuthentication } = useCurrentUser()
+    return { isAuthenticated, userInRole, username: fullName, checkAuthentication }
+  },
   data: () => ({
     dialog: false,
     drawer: null,
@@ -242,12 +235,8 @@ export default {
     applicationIcon: config.applicationIcon,
     UserRoles: UserRoles,
   }),
-  computed: {
-    ...mapGetters(["isAuthenticated", "userInRole"]),
-    ...mapGetters({ username: "fullName" }),
-  },
   async mounted() {
-    await store.dispatch("checkAuthentication")
+    await this.checkAuthentication()
   },
   methods: {
     signOut: function () {

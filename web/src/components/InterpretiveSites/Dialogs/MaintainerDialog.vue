@@ -6,13 +6,12 @@
       persistent
       max-width="600px"
     >
-      <template v-slot:activator="{ on, attrs }">
+      <template v-slot:activator="{ props }">
         <v-btn
           color="primary"
-          outlined
+          variant="outlined"
           class="ml-auto mr-1"
-          v-bind="attrs"
-          v-on="on"
+          v-bind="props"
           @click="openNewDialog"
         >
           ADD MAINTAINER
@@ -25,7 +24,7 @@
               class="d-flex flex-row"
               cols="12"
             >
-              <span class="text-h5 mt-3">New Maintainer</span>
+              <span class="text-headline-medium mt-3">New Maintainer</span>
               <v-spacer></v-spacer>
             </v-col>
           </v-row>
@@ -40,11 +39,11 @@
               <v-row>
                 <v-col cols="12">
                   <v-select
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     name="Maintainer"
                     label="Maintainer"
-                    item-text="MaintOwnName"
+                    item-title="MaintOwnName"
                     return-object
                     :items="maintainerOpts"
                     :loading="loadingMaintainers"
@@ -60,15 +59,15 @@
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn
-            color="blue darken-1"
-            text
+            color="blue-darken-1"
+            variant="text"
             @click="dialog = false"
           >
             Close
           </v-btn>
           <v-btn
-            color="blue darken-1"
-            text
+            color="blue-darken-1"
+            variant="text"
             :disabled="!valid"
             @click="saveNew"
           >
@@ -84,16 +83,17 @@
       persistent
       max-width="800px"
     >
-      <template #activator="{ on: dialog }">
-        <v-tooltip bottom>
-          <template #activator="{ on: tooltip }">
+      <template #activator="{ props: dialogProps }">
+        <v-tooltip location="bottom">
+          <template #activator="{ props: tooltipProps }">
             <v-btn
-              v-on="{ ...tooltip, ...dialog }"
+              v-bind="{ ...dialogProps, ...tooltipProps }"
               icon
-              class="grey--text text--darken-2"
+              variant="text"
+              class="text-grey-darken-2"
               @click="openEditDialog()"
             >
-              <v-icon small>mdi-eye</v-icon>
+              <v-icon size="small">mdi-eye</v-icon>
             </v-btn>
           </template>
           <span>View</span>
@@ -107,10 +107,10 @@
               class="d-flex flex-row"
               cols="12"
             >
-              <span class="text-h5 mt-3">{{ textMode }} Action</span>
+              <span class="text-headline-medium mt-3">{{ textMode }} Action</span>
               <v-spacer></v-spacer>
               <v-btn
-                text
+                variant="text"
                 v-if="!internalEditMode"
                 color="success"
                 @click="editMode"
@@ -139,8 +139,8 @@
 										:rules="rules"
 									></v-select> -->
                   <v-text-field
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     name="Site"
                     disabled
                     v-model="editFields.SiteName"
@@ -149,8 +149,8 @@
 
                   <v-text-field
                     :disabled="!internalEditMode"
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     name="CreatedBy"
                     label="Created By"
                     v-model="editFields.CreatedBy"
@@ -159,16 +159,16 @@
                 </v-col>
                 <v-col cols="6">
                   <v-autocomplete
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     clearable
                     :disabled="!internalEditMode"
                     @click="searchInspections"
                     :items="inspectionList"
-                    :search-input.sync="inspectionSearch"
+                    v-model:search="inspectionSearch"
                     :loading="loadingInspections"
                     name="Inspection"
-                    item-text="Description"
+                    item-title="Description"
                     return-object
                     label="Inspection"
                     v-model="editFields.Inspection"
@@ -176,8 +176,8 @@
 
                   <v-text-field
                     :disabled="!internalEditMode"
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     name="CreatedDate"
                     label="Created Date"
                     v-model="editFields.CreatedDate"
@@ -189,8 +189,8 @@
                 <v-col cols="6">
                   <v-text-field
                     :disabled="!internalEditMode"
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     name="ActionDescription"
                     label="Action Description"
                     v-model="editFields.ActionDesc"
@@ -199,8 +199,8 @@
 
                   <v-select
                     :disabled="!internalEditMode"
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     name="Priority"
                     label="Priority"
                     :items="priorityList"
@@ -210,8 +210,8 @@
 
                   <v-text-field
                     :disabled="!internalEditMode"
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     name="ToBeCompleted"
                     label="To Be Completed Date"
                     v-model="editFields.ToBeCompleteDate"
@@ -221,8 +221,8 @@
                 <v-col cols="6">
                   <v-text-field
                     :disabled="!internalEditMode"
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     name="CompletedBy"
                     label="Completed By"
                     v-model="editFields.CompletedBy"
@@ -231,8 +231,8 @@
 
                   <v-text-field
                     :disabled="!internalEditMode"
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     name="CompletedDate"
                     label="Completed Date"
                     v-model="editFields.ActionCompleteDate"
@@ -244,8 +244,8 @@
                 <v-col cols="12">
                   <v-textarea
                     :disabled="!internalEditMode"
-                    outlined
-                    dense
+                    variant="outlined"
+                    density="compact"
                     name="Notes"
                     label="Notes"
                     v-model="editFields.CompletionDesc"
@@ -258,16 +258,16 @@
         </v-card-text>
         <v-card-actions>
           <v-btn
-            color="grey darken-1"
-            text
+            color="grey-darken-1"
+            variant="text"
             @click="closeDialog()"
           >
             Close{{ cancelActive }}
           </v-btn>
           <v-spacer></v-spacer>
           <v-btn
-            color="blue darken-1"
-            text
+            color="blue-darken-1"
+            variant="text"
             @click="saveEdit()"
             :disabled="!form2"
           >
@@ -284,6 +284,7 @@ import catalogs from "../../../controllers/catalogs"
 import interpretiveSites from "../../../controllers/interpretive-sites"
 export default {
   props: ["type", "Site", "Inspection", "data", "mode", "dataToEdit"],
+  emits: ["deletedAction", "newMaintainer"],
   components: {},
   data: () => ({
     //new Dialog
@@ -306,9 +307,9 @@ export default {
     fieldsHistory: null,
     internalEditMode: false,
     documentHeaders: [
-      { text: "Document Name", value: "DocumentName" },
-      { text: "Date Uploaded", value: "DateUploaded" },
-      { text: "Uploader", value: "Uploader" },
+      { title: "Document Name", key: "DocumentName" },
+      { title: "Date Uploaded", key: "DateUploaded" },
+      { title: "Uploader", key: "Uploader" },
     ],
     priorityList: ["High", "Med", "Low"],
     loading: false,

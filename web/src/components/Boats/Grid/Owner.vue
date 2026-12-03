@@ -2,18 +2,19 @@
   <v-container fluid>
     <v-row>
       <v-col>
-        <v-data-table
+        <v-data-table-server
           :items="filteredData"
           :headers="headers"
           :loading="loading"
           :search="search"
-          :options.sync="options"
-          :server-items-length="totalLength"
+          v-model:items-per-page="options.itemsPerPage"
+          :items-length="totalLength"
+          @update:options="updateOptions"
           @click:row="handleClick"
-          :footer-props="{ 'items-per-page-options': [10, 30, 50, 100] }"
+          :items-per-page-options="[10, 30, 50, 100]"
           class="clickable-row"
         >
-        </v-data-table>
+        </v-data-table-server>
       </v-col>
     </v-row>
   </v-container>
@@ -21,12 +22,19 @@
 
 <script>
 import owners from "../../../controllers/owners"
+
+import { useBoatsUiState } from "@/use/use-boats-ui-state"
+
 export default {
   name: "boatsGrid",
+  setup() {
+    const { owners: storeOwners, ownerTableOptions, ownerSearch: search } = useBoatsUiState()
+    return { storeOwners, ownerTableOptions, search }
+  },
   data: () => ({
     loading: false,
     owners: [],
-    headers: [{ text: "Owner", value: "OwnerName" }],
+    headers: [{ title: "Owner", key: "OwnerName" }],
     filterOptions: [
       { name: "Boat Name" },
       { name: "Owner" },
@@ -37,25 +45,25 @@ export default {
       { name: "Vessel Type" },
     ],
     //table options
-    page: 0,
-    pageCount: 6,
-    options: { itemsPerPage: 50 },
+    options: { page: 1, itemsPerPage: 50, sortBy: [] },
     totalLength: 100,
   }),
-  mounted() {
-    this.getDataFromApi()
-  },
   methods: {
-    handleClick(value) {
+    updateOptions(options) {
+      this.options = options
+      this.getDataFromApi()
+    },
+    handleClick(_event, { item }) {
       //Redirects the user to the edit user form
       this.$router.push({
         name: "ownerView",
-        params: { id: value.id },
+        params: { id: item.id },
       })
     },
     async getDataFromApi() {
       this.loading = true
-      let { page, itemsPerPage, sortBy, sortDesc } = this.options
+      let { page, itemsPerPage, sortBy } = this.options
+      const sort = sortBy[0]
       page = page > 0 ? page - 1 : 0
       itemsPerPage = itemsPerPage === undefined ? 10 : itemsPerPage
       let textToMatch = this.search
@@ -63,41 +71,28 @@ export default {
         page,
         itemsPerPage,
         textToMatch,
-        sortBy[0],
-        sortDesc[0] ? "desc" : "asc"
+        sort ? sort.key : undefined,
+        sort && sort.order === "desc" ? "desc" : "asc"
       )
 
       this.owners = data.body
       this.totalLength = data.count
       //console.log(data);
-      this.$store.commit("boats/setOwners", this.owners)
-      this.$store.commit("boats/setOwnerTableOptions", this.options)
+      this.storeOwners = this.owners
+      this.ownerTableOptions = this.options
       this.loading = false
     },
   },
   computed: {
-    search() {
-      return this.$store.getters["boats/ownerSearch"]
-    },
     filteredData() {
       // returns a filtered users array depending on the selected filters
       return this.owners
     },
   },
   watch: {
-    options: {
-      handler() {
-        this.getDataFromApi()
-      },
-      deep: true,
-    },
     /* eslint-disable */
     selectedFilters(newv, oldv) {
       ////console.log(oldv,newv);
-    },
-    search(newv, oldv) {
-      //this.search = newv;
-      this.getDataFromApi()
     } /* eslint-enable */,
   },
 }

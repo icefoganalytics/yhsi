@@ -507,32 +507,35 @@ export default {
     intSites: [],
   }),
   created() {
-    if (this.fields.rowId) {
-      // Fetch associations
-      axios.get(`${PHOTO_URL}/${this.fields.rowId}/place`).then((resp) => {
-        this.sites = resp.data.data
-      })
-      axios.get(`${PHOTO_URL}/${this.fields.rowId}/ytplace`).then((resp) => {
-        this.places = resp.data.data
-      })
-      axios.get(`${PHOTO_URL}/${this.fields.rowId}/boat`).then((resp) => {
-        this.boats = resp.data.data
-      })
-      axios.get(`${PHOTO_URL}/${this.fields.rowId}/aircrash`).then((resp) => {
-        this.aircrashes = resp.data.data
-      })
-      axios.get(`${PHOTO_URL}/${this.fields.rowId}/people`).then((resp) => {
-        this.people = resp.data.data
-      })
-      axios.get(`${PHOTO_URL}/${this.fields.rowId}/burial`).then((resp) => {
-        this.burials = resp.data.data
-      })
-      axios.get(`${PHOTO_URL}/${this.fields.rowId}/interpretive-sites`).then((resp) => {
-        this.intSites = resp.data.data
-      })
-    }
+    this.loadAssociations()
   },
   methods: {
+    loadAssociations() {
+      const rowId = this.fields.rowId
+      if (!rowId) return
+
+      axios.get(`${PHOTO_URL}/${rowId}/place`).then((resp) => {
+        this.sites = resp.data.data
+      })
+      axios.get(`${PHOTO_URL}/${rowId}/ytplace`).then((resp) => {
+        this.places = resp.data.data
+      })
+      axios.get(`${PHOTO_URL}/${rowId}/boat`).then((resp) => {
+        this.boats = resp.data.data
+      })
+      axios.get(`${PHOTO_URL}/${rowId}/aircrash`).then((resp) => {
+        this.aircrashes = resp.data.data
+      })
+      axios.get(`${PHOTO_URL}/${rowId}/people`).then((resp) => {
+        this.people = resp.data.data
+      })
+      axios.get(`${PHOTO_URL}/${rowId}/burial`).then((resp) => {
+        this.burials = resp.data.data
+      })
+      axios.get(`${PHOTO_URL}/${rowId}/interpretive-sites`).then((resp) => {
+        this.intSites = resp.data.data
+      })
+    },
     validate() {
       this.$refs.siteRecordForm.validate()
     },

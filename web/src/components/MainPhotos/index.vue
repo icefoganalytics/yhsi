@@ -260,7 +260,11 @@
       @closeDialog="closeDialog"
     />
 
-    <PhotoRecordAssociateDialog ref="photoRecordAssociateDialogRef" />
+    <PhotoRecordAssociateDialog
+      ref="photoRecordAssociateDialogRef"
+      :photo-row-id="fields.rowId"
+      @associated="$refs.siteRecord.loadAssociations()"
+    />
   </div>
 </template>
 

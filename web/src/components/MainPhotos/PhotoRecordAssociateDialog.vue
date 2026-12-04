@@ -227,11 +227,18 @@ import { useCurrentUser } from "@/use/use-current-user"
 import { useSnack } from "@/use/use-snack"
 import { recordPhotosLinkUrl } from "@/utils/record-photos-link-url"
 
-import { PHOTO_URL, PLACE_URL, YTPLACE_URL } from "../../urls"
+import { PLACE_URL, YTPLACE_URL } from "../../urls"
 
 import { api } from "../../controllers/config"
 
 export default {
+  props: {
+    photoRowId: {
+      type: String,
+      default: null,
+    },
+  },
+  emits: ["associated"],
   setup() {
     const { currentUserId, checkAuthentication } = useCurrentUser()
     const { notify } = useSnack()
@@ -239,7 +246,6 @@ export default {
   },
   data: () => ({
     dialog: false,
-    fields: {},
     record: undefined,
     records: [
       { text: "Site", value: "place" },
@@ -258,7 +264,6 @@ export default {
   }),
   created() {
     this.checkAuthentication()
-    this.loadPhoto()
   },
   methods: {
     show() {
@@ -457,18 +462,6 @@ export default {
         this.loading = false
       }
     },
-    async loadPhoto() {
-      try {
-        this.loading = true
-        await axios.get(`${PHOTO_URL}/${localStorage.currentRowId}`).then((resp) => {
-          this.fields = resp.data.data
-        })
-      } catch (error) {
-        console.error(error)
-      } finally {
-        this.loading = false
-      }
-    },
     async associatePhoto() {
       if (isNil(this.selectedRecord)) {
         this.notify("You must pick a record to associate with this photo", {
@@ -513,25 +506,18 @@ export default {
           throw new Error("Invalid record type")
       }
 
-      // eslint-disable-next-line no-unused-vars
-      const { ThumbFile, ...photoData } = this.fields
+      try {
+        await api.post(recordPhotosLinkUrl(this.record, id), {
+          linkPhotos: [{ rowId: this.photoRowId }],
+        })
+      } catch (error) {
+        this.notify(error, { type: "warning", timeout: 5000 })
+        return
+      }
 
-      await api
-        .post(recordPhotosLinkUrl(this.record, id), {
-          linkPhotos: [photoData],
-        })
-        .then(() => {
-          this.notify("Photo associated with record successfully", {
-            type: "success",
-            timeout: 5000,
-          })
-        })
-        .catch((err) => {
-          this.notify(err, { type: "warning", timeout: 5000 })
-        })
-
+      this.notify("Photo associated with record successfully", { type: "success", timeout: 5000 })
       this.close()
-      this.$router.go(0)
+      this.$emit("associated")
     },
     reset() {
       this.dialog = false

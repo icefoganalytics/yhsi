@@ -15,10 +15,12 @@
   "license": "ISC",
   "dependencies": {
     "@sentry/node": "^7.53.1",
+    "@sequelize/core": "^7.0.0-alpha.48",
+    "@sequelize/mssql": "^7.0.0-alpha.48",
     "@types/axios": "^0.14.0",
     "cors": "^2.8.5",
     "date-fns": "^3.6.0",
-    "dotenv": "^8.6.0",
+    "dotenv": "^16.6.1",
     "express": "^4.17.1",
     "express-handlebars": "^7.1.2",
     "express-openid-connect": "^2.7.2",
@@ -37,7 +39,6 @@
   },
   "devDependencies": {
     "@types/cors": "^2.8.12",
-    "@types/dotenv": "^8.2.0",
     "@types/express": "^4.17.13",
     "@types/express-session": "^1.17.0",
     "@types/lodash": "^4.14.172",

@@ -316,7 +316,12 @@ boatsRouter.post(
 
 boatsRouter.post(
   "/:boatId/photos/link",
-  authorize([UserRoles.SITE_ADMIN, UserRoles.SITE_EDITOR, UserRoles.ADMINISTRATOR]),
+  authorize([
+    UserRoles.SITE_ADMIN,
+    UserRoles.SITE_EDITOR,
+    UserRoles.ADMINISTRATOR,
+    UserRoles.BOATS_EDITOR,
+  ]),
   async (request: Request, response: Response) => {
     try {
       const { boatId } = request.params

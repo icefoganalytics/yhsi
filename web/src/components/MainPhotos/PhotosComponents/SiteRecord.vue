@@ -73,7 +73,7 @@
                     title="Remove"
                     class="float-right"
                     style="margin-top: -6px !important; margin-bottom: 0px !important"
-                    @click="deleteAssociation('place', item.personId)"
+                    @click="deleteAssociation('place', item.id)"
                   >
                     <v-icon>mdi-close</v-icon>
                   </v-btn>

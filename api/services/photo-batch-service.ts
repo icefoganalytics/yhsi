@@ -3,8 +3,19 @@ import _ from "lodash"
 import db from "@/db/db-client"
 
 import { QueryStatement, SortStatement } from "./"
-import { PhotoBatch, PhotoBatchPhoto, PHOTO_BATCH_FIELDS } from "../data"
+import {
+  PhotoBatch,
+  PhotoBatchAssociation,
+  PhotoBatchAssociationRecordType,
+  PhotoBatchPhoto,
+  PHOTO_BATCH_FIELDS,
+} from "../data"
 import { normalizeSubjects } from "../utils/subjects"
+
+export type PhotoBatchAssociationRecord = {
+  name: string
+  description: string | null
+}
 
 export class PhotoBatchService {
   async getAll(skip: number, take: number): Promise<Array<any>> {
@@ -203,5 +214,93 @@ export class PhotoBatchService {
         "photoFileName",
         "photoContentType",
       ])
+  }
+
+  async getAssociations(photoBatchId: string | number): Promise<PhotoBatchAssociation[]> {
+    return db("PhotoBatchAssociation")
+      .select<PhotoBatchAssociation[]>([
+        "Id as id",
+        "PhotoBatchId as photoBatchId",
+        "RecordType as recordType",
+        "RecordId as recordId",
+      ])
+      .where({ PhotoBatchId: photoBatchId })
+      .orderBy("Id")
+  }
+
+  async addAssociation(
+    photoBatchId: number,
+    recordType: PhotoBatchAssociationRecordType,
+    recordId: string
+  ): Promise<void> {
+    await db("PhotoBatchAssociation").insert({
+      PhotoBatchId: photoBatchId,
+      RecordType: recordType,
+      RecordId: recordId,
+    })
+  }
+
+  async deleteAssociation(photoBatchId: number, associationId: number): Promise<number> {
+    return db("PhotoBatchAssociation")
+      .where({ PhotoBatchId: photoBatchId, Id: associationId })
+      .delete()
+  }
+
+  async findAssociationRecord(
+    recordType: PhotoBatchAssociationRecordType,
+    recordId: string
+  ): Promise<PhotoBatchAssociationRecord | undefined> {
+    switch (recordType) {
+      case "place":
+        return db("dbo.Place as P")
+          .leftOuterJoin("dbo.Community as C", "C.Id", "P.CommunityId")
+          .where("P.Id", recordId)
+          .select(
+            "P.PrimaryName as name",
+            db.raw(
+              "CONCAT('YHSI Id: ', P.YHSIId, ', Community: ', COALESCE(C.Name, 'None')) as description"
+            )
+          )
+          .first()
+      case "boat":
+        return db("Boat.Boat")
+          .where("Id", recordId)
+          .select("Name as name", "VesselType as description")
+          .first()
+      case "aircrash":
+        return db("AirCrash.AirCrash")
+          .where("YACSINumber", recordId)
+          .select(
+            "YACSINumber as name",
+            db.raw("CONCAT_WS(', ', AircraftType, AircraftRegistration) as description")
+          )
+          .first()
+      case "ytplace":
+        return db("Place.Place")
+          .where("Id", recordId)
+          .select("Name as name", db.raw("NULL as description"))
+          .first()
+      case "burial":
+        return db("Burial.Burial")
+          .where("BurialID", recordId)
+          .select(
+            db.raw("CONCAT_WS(' ', FirstName, LastName) as name"),
+            db.raw("NULL as description")
+          )
+          .first()
+      case "interpretive-sites":
+        return db("InterpretiveSite.Sites")
+          .where("SiteID", recordId)
+          .select("SiteName as name", "RouteName as description")
+          .first()
+      case "people":
+        return db("Person.Person")
+          .where("PersonID", recordId)
+          .select(
+            db.raw("CONCAT_WS(' ', GivenName, Surname) as name"),
+            db.raw("NULL as description")
+          )
+          .first()
+    }
   }
 }

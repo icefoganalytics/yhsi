@@ -11,12 +11,12 @@
       If you have YNET credentials <em>or</em> you already have an account, click the button below.
     </h3>
 
-    <a
+    <v-btn
       class="v-btn bg-primary v-size--default mr-5"
       :href="loginLink"
     >
       Click here to sign in
-    </a>
+    </v-btn>
 
     If you don't have YNET credentials <em>and</em> have never used this application before, you
     need to <router-link to="/sign-up">sign up</router-link>.

@@ -96,6 +96,10 @@
         ref="siteRecord"
       />
     </div>
+    <PhotoBatchAssociations
+      :batch-id="batchId"
+      mode="view"
+    />
     <div ref="historicSites">
       <HistoricSites
         v-if="infoLoaded"
@@ -118,8 +122,6 @@
         ref="photo"
       />
     </div>
-
-    <PhotoBatchProcessBatchDialog ref="photoBatchProcessBatchDialog" />
   </div>
 </template>
 
@@ -127,10 +129,11 @@
 import axios from "axios"
 
 import { usePhotosUiState } from "@/use/use-photos-ui-state"
+import { useSnack } from "@/use/use-snack"
 
 import { PHOTO_BATCH_URL } from "../../../urls"
 
-import PhotoBatchProcessBatchDialog from "./PhotoBatchProcessBatchDialog.vue"
+import PhotoBatchAssociations from "./PhotoBatchAssociations.vue"
 import Feature from "../PhotosComponents/Feature.vue"
 import SiteRecord from "../PhotosComponents/SiteRecord.vue"
 import HistoricSites from "../PhotosComponents/HistoricSites.vue"
@@ -138,10 +141,11 @@ import Photo from "../PhotosComponents/Photo.vue"
 
 export default {
   name: "PhotoBatchAttributes",
-  components: { Feature, SiteRecord, HistoricSites, Photo, PhotoBatchProcessBatchDialog },
+  components: { Feature, SiteRecord, HistoricSites, Photo, PhotoBatchAssociations },
   setup() {
     const { batchId } = usePhotosUiState()
-    return { batchId }
+    const { notify } = useSnack()
+    return { batchId, notify }
   },
   data: () => ({
     photos: [],
@@ -246,7 +250,31 @@ export default {
       this.displayName = "Edit " + this.fields.name
     },
     async processBatch() {
-      this.$refs.photoBatchProcessBatchDialog.openDialog()
+      // Community is required, so a batch without one has not had its attributes filled in.
+      if (!this.fields.communityId) {
+        this.notify("Batch attributes must be filled in before processing the batch", {
+          type: "warning",
+          timeout: 5000,
+        })
+        return
+      }
+
+      if (
+        !confirm(
+          "When you hit OK this batch and all photos will be added into the photo database and linked to the batch's associations. Are you sure you want to process this photo batch?"
+        )
+      ) {
+        return
+      }
+
+      try {
+        await axios.put(`${PHOTO_BATCH_URL}/${this.batchId}/process-batch`)
+        this.$router.push(`/photobatches`)
+        this.notify("Batch processed successfully", { type: "success", timeout: 5000 })
+      } catch (error) {
+        console.error(error)
+        this.notify("Photo batch processing failed", { type: "warning", timeout: 5000 })
+      }
     },
     runFormValidations() {
       this.$refs.feature.validate()

@@ -6,7 +6,6 @@
   "scripts": {
     "start": "ts-node-dev -r tsconfig-paths/register index.ts",
     "initializers": "ts-node -r tsconfig-paths/register --files initializers/index.ts",
-    "development": "pm2 start ecosystem.config.js --no-daemon",
     "start-yhsif": "nodemon index.ts",
     "build": "tsc && tsc-alias",
     "lint": "eslint . --ext .js,.ts --ignore-path ../.gitignore",

@@ -3,7 +3,7 @@ Photo create dialog form for a generic record type
 
 Supported records:
 - place
-- (untested) boat
+- boat
 - (untested) aircrash
 - ytplace
 - (untested) burial

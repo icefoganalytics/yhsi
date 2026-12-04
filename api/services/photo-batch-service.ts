@@ -1,6 +1,6 @@
 import _ from "lodash"
 
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
 import { QueryStatement, SortStatement } from "./"
 import {
@@ -19,20 +19,20 @@ export type PhotoBatchAssociationRecord = {
 
 export class PhotoBatchService {
   async getAll(skip: number, take: number): Promise<Array<any>> {
-    return db("photobatch")
+    return dbLegacy("photobatch")
       .select(PHOTO_BATCH_FIELDS)
-      .select(db.raw("photobatch.id as batchId"))
+      .select(dbLegacy.raw("photobatch.id as batchId"))
       .leftOuterJoin("photobatchphoto", "photobatch.id", "photobatchphoto.photobatchid")
       .count("photobatchphoto.id", { as: "photoCount" })
       .groupBy(PHOTO_BATCH_FIELDS)
-      .groupBy(db.raw("photobatch.id"))
+      .groupBy(dbLegacy.raw("photobatch.id"))
       .orderBy("photobatch.name")
       .offset(skip)
       .limit(take)
   }
 
   async getPhotoBatchCount(): Promise<number> {
-    const results = await db<number>("photobatch").count("*", {
+    const results = await dbLegacy<number>("photobatch").count("*", {
       as: "count",
     })
 
@@ -51,18 +51,20 @@ export class PhotoBatchService {
     skip: number,
     take: number
   ): Promise<any> {
-    const selectStmt = db("photobatch")
+    const selectStmt = dbLegacy("photobatch")
       .select(PHOTO_BATCH_FIELDS)
-      .select(db.raw("photobatch.id as batchId"))
-      .select(db.raw("security.[user].first_name + ' ' + security.[user].last_name as userName"))
+      .select(dbLegacy.raw("photobatch.id as batchId"))
+      .select(
+        dbLegacy.raw("security.[user].first_name + ' ' + security.[user].last_name as userName")
+      )
       .leftOuterJoin("photobatchphoto", "photobatch.id", "photobatchphoto.photobatchid")
       .leftOuterJoin("security.[user]", "photobatch.userid", "security.[user].id")
       .count("photobatchphoto.id", { as: "photoCount" })
       .groupBy(PHOTO_BATCH_FIELDS)
-      .groupBy(db.raw("security.[user].first_name"))
-      .groupBy(db.raw("security.[user].last_name"))
-      .groupBy(db.raw("photobatch.id"))
-      .groupBy(db.raw("photobatch.userId"))
+      .groupBy(dbLegacy.raw("security.[user].first_name"))
+      .groupBy(dbLegacy.raw("security.[user].last_name"))
+      .groupBy(dbLegacy.raw("photobatch.id"))
+      .groupBy(dbLegacy.raw("photobatch.userId"))
       .orderBy("photobatch.dateCreated", "desc")
 
     if (query && query.length > 0) {
@@ -135,7 +137,7 @@ export class PhotoBatchService {
   }
 
   async getById(id: string): Promise<PhotoBatch | undefined> {
-    return db("photobatch")
+    return dbLegacy("photobatch")
       .select<PhotoBatch>(PHOTO_BATCH_FIELDS)
       .where({ id: id })
       .first()
@@ -145,17 +147,17 @@ export class PhotoBatchService {
   }
 
   async findBatchByName(name: string): Promise<PhotoBatch | undefined> {
-    return db("PhotoBatch").select("Id as id", "Name as name").where({ name }).first()
+    return dbLegacy("PhotoBatch").select("Id as id", "Name as name").where({ name }).first()
   }
 
   async addBatch(item: PhotoBatch): Promise<PhotoBatch | undefined> {
     const fields = _.clone(PHOTO_BATCH_FIELDS)
     fields.push("id")
-    return db("PhotoBatch").insert(item).returning<PhotoBatch>(fields)
+    return dbLegacy("PhotoBatch").insert(item).returning<PhotoBatch>(fields)
   }
 
   async getPhotos(id: string): Promise<PhotoBatchPhoto | undefined> {
-    return db("photobatchphoto")
+    return dbLegacy("photobatchphoto")
       .select<PhotoBatchPhoto>([
         "id",
         "photoBatchId",
@@ -170,7 +172,7 @@ export class PhotoBatchService {
   }
 
   async processBatch(id: string): Promise<any> {
-    return db.raw(
+    return dbLegacy.raw(
       `insert into Photo (
             [placeId], [communityId], [nTSMapNumber], [address], [dateCreated], [yHSIRecord], [bordenRecord], [paleoRecord], [archivalRecord]
             , [isOtherRecord], [originalMediaId], [originalRecord], [mediaStorage], [comments], [caption], [copyright], [creditLine], [ownerId], [photoProjectId]
@@ -189,23 +191,23 @@ export class PhotoBatchService {
   }
 
   async deleteBatch(id: number): Promise<any> {
-    await db("photobatchphoto").where({ photoBatchId: id }).delete()
-    return db("photobatch").where({ id }).delete()
+    await dbLegacy("photobatchphoto").where({ photoBatchId: id }).delete()
+    return dbLegacy("photobatch").where({ id }).delete()
   }
 
   async updateBatch(id: string, item: PhotoBatch): Promise<PhotoBatch | undefined> {
-    return db("PhotoBatch")
+    return dbLegacy("PhotoBatch")
       .where({ id: id })
       .update(normalizeSubjects(item))
       .returning<PhotoBatch>(PHOTO_BATCH_FIELDS)
   }
 
   async deletePhoto(id: number): Promise<any> {
-    return db("photobatchphoto").where({ id }).delete()
+    return dbLegacy("photobatchphoto").where({ id }).delete()
   }
 
   async addPhoto(item: PhotoBatchPhoto): Promise<PhotoBatchPhoto | undefined> {
-    return db("PhotoBatchPhoto")
+    return dbLegacy("PhotoBatchPhoto")
       .insert(item)
       .returning<PhotoBatchPhoto>([
         "id",
@@ -217,7 +219,7 @@ export class PhotoBatchService {
   }
 
   async getAssociations(photoBatchId: string | number): Promise<PhotoBatchAssociation[]> {
-    return db("PhotoBatchAssociation")
+    return dbLegacy("PhotoBatchAssociation")
       .select<PhotoBatchAssociation[]>([
         "Id as id",
         "PhotoBatchId as photoBatchId",
@@ -233,7 +235,7 @@ export class PhotoBatchService {
     recordType: PhotoBatchAssociationRecordType,
     recordId: string
   ): Promise<void> {
-    await db("PhotoBatchAssociation").insert({
+    await dbLegacy("PhotoBatchAssociation").insert({
       PhotoBatchId: photoBatchId,
       RecordType: recordType,
       RecordId: recordId,
@@ -241,7 +243,7 @@ export class PhotoBatchService {
   }
 
   async deleteAssociation(photoBatchId: number, associationId: number): Promise<number> {
-    return db("PhotoBatchAssociation")
+    return dbLegacy("PhotoBatchAssociation")
       .where({ PhotoBatchId: photoBatchId, Id: associationId })
       .delete()
   }
@@ -252,53 +254,53 @@ export class PhotoBatchService {
   ): Promise<PhotoBatchAssociationRecord | undefined> {
     switch (recordType) {
       case "place":
-        return db("dbo.Place as P")
+        return dbLegacy("dbo.Place as P")
           .leftOuterJoin("dbo.Community as C", "C.Id", "P.CommunityId")
           .where("P.Id", recordId)
           .select(
             "P.PrimaryName as name",
-            db.raw(
+            dbLegacy.raw(
               "CONCAT('YHSI Id: ', P.YHSIId, ', Community: ', COALESCE(C.Name, 'None')) as description"
             )
           )
           .first()
       case "boat":
-        return db("Boat.Boat")
+        return dbLegacy("Boat.Boat")
           .where("Id", recordId)
           .select("Name as name", "VesselType as description")
           .first()
       case "aircrash":
-        return db("AirCrash.AirCrash")
+        return dbLegacy("AirCrash.AirCrash")
           .where("YACSINumber", recordId)
           .select(
             "YACSINumber as name",
-            db.raw("CONCAT_WS(', ', AircraftType, AircraftRegistration) as description")
+            dbLegacy.raw("CONCAT_WS(', ', AircraftType, AircraftRegistration) as description")
           )
           .first()
       case "ytplace":
-        return db("Place.Place")
+        return dbLegacy("Place.Place")
           .where("Id", recordId)
-          .select("Name as name", db.raw("NULL as description"))
+          .select("Name as name", dbLegacy.raw("NULL as description"))
           .first()
       case "burial":
-        return db("Burial.Burial")
+        return dbLegacy("Burial.Burial")
           .where("BurialID", recordId)
           .select(
-            db.raw("CONCAT_WS(' ', FirstName, LastName) as name"),
-            db.raw("NULL as description")
+            dbLegacy.raw("CONCAT_WS(' ', FirstName, LastName) as name"),
+            dbLegacy.raw("NULL as description")
           )
           .first()
       case "interpretive-sites":
-        return db("InterpretiveSite.Sites")
+        return dbLegacy("InterpretiveSite.Sites")
           .where("SiteID", recordId)
           .select("SiteName as name", "RouteName as description")
           .first()
       case "people":
-        return db("Person.Person")
+        return dbLegacy("Person.Person")
           .where("PersonID", recordId)
           .select(
-            db.raw("CONCAT_WS(' ', GivenName, Surname) as name"),
-            db.raw("NULL as description")
+            dbLegacy.raw("CONCAT_WS(' ', GivenName, Surname) as name"),
+            dbLegacy.raw("NULL as description")
           )
           .first()
     }

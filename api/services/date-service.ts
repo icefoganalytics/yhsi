@@ -1,11 +1,11 @@
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
 import { Date } from "../models/date"
 import { DATE_TYPES } from "../models"
 
 export class DateService {
   async getFor(placeId: number) {
-    const dates = await db("Dates")
+    const dates = await dbLegacy("Dates")
       .where({ placeId })
       .select<Date[]>(["id", "placeId", "type", "fromDate", "toDate", "details"])
 
@@ -28,7 +28,7 @@ export class DateService {
         }))
       )
     }).then((cleanDates) => {
-      return db.transaction(async (trx) => {
+      return dbLegacy.transaction(async (trx) => {
         await trx("Dates").where({ placeId }).delete()
 
         if (Array.isArray(cleanDates) && cleanDates.length === 0) {

@@ -1,4 +1,4 @@
-import db from "db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 import {
   Community,
   FirstNation,
@@ -21,23 +21,25 @@ import {
 
 export class StaticService {
   async getCommunities(): Promise<Array<Community>> {
-    return db<Community>("Community").select("id", "name")
+    return dbLegacy<Community>("Community").select("id", "name")
   }
 
   async getFirstNations(): Promise<Array<FirstNation>> {
-    return db<FirstNation>("FirstNation").select("id", "description")
+    return dbLegacy<FirstNation>("FirstNation").select("id", "description")
   }
 
   async getFunctionalTypes(): Promise<Array<FunctionalType>> {
-    return db<FunctionalType>("FunctionalType").select("id", "description").orderBy("description")
+    return dbLegacy<FunctionalType>("FunctionalType")
+      .select("id", "description")
+      .orderBy("description")
   }
 
   async getOriginalMedias(): Promise<Array<OriginalMedia>> {
-    return db<OriginalMedia>("OriginalMedia").select("id", "type")
+    return dbLegacy<OriginalMedia>("OriginalMedia").select("id", "type")
   }
 
   async getPhotoOwners(): Promise<Array<PhotoOwner>> {
-    return db<PhotoOwner>("PhotoOwner").select(
+    return dbLegacy<PhotoOwner>("PhotoOwner").select(
       "id",
       "name",
       "email",
@@ -48,85 +50,88 @@ export class StaticService {
   }
 
   async getPhotoOwner(id: number): Promise<PhotoOwner | undefined> {
-    return db<PhotoOwner>("PhotoOwner")
+    return dbLegacy<PhotoOwner>("PhotoOwner")
       .where({ id })
       .select("id", "name", "email", "address", "telephone", "contactPerson")
       .first()
   }
 
   async addPhotoOwner(owner: PhotoOwner): Promise<PhotoOwner | undefined> {
-    return db("PhotoOwner")
+    return dbLegacy("PhotoOwner")
       .insert(owner)
       .returning<PhotoOwner>(["id", "name", "email", "address", "telephone", "contactPerson"])
   }
 
   async updatePhotoOwner(id: number, item: PhotoOwner): Promise<PhotoOwner | undefined> {
-    return db("PhotoOwner")
+    return dbLegacy("PhotoOwner")
       .where({ id: id })
       .update(item)
       .returning<PhotoOwner>(["id", "name", "email", "address", "telephone", "contactPerson"])
   }
 
   async deletePhotoOwner(id: number): Promise<any> {
-    return db("PhotoOwner").where({ id }).delete()
+    return dbLegacy("PhotoOwner").where({ id }).delete()
   }
 
   async getPhotoProjects(): Promise<Array<PhotoProject>> {
-    return db<PhotoProject>("PhotoProject").select("id", "name", "permit", "year", "section")
+    return dbLegacy<PhotoProject>("PhotoProject").select("id", "name", "permit", "year", "section")
   }
 
   async getPhotoProject(id: number): Promise<PhotoProject | undefined> {
-    return db<PhotoProject>("PhotoProject")
+    return dbLegacy<PhotoProject>("PhotoProject")
       .where({ id })
       .select("id", "name", "permit", "year", "section")
       .first()
   }
 
   async addPhotoProject(item: PhotoProject): Promise<PhotoProject | undefined> {
-    return db("PhotoProject")
+    return dbLegacy("PhotoProject")
       .insert(item)
       .returning<PhotoProject>(["id", "name", "permit", "year", "section"])
   }
 
   async updatePhotoProject(id: number, item: PhotoProject): Promise<PhotoProject | undefined> {
-    return db("PhotoProject")
+    return dbLegacy("PhotoProject")
       .where({ id: id })
       .update(item)
       .returning<PhotoProject>(["id", "name", "permit", "year", "section"])
   }
 
   async deletePhotoProject(id: number): Promise<any> {
-    return db("PhotoProject").where({ id }).delete()
+    return dbLegacy("PhotoProject").where({ id }).delete()
   }
 
   async getPlaceThemes(): Promise<Array<PlaceTheme>> {
-    return db<PlaceTheme>("PlaceTheme").select("id", "category", "type")
+    return dbLegacy<PlaceTheme>("PlaceTheme").select("id", "category", "type")
   }
 
   async getMapSheets(): Promise<Array<MapSheetLookup>> {
-    return db<MapSheetLookup>("YHIS.MapSheetLookup")
+    return dbLegacy<MapSheetLookup>("YHIS.MapSheetLookup")
       .select("id", "map50k", "map250k")
       .orderBy("map50k")
   }
 
   async getPhotoSubjects(): Promise<Array<PhotoSubject>> {
-    return db<PhotoSubject>("PhotoSubject").select("id", "name")
+    return dbLegacy<PhotoSubject>("PhotoSubject").select("id", "name")
   }
 
   async getPhotoSubject(id: number): Promise<PhotoSubject | undefined> {
-    return db<PhotoSubject>("PhotoSubject").where({ id }).select("id", "name").first()
+    return dbLegacy<PhotoSubject>("PhotoSubject").where({ id }).select("id", "name").first()
   }
 
   async addPhotoSubject(owner: PhotoSubject): Promise<PhotoSubject | undefined> {
-    return db("PhotoSubject").insert(owner).returning<PhotoSubject>(["id", "name"])
+    return dbLegacy("PhotoSubject").insert(owner).returning<PhotoSubject>(["id", "name"])
   }
 
   async updatePhotoSubject(id: number, item: PhotoSubject): Promise<PhotoSubject | undefined> {
-    return db("PhotoSubject").where({ id: id }).update(item).returning<PhotoSubject>(["id", "name"])
+    return dbLegacy("PhotoSubject")
+      .where({ id: id })
+      .update(item)
+      .returning<PhotoSubject>(["id", "name"])
   }
 
   async deletePhotoSubject(id: number): Promise<any> {
-    return db("PhotoSubject").where({ id }).delete()
+    return dbLegacy("PhotoSubject").where({ id }).delete()
   }
 
   getPhotoProjectSections(): GenericEnum[] {

@@ -1,10 +1,10 @@
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
 import { FirstNationAssociation } from "../models"
 
 export class FirstNationAssociationService {
   async getFor(placeId: number) {
-    return db("FirstNationAssociation")
+    return dbLegacy("FirstNationAssociation")
       .where({ placeId })
       .select<FirstNationAssociation[]>([
         "id",
@@ -26,7 +26,7 @@ export class FirstNationAssociationService {
         }))
       )
     }).then((cleanFirstNationAssociations) => {
-      return db.transaction(async (trx) => {
+      return dbLegacy.transaction(async (trx) => {
         await trx("FirstNationAssociation").where({ placeId }).delete()
 
         if (

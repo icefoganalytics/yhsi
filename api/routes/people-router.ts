@@ -2,7 +2,7 @@ import { param, query } from "express-validator"
 import { renderFile } from "pug"
 import express, { Request, Response } from "express"
 
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
 import { ReturnValidationErrors } from "@/middleware"
 import { PeopleService } from "@/services"
@@ -50,7 +50,7 @@ peopleRouter.get(
   ReturnValidationErrors,
   async (req: Request, res: Response) => {
     const { personId } = req.params
-    const person = await db.from("Person.Person").where("Person.PersonID", personId).first()
+    const person = await dbLegacy.from("Person.Person").where("Person.PersonID", personId).first()
 
     if (!person) {
       res.status(403).send("Person id not found")
@@ -70,7 +70,7 @@ peopleRouter.put(
   async (req: Request, res: Response) => {
     const { personId } = req.params
     const { person = {} } = req.body
-    const updatePerson = await db("Person.Person")
+    const updatePerson = await dbLegacy("Person.Person")
       .update(person)
       .where("Person.Person.PersonID", personId)
       .returning("*")
@@ -90,7 +90,7 @@ peopleRouter.post(
   async (req: Request, res: Response) => {
     const { person } = req.body
 
-    const newPerson = await db.insert(person).into("Person.Person").returning("*")
+    const newPerson = await dbLegacy.insert(person).into("Person.Person").returning("*")
 
     if (!newPerson) {
       res.status(400).send({ message: `The data sent is wrong or incomplete` })
@@ -109,7 +109,7 @@ peopleRouter.get(
   async (req: Request, res: Response) => {
     const { personId } = req.params
 
-    const histories = await db
+    const histories = await dbLegacy
       .from("Person.History")
       .where("History.PersonID", personId)
       .orderBy("SeqID", "desc")
@@ -128,7 +128,7 @@ peopleRouter.put(
 
     const { history } = req.body
 
-    const updateHistory = await db("Person.History")
+    const updateHistory = await dbLegacy("Person.History")
       .update(history)
       .where("Person.History.PersonHistID", historyId)
       .returning("*")
@@ -153,7 +153,7 @@ peopleRouter.post(
 
     history.PersonID = personId
 
-    const exists = await db
+    const exists = await dbLegacy
       .from("Person.History")
       .where("History.PersonID", personId)
       .returning("*")
@@ -163,7 +163,7 @@ peopleRouter.post(
       return
     }
 
-    const newHistory = await db.insert(history).into("Person.History").returning("*")
+    const newHistory = await dbLegacy.insert(history).into("Person.History").returning("*")
 
     if (!newHistory) {
       res.status(400).send({ message: `The data sent is wrong or incomplete` })
@@ -246,7 +246,7 @@ peopleRouter.post(
       const { personId } = request.params
       const { linkPhotos } = request.body
 
-      const currentPhotos = await db
+      const currentPhotos = await dbLegacy
         .select("PhotoID")
         .from("Person.Photo")
         .where("PersonID", personId)
@@ -257,7 +257,7 @@ peopleRouter.post(
       )
 
       for (const rowId of rowIds) {
-        await db
+        await dbLegacy
           .insert({ PersonID: personId, PhotoID: rowId })
           .into("Person.Photo")
           .returning("*")

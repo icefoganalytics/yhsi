@@ -1,11 +1,11 @@
 import express, { Request, Response } from "express"
 
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
 export const functionalTypesRouter = express.Router()
 
 functionalTypesRouter.get("/", (_req: Request, res: Response) => {
-  return db("FunctionalType")
+  return dbLegacy("FunctionalType")
     .select("id", "description")
     .then((results) => {
       res.json({ data: results })

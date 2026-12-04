@@ -1,10 +1,10 @@
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
 import { PreviousOwnership } from "../models"
 
 export class PreviousOwnershipService {
   async getFor(placeId: number) {
-    return db("PreviousOwnership")
+    return dbLegacy("PreviousOwnership")
       .where({ placeId })
       .select<PreviousOwnership[]>([
         "id",
@@ -26,7 +26,7 @@ export class PreviousOwnershipService {
         }))
       )
     }).then((cleanPreviousOwnerships) => {
-      return db.transaction(async (trx) => {
+      return dbLegacy.transaction(async (trx) => {
         await trx("PreviousOwnership").where({ placeId }).delete()
 
         if (Array.isArray(cleanPreviousOwnerships) && cleanPreviousOwnerships.length === 0) {

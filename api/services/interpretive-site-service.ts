@@ -1,4 +1,4 @@
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
 export class InterpretiveSiteService {
   //SITES
@@ -6,7 +6,7 @@ export class InterpretiveSiteService {
     const sortBy = "SiteName"
     const sort = "asc"
 
-    return await db.select("*").from("InterpretiveSite.Sites").orderBy(`${sortBy}`, `${sort}`)
+    return await dbLegacy.select("*").from("InterpretiveSite.Sites").orderBy(`${sortBy}`, `${sort}`)
   }
   async getMaintainersByID(param: any) {
     const { AssetID = "", SiteID = "" } = param
@@ -16,13 +16,13 @@ export class InterpretiveSiteService {
     }
 
     const [key] = Object.keys(filterColumn)
-    return await db
+    return await dbLegacy
       .select("*")
       .from("InterpretiveSite.Maintainer")
       .where(`InterpretiveSite.Maintainer.${key}`, filterColumn[key])
   }
   async getSiteById(siteId: number) {
-    const item = await db
+    const item = await dbLegacy
       .select("*")
       .from("InterpretiveSite.Sites")
       .where("InterpretiveSite.Sites.SiteID", siteId)
@@ -32,7 +32,7 @@ export class InterpretiveSiteService {
       return null
     }
 
-    item.actions = await db
+    item.actions = await dbLegacy
       .select("AC.*")
       .from("InterpretiveSite.Actions as AC")
       .where("AC.SiteID", siteId)
@@ -41,7 +41,7 @@ export class InterpretiveSiteService {
         for (const action of rows) {
           action.SiteName = item.SiteName
           if (action.InspectID) {
-            action.Inspection = await db
+            action.Inspection = await dbLegacy
               .select("*")
               .from("InterpretiveSite.Inspections")
               .where("InterpretiveSite.Inspections.InspectID", "=", action.InspectID)
@@ -53,18 +53,18 @@ export class InterpretiveSiteService {
 
     //.rightJoin('InterpretiveSite.Inspections as IN', 'AC.InspectID', '=', 'IN.InspectID');
 
-    item.assets = await db
+    item.assets = await dbLegacy
       .select("AS.*", "ST.SiteName")
       .from("InterpretiveSite.Assets as AS")
       .where("AS.SiteID", siteId)
       .join("InterpretiveSite.Sites as ST", "ST.SiteID", "=", "AS.SiteID")
 
-    item.inspections = await db
+    item.inspections = await dbLegacy
       .select("*")
       .from("InterpretiveSite.Inspections")
       .where("InterpretiveSite.Inspections.SiteID", siteId)
 
-    item.maintainers = await db
+    item.maintainers = await dbLegacy
       .select("*")
       .from("InterpretiveSite.Maintainer")
       .where("InterpretiveSite.Maintainer.SiteID", siteId)
@@ -74,7 +74,7 @@ export class InterpretiveSiteService {
   }
 
   async addSite(item: any, assets: any, actions: any, inspections: any) {
-    const res = await db
+    const res = await dbLegacy
       .insert(item)
       .into("InterpretiveSite.Sites")
       .returning("*")
@@ -83,7 +83,7 @@ export class InterpretiveSiteService {
 
         //ASSETS
         if (assets.length > 0) {
-          newSite.assets = await db
+          newSite.assets = await dbLegacy
             .insert(
               assets.map((item: any) => ({
                 ...item,
@@ -99,7 +99,7 @@ export class InterpretiveSiteService {
 
         //ACTIONS
         if (actions.length > 0) {
-          newSite.actions = await db
+          newSite.actions = await dbLegacy
             .insert(
               actions.map((item: any) => ({
                 SiteID: newSite.SiteID,
@@ -114,7 +114,7 @@ export class InterpretiveSiteService {
 
         //INSPECTIONS
         if (inspections.length > 0) {
-          newSite.inspections = await db
+          newSite.inspections = await dbLegacy
             .insert(
               inspections.map((item: any) => ({
                 Description: item.Description,
@@ -135,15 +135,15 @@ export class InterpretiveSiteService {
     return res
   }
   async removeInspection(InspectID: number) {
-    await db("InterpretiveSite.Actions")
+    await dbLegacy("InterpretiveSite.Actions")
       .where("InterpretiveSite.Actions.InspectID", InspectID)
       .del()
 
-    await db("InterpretiveSite.Documents")
+    await dbLegacy("InterpretiveSite.Documents")
       .where("InterpretiveSite.Documents.InspectID", InspectID)
       .del()
 
-    return await db("InterpretiveSite.Inspections")
+    return await dbLegacy("InterpretiveSite.Inspections")
       .where("InterpretiveSite.Inspections.InspectID", "=", InspectID)
       .del()
   }
@@ -158,7 +158,7 @@ export class InterpretiveSiteService {
     }
 
     const [key] = Object.keys(filterColumn)
-    return await db
+    return await dbLegacy
       .select("*")
       .from(`InterpretiveSite.${objName}`)
       .where(`InterpretiveSite.${objName}.${key}`, filterColumn[key])
@@ -166,7 +166,7 @@ export class InterpretiveSiteService {
   }
 
   async modifySite(SiteID: number, item: any, maintainers: any) {
-    const siteExists = await db("InterpretiveSite.Sites")
+    const siteExists = await dbLegacy("InterpretiveSite.Sites")
       .where("InterpretiveSite.Sites.SiteID", SiteID)
       .first()
 
@@ -174,14 +174,16 @@ export class InterpretiveSiteService {
       return null
     }
 
-    await db("InterpretiveSite.Sites").update(item).where("InterpretiveSite.Sites.SiteID", SiteID)
+    await dbLegacy("InterpretiveSite.Sites")
+      .update(item)
+      .where("InterpretiveSite.Sites.SiteID", SiteID)
 
     //maintainers
     const newMaintainers = maintainers
       .filter((x: any) => x.new == true && !x.deleted)
       .map((x: any) => ({ SiteID: x.SiteID }))
     if (newMaintainers.length > 0) {
-      await db
+      await dbLegacy
         .insert(newMaintainers)
         .into("InterpretiveSite.Maintainer")
         .then((rows: any) => {
@@ -193,7 +195,7 @@ export class InterpretiveSiteService {
       .filter((x: any) => x.deleted == true)
       .map((x: any) => ({ MaintID: x.MaintID }))
     for (const item of deletedMaintainers) {
-      await db("InterpretiveSite.Maintainer")
+      await dbLegacy("InterpretiveSite.Maintainer")
         .where("InterpretiveSite.Maintainer.MaintID", item.MaintID)
         .del()
     }
@@ -263,7 +265,7 @@ export class InterpretiveSiteService {
       sort = "asc",
     } = filters
 
-    const query = db("InterpretiveSite.Sites").where((builder) => {
+    const query = dbLegacy("InterpretiveSite.Sites").where((builder) => {
       if (SiteName !== "") builder.where("SiteName", "like", `%${SiteName}%`)
       if (RouteName !== "") builder.where("RouteName", "like", `%${RouteName}%`)
       if (KMNum !== "") builder.where("KMNum", "like", `%${KMNum}%`)
@@ -287,14 +289,14 @@ export class InterpretiveSiteService {
   //INSPECTIONS
 
   async modifyInspection(item: any, InspectID: number) {
-    return await db("InterpretiveSite.Inspections")
+    return await dbLegacy("InterpretiveSite.Inspections")
       .update(item)
       .where("InterpretiveSite.Inspections.InspectID", InspectID)
       .returning("*")
   }
 
   async addInspection(item: any) {
-    const res = await db
+    const res = await dbLegacy
       .insert(item)
       .into("InterpretiveSite.Inspections")
       .returning("*")
@@ -318,7 +320,7 @@ export class InterpretiveSiteService {
       sort,
     } = filters
     if (limit === 0) {
-      counter = await db
+      counter = await dbLegacy
         .from("InterpretiveSite.Inspections as AC")
         .where((builder) => {
           //if(textToMatch !== '') builder.where('SiteName', 'like', `%${textToMatch}%`);
@@ -329,7 +331,7 @@ export class InterpretiveSiteService {
         .join("InterpretiveSite.Sites as ST", "AC.SiteID", "=", "ST.SiteID")
         .count("InspectID", { as: "count" })
 
-      inspections = await db
+      inspections = await dbLegacy
         .select("AC.*", "ST.SiteName")
         .from("InterpretiveSite.Inspections as AC")
         .where((builder) => {
@@ -341,7 +343,7 @@ export class InterpretiveSiteService {
         .join("InterpretiveSite.Sites as ST", "AC.SiteID", "=", "ST.SiteID")
         .orderBy(`${sortBy}`, `${sort}`)
     } else {
-      counter = await db
+      counter = await dbLegacy
         .from("InterpretiveSite.Inspections as AC")
         .where((builder) => {
           //if(textToMatch !== '') builder.where('SiteName', 'like', `%${textToMatch}%`);
@@ -352,7 +354,7 @@ export class InterpretiveSiteService {
         .join("InterpretiveSite.Sites as ST", "AC.SiteID", "=", "ST.SiteID")
         .count("InspectID", { as: "count" })
 
-      inspections = await db
+      inspections = await dbLegacy
         .select("AC.*", "ST.SiteName")
         .from("InterpretiveSite.Inspections as AC")
         .where((builder) => {
@@ -371,24 +373,24 @@ export class InterpretiveSiteService {
 
   //ACTIONS
   async getActionsBySiteId(SiteID: number) {
-    const res = await db
+    const res = await dbLegacy
       .select("*")
       .from("InterpretiveSite.Actions")
       .where("InterpretiveSite.Actions.SiteID", SiteID)
     return res
   }
   async getActionsByInspectID(InspectID: number) {
-    return await db
+    return await dbLegacy
       .select("*")
       .from("InterpretiveSite.Actions")
       .where("InterpretiveSite.Actions.InspectID", InspectID)
   }
   async removeAction(ActionID: number) {
-    await db("InterpretiveSite.Documents")
+    await dbLegacy("InterpretiveSite.Documents")
       .where("InterpretiveSite.Documents.ActionID", ActionID)
       .del()
 
-    return await db("InterpretiveSite.Actions")
+    return await dbLegacy("InterpretiveSite.Actions")
       .where("InterpretiveSite.Actions.ActionID", "=", ActionID)
       .del()
   }
@@ -396,7 +398,7 @@ export class InterpretiveSiteService {
     if (!item.InspectID) {
       item.InspectID = 0
     }
-    const res = await db
+    const res = await dbLegacy
       .insert(item)
       .into("InterpretiveSite.Actions")
       .returning("*")
@@ -408,7 +410,7 @@ export class InterpretiveSiteService {
   }
 
   async modifyAction(item: any, ActionID: number) {
-    return await db("InterpretiveSite.Actions")
+    return await dbLegacy("InterpretiveSite.Actions")
       .update(item)
       .where("InterpretiveSite.Actions.ActionID", ActionID)
       .returning("*")
@@ -432,7 +434,7 @@ export class InterpretiveSiteService {
       sort,
     } = filters
     if (limit === 0) {
-      counter = await db
+      counter = await dbLegacy
         .from("InterpretiveSite.Actions as AC")
         .where((builder) => {
           //if(textToMatch !== '') builder.where('SiteName', 'like', `%${textToMatch}%`);
@@ -450,7 +452,7 @@ export class InterpretiveSiteService {
         .join("InterpretiveSite.Sites as ST", "AC.SiteID", "=", "ST.SiteID")
         .count("ActionID", { as: "count" })
 
-      actions = await db
+      actions = await dbLegacy
         .select("AC.*", "ST.SiteName")
         .from("InterpretiveSite.Actions as AC")
         .where((builder) => {
@@ -469,7 +471,7 @@ export class InterpretiveSiteService {
         .join("InterpretiveSite.Sites as ST", "AC.SiteID", "=", "ST.SiteID")
         .orderBy(`${sortBy}`, `${sort}`)
     } else {
-      counter = await db
+      counter = await dbLegacy
         .from("InterpretiveSite.Actions as AC")
         .where((builder) => {
           //if(textToMatch !== '') builder.where('SiteName', 'like', `%${textToMatch}%`);
@@ -487,7 +489,7 @@ export class InterpretiveSiteService {
         .join("InterpretiveSite.Sites as ST", "AC.SiteID", "=", "ST.SiteID")
         .count("ActionID", { as: "count" })
 
-      actions = await db
+      actions = await dbLegacy
         .select("AC.*", "ST.SiteName")
         .from("InterpretiveSite.Actions as AC")
         .where((builder) => {
@@ -513,30 +515,30 @@ export class InterpretiveSiteService {
 
   //ASSETS
   async getAssetsBySiteId(SiteID: number) {
-    const res = await db
+    const res = await dbLegacy
       .select("*")
       .from("InterpretiveSites.Assets")
       .where("InterpretiveSite.Assets.SiteID", SiteID)
     return res
   }
   async removeAsset(AssetID: number) {
-    await db("InterpretiveSite.Documents")
+    await dbLegacy("InterpretiveSite.Documents")
       .where("InterpretiveSite.Documents.AssetID", AssetID)
       .del()
 
-    await db("InterpretiveSite.Maintainer")
+    await dbLegacy("InterpretiveSite.Maintainer")
       .where("InterpretiveSite.Maintainer.AssetID", AssetID)
       .del()
 
-    return await db("InterpretiveSite.Assets")
+    return await dbLegacy("InterpretiveSite.Assets")
       .where("InterpretiveSite.Assets.AssetID", "=", AssetID)
       .del()
   }
 
   async addAsset(item: any, maintainer: any) {
-    const res: any = await db.insert(item).into("InterpretiveSite.Assets").returning("*")
+    const res: any = await dbLegacy.insert(item).into("InterpretiveSite.Assets").returning("*")
     if (res) {
-      res.maintainer = await db
+      res.maintainer = await dbLegacy
         .insert({ SiteID: res[0].SiteID, AssetID: res[0].AssetID })
         .into("InterpretiveSite.Maintainer")
         .returning("*")
@@ -551,7 +553,7 @@ export class InterpretiveSiteService {
       .filter((x: any) => x.new == true && !x.deleted)
       .map((x: any) => ({ AssetID: x.AssetID }))
     if (newMaintainers.length > 0) {
-      await db
+      await dbLegacy
         .insert(newMaintainers)
         .into("InterpretiveSite.Maintainer")
         .then((rows: any) => {
@@ -563,12 +565,12 @@ export class InterpretiveSiteService {
       .filter((x: any) => x.deleted == true)
       .map((x: any) => ({ MaintID: x.MaintID }))
     for (const item of deletedMaintainers) {
-      await db("InterpretiveSite.Maintainer")
+      await dbLegacy("InterpretiveSite.Maintainer")
         .where("InterpretiveSite.Maintainer.MaintID", item.MaintID)
         .del()
     }
 
-    return await db("InterpretiveSite.Assets")
+    return await dbLegacy("InterpretiveSite.Assets")
       .update(item)
       .where("InterpretiveSite.Assets.AssetID", AssetId)
       .returning("*")
@@ -594,7 +596,7 @@ export class InterpretiveSiteService {
     } = filters
 
     if (limit === 0) {
-      counter = await db
+      counter = await dbLegacy
         .from("InterpretiveSite.Assets as ASS")
         .where((builder) => {
           //if(textToMatch !== '') builder.where('SiteName', 'like', `%${textToMatch}%`);
@@ -613,7 +615,7 @@ export class InterpretiveSiteService {
         .join("InterpretiveSite.Sites as ST", "ASS.SiteID", "=", "ST.SiteID")
         .count("AssetID", { as: "count" })
 
-      assets = await db
+      assets = await dbLegacy
         .select("ASS.*", "ST.SiteName")
         .from("InterpretiveSite.Assets as ASS")
         .where((builder) => {
@@ -633,7 +635,7 @@ export class InterpretiveSiteService {
         .join("InterpretiveSite.Sites as ST", "ASS.SiteID", "=", "ST.SiteID")
         .orderBy(`${sortBy}`, `${sort}`)
     } else {
-      counter = await db
+      counter = await dbLegacy
         .from("InterpretiveSite.Assets as ASS")
         .where((builder) => {
           //if(textToMatch !== '') builder.where('SiteName', 'like', `%${textToMatch}%`);
@@ -652,7 +654,7 @@ export class InterpretiveSiteService {
         .join("InterpretiveSite.Sites as ST", "ASS.SiteID", "=", "ST.SiteID")
         .count("AssetID", { as: "count" })
 
-      assets = await db
+      assets = await dbLegacy
         .select("ASS.*", "ST.SiteName")
         .from("InterpretiveSite.Assets as ASS")
         .where((builder) => {
@@ -690,7 +692,7 @@ export class InterpretiveSiteService {
 
     const [key] = Object.keys(filterColumn)
 
-    const res = await db
+    const res = await dbLegacy
       .select(`DocID`, `${key}`, `DocDesc`, `UploadedBy`, `UploadDate`)
       .from("InterpretiveSite.Documents")
       .where(`InterpretiveSite.Documents.${key}`, filterColumn[key])
@@ -698,7 +700,7 @@ export class InterpretiveSiteService {
   }
 
   async getDocumentsByID(documentId: any) {
-    const res = await db
+    const res = await dbLegacy
       .select("*")
       .from("InterpretiveSite.Documents")
       .where("InterpretiveSite.Documents.DocID", documentId)
@@ -706,7 +708,7 @@ export class InterpretiveSiteService {
   }
 
   async removeDocumentByID(DocID: number) {
-    return await db("InterpretiveSite.Documents")
+    return await dbLegacy("InterpretiveSite.Documents")
       .where("InterpretiveSite.Documents.DocID", DocID)
       .del()
   }

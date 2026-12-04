@@ -1,6 +1,6 @@
 import { Knex } from "knex"
 
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
 import { PlaceEdit, PlainObject } from "../models"
 import PlaceEditSerializer from "../serializers/place-edit-serializer"
@@ -13,7 +13,7 @@ export class PlaceEditService {
   private _defaultScope: Knex.QueryBuilder
 
   constructor() {
-    this._defaultScope = db
+    this._defaultScope = dbLegacy
       .select({
         id: "PlaceEdit.Id",
         placeId: "PlaceId",
@@ -32,7 +32,7 @@ export class PlaceEditService {
   }
 
   count(scope: Knex.QueryBuilder): Promise<number> {
-    return db
+    return dbLegacy
       .count("PlaceEdit.Id", { as: "count" })
       .from("PlaceEdit")
       .innerJoin(scope.as("t2"), "t2.Id", "PlaceEdit.Id")
@@ -147,7 +147,7 @@ export class PlaceEditService {
 
   create(data: PlainObject) {
     return Promise.resolve(new PlaceEdit(data)).then((placeEdit) => {
-      return db("PlaceEdit")
+      return dbLegacy("PlaceEdit")
         .insert(placeEdit.toDbObject())
         .returning("*")
         .then((rows: any[]) => rows[0])
@@ -155,11 +155,11 @@ export class PlaceEditService {
   }
 
   delete(id: number) {
-    return db.where({ "PlaceEdit.Id": id }).from("PlaceEdit").delete()
+    return dbLegacy.where({ "PlaceEdit.Id": id }).from("PlaceEdit").delete()
   }
 
   existsForPlace(id: number) {
-    return db
+    return dbLegacy
       .first("Id")
       .from("PlaceEdit")
       .where({ PlaceId: id })

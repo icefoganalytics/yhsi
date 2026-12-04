@@ -1,4 +1,4 @@
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
 export class CatalogService {
   //CAUSE
@@ -9,19 +9,19 @@ export class CatalogService {
     let list = []
 
     if (textToMatch) {
-      counter = await db("Burial.CauseLookup")
+      counter = await dbLegacy("Burial.CauseLookup")
         .where("Burial.CauseLookup.Cause", "like", `%${textToMatch}%`)
         .count("CauseLupID", { as: "count" })
 
-      list = await db("Burial.CauseLookup")
+      list = await dbLegacy("Burial.CauseLookup")
         .where("Burial.CauseLookup.Cause", "like", `%${textToMatch}%`)
         .orderBy(`${sortBy}`, `${sort}`)
         .limit(limit)
         .offset(offset)
     } else {
-      counter = await db("Burial.CauseLookup").count("CauseLupID", { as: "count" })
+      counter = await dbLegacy("Burial.CauseLookup").count("CauseLupID", { as: "count" })
 
-      list = await db("Burial.CauseLookup")
+      list = await dbLegacy("Burial.CauseLookup")
         .orderBy(`${sortBy}`, `${sort}`)
         .limit(limit)
         .offset(offset)
@@ -30,7 +30,7 @@ export class CatalogService {
   }
 
   async getAllCauses() {
-    return await db("Burial.CauseLookup").orderBy("Burial.CauseLookup.Cause", "asc")
+    return await dbLegacy("Burial.CauseLookup").orderBy("Burial.CauseLookup.Cause", "asc")
   }
 
   //CEMETARY
@@ -41,19 +41,19 @@ export class CatalogService {
     let list = []
 
     if (textToMatch) {
-      counter = await db("Burial.CemetaryLookup")
+      counter = await dbLegacy("Burial.CemetaryLookup")
         .where("Burial.CemetaryLookup.Cemetary", "like", `%${textToMatch}%`)
         .count("CemetaryLupID", { as: "count" })
 
-      list = await db("Burial.CemetaryLookup")
+      list = await dbLegacy("Burial.CemetaryLookup")
         .where("Burial.CemetaryLookup.Cemetary", "like", `%${textToMatch}%`)
         .orderBy(`${sortBy}`, `${sort}`)
         .limit(limit)
         .offset(offset)
     } else {
-      counter = await db("Burial.CemetaryLookup").count("CemetaryLupID", { as: "count" })
+      counter = await dbLegacy("Burial.CemetaryLookup").count("CemetaryLupID", { as: "count" })
 
-      list = await db("Burial.CemetaryLookup")
+      list = await dbLegacy("Burial.CemetaryLookup")
         .orderBy(`${sortBy}`, `${sort}`)
         .limit(limit)
         .offset(offset)
@@ -62,7 +62,7 @@ export class CatalogService {
   }
 
   async getAllCemetaries() {
-    return await db("Burial.CemetaryLookup").orderBy("Burial.CemetaryLookup.Cemetary", "asc")
+    return await dbLegacy("Burial.CemetaryLookup").orderBy("Burial.CemetaryLookup.Cemetary", "asc")
   }
 
   //MEMBERSHIP
@@ -73,19 +73,19 @@ export class CatalogService {
     let list = []
 
     if (textToMatch) {
-      counter = await db("Burial.MembershipLookup")
+      counter = await dbLegacy("Burial.MembershipLookup")
         .where("Burial.MembershipLookup.Membership", "like", `%${textToMatch}%`)
         .count("MembershipLUpID", { as: "count" })
 
-      list = await db("Burial.MembershipLookup")
+      list = await dbLegacy("Burial.MembershipLookup")
         .where("Burial.MembershipLookup.Membership", "like", `%${textToMatch}%`)
         .orderBy(`${sortBy}`, `${sort}`)
         .limit(limit)
         .offset(offset)
     } else {
-      counter = await db("Burial.MembershipLookup").count("MembershipLUpID", { as: "count" })
+      counter = await dbLegacy("Burial.MembershipLookup").count("MembershipLUpID", { as: "count" })
 
-      list = await db("Burial.MembershipLookup")
+      list = await dbLegacy("Burial.MembershipLookup")
         .orderBy(`${sortBy}`, `${sort}`)
         .limit(limit)
         .offset(offset)
@@ -94,7 +94,10 @@ export class CatalogService {
   }
 
   async getAllMemberships() {
-    return await db("Burial.MembershipLookup").orderBy("Burial.MembershipLookup.Membership", "asc")
+    return await dbLegacy("Burial.MembershipLookup").orderBy(
+      "Burial.MembershipLookup.Membership",
+      "asc"
+    )
   }
 
   //OCCUPATION
@@ -105,19 +108,19 @@ export class CatalogService {
     let list = []
 
     if (textToMatch) {
-      counter = await db("Burial.OccupationLookup")
+      counter = await dbLegacy("Burial.OccupationLookup")
         .where("Burial.OccupationLookup.Occupation", "like", `%${textToMatch}%`)
         .count("OccupationLupID", { as: "count" })
 
-      list = await db("Burial.OccupationLookup")
+      list = await dbLegacy("Burial.OccupationLookup")
         .where("Burial.OccupationLookup.Occupation", "like", `%${textToMatch}%`)
         .orderBy(`${sortBy}`, `${sort}`)
         .limit(limit)
         .offset(offset)
     } else {
-      counter = await db("Burial.OccupationLookup").count("OccupationLupID", { as: "count" })
+      counter = await dbLegacy("Burial.OccupationLookup").count("OccupationLupID", { as: "count" })
 
-      list = await db("Burial.OccupationLookup")
+      list = await dbLegacy("Burial.OccupationLookup")
         .orderBy(`${sortBy}`, `${sort}`)
         .limit(limit)
         .offset(offset)
@@ -126,7 +129,10 @@ export class CatalogService {
   }
 
   async getAllOcupations() {
-    return await db("Burial.OccupationLookup").orderBy("Burial.OccupationLookup.Occupation", "asc")
+    return await dbLegacy("Burial.OccupationLookup").orderBy(
+      "Burial.OccupationLookup.Occupation",
+      "asc"
+    )
   }
 
   //RELATIONSHIP
@@ -137,19 +143,19 @@ export class CatalogService {
     let list = []
 
     if (textToMatch) {
-      counter = await db("Burial.RelationLookup")
+      counter = await dbLegacy("Burial.RelationLookup")
         .where("Burial.RelationLookup.Relationship", "like", `%${textToMatch}%`)
         .count("RelationLUpID", { as: "count" })
 
-      list = await db("Burial.RelationLookup")
+      list = await dbLegacy("Burial.RelationLookup")
         .where("Burial.RelationLookup.Relationship", "like", `%${textToMatch}%`)
         .orderBy(`${sortBy}`, `${sort}`)
         .limit(limit)
         .offset(offset)
     } else {
-      counter = await db("Burial.RelationLookup").count("RelationLUpID", { as: "count" })
+      counter = await dbLegacy("Burial.RelationLookup").count("RelationLUpID", { as: "count" })
 
-      list = await db("Burial.RelationLookup")
+      list = await dbLegacy("Burial.RelationLookup")
         .orderBy(`${sortBy}`, `${sort}`)
         .limit(limit)
         .offset(offset)
@@ -158,7 +164,10 @@ export class CatalogService {
   }
 
   async getAllRelationships() {
-    return await db("Burial.RelationLookup").orderBy("Burial.RelationLookup.Relationship", "asc")
+    return await dbLegacy("Burial.RelationLookup").orderBy(
+      "Burial.RelationLookup.Relationship",
+      "asc"
+    )
   }
 
   //RELIGION
@@ -169,19 +178,19 @@ export class CatalogService {
     let list = []
 
     if (textToMatch) {
-      counter = await db("Burial.ReligionLookup")
+      counter = await dbLegacy("Burial.ReligionLookup")
         .where("Burial.ReligionLookup.Religion", "like", `%${textToMatch}%`)
         .count("ReligionLUpID", { as: "count" })
 
-      list = await db("Burial.ReligionLookup")
+      list = await dbLegacy("Burial.ReligionLookup")
         .where("Burial.ReligionLookup.Religion", "like", `%${textToMatch}%`)
         .orderBy(`${sortBy}`, `${sort}`)
         .limit(limit)
         .offset(offset)
     } else {
-      counter = await db("Burial.ReligionLookup").count("ReligionLUpID", { as: "count" })
+      counter = await dbLegacy("Burial.ReligionLookup").count("ReligionLUpID", { as: "count" })
 
-      list = await db("Burial.ReligionLookup")
+      list = await dbLegacy("Burial.ReligionLookup")
         .orderBy(`${sortBy}`, `${sort}`)
         .limit(limit)
         .offset(offset)
@@ -190,25 +199,25 @@ export class CatalogService {
   }
 
   async getAllReligions() {
-    return await db("Burial.ReligionLookup").orderBy("Burial.ReligionLookup.Religion", "asc")
+    return await dbLegacy("Burial.ReligionLookup").orderBy("Burial.ReligionLookup.Religion", "asc")
   }
 
   //ASSET TYPES
   async getAllAssetTypes() {
-    return await db("InterpretiveSite.AssetTypeLookup").orderBy(
+    return await dbLegacy("InterpretiveSite.AssetTypeLookup").orderBy(
       "InterpretiveSite.AssetTypeLookup.Type",
       "asc"
     )
   }
 
   async modifyAssetType(id: number, item: any) {
-    return await db("InterpretiveSite.AssetTypeLookup")
+    return await dbLegacy("InterpretiveSite.AssetTypeLookup")
       .update(item)
       .where("InterpretiveSite.AssetTypeLookup.TypeLUpID", id)
   }
 
   async newAssetType(item: any) {
-    return await db.insert(item).into("InterpretiveSite.AssetTypeLookup").returning("*")
+    return await dbLegacy.insert(item).into("InterpretiveSite.AssetTypeLookup").returning("*")
   }
 
   async doAssetTypeSearch(_page: number, limit: number, offset: number, filters: any) {
@@ -217,19 +226,21 @@ export class CatalogService {
     let list = []
 
     if (textToMatch) {
-      counter = await db("InterpretiveSite.AssetTypeLookup")
+      counter = await dbLegacy("InterpretiveSite.AssetTypeLookup")
         .where("InterpretiveSite.AssetTypeLookup.Type", "like", `%${textToMatch}%`)
         .count("TypeLUpID", { as: "count" })
 
-      list = await db("InterpretiveSite.AssetTypeLookup")
+      list = await dbLegacy("InterpretiveSite.AssetTypeLookup")
         .where("InterpretiveSite.AssetTypeLookup.Type", "like", `%${textToMatch}%`)
         .orderBy(`${sortBy}`, `${sort}`)
         .limit(limit)
         .offset(offset)
     } else {
-      counter = await db("InterpretiveSite.AssetTypeLookup").count("TypeLUpID", { as: "count" })
+      counter = await dbLegacy("InterpretiveSite.AssetTypeLookup").count("TypeLUpID", {
+        as: "count",
+      })
 
-      list = await db("InterpretiveSite.AssetTypeLookup")
+      list = await dbLegacy("InterpretiveSite.AssetTypeLookup")
         .orderBy(`${sortBy}`, `${sort}`)
         .limit(limit)
         .offset(offset)
@@ -239,19 +250,19 @@ export class CatalogService {
 
   //CATEGORIES
   async getAllCategories() {
-    return await db("InterpretiveSite.AssetCategoryLookup").orderBy(
+    return await dbLegacy("InterpretiveSite.AssetCategoryLookup").orderBy(
       "InterpretiveSite.AssetCategoryLookup.Category",
       "asc"
     )
   }
   async modifyCategory(id: number, item: any) {
-    return await db("InterpretiveSite.AssetCategoryLookup")
+    return await dbLegacy("InterpretiveSite.AssetCategoryLookup")
       .update(item)
       .where("InterpretiveSite.AssetCategoryLookup.CatLUpID", id)
   }
 
   async newCategory(item: any) {
-    return await db.insert(item).into("InterpretiveSite.AssetCategoryLookup").returning("*")
+    return await dbLegacy.insert(item).into("InterpretiveSite.AssetCategoryLookup").returning("*")
   }
 
   async doCategorySearch(_page: number, limit: number, offset: number, filters: any) {
@@ -260,19 +271,21 @@ export class CatalogService {
     let list = []
 
     if (textToMatch) {
-      counter = await db("InterpretiveSite.AssetCategoryLookup")
+      counter = await dbLegacy("InterpretiveSite.AssetCategoryLookup")
         .where("InterpretiveSite.AssetCategoryLookup.Category", "like", `%${textToMatch}%`)
         .count("CatLUpID", { as: "count" })
 
-      list = await db("InterpretiveSite.AssetCategoryLookup")
+      list = await dbLegacy("InterpretiveSite.AssetCategoryLookup")
         .where("InterpretiveSite.AssetCategoryLookup.Category", "like", `%${textToMatch}%`)
         .orderBy(`${sortBy}`, `${sort}`)
         .limit(limit)
         .offset(offset)
     } else {
-      counter = await db("InterpretiveSite.AssetCategoryLookup").count("CatLUpID", { as: "count" })
+      counter = await dbLegacy("InterpretiveSite.AssetCategoryLookup").count("CatLUpID", {
+        as: "count",
+      })
 
-      list = await db("InterpretiveSite.AssetCategoryLookup")
+      list = await dbLegacy("InterpretiveSite.AssetCategoryLookup")
         .orderBy(`${sortBy}`, `${sort}`)
         .limit(limit)
         .offset(offset)
@@ -283,20 +296,20 @@ export class CatalogService {
   //ROUTES
 
   async getAllRoutes() {
-    return await db("InterpretiveSite.RouteLookup").orderBy(
+    return await dbLegacy("InterpretiveSite.RouteLookup").orderBy(
       "InterpretiveSite.RouteLookup.RouteName",
       "asc"
     )
   }
 
   async modifyRoute(id: number, item: any) {
-    return await db("InterpretiveSite.RouteLookup")
+    return await dbLegacy("InterpretiveSite.RouteLookup")
       .update(item)
       .where("InterpretiveSite.RouteLookup.RouteLUpID", id)
   }
 
   async newRoute(item: any) {
-    return await db.insert(item).into("InterpretiveSite.RouteLookup").returning("*")
+    return await dbLegacy.insert(item).into("InterpretiveSite.RouteLookup").returning("*")
   }
 
   async doRouteSearch(_page: number, limit: number, offset: number, filters: any) {
@@ -305,19 +318,19 @@ export class CatalogService {
     let list = []
 
     if (textToMatch) {
-      counter = await db("InterpretiveSite.RouteLookup")
+      counter = await dbLegacy("InterpretiveSite.RouteLookup")
         .where("InterpretiveSite.RouteLookup.RouteName", "like", `%${textToMatch}%`)
         .count("RouteLUpID", { as: "count" })
 
-      list = await db("InterpretiveSite.RouteLookup")
+      list = await dbLegacy("InterpretiveSite.RouteLookup")
         .where("InterpretiveSite.RouteLookup.RouteName", "like", `%${textToMatch}%`)
         .orderBy(`${sortBy}`, `${sort}`)
         .limit(limit)
         .offset(offset)
     } else {
-      counter = await db("InterpretiveSite.RouteLookup").count("RouteLUpID", { as: "count" })
+      counter = await dbLegacy("InterpretiveSite.RouteLookup").count("RouteLUpID", { as: "count" })
 
-      list = await db("InterpretiveSite.RouteLookup")
+      list = await dbLegacy("InterpretiveSite.RouteLookup")
         .orderBy(`${sortBy}`, `${sort}`)
         .limit(limit)
         .offset(offset)
@@ -328,20 +341,20 @@ export class CatalogService {
   //OWNER (Maintainers)
 
   async getAllMaintainers() {
-    return await db("InterpretiveSite.MaintOwnLookup").orderBy(
+    return await dbLegacy("InterpretiveSite.MaintOwnLookup").orderBy(
       "InterpretiveSite.MaintOwnLookup.MaintOwnName",
       "asc"
     )
   }
 
   async modifyMaintainer(id: number, item: any) {
-    return await db("InterpretiveSite.MaintOwnLookup")
+    return await dbLegacy("InterpretiveSite.MaintOwnLookup")
       .update(item)
       .where("InterpretiveSite.MaintOwnLookup.MaintOwnLUpID", id)
   }
 
   async newMaintainer(item: any) {
-    return await db.insert(item).into("InterpretiveSite.MaintOwnLookup").returning("*")
+    return await dbLegacy.insert(item).into("InterpretiveSite.MaintOwnLookup").returning("*")
   }
 
   async doMaintainerSearch(_page: number, limit: number, offset: number, filters: any) {
@@ -350,19 +363,21 @@ export class CatalogService {
     let list = []
 
     if (textToMatch) {
-      counter = await db("InterpretiveSite.MaintOwnLookup")
+      counter = await dbLegacy("InterpretiveSite.MaintOwnLookup")
         .where("InterpretiveSite.MaintOwnLookup.MaintOwnName", "like", `%${textToMatch}%`)
         .count("MaintOwnLUpID", { as: "count" })
 
-      list = await db("InterpretiveSite.MaintOwnLookup")
+      list = await dbLegacy("InterpretiveSite.MaintOwnLookup")
         .where("InterpretiveSite.MaintOwnLookup.MaintOwnName", "like", `%${textToMatch}%`)
         .orderBy(`${sortBy}`, `${sort}`)
         .limit(limit)
         .offset(offset)
     } else {
-      counter = await db("InterpretiveSite.MaintOwnLookup").count("MaintOwnLUpID", { as: "count" })
+      counter = await dbLegacy("InterpretiveSite.MaintOwnLookup").count("MaintOwnLUpID", {
+        as: "count",
+      })
 
-      list = await db("InterpretiveSite.MaintOwnLookup")
+      list = await dbLegacy("InterpretiveSite.MaintOwnLookup")
         .orderBy(`${sortBy}`, `${sort}`)
         .limit(limit)
         .offset(offset)

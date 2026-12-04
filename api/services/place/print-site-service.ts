@@ -2,7 +2,7 @@ import { isNil, isString, isUndefined } from "lodash"
 import fs from "fs"
 import { create } from "handlebars"
 
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
 import handlebarsHelpers from "../../utils/handlebars-helpers"
 import {
@@ -309,7 +309,7 @@ export class PrintSiteService extends BaseService {
     if (isNil(this.place.themes)) return []
 
     for (const theme of this.place.themes) {
-      const placeTheme = await db("PlaceTheme")
+      const placeTheme = await dbLegacy("PlaceTheme")
         .select("category", "type")
         .where({ id: theme.placeThemeId })
         .then((results) => {
@@ -338,7 +338,7 @@ export class PrintSiteService extends BaseService {
 
       if (isNil(d)) continue
 
-      const functionalType = await db("FunctionalType")
+      const functionalType = await dbLegacy("FunctionalType")
         .select("description")
         .where({ id: functionalUse.functionalTypeId })
         .then((results) => {
@@ -392,7 +392,7 @@ export class PrintSiteService extends BaseService {
 
       if (isNil(firstNationAssociationType)) continue
 
-      const firstNation = await db("FirstNation")
+      const firstNation = await dbLegacy("FirstNation")
         .select("description")
         .where({ id: firstNationAssociation.firstNationId })
         .then((results) => {
@@ -511,7 +511,7 @@ export class PrintSiteService extends BaseService {
   }
 
   private async makeStatuteHandlebarData(statuteId: number) {
-    const statute = await db("Statute")
+    const statute = await dbLegacy("Statute")
       .select("RecognitionAuthority", "RecognitionType", "Description", "AllStatute")
       .where({ Id: statuteId })
       .then((results) => {

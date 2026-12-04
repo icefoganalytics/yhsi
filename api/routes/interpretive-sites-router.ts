@@ -7,7 +7,7 @@ const {
 } = require("json2csv")
 import * as multer from "multer"
 
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
 import { ReturnValidationErrors } from "../middleware"
 import { InterpretiveSiteService } from "../services"
@@ -244,7 +244,7 @@ intSitesRouter.post(
 
       // const OriginalFileName = req.file.originalname;
       const resObj = (
-        await db
+        await dbLegacy
           .insert({
             ...(ActionID && { ActionID }),
             ...(InspectID && { InspectID }),
@@ -296,7 +296,7 @@ intSitesRouter.post(
       const { id } = request.params
       const { linkPhotos } = request.body
 
-      const currentPhotos = await db
+      const currentPhotos = await dbLegacy
         .select("Photo_RowID")
         .from("InterpretiveSite.Photos")
         .where("SiteId", id)
@@ -307,7 +307,7 @@ intSitesRouter.post(
       )
 
       for (const rowId of rowIds) {
-        await db
+        await dbLegacy
           .insert({ SiteId: id, Photo_RowID: rowId })
           .into("InterpretiveSite.Photos")
           .returning("*")

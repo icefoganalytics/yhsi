@@ -1,6 +1,6 @@
 import { Knex } from "knex"
 
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 import BaseService from "../base-service"
 
 export class DestroyService extends BaseService {
@@ -9,7 +9,7 @@ export class DestroyService extends BaseService {
   }
 
   async perform(): Promise<void> {
-    return db.transaction(async (trx) => {
+    return dbLegacy.transaction(async (trx) => {
       await this.deleteAssociations(trx)
       await this.deleteConstructionPeriods(trx)
       await this.deleteContacts(trx)

@@ -2,7 +2,7 @@ import express, { Request, Response } from "express"
 import { param, query } from "express-validator"
 import { renderFile } from "pug"
 
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
 import { ReturnValidationErrors } from "../middleware"
 import { BoatOwnerService } from "../services"
@@ -54,7 +54,7 @@ ownerRouter.put(
     const { owner = {}, newOwnerAlias = [], editOwnerAlias = [], newBoatsOwned = [] } = req.body
     const { OwnerName } = owner
 
-    await db("Boat.Owner").update({ OwnerName }).where("Boat.Owner.Id", ownerId)
+    await dbLegacy("Boat.Owner").update({ OwnerName }).where("Boat.Owner.Id", ownerId)
 
     let newArray = []
     // const editArray = [];
@@ -63,7 +63,7 @@ ownerRouter.put(
       return { OwnerId: ownerId, ...alias }
     })
     if (newArray.lenth > 0) {
-      await db
+      await dbLegacy
         .insert(newArray)
         .into("boat.OwnerAlias")
         .returning("*")
@@ -73,7 +73,9 @@ ownerRouter.put(
     }
 
     for (const obj of editOwnerAlias) {
-      await db("boat.OwnerAlias").update({ Alias: obj.Alias }).where("boat.OwnerAlias.id", obj.Id)
+      await dbLegacy("boat.OwnerAlias")
+        .update({ Alias: obj.Alias })
+        .where("boat.OwnerAlias.id", obj.Id)
     }
     //BOATS OWNED
     const newBoats = newBoatsOwned.map((boatOwned: any) => {
@@ -81,7 +83,7 @@ ownerRouter.put(
     })
 
     if (newBoats.length > 0) {
-      await db
+      await dbLegacy
         .insert(newBoats)
         .into("boat.BoatOwner")
         .returning("*")
@@ -98,7 +100,7 @@ ownerRouter.put(
 ownerRouter.post("/", async (req: Request, res: Response) => {
   const { owner = {}, newOwnerAlias = [], newBoatsOwned = [] } = req.body
   // const editArray = [];
-  const response = await db
+  const response = await dbLegacy
     .insert(owner)
     .into("boat.owner")
     .returning("*")
@@ -111,7 +113,7 @@ ownerRouter.post("/", async (req: Request, res: Response) => {
           OwnerId: newOwner.Id,
         }))
 
-        await db
+        await dbLegacy
           .insert(newArray)
           .into("boat.OwnerAlias")
           .returning("*")
@@ -127,7 +129,7 @@ ownerRouter.post("/", async (req: Request, res: Response) => {
             CurrentOwner: 0,
           }
         })
-        await db
+        await dbLegacy
           .insert(newBoats)
           .into("boat.BoatOwner")
           .returning("*")

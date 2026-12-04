@@ -2,7 +2,7 @@ import express, { Request, Response } from "express"
 import { body, check, query, validationResult } from "express-validator"
 import multer from "multer"
 
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 import { PhotoService, YtPlaceService, BoatService } from "../services"
 import { Photo, SavedFilter } from "../data"
 import { createThumbnail } from "../utils/image"
@@ -253,7 +253,7 @@ photoRouter.delete(
   async (req: Request, res: Response) => {
     const { id } = req.params
 
-    db.transaction(async (trx) => {
+    dbLegacy.transaction(async (trx) => {
       try {
         await trx("place.photo").where({ photo_RowId: id }).delete()
         await trx("boat.photo").where({ photo_RowId: id }).delete()

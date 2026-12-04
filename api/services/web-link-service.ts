@@ -1,10 +1,12 @@
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
 import { WebLink } from "../models"
 
 export class WebLinkService {
   async getForPlace(placeId: number) {
-    return db("WebLink").where({ placeId }).select<WebLink[]>(["id", "placeId", "type", "address"])
+    return dbLegacy("WebLink")
+      .where({ placeId })
+      .select<WebLink[]>(["id", "placeId", "type", "address"])
   }
 
   async upsertForPlace(placeId: number, webLinks: WebLink[]) {
@@ -17,7 +19,7 @@ export class WebLinkService {
         }))
       )
     }).then((cleanWebLinks) => {
-      return db.transaction(async (trx) => {
+      return dbLegacy.transaction(async (trx) => {
         await trx("WebLink").where({ placeId }).delete()
 
         if (Array.isArray(cleanWebLinks) && cleanWebLinks.length === 0) {

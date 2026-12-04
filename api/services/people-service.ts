@@ -1,16 +1,16 @@
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
 export class PeopleService {
   async getAll() {
     const sortBy = "GivenName"
     const sort = "asc"
 
-    return await db.from("Person.Person").orderBy(`${sortBy}`, `${sort}`)
+    return await dbLegacy.from("Person.Person").orderBy(`${sortBy}`, `${sort}`)
   }
 
   async getById(personId: string) {
-    const person = await db.from("Person.Person").where("Person.PersonID", personId).first()
-    person.histories = await db.from("Person.History").where("History.PersonID", personId)
+    const person = await dbLegacy.from("Person.Person").where("Person.PersonID", personId).first()
+    person.histories = await dbLegacy.from("Person.History").where("History.PersonID", personId)
     return person
   }
 
@@ -21,7 +21,7 @@ export class PeopleService {
     let people = []
 
     if (limit === 0) {
-      counter = await db
+      counter = await dbLegacy
         .from("Person.Person")
         .where("Surname", "like", `%${textToMatch}%`)
         .orWhere("GivenName", "like", `%${textToMatch}%`)
@@ -31,7 +31,7 @@ export class PeopleService {
         .orWhere("DeathAccuracy", "like", `%${textToMatch}%`)
         .count("PersonID", { as: "count" })
 
-      people = await db
+      people = await dbLegacy
         .from("Person.Person")
         .where("Surname", "like", `%${textToMatch}%`)
         .orWhere("GivenName", "like", `%${textToMatch}%`)
@@ -41,7 +41,7 @@ export class PeopleService {
         .orWhere("DeathAccuracy", "like", `%${textToMatch}%`)
         .orderBy(`${sortBy}`, `${sort}`)
     } else if (textToMatch) {
-      counter = await db
+      counter = await dbLegacy
         .from("Person.Person")
         .where("Surname", "like", `%${textToMatch}%`)
         .orWhere("GivenName", "like", `%${textToMatch}%`)
@@ -51,7 +51,7 @@ export class PeopleService {
         .orWhere("DeathAccuracy", "like", `%${textToMatch}%`)
         .count("PersonID", { as: "count" })
 
-      people = await db
+      people = await dbLegacy
         .from("Person.Person")
         .where("Surname", "like", `%${textToMatch}%`)
         .orWhere("GivenName", "like", `%${textToMatch}%`)
@@ -63,9 +63,9 @@ export class PeopleService {
         .limit(limit)
         .offset(offset)
     } else {
-      counter = await db.from("Person.Person").count("PersonID", { as: "count" })
+      counter = await dbLegacy.from("Person.Person").count("PersonID", { as: "count" })
 
-      people = await db
+      people = await dbLegacy
         .from("Person.Person")
         .orderBy(`${sortBy}`, `${sort}`)
         .limit(limit)

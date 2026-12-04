@@ -1,11 +1,11 @@
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
 export class BurialService {
   async getAll() {
     const sortBy = "LastName"
     const sort = "asc"
 
-    return await db
+    return await dbLegacy
       .select(
         "BUR.BurialID",
         "BUR.LastName",
@@ -44,7 +44,7 @@ export class BurialService {
   }
 
   async getById(burialId: string) {
-    const burial = await db
+    const burial = await dbLegacy
       .select("BUR.*")
       .from("Burial.Burial as BUR")
       .where("BUR.BurialID", burialId)
@@ -54,48 +54,48 @@ export class BurialService {
       return null
     }
 
-    burial.Cause = await db
+    burial.Cause = await dbLegacy
       .select("CL.*")
       .from("Burial.Burial as BUR")
       .join("Burial.CauseLookup as CL", "CL.CauseLUpID", "=", "BUR.CauseID")
       .first()
 
-    burial.Cemetary = await db
+    burial.Cemetary = await dbLegacy
       .select("CL.*")
       .from("Burial.Burial as BUR")
       .join("Burial.CemetaryLookup as CL", "CL.CemetaryLUpID", "=", "BUR.CemetaryID")
       .first()
 
-    burial.Religion = await db
+    burial.Religion = await dbLegacy
       .select("CL.*")
       .from("Burial.Burial as BUR")
       .join("Burial.ReligionLookup as CL", "CL.ReligionLUpID", "=", "BUR.ReligionID")
       .first()
 
-    burial.Occupations = await db
+    burial.Occupations = await dbLegacy
       .select("OC.*", "BOC.*")
       .from("Burial.Occupation AS BOC")
       .where("BOC.BurialID", burialId)
       .join("Burial.OccupationLookup as OC", "OC.OccupationLUpID", "=", "BOC.OccupationID")
 
-    burial.Memberships = await db
+    burial.Memberships = await dbLegacy
       .select("ML.*", "MEM.Chapter", "MEM.Notes", "MEM.ID")
       .from("Burial.Membership AS MEM")
       .where("MEM.BurialID", burialId)
       .join("Burial.MembershipLookup as ML", "ML.MembershipLUpID", "=", "MEM.MembershipID")
 
-    burial.SiteVisits = await db
+    burial.SiteVisits = await dbLegacy
       .select("*")
       .from("Burial.SiteVisit")
       .where("Burial.SiteVisit.BurialID", burialId)
 
-    burial.Kinships = await db
+    burial.Kinships = await dbLegacy
       .select("KIN.*", "REL.*")
       .from("Burial.NOKin AS KIN")
       .where("KIN.BurialID", burialId)
       .join("Burial.RelationLookup as REL", "REL.RelationLUpID", "=", "KIN.RelationshipID")
 
-    burial.Sources = await db
+    burial.Sources = await dbLegacy
       .select("SO.*")
       .from("Burial.Source AS SO")
       .where("SO.BurialID", burialId)
@@ -124,7 +124,7 @@ export class BurialService {
     let burials = []
     let counter = [{ count: 0 }]
     if (limit === 0) {
-      counter = await db
+      counter = await dbLegacy
         .from("Burial.Burial as BUR")
         .leftJoin("Burial.CauseLookup as CL", "CL.CauseLUpID", "=", "BUR.CauseID")
         .leftJoin("Burial.CemetaryLookup as CE", "CE.CemetaryLUpID", "=", "BUR.CemetaryID")
@@ -148,7 +148,7 @@ export class BurialService {
         //.andWhere('BUR.OtherCountry', 'like', `%${OtherCountry}%`)
         .count("BurialID", { as: "count" })
 
-      burials = await db
+      burials = await dbLegacy
         .select(
           "BUR.BurialID",
           "BUR.LastName",
@@ -203,7 +203,7 @@ export class BurialService {
         .orderBy(`${sortBy}`, `${sort}`)
       //console.log(burials);
     } else {
-      counter = await db
+      counter = await dbLegacy
         .from("Burial.Burial as BUR")
         .leftJoin("Burial.CauseLookup as CL", "CL.CauseLUpID", "=", "BUR.CauseID")
         .leftJoin("Burial.CemetaryLookup as CE", "CE.CemetaryLUpID", "=", "BUR.CemetaryID")
@@ -227,7 +227,7 @@ export class BurialService {
         //.andWhere('BUR.OtherCountry', 'like', `%${OtherCountry}%`)
         .count("BurialID", { as: "count" })
 
-      burials = await db
+      burials = await dbLegacy
         .select(
           "BUR.BurialID",
           "BUR.LastName",

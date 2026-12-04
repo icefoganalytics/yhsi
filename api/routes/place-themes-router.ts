@@ -1,11 +1,11 @@
 import express, { Request, Response } from "express"
 
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
 export const placeThemesRouter = express.Router()
 
 placeThemesRouter.get("/", (_req: Request, res: Response) => {
-  return db("PlaceTheme")
+  return dbLegacy("PlaceTheme")
     .select("id", "category", "type")
     .then((results) => {
       res.json({ data: results })

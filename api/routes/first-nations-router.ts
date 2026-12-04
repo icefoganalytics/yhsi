@@ -1,14 +1,14 @@
 import express, { Request, Response } from "express"
 import { body, param, validationResult } from "express-validator"
 
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 import { authorize } from "@/middleware/authorization"
 import { UserRoles } from "@/models"
 
 export const firstNationsRouter = express.Router()
 
 firstNationsRouter.get("/", (_req: Request, res: Response) => {
-  return db
+  return dbLegacy
     .select("Id as id", "Description as description")
     .from("FirstNation")
     .orderBy("Description", "asc")
@@ -28,7 +28,7 @@ firstNationsRouter.post(
     }
 
     const { description } = req.body
-    const [id] = await db("FirstNation").insert({ Description: description }).returning("Id")
+    const [id] = await dbLegacy("FirstNation").insert({ Description: description }).returning("Id")
     return res.json({ data: { id, description } })
   }
 )
@@ -45,7 +45,7 @@ firstNationsRouter.put(
 
     const id = parseInt(req.params.id)
     const { description } = req.body
-    await db("FirstNation").where({ Id: id }).update({ Description: description })
+    await dbLegacy("FirstNation").where({ Id: id }).update({ Description: description })
     return res.json({ data: { id, description } })
   }
 )

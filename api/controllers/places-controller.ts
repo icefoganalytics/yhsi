@@ -1,6 +1,6 @@
 import { Request, Response } from "express"
 
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
 import { buildDatabaseSort, PlaceService } from "../services"
 import { User } from "../models"
@@ -54,7 +54,7 @@ export function searchPlaces(req: Request, res: Response) {
   const skip = (page - 1) * itemsPerPage
   const take = itemsPerPage
 
-  const allPlaces = db("Place")
+  const allPlaces = dbLegacy("Place")
   const placePolicyScope = new PlacePolicyScope(allPlaces, currentUser)
 
   const permittedPlaces = placePolicyScope.resolve()

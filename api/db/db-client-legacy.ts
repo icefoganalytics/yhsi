@@ -2,10 +2,10 @@ import knex from "knex"
 
 import { DB_CONFIG, NODE_ENV } from "@/config"
 
-const db = knex(DB_CONFIG)
+const dbLegacy = knex(DB_CONFIG)
 
 // TODO: double check this is something we want in production.
-db.on("query", (query) => {
+dbLegacy.on("query", (query) => {
   if (NODE_ENV === "production") {
     console.log(`Executing: ${query.sql}`)
   } else {
@@ -16,4 +16,4 @@ db.on("query", (query) => {
   }
 })
 
-export default db
+export default dbLegacy

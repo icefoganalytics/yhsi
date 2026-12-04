@@ -7,7 +7,7 @@ const {
   transforms: { unwind },
 } = require("json2csv")
 
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
 import { ReturnValidationErrors } from "../middleware"
 import { BurialService } from "../services"
@@ -137,7 +137,7 @@ burialsRouter.post("/", async (req: Request, res: Response) => {
   } = req.body
 
   try {
-    const result = await db.transaction(async (trx) => {
+    const result = await dbLegacy.transaction(async (trx) => {
       const rows = await trx.insert(pickBurialFields(burial)).into("Burial.Burial").returning("*")
       const newBurial = rows[0]
 
@@ -236,7 +236,7 @@ burialsRouter.put(
     const { burial = {}, Memberships, SiteVisits, Kinships, Occupations, Sources } = req.body
     const { burialId } = req.params
 
-    const resp = await db("Burial.Burial")
+    const resp = await dbLegacy("Burial.Burial")
       .update(pickBurialFields(burial))
       .where("Burial.Burial.BurialID", burialId)
     if (!resp) {
@@ -251,7 +251,7 @@ burialsRouter.put(
       })
     )
     if (!isEmpty(newOccupations)) {
-      await db.insert(newOccupations).into("Burial.Occupation")
+      await dbLegacy.insert(newOccupations).into("Burial.Occupation")
     }
 
     const deletedOccupations = Occupations.filter((x: any) => x.deleted == true).map((x: any) => ({
@@ -260,7 +260,7 @@ burialsRouter.put(
       ID: x.ID,
     }))
     for (const item of deletedOccupations) {
-      await db("Burial.Occupation").where("Burial.Occupation.ID", item.ID).del()
+      await dbLegacy("Burial.Occupation").where("Burial.Occupation.ID", item.ID).del()
     }
 
     const editOccupations = Occupations.filter(
@@ -271,7 +271,7 @@ burialsRouter.put(
       ID: x.ID,
     }))
     for (const item of editOccupations) {
-      await db("Burial.Occupation")
+      await dbLegacy("Burial.Occupation")
         .update({ BurialID: burialId, OccupationID: item.OccupationID })
         .where("Burial.Occupation.ID", item.ID)
     }
@@ -284,7 +284,7 @@ burialsRouter.put(
       Notes: x.Notes,
     }))
     if (!isEmpty(newMemberships)) {
-      await db.insert(newMemberships).into("Burial.Membership")
+      await dbLegacy.insert(newMemberships).into("Burial.Membership")
     }
 
     const deletedMemberships = Memberships.filter((x: any) => x.deleted == true).map((x: any) => ({
@@ -292,7 +292,7 @@ burialsRouter.put(
       ID: x.ID,
     }))
     for (const item of deletedMemberships) {
-      await db("Burial.Membership").where("Burial.Membership.ID", item.ID).del()
+      await dbLegacy("Burial.Membership").where("Burial.Membership.ID", item.ID).del()
     }
 
     const editMemberships = Memberships.filter(
@@ -305,7 +305,7 @@ burialsRouter.put(
       ID: x.ID,
     }))
     for (const item of editMemberships) {
-      await db("Burial.Membership")
+      await dbLegacy("Burial.Membership")
         .update({
           BurialID: burialId,
           MembershipID: item.MembershipLUpID,
@@ -324,7 +324,7 @@ burialsRouter.put(
       Location: x.Location,
     }))
     if (!isEmpty(newKinships)) {
-      await db.insert(newKinships).into("Burial.NOKin")
+      await dbLegacy.insert(newKinships).into("Burial.NOKin")
     }
 
     const deletedKinships = Kinships.filter((x: any) => x.deleted == true).map((x: any) => ({
@@ -332,7 +332,7 @@ burialsRouter.put(
       ID: x.NOKID,
     }))
     for (const item of deletedKinships) {
-      await db("Burial.NOKin").where("Burial.NOKin.NOKID", item.ID).del()
+      await dbLegacy("Burial.NOKin").where("Burial.NOKin.NOKID", item.ID).del()
     }
 
     const editKinships = Kinships.filter(
@@ -346,7 +346,7 @@ burialsRouter.put(
       ID: x.NOKID,
     }))
     for (const item of editKinships) {
-      await db("Burial.NOKin")
+      await dbLegacy("Burial.NOKin")
         .update({
           BurialID: burialId,
           RelationshipID: item.RelationshipID,
@@ -367,7 +367,7 @@ burialsRouter.put(
       RecordedBy: x.RecordedBy,
     }))
     if (!isEmpty(newSiteVisits)) {
-      await db.insert(newSiteVisits).into("Burial.SiteVisit")
+      await dbLegacy.insert(newSiteVisits).into("Burial.SiteVisit")
     }
 
     const deletedSiteVisits = SiteVisits.filter((x: any) => x.deleted == true).map((x: any) => ({
@@ -375,7 +375,7 @@ burialsRouter.put(
       ID: x.SiteVisitID,
     }))
     for (const item of deletedSiteVisits) {
-      await db("Burial.SiteVisit").where("Burial.SiteVisit.SiteVisitID", item.ID).del()
+      await dbLegacy("Burial.SiteVisit").where("Burial.SiteVisit.SiteVisitID", item.ID).del()
     }
 
     const editSiteVisits = SiteVisits.filter(
@@ -390,7 +390,7 @@ burialsRouter.put(
       ID: x.SiteVisitID,
     }))
     for (const item of editSiteVisits) {
-      await db("Burial.SiteVisit")
+      await dbLegacy("Burial.SiteVisit")
         .update({
           BurialID: burialId,
           VisitYear: item.VisitYear,
@@ -408,7 +408,7 @@ burialsRouter.put(
       Source: x.Source,
     }))
     if (!isEmpty(newSources)) {
-      await db.insert(newSources).into("Burial.Source")
+      await dbLegacy.insert(newSources).into("Burial.Source")
     }
 
     const deletedSources = Sources.filter((x: any) => x.deleted == true).map((x: any) => ({
@@ -417,7 +417,7 @@ burialsRouter.put(
       ID: x.SourceID,
     }))
     for (const item of deletedSources) {
-      await db("Burial.Source").where("Burial.Source.SourceID", item.ID).del()
+      await dbLegacy("Burial.Source").where("Burial.Source.SourceID", item.ID).del()
     }
 
     const editSources = Sources.filter((x: any) => x.edited == true && x.deleted == undefined).map(
@@ -428,7 +428,7 @@ burialsRouter.put(
       })
     )
     for (const item of editSources) {
-      await db("Burial.Source")
+      await dbLegacy("Burial.Source")
         .update({ BurialID: burialId, Source: item.Source })
         .where("Burial.Source.SourceID", item.ID)
     }
@@ -576,7 +576,7 @@ burialsRouter.post(
       const { burialId } = request.params
       const { linkPhotos } = request.body
 
-      const currentPhotos = await db
+      const currentPhotos = await dbLegacy
         .select("Photo_RowID")
         .from("Burial.Photo")
         .where("BurialID", burialId)
@@ -587,7 +587,7 @@ burialsRouter.post(
       )
 
       for (const rowId of rowIds) {
-        await db
+        await dbLegacy
           .insert({ BurialID: burialId, Photo_RowID: rowId })
           .into("Burial.Photo")
           .returning("*")

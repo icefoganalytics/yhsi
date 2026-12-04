@@ -565,7 +565,12 @@ burialsRouter.post(
 
 burialsRouter.post(
   "/:burialId/photos/link",
-  authorize([UserRoles.SITE_ADMIN, UserRoles.SITE_EDITOR, UserRoles.ADMINISTRATOR]),
+  authorize([
+    UserRoles.SITE_ADMIN,
+    UserRoles.SITE_EDITOR,
+    UserRoles.ADMINISTRATOR,
+    UserRoles.BURIALS_EDITOR,
+  ]),
   async (request: Request, response: Response) => {
     try {
       const { burialId } = request.params

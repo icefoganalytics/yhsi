@@ -6,7 +6,7 @@ Supported records:
 - boat
 - (untested) aircrash
 - ytplace
-- (untested) burial
+- burial
 - (untested) interpretive-sites
 - people
 -->

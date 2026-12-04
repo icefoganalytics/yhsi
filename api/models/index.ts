@@ -1,3 +1,13 @@
+import db from "@/db/db-client"
+
+// Sequelize models
+import PhotoBatchAssociation from "@/models/photo-batch-association"
+
+db.addModels([PhotoBatchAssociation])
+
+export { PhotoBatchAssociation }
+
+// Legacy plain models
 export * from "./association"
 export * from "./association-types"
 export * from "./auth"

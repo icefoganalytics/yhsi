@@ -1,11 +1,11 @@
 import _ from "lodash"
 
 import dbLegacy from "@/db/db-client-legacy"
+import { PhotoBatchAssociation } from "@/models"
 
 import { QueryStatement, SortStatement } from "./"
 import {
   PhotoBatch,
-  PhotoBatchAssociation,
   PhotoBatchAssociationRecordType,
   PhotoBatchPhoto,
   PHOTO_BATCH_FIELDS,
@@ -219,15 +219,10 @@ export class PhotoBatchService {
   }
 
   async getAssociations(photoBatchId: string | number): Promise<PhotoBatchAssociation[]> {
-    return dbLegacy("PhotoBatchAssociation")
-      .select<PhotoBatchAssociation[]>([
-        "Id as id",
-        "PhotoBatchId as photoBatchId",
-        "RecordType as recordType",
-        "RecordId as recordId",
-      ])
-      .where({ PhotoBatchId: photoBatchId })
-      .orderBy("Id")
+    return PhotoBatchAssociation.findAll({
+      where: { photoBatchId: Number(photoBatchId) },
+      order: [["id", "ASC"]],
+    })
   }
 
   async addAssociation(
@@ -235,17 +230,11 @@ export class PhotoBatchService {
     recordType: PhotoBatchAssociationRecordType,
     recordId: string
   ): Promise<void> {
-    await dbLegacy("PhotoBatchAssociation").insert({
-      PhotoBatchId: photoBatchId,
-      RecordType: recordType,
-      RecordId: recordId,
-    })
+    await PhotoBatchAssociation.create({ photoBatchId, recordType, recordId })
   }
 
   async deleteAssociation(photoBatchId: number, associationId: number): Promise<number> {
-    return dbLegacy("PhotoBatchAssociation")
-      .where({ PhotoBatchId: photoBatchId, Id: associationId })
-      .delete()
+    return PhotoBatchAssociation.destroy({ where: { photoBatchId, id: associationId } })
   }
 
   async findAssociationRecord(

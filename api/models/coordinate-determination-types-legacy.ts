@@ -1,4 +1,4 @@
-import { GenericEnum } from "./simple-types"
+import { GenericEnum } from "./simple-types-legacy"
 
 export const COORDINATE_DETERMINATION_TYPES: ReadonlyArray<GenericEnum> = Object.freeze([
   { value: 4, text: "Digital Maps" },

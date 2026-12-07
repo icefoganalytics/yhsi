@@ -1,4 +1,4 @@
-import { GenericEnum } from "./simple-types"
+import { GenericEnum } from "./simple-types-legacy"
 
 export const WEB_LINK_TYPES: ReadonlyArray<GenericEnum> = Object.freeze([
   { value: 1, text: "Historic Place" },

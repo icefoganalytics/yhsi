@@ -6,7 +6,7 @@ import { body, param } from "express-validator"
 import { DB_CONFIG, ISSUER_BASE_URL, CLIENT_ID, AUTH_DB_CONNECTION } from "../config"
 import { UserService } from "../services"
 import { ReturnValidationErrors } from "../middleware"
-import { UserRoles } from "../models/user-roles"
+import { UserRoles } from "../models/user-roles-legacy"
 import { authorize, UserRoleOptions } from "../middleware/authorization"
 
 export const userRouter = express.Router()

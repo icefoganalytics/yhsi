@@ -1,6 +1,6 @@
 import dbLegacy from "@/db/db-client-legacy"
 
-import { Date } from "../models/date"
+import { Date } from "../models/date-legacy"
 import { DATE_TYPES } from "../models"
 
 export class DateService {

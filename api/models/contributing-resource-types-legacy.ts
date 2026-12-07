@@ -1,4 +1,4 @@
-import { GenericStringEnum } from "./simple-types"
+import { GenericStringEnum } from "./simple-types-legacy"
 
 export const CONTRIBUTING_RESOURCE_TYPES: ReadonlyArray<GenericStringEnum> = Object.freeze([
   { value: "Archaeological", text: "Archaeological" },

@@ -1,6 +1,6 @@
 import dbLegacy from "@/db/db-client-legacy"
 
-import { ConstructionPeriod } from "../models/construction-period"
+import { ConstructionPeriod } from "../models/construction-period-legacy"
 
 export class ConstructionPeriodService {
   async getFor(placeId: number) {

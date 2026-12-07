@@ -1,4 +1,4 @@
-import { GenericStringEnum } from "./simple-types"
+import { GenericStringEnum } from "./simple-types-legacy"
 
 export const SITE_CATEGORY_TYPES: ReadonlyArray<GenericStringEnum> = Object.freeze([
   { value: "Architecture", text: "Architecture" },

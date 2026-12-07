@@ -1,6 +1,6 @@
 import dbLegacy from "@/db/db-client-legacy"
 
-import { HistoricalPattern } from "../models/historical-pattern"
+import { HistoricalPattern } from "../models/historical-pattern-legacy"
 import { HISTORICAL_PATTERN_TYPES } from "../models"
 
 export class HistoricalPatternService {

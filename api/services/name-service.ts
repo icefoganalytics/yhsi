@@ -1,6 +1,6 @@
 import dbLegacy from "@/db/db-client-legacy"
 
-import { Name } from "../models/name"
+import { Name } from "../models/name-legacy"
 
 export class NameService {
   async getFor(placeId: number) {

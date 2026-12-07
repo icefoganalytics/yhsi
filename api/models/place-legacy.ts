@@ -15,7 +15,7 @@ import {
   RevisionLog,
   WebLink,
 } from "."
-import { Date as DateModel } from "../models/date"
+import { Date as DateModel } from "../models/date-legacy"
 
 export class Place {
   id?: number

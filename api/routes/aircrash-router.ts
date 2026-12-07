@@ -12,7 +12,7 @@ import { ReturnValidationErrors } from "../middleware"
 import { AircrashService } from "../services"
 import { generatePDF } from "../utils/pdf-generator"
 import unlinkedPhotoRowIds from "../utils/unlinked-photo-row-ids"
-import { UserRoles } from "../models/user-roles"
+import { UserRoles } from "../models/user-roles-legacy"
 import { authorize } from "../middleware/authorization"
 
 export const aircrashRouter = express.Router()

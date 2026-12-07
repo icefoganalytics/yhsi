@@ -1,4 +1,4 @@
-import { GenericEnum } from "./simple-types"
+import { GenericEnum } from "./simple-types-legacy"
 
 export enum DescriptionTypeEnums {
   AdditionalInformation = 1,

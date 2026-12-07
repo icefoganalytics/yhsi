@@ -1,4 +1,4 @@
-import { GenericEnum } from "./simple-types"
+import { GenericEnum } from "./simple-types-legacy"
 
 export const CONDITION_TYPES: ReadonlyArray<GenericEnum> = Object.freeze([
   { value: 0, text: "Not Applicable" },

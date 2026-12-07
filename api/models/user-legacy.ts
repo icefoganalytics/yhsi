@@ -122,3 +122,5 @@ export class User {
     return this.siteAccess.filter((a) => a.accessTypeId == SiteAccesType.ALL_SITES).length > 0
   }
 }
+
+export default User

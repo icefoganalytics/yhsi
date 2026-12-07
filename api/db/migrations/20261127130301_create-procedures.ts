@@ -1,6 +1,11 @@
 import type { Knex } from "knex"
 
 export async function up(knex: Knex): Promise<void> {
+  const procedures = await knex.raw<{ name: string }[]>(
+    "SELECT name FROM sys.procedures WHERE object_id = OBJECT_ID(N'[dbo].[GetAirCrash]')"
+  )
+  if (procedures.length > 0) return
+
   await knex.raw(`
 CREATE PROCEDURE [dbo].[GetAirCrash]
 

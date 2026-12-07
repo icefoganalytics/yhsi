@@ -2,7 +2,7 @@ import { Knex } from "knex"
 import { format, addHours } from "date-fns"
 import { get, isEmpty, isNull, isUndefined, uniq } from "lodash"
 
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
 import { COORDINATE_DETERMINATION_TYPES } from "../models"
 
@@ -82,7 +82,7 @@ export class PlaceService {
   }
 
   async getAll(skip: number, take: number): Promise<Array<Place>> {
-    return db("place")
+    return dbLegacy("place")
       .select<Place[]>(PLACE_FIELDS)
       .whereNull("deleted_at")
       .orderBy("id")
@@ -91,7 +91,7 @@ export class PlaceService {
   }
 
   async getAllWithPhoto(skip: number, take: number): Promise<Array<Place>> {
-    return db("place")
+    return dbLegacy("place")
       .distinct("Place.Id")
       .select<Place[]>([...PLACE_FIELDS, "PH.ThumbFile", "PH.caption"])
       .whereNull("deleted_at")
@@ -101,13 +101,15 @@ export class PlaceService {
           .andOn(
             "PH.DateCreated",
             "=",
-            db.raw("(select min(PH.DateCreated) from dbo.photo as PH where PH.PlaceId = Place.Id)")
+            dbLegacy.raw(
+              "(select min(PH.DateCreated) from dbo.photo as PH where PH.PlaceId = Place.Id)"
+            )
           )
       })
   }
 
   async getRegisterAll(skip: number, take: number): Promise<Array<any>> {
-    return db("place")
+    return dbLegacy("place")
       .select([...REGISTER_FIELDS, "PH.ThumbFile", "PH.caption"])
       .join("community", "community.id", "place.communityid")
       .joinRaw(
@@ -138,14 +140,14 @@ export class PlaceService {
         .orWhereRaw("place.fr_primaryName like ? escape '\\'", [term])
         .orWhereExists((sub) =>
           sub
-            .select(db.raw("1"))
+            .select(dbLegacy.raw("1"))
             .from("name")
             .whereRaw("name.placeId = place.id")
             .whereRaw("name.description like ? escape '\\'", [term])
         )
         .orWhereExists((sub) =>
           sub
-            .select(db.raw("1"))
+            .select(dbLegacy.raw("1"))
             .from("description")
             .whereRaw("description.placeId = place.id")
             .where("description.type", DescriptionTypeEnums.PlaceDescription)
@@ -159,7 +161,7 @@ export class PlaceService {
   }
 
   async searchRegister(searchTerm: string, skip: number, take: number): Promise<Array<any>> {
-    const query = db("place")
+    const query = dbLegacy("place")
       .select([...REGISTER_FIELDS, "PH.ThumbFile", "PH.caption"])
       .join("community", "community.id", "place.communityid")
       .joinRaw(
@@ -184,7 +186,7 @@ export class PlaceService {
   }
 
   async getRegisterSearchCount(searchTerm: string): Promise<number> {
-    const query = db("place")
+    const query = dbLegacy("place")
       .count("*", { as: "count" })
       .where({ "place.showInRegister": true })
       .whereNull("place.deleted_at")
@@ -198,7 +200,7 @@ export class PlaceService {
 
   async getPlaceInRegisterCount(): Promise<number> {
     return new Promise(async (resolve, reject) => {
-      const results = await db("place")
+      const results = await dbLegacy("place")
         .count("*", {
           as: "count",
         })
@@ -215,7 +217,7 @@ export class PlaceService {
   }
 
   async getIdsForUser(user?: User) {
-    const selectStatement = db("place").select("yHSIId")
+    const selectStatement = dbLegacy("place").select("yHSIId")
 
     this.scopeSitesToUser(selectStatement, user)
 
@@ -223,7 +225,7 @@ export class PlaceService {
   }
 
   async getById(id: number, user?: User): Promise<{ place: Place; relationships: any }> {
-    return db("place")
+    return dbLegacy("place")
       .first(PLACE_FIELDS)
       .where({ "place.id": id })
       .leftJoin("community", "community.id", "place.communityId")
@@ -269,7 +271,7 @@ export class PlaceService {
   }
 
   async getRegisterById(id: number): Promise<any | undefined> {
-    return db("place")
+    return dbLegacy("place")
       .join("community", "community.id", "place.communityid")
       .select(REGISTER_FIELDS)
       .where({ "place.id": id })
@@ -283,7 +285,7 @@ export class PlaceService {
 
   async getPlaceCount(): Promise<number> {
     return new Promise(async (resolve, reject) => {
-      const results = await db<number>("place").whereNull("deleted_at").count("*", {
+      const results = await dbLegacy<number>("place").whereNull("deleted_at").count("*", {
         as: "count",
       })
 
@@ -297,7 +299,7 @@ export class PlaceService {
   }
 
   async addPlace(item: Place, currentUser: User): Promise<Place | undefined> {
-    const result = await db("place").insert(item).returning<Place[]>("*")
+    const result = await dbLegacy("place").insert(item).returning<Place[]>("*")
 
     this.placeEditService.create({
       ...item,
@@ -365,7 +367,7 @@ export class PlaceService {
       .then((encodedAttributes) => {
         if (isEmpty(encodedAttributes)) return
 
-        return db("place").where({ id }).update(encodedAttributes)
+        return dbLegacy("place").where({ id }).update(encodedAttributes)
       })
       .then(() => {
         return this.getById(id).then(({ place, relationships }) => {
@@ -376,7 +378,7 @@ export class PlaceService {
   }
 
   async generateIdFor(nTSMapSheet: string): Promise<string> {
-    const places = await db("place")
+    const places = await dbLegacy("place")
       .whereILike("YHSIId", `${nTSMapSheet}/%`)
       .select("YHSIId")
       .orderBy("yHSIId")
@@ -414,7 +416,7 @@ export class PlaceService {
           ...PLACE_FIELDS,
           { status: "StatusTable.Status" },
           {
-            secondaryNames: db.raw(
+            secondaryNames: dbLegacy.raw(
               `STUFF((SELECT ', ' + Description FROM dbo.Name WHERE PlaceId = Place.Id FOR XML PATH('')), 1, 2, '')`
             ),
           }
@@ -426,10 +428,10 @@ export class PlaceService {
         .leftOuterJoin("Ownership", "Place.id", "Ownership.PlaceId")
         .leftOuterJoin("Name", "Place.id", "Name.PlaceId")
         .leftOuterJoin(
-          db("Place")
+          dbLegacy("Place")
             .select({
               PlaceId: "Place.Id",
-              Status: db.raw(
+              Status: dbLegacy.raw(
                 `CASE WHEN PlaceEdit.PlaceId IS NULL THEN 'Editable' ELSE 'Editing' END`
               ),
             })

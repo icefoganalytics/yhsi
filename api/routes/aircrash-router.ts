@@ -6,13 +6,13 @@ const {
   transforms: { unwind },
 } = require("json2csv")
 
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
 import { ReturnValidationErrors } from "../middleware"
 import { AircrashService } from "../services"
 import { generatePDF } from "../utils/pdf-generator"
 import unlinkedPhotoRowIds from "../utils/unlinked-photo-row-ids"
-import { UserRoles } from "../models/user-roles"
+import { UserRoles } from "../models/user-roles-legacy"
 import { authorize } from "../middleware/authorization"
 
 export const aircrashRouter = express.Router()
@@ -114,14 +114,14 @@ aircrashRouter.put(
 
     const { aircrash = {}, removedInfoSources, newInfoSources, editedInfoSources } = req.body
     //make the update
-    await db("AirCrash.AirCrash")
+    await dbLegacy("AirCrash.AirCrash")
       .update(aircrash)
       .where("AirCrash.AirCrash.yacsinumber", aircrashId)
 
     //Add the new info sources (in progress)
 
     if (newInfoSources && newInfoSources.length > 0) {
-      await db
+      await dbLegacy
         .insert(
           newInfoSources.map((source: any) => ({
             YACSINumber: aircrashId,
@@ -133,12 +133,12 @@ aircrashRouter.put(
 
     //remove the previous owners (DONE)
     for (const obj of removedInfoSources) {
-      await db("AirCrash.InfoSource").where("AirCrash.InfoSource.Id", obj.Id).del()
+      await dbLegacy("AirCrash.InfoSource").where("AirCrash.InfoSource.Id", obj.Id).del()
     }
 
     //update the info sources (DONE)
     for (const obj of editedInfoSources) {
-      await db("AirCrash.InfoSource")
+      await dbLegacy("AirCrash.InfoSource")
         .update({ Source: obj.Source })
         .where("AirCrash.InfoSource.Id", obj.Id)
     }
@@ -155,7 +155,7 @@ aircrashRouter.post("/", async (req: Request, res: Response) => {
 			.into('AirCrash.AirCrash')
 			.returning('*');
 		*/
-    const exists = await db
+    const exists = await dbLegacy
       .select("*")
       .from("dbo.vAircrash")
       .where("dbo.vAircrash.yacsinumber", aircrash.yacsinumber)
@@ -167,7 +167,7 @@ aircrashRouter.post("/", async (req: Request, res: Response) => {
       return
     }
 
-    const response = await db
+    const response = await dbLegacy
       .insert(aircrash)
       .into("AirCrash.AirCrash")
       .returning("*")
@@ -180,7 +180,7 @@ aircrashRouter.post("/", async (req: Request, res: Response) => {
             ...source,
           }))
 
-          await db.insert(finalInfoSources).into("AirCrash.InfoSource")
+          await dbLegacy.insert(finalInfoSources).into("AirCrash.InfoSource")
         }
 
         return newAirCrash
@@ -201,7 +201,7 @@ aircrashRouter.get(
     const { YACSINumber } = req.params
     let available = true
 
-    const exists = await db
+    const exists = await dbLegacy
       .select("*")
       .from("dbo.vAircrash")
       .where("dbo.vAircrash.yacsinumber", YACSINumber)
@@ -287,7 +287,7 @@ aircrashRouter.post(
       const { yacsiNumber } = request.params
       const { linkPhotos } = request.body
 
-      const currentPhotos = await db
+      const currentPhotos = await dbLegacy
         .select("Photo_RowID")
         .from("AirCrash.Photo")
         .where("YACSINumber", yacsiNumber)
@@ -298,7 +298,7 @@ aircrashRouter.post(
       )
 
       for (const rowId of rowIds) {
-        await db
+        await dbLegacy
           .insert({ YACSINumber: yacsiNumber, Photo_RowID: rowId })
           .into("AirCrash.Photo")
           .returning("*")

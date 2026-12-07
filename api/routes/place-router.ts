@@ -3,7 +3,7 @@ import { body, check, param, query, validationResult, matchedData } from "expres
 import multer from "multer"
 import { isNil, isString } from "lodash"
 
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 import { API_PORT } from "@/config"
 import { PhotoService, PlaceService } from "@/services"
 import PrintSiteService from "@/services/place/print-site-service"
@@ -11,7 +11,7 @@ import { DestroyService } from "@/services/place"
 import { ReturnValidationErrors } from "@/middleware"
 import { authorize } from "@/middleware/authorization"
 import { Place, User, UserRoles } from "@/models"
-import PlacesController from "@/controllers/places-controller"
+import PlacesController from "@/controllers/places-controller-legacy"
 import { PlacePolicy } from "@/policies"
 import { generatePDF } from "@/utils/pdf-generator"
 import { createThumbnail } from "@/utils/image"
@@ -294,7 +294,7 @@ placeRouter.post(
       const { placeId } = request.params
 
       const { linkPhotos } = request.body
-      const currentPhotosForPlace = await db
+      const currentPhotosForPlace = await dbLegacy
         .select("RowId")
         .from("dbo.Photo")
         .where("PlaceId", placeId)

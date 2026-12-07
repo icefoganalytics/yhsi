@@ -1,11 +1,11 @@
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
-import { HistoricalPattern } from "../models/historical-pattern"
+import { HistoricalPattern } from "../models/historical-pattern-legacy"
 import { HISTORICAL_PATTERN_TYPES } from "../models"
 
 export class HistoricalPatternService {
   async getFor(placeId: number): Promise<HistoricalPattern[]> {
-    const list = await db("historicalpattern")
+    const list = await dbLegacy("historicalpattern")
       .where({ placeId })
       .select<HistoricalPattern[]>(["id", "placeId", "comments", "historicalPatternType"])
 
@@ -27,7 +27,7 @@ export class HistoricalPatternService {
         }))
       )
     }).then((cleanHistoricalPatterns) => {
-      return db.transaction(async (trx) => {
+      return dbLegacy.transaction(async (trx) => {
         await trx("HistoricalPattern").where({ placeId }).delete()
 
         if (Array.isArray(cleanHistoricalPatterns) && cleanHistoricalPatterns.length === 0) {

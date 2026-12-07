@@ -1,10 +1,10 @@
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
 import { Theme } from "../models"
 
 export class ThemeService {
   async getFor(placeId: number) {
-    return db("Theme").where({ placeId }).select<Theme[]>(["id", "placeId", "placeThemeId"])
+    return dbLegacy("Theme").where({ placeId }).select<Theme[]>(["id", "placeId", "placeThemeId"])
   }
 
   async upsertFor(placeId: number, themes: Theme[]) {
@@ -16,7 +16,7 @@ export class ThemeService {
         }))
       )
     }).then((cleanThemes) => {
-      return db.transaction(async (trx) => {
+      return dbLegacy.transaction(async (trx) => {
         await trx("Theme").where({ placeId }).delete()
 
         if (Array.isArray(cleanThemes) && cleanThemes.length === 0) {

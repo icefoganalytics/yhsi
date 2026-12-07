@@ -6,7 +6,7 @@ const {
   transforms: { unwind },
 } = require("json2csv")
 
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
 import { ReturnValidationErrors } from "../middleware"
 import { BoatService } from "../services"
@@ -66,7 +66,7 @@ boatsRouter.get(
   async (req: Request, res: Response) => {
     const { RegistrationNumber } = req.params
 
-    const exists = await db
+    const exists = await dbLegacy
       .select("*")
       .from("boat.boat")
       .where("boat.boat.RegistrationNumber", RegistrationNumber)
@@ -105,7 +105,7 @@ boatsRouter.post(
    */
     const { boat = {}, ownerNewArray = [], histories = [], pastNamesNewArray = [] } = req.body
 
-    const response = await db
+    const response = await dbLegacy
       .insert(boat)
       .into("boat.boat")
       .returning("*")
@@ -119,7 +119,7 @@ boatsRouter.post(
             BoatId: newBoat.Id,
           }))
 
-          await db
+          await dbLegacy
             .insert(newOwners)
             .into("boat.boatowner")
             .returning("*")
@@ -130,7 +130,7 @@ boatsRouter.post(
 
         //Add the new past names (done)
         if (pastNamesNewArray.length) {
-          await db
+          await dbLegacy
             .insert(
               pastNamesNewArray.map((name: any) => ({
                 BoatId: newBoat.Id,
@@ -148,7 +148,7 @@ boatsRouter.post(
             ...history,
             UID: newBoat.Id,
           }))
-          await db
+          await dbLegacy
             .insert(newHistories)
             .into("boat.history")
             .returning("*")
@@ -182,11 +182,11 @@ boatsRouter.put(
     const { boatId } = req.params
     //make the update
 
-    await db("boat.boat").update(boat).where("boat.boat.id", boatId)
+    await dbLegacy("boat.boat").update(boat).where("boat.boat.id", boatId)
 
     //Add the new owners (done)
     if (ownerNewArray.length) {
-      await db
+      await dbLegacy
         .insert(ownerNewArray.map((owner: any) => ({ CurrentOwner: 0, ...owner, BoatId: boatId })))
         .into("boat.boatowner")
         .then((rows: any) => {
@@ -196,12 +196,12 @@ boatsRouter.put(
 
     //remove the previous owners (done)
     for (const obj of ownerRemovedArray) {
-      await db("boat.boatowner").where("boat.boatowner.ownerid", obj.id).del()
+      await dbLegacy("boat.boatowner").where("boat.boatowner.ownerid", obj.id).del()
     }
 
     //update the past names (seems to work!)
     for (const obj of pastNamesEditArray) {
-      await db("boat.pastnames")
+      await dbLegacy("boat.pastnames")
         .update({ BoatName: obj.BoatName })
         .where("boat.pastnames.Id", obj.Id)
         .andWhere("boat.pastnames.BoatId", boatId)
@@ -209,7 +209,7 @@ boatsRouter.put(
 
     //Add the new past names (done)
     if (pastNamesNewArray.length) {
-      await db
+      await dbLegacy
         .insert(pastNamesNewArray.map((name: any) => ({ BoatId: boatId, ...name })))
         .into("boat.pastnames")
         .then((rows: any) => {
@@ -327,7 +327,7 @@ boatsRouter.post(
       const { boatId } = request.params
       const { linkPhotos } = request.body
 
-      const currentPhotos = await db
+      const currentPhotos = await dbLegacy
         .select("Photo_RowID")
         .from("Boat.Photo")
         .where("BoatId", boatId)
@@ -338,7 +338,7 @@ boatsRouter.post(
       )
 
       for (const rowId of rowIds) {
-        await db
+        await dbLegacy
           .insert({ BoatId: boatId, Photo_RowID: rowId })
           .into("Boat.Photo")
           .returning("*")

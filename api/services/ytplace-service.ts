@@ -1,6 +1,6 @@
 import _ from "lodash"
 
-import db from "db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 import { QueryStatement, SortStatement } from "./"
 import {
   AlternateName,
@@ -17,7 +17,7 @@ import { GenericEnum } from "./static-service"
 
 export class YtPlaceService {
   async getAll(skip: number, take: number): Promise<Array<YtPlace>> {
-    return db("Place.place")
+    return dbLegacy("Place.place")
       .select<YtPlace[]>(YTPLACE_FIELDS)
       .orderBy("id")
       .offset(skip)
@@ -25,7 +25,7 @@ export class YtPlaceService {
   }
 
   async getById(id: number): Promise<YtPlace | undefined> {
-    return db("Place.place")
+    return dbLegacy("Place.place")
       .select<YtPlace>(YTPLACE_FIELDS)
       .where({ id: id })
       .first()
@@ -35,7 +35,7 @@ export class YtPlaceService {
   }
 
   async getPlaceCount(): Promise<number> {
-    const results = await db<number>("Place.place").count("*", {
+    const results = await dbLegacy<number>("Place.place").count("*", {
       as: "count",
     })
 
@@ -47,90 +47,90 @@ export class YtPlaceService {
   }
 
   async addPlace(item: YtPlace): Promise<YtPlace | undefined> {
-    return db("Place.place").insert(item).returning<YtPlace>(YTPLACE_FIELDS)
+    return dbLegacy("Place.place").insert(item).returning<YtPlace>(YTPLACE_FIELDS)
   }
 
   async updatePlace(id: number, item: YtPlace): Promise<YtPlace | undefined> {
-    return db("Place.place").where({ id }).update(item)
+    return dbLegacy("Place.place").where({ id }).update(item)
   }
 
   async getPlaceTypesFor(id: number): Promise<PlaceType[]> {
-    return db("Place.placetype")
+    return dbLegacy("Place.placetype")
       .where({ placeId: id })
       .select<PlaceType[]>(["placeId", "placeTypeLookupId"])
   }
 
   async getPlaceTypeNames(): Promise<Array<PlaceTypeLookup>> {
-    return db<PlaceTypeLookup>("Place.PlaceTypeLookup").select("id", "placeType")
+    return dbLegacy<PlaceTypeLookup>("Place.PlaceTypeLookup").select("id", "placeType")
   }
 
   // Note "fnDesription" is a typo in the table column
   async getFirstNationNamesFor(id: number): Promise<FirstNationName[]> {
-    return db("Place.FirstNationName")
+    return dbLegacy("Place.FirstNationName")
       .where({ placeId: id })
       .select<FirstNationName[]>(["id", "placeId", "fnName", "fnLanguage", "fnDesription"])
   }
 
   async getAlternateNamesFor(id: number): Promise<AlternateName[]> {
-    return db("Place.AlternateName")
+    return dbLegacy("Place.AlternateName")
       .where({ placeId: id })
       .select<AlternateName[]>(["id", "placeId", "alternateName"])
   }
 
   async getPlaceHistoriesFor(id: number): Promise<PlaceHistory[]> {
-    return db("Place.PlaceHistory")
+    return dbLegacy("Place.PlaceHistory")
       .where({ placeId: id })
       .select<PlaceHistory[]>(["id", "placeId", "historyText", "reference", "restricted"])
   }
 
   async getPlacePhotosFor(id: number): Promise<PlacePhoto[]> {
-    return db("Place.PlacePhoto")
+    return dbLegacy("Place.PlacePhoto")
       .where({ placeId: id })
       .select<PlacePhoto[]>(["id", "placeId", "photoRowId"])
   }
 
   async getFNAssociationsFor(id: number): Promise<FnAssociation[]> {
-    return db("Place.FnAssociation")
+    return dbLegacy("Place.FnAssociation")
       .where({ placeId: id })
       .select<FnAssociation[]>(["placeId", "firstNationId", "fnAssociationType"])
   }
 
   async addFNAssociation(fnAssoc: FnAssociation) {
-    return db("Place.FnAssociation").insert(fnAssoc)
+    return dbLegacy("Place.FnAssociation").insert(fnAssoc)
   }
 
   async removeFNAssociation(fnAssoc: FnAssociation) {
-    return db("Place.FnAssociation").where(fnAssoc).delete()
+    return dbLegacy("Place.FnAssociation").where(fnAssoc).delete()
   }
 
   async addFirstNationName(name: FnAssociation) {
-    return db("Place.FirstNationName").insert(name)
+    return dbLegacy("Place.FirstNationName").insert(name)
   }
 
   async removeFirstNationName(nameId: number) {
-    return db("Place.FirstNationName").where({ id: nameId }).delete()
+    return dbLegacy("Place.FirstNationName").where({ id: nameId }).delete()
   }
 
   async getAltNamesFor(id: number) {
-    return db("Place.AlternateName")
+    return dbLegacy("Place.AlternateName")
       .where({ placeId: id })
       .select<AlternateName[]>(["id", "placeId", "alternateName"])
   }
 
   async addAlternateName(name: AlternateName) {
-    return db("Place.AlternateName").insert(name)
+    return dbLegacy("Place.AlternateName").insert(name)
   }
 
   async removeAlternateName(id: number) {
-    return db("Place.AlternateName").where({ id }).delete()
+    return dbLegacy("Place.AlternateName").where({ id }).delete()
   }
 
   async addPlaceType(placeType: PlaceType) {
-    return db("Place.PlaceType").insert(placeType)
+    return dbLegacy("Place.PlaceType").insert(placeType)
   }
 
   async removePlaceType(placeType: PlaceType) {
-    return db("Place.PlaceType").where(placeType).delete()
+    return dbLegacy("Place.PlaceType").where(placeType).delete()
   }
 
   getFNAssociationTypes(): GenericEnum[] {
@@ -148,7 +148,7 @@ export class YtPlaceService {
     skip: number,
     take: number
   ): Promise<any> {
-    const selectStmt = db("Place.place").distinct().select(YTPLACE_FIELDS)
+    const selectStmt = dbLegacy("Place.place").distinct().select(YTPLACE_FIELDS)
     //.leftOuterJoin("firstnationassociation", "Place.id", "firstnationassociation.placeId")
     //.leftOuterJoin("constructionPeriod", "Place.id", "constructionPeriod.placeId")
     //.leftOuterJoin("revisionLog", "Place.id", "revisionLog.placeId")

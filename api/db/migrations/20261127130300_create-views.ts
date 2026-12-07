@@ -1,7 +1,16 @@
 import type { Knex } from "knex"
 
 export async function up(knex: Knex): Promise<void> {
-  await knex.raw(`
+  const existingViews = new Set(
+    (
+      await knex.raw<{ name: string }[]>(
+        "SELECT SCHEMA_NAME(schema_id) + '.' + name AS name FROM sys.views"
+      )
+    ).map(({ name }) => name)
+  )
+
+  if (!existingViews.has("dbo.Place_ConstructionPeriods")) {
+    await knex.raw(`
 CREATE VIEW [dbo].[Place_ConstructionPeriods] AS
 SELECT PlaceId,
 	CASE WHEN [Type] = 1 THEN 'Pre 1895'
@@ -12,29 +21,37 @@ SELECT PlaceId,
 END AS Period
 FROM ConstructionPeriod
 `)
+  }
 
-  await knex.raw(`
+  if (!existingViews.has("dbo.CSW_Place_Constructions_VW")) {
+    await knex.raw(`
 CREATE VIEW [dbo].[CSW_Place_Constructions_VW] AS
 SELECT YHSIId, COALESCE(STUFF((select DISTINCT ',' + Period FROM [Place_ConstructionPeriods] WHERE [Place_ConstructionPeriods].PlaceId = Place.Id FOR XML PATH('')),1,1,''),'') AS Periods
 FROM Place
 GROUP BY YHSIId, Id
 `)
+  }
 
-  await knex.raw(`
+  if (!existingViews.has("dbo.Place_FNNames")) {
+    await knex.raw(`
 CREATE VIEW [dbo].[Place_FNNames] AS
 select PlaceId, Description AS FNName
 FROM FirstNationAssociation
 INNER JOIN FirstNation ON FirstNationAssociation.FirstNationId = FirstNation.Id
 `)
+  }
 
-  await knex.raw(`
+  if (!existingViews.has("dbo.CSW_Place_FirstNations_VW")) {
+    await knex.raw(`
 CREATE VIEW [dbo].[CSW_Place_FirstNations_VW] AS
 SELECT YHSIId, COALESCE(STUFF((select DISTINCT ',' + FNName FROM Place_FNNames WHERE Place_FNNames.PlaceId = Place.Id FOR XML PATH('')),1,1,''),'') AS FNNames
 FROM Place
 GROUP BY YHSIId, Id
 `)
+  }
 
-  await knex.raw(`
+  if (!existingViews.has("dbo.CSW_Import_VW")) {
+    await knex.raw(`
 CREATE VIEW [dbo].[CSW_Import_VW]
 AS
 SELECT        t1.YHSIId, t1.PrimaryName, t1.SiteCategories, t2.Name AS CommunityName, t1.NTSMapSheet, ROUND(t1.Latitude, 5) AS Latitude, ROUND(t1.Longitude, 5)
@@ -48,15 +65,19 @@ FROM            dbo.Place AS t1 INNER JOIN
 WHERE        (t1.Latitude IS NOT NULL) AND (t1.Latitude NOT LIKE '%\\?%') AND (t1.Latitude NOT LIKE '%°%') AND (t1.Latitude NOT LIKE '% %') AND (t1.Latitude NOT LIKE '%N%')
 	AND t1.deleted_at IS NULL
 `)
+  }
 
-  await knex.raw(`
+  if (!existingViews.has("dbo.Prod_Photos")) {
+    await knex.raw(`
 CREATE VIEW [dbo].[Prod_Photos]
 AS
 SELECT        Id, OriginalFileName, FeatureName, YHSIRecord, IsComplete, PhotoProjectId, OriginalMediaId, CommunityId, PlaceId, OwnerId, Subjects
 FROM            dbo.Photo
 `)
+  }
 
-  await knex.raw(`
+  if (!existingViews.has("dbo.Register_Description")) {
+    await knex.raw(`
 CREATE VIEW [dbo].[Register_Description] AS
 
   SELECT
@@ -67,8 +88,10 @@ CREATE VIEW [dbo].[Register_Description] AS
   FROM Description INNER JOIN Place ON Description.PlaceId = Place.Id
 WHERE Place.ShowInRegister = 1
 `)
+  }
 
-  await knex.raw(`
+  if (!existingViews.has("dbo.Register_Place")) {
+    await knex.raw(`
 CREATE VIEW [dbo].[Register_Place]
 AS
 SELECT        dbo.Place.Id, dbo.Place.PrimaryName AS Name, '' AS Address, CASE WHEN Community.Name = 'None' THEN 'Other Locations' ELSE Community.Name END AS City, dbo.Place.Latitude AS LatitudeWrong,
@@ -81,8 +104,10 @@ FROM            dbo.Place LEFT OUTER JOIN
                          dbo.Community ON dbo.Place.CommunityId = dbo.Community.Id
 WHERE        (dbo.Place.ShowInRegister = 1)
 `)
+  }
 
-  await knex.raw(`
+  if (!existingViews.has("dbo.User_CSW_Import_VW")) {
+    await knex.raw(`
 CREATE  VIEW [dbo].[User_CSW_Import_VW] AS
 SELECT YHSIId, PrimaryName, NTSMapSheet, SUBSTRING(NTSMapSheet,0,5) NTS250,Latitude, Longitude,
 
@@ -142,8 +167,10 @@ INNER JOIN dbo.FirstNation f ON (a.FirstNationId = f.Id)
 ) a -- WHERE YHSIId = '105D/08/011'
 GROUP BY YHSIId, PrimaryName, NTSMapSheet, Latitude, Longitude
 `)
+  }
 
-  await knex.raw(`
+  if (!existingViews.has("dbo.vAircrash")) {
+    await knex.raw(`
 CREATE VIEW [dbo].[vAircrash]
     AS
 
@@ -152,8 +179,10 @@ SELECT yacsinumber, crashdate, aircrafttype, aircraftregistration, nation, milit
      , sources, photographs, inyukon, soulsonboard, injuries, datedescriptor, datenote, pilotlastname, pilotfirstname, pilotrank
      , accuracy, aircraftcaption, aircraftaftercrashcaption, [location].ToString() as Location,[location].Lat as lat,[location].Long as long FROM AirCrash.AirCrash
 `)
+  }
 
-  await knex.raw(`
+  if (!existingViews.has("dbo.YHSI_CSW_Import_VW")) {
+    await knex.raw(`
 CREATE VIEW [dbo].[YHSI_CSW_Import_VW]
 AS
 select
@@ -203,23 +232,29 @@ WHERE
 		on a.PlaceId = t.PlaceId and a.max_date = RevisionDate
 ) s5 on s1.ID = s5.PlaceId
 `)
+  }
 
-  await knex.raw(`
+  if (!existingViews.has("YHIS.Aircrash_CSW_Import_View")) {
+    await knex.raw(`
 CREATE VIEW [YHIS].[Aircrash_CSW_Import_View]
     AS
 
 SELECT yacsinumber, crashdate, aircrafttype, aircraftregistration, nation, militarycivilian, crashlocation, pilot, descriptionofcrashevent, accuracy,  [location].ToString() as Location,[location].Lat as lat,[location].Long as long FROM AirCrash.AirCrash
 `)
+  }
 
-  await knex.raw(`
+  if (!existingViews.has("YRHP.PrimaryPhoto")) {
+    await knex.raw(`
 -- Select rows from a Table or View '[Photo]' in schema '[dbo]'
 CREATE VIEW [YRHP].[PrimaryPhoto] as
 SELECT PlaceId, RowID
 FROM [dbo].[Photo]
 WHERE YRHPOrder = 1;
 `)
+  }
 
-  await knex.raw(`
+  if (!existingViews.has("YRHP.YRHPSites")) {
+    await knex.raw(`
 -- CREATE SCHEMA YRHP
 CREATE VIEW [YRHP].[YRHPSites] AS
 SELECT DBO.Place.PrimaryName, DBO.Community.Name as Community
@@ -238,16 +273,20 @@ Left Outer JOIN DBO.Community ON dbo.Place.CommunityId=dbo.community.Id
 Left Outer join YRHP.PrimaryPhoto on dbo.Place.Id = YRHP.PrimaryPhoto.PlaceId
 WHERE ShowInRegister = 1;
 `)
+  }
 
-  await knex.raw(`
+  if (!existingViews.has("YRHP.Photo")) {
+    await knex.raw(`
 CREATE VIEW [YRHP].[Photo]
 AS
 SELECT  Photo.*
 FROM  dbo.Photo INNER JOIN dbo.Place ON dbo.Photo.PlaceId = dbo.Place.Id
 WHERE (dbo.Place.ShowInRegister = 1) AND Photo.ShowInRegister = 1
 `)
+  }
 
-  await knex.raw(`
+  if (!existingViews.has("YRHP.PlaceConstruction")) {
+    await knex.raw(`
 create view [YRHP].[PlaceConstruction] AS
 SELECT PlaceId,
 	CASE WHEN [Type] = 1 THEN 'Pre 1895'
@@ -265,8 +304,10 @@ END AS FR_Period
 FROM ConstructionPeriod
  INNER JOIN Place ON Place.id = ConstructionPeriod.PlaceId AND Place.ShowInRegister = 1
 `)
+  }
 
-  await knex.raw(`
+  if (!existingViews.has("YRHP.PlaceDescriptions")) {
+    await knex.raw(`
 CREATE VIEW [YRHP].[PlaceDescriptions]
 AS
 SELECT   dbo.Description.Id, dbo.Description.PlaceId, dbo.Description.Type, dbo.Description.DescriptionText AS Description, dbo.Description.FR_DescriptionText
@@ -274,20 +315,25 @@ FROM         dbo.Description INNER JOIN
                          dbo.Place ON dbo.Description.PlaceId = dbo.Place.Id
 WHERE     (dbo.Place.ShowInRegister = 1)
 `)
+  }
 
-  await knex.raw(`
+  if (!existingViews.has("YRHP.PlaceEnglish")) {
+    await knex.raw(`
 CREATE VIEW [YRHP].[PlaceEnglish] AS
   SELECT dbo.Place.Id, dbo.Place.PrimaryName, dbo.Place.YHSIId, dbo.Community.Name AS CommunityName, dbo.Place.Latitude, dbo.Place.Longitude, dbo.Place.Designations, dbo.Place.RecognitionDate
   FROM   dbo.Place INNER JOIN dbo.Community ON dbo.Place.CommunityId = dbo.Community.Id
   WHERE  dbo.Place.ShowInRegister = 1;
 `)
+  }
 
-  await knex.raw(`
+  if (!existingViews.has("YRHP.PlaceFrench")) {
+    await knex.raw(`
 CREATE VIEW [YRHP].[PlaceFrench] AS
   SELECT dbo.Place.Id, dbo.Place.FR_PrimaryName as PrimaryName, dbo.Place.YHSIId, dbo.Community.FR_Name AS CommunityName, dbo.Place.Latitude, dbo.Place.Longitude, dbo.Place.FR_Designations AS Designations, dbo.Place.RecognitionDate
   FROM   dbo.Place INNER JOIN dbo.Community ON dbo.Place.CommunityId = dbo.Community.Id
   WHERE  dbo.Place.ShowInRegister = 1;
 `)
+  }
 }
 
 export async function down(knex: Knex): Promise<void> {

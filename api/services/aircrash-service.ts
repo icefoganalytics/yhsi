@@ -1,15 +1,15 @@
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
 export class AircrashService {
   async getAll() {
     const sortBy = "YACSINumber"
     const sort = "asc"
 
-    return await db.select("*").from("dbo.vAircrash").orderBy(`${sortBy}`, `${sort}`)
+    return await dbLegacy.select("*").from("dbo.vAircrash").orderBy(`${sortBy}`, `${sort}`)
   }
 
   async getById(aircrashId: string) {
-    const aircrash = await db
+    const aircrash = await dbLegacy
       .select("*")
       .from("dbo.vAircrash")
       .where("dbo.vAircrash.yacsinumber", aircrashId)
@@ -19,7 +19,7 @@ export class AircrashService {
       return null
     }
 
-    aircrash.infoSources = await db
+    aircrash.infoSources = await dbLegacy
       .select("*")
       .from("AirCrash.InfoSource")
       .where("AirCrash.InfoSource.YACSINumber", aircrashId)
@@ -80,8 +80,8 @@ export class AircrashService {
     }
 
     const [countResult, aircrashes] = await Promise.all([
-      db.count("* as count").from("dbo.vAircrash").modify(applyFilters).first(),
-      db
+      dbLegacy.count("* as count").from("dbo.vAircrash").modify(applyFilters).first(),
+      dbLegacy
         .select("*")
         .from("dbo.vAircrash")
         .modify(applyFilters)

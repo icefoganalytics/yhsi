@@ -294,7 +294,7 @@ photoBatchRouter.get(
             association.recordId
           )
           return {
-            ...association,
+            ...association.get({ plain: true }),
             name: record?.name ?? `Missing record ${association.recordId}`,
             description: record?.description ?? null,
           }

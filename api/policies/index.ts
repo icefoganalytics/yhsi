@@ -1,4 +1,7 @@
-export * from "./base-policy"
-export * from "./base-policy-scope"
-export * from "./place-policy"
-export * from "./place-policy-scope"
+export { type BaseScopeOptions } from "./base-policy"
+
+// Legacy exports
+export * from "./base-policy-legacy"
+export * from "./base-policy-scope-legacy"
+export * from "./place-policy-legacy"
+export * from "./place-policy-scope-legacy"

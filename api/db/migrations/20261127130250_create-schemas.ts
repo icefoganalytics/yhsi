@@ -1,19 +1,17 @@
 import type { Knex } from "knex"
 
-import assertEmptyDatabase from "@/db/assert-empty-database"
-
 export async function up(knex: Knex): Promise<void> {
-  await assertEmptyDatabase(knex)
-
-  await knex.raw("CREATE SCHEMA [AirCrash]")
-  await knex.raw("CREATE SCHEMA [Boat]")
-  await knex.raw("CREATE SCHEMA [Burial]")
-  await knex.raw("CREATE SCHEMA [InterpretiveSite]")
-  await knex.raw("CREATE SCHEMA [Person]")
-  await knex.raw("CREATE SCHEMA [Place]")
-  await knex.raw("CREATE SCHEMA [Security]")
-  await knex.raw("CREATE SCHEMA [YHIS]")
-  await knex.raw("CREATE SCHEMA [YRHP]")
+  await knex.raw("IF SCHEMA_ID(N'AirCrash') IS NULL EXEC(N'CREATE SCHEMA [AirCrash]')")
+  await knex.raw("IF SCHEMA_ID(N'Boat') IS NULL EXEC(N'CREATE SCHEMA [Boat]')")
+  await knex.raw("IF SCHEMA_ID(N'Burial') IS NULL EXEC(N'CREATE SCHEMA [Burial]')")
+  await knex.raw(
+    "IF SCHEMA_ID(N'InterpretiveSite') IS NULL EXEC(N'CREATE SCHEMA [InterpretiveSite]')"
+  )
+  await knex.raw("IF SCHEMA_ID(N'Person') IS NULL EXEC(N'CREATE SCHEMA [Person]')")
+  await knex.raw("IF SCHEMA_ID(N'Place') IS NULL EXEC(N'CREATE SCHEMA [Place]')")
+  await knex.raw("IF SCHEMA_ID(N'Security') IS NULL EXEC(N'CREATE SCHEMA [Security]')")
+  await knex.raw("IF SCHEMA_ID(N'YHIS') IS NULL EXEC(N'CREATE SCHEMA [YHIS]')")
+  await knex.raw("IF SCHEMA_ID(N'YRHP') IS NULL EXEC(N'CREATE SCHEMA [YRHP]')")
 }
 
 export async function down(knex: Knex): Promise<void> {

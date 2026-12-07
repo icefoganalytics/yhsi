@@ -1,6 +1,6 @@
 import { body, param } from "express-validator"
 
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
 import express, { Request, Response } from "express"
 import { ReturnValidationErrors } from "../middleware"
@@ -10,14 +10,14 @@ const catalogService = new CatalogService()
 export const catalogsRouter = express.Router()
 
 catalogsRouter.get("/community", async (_req: Request, res: Response) => {
-  const community = await db("Community").orderBy("Community.id", "asc")
+  const community = await dbLegacy("Community").orderBy("Community.id", "asc")
 
   res.send(community)
 })
 
 catalogsRouter.post("/community", async (req: Request, res: Response) => {
   const { community = {} } = req.body
-  const response = await db.insert(community).into("Community").returning("*")
+  const response = await dbLegacy.insert(community).into("Community").returning("*")
   res.status(200).send(response)
 })
 
@@ -28,13 +28,13 @@ catalogsRouter.put(
   async (req: Request, res: Response) => {
     const { id } = req.params
     const { community = {} } = req.body
-    await db("Community").update(community).where("Community.Id", id)
+    await dbLegacy("Community").update(community).where("Community.Id", id)
     res.status(200).send({ message: "success" })
   }
 )
 
 catalogsRouter.get("/originalmedia", async (_req: Request, res: Response) => {
-  const media = await db("OriginalMedia").orderBy("OriginalMedia.id", "asc")
+  const media = await dbLegacy("OriginalMedia").orderBy("OriginalMedia.id", "asc")
 
   res.send(media)
 })
@@ -49,21 +49,21 @@ catalogsRouter.get("/vesseltype", async (req: Request, res: Response) => {
   let types = []
 
   if (textToMatch) {
-    counter = await db
+    counter = await dbLegacy
       .from("Boat.Type")
       .where("Boat.Type.Type", "like", `%${textToMatch}%`)
       .count("Id", { as: "count" })
 
-    types = await db
+    types = await dbLegacy
       .from("Boat.Type")
       .where("Boat.Type.Type", "like", `%${textToMatch}%`)
       .orderBy(`${sortBy}`, `${sort}`)
       .limit(limit)
       .offset(offset)
   } else {
-    counter = await db.from("Boat.Type").count("Id", { as: "count" })
+    counter = await dbLegacy.from("Boat.Type").count("Id", { as: "count" })
 
-    types = await db
+    types = await dbLegacy
       .select("*")
       .from("Boat.Type")
       .orderBy(`${sortBy}`, `${sort}`)
@@ -82,7 +82,7 @@ catalogsRouter.put(
     const { vesselId } = req.params
     const { vesselType = {} } = req.body
 
-    await db("boat.Type").update(vesselType).where("boat.Type.Id", vesselId)
+    await dbLegacy("boat.Type").update(vesselType).where("boat.Type.Id", vesselId)
 
     res.status(200).send({ message: "success" })
   }
@@ -97,13 +97,13 @@ catalogsRouter.post("/vesseltype", async (req: Request, res: Response) => {
 
   const { vesselType = {} } = req.body
 
-  const response = await db.insert(vesselType).into("boat.Type").returning("*")
+  const response = await dbLegacy.insert(vesselType).into("boat.Type").returning("*")
 
   res.status(200).send(response)
 })
 
 catalogsRouter.get("/placetype", async (_req: Request, res: Response) => {
-  const types = await db.select("*").from("Place.PlaceTypeLookup").orderBy("PlaceType", "asc")
+  const types = await dbLegacy.select("*").from("Place.PlaceTypeLookup").orderBy("PlaceType", "asc")
   res.status(200).send({ body: types })
 })
 
@@ -113,7 +113,7 @@ catalogsRouter.post(
   ReturnValidationErrors,
   async (req: Request, res: Response) => {
     const { placeType } = req.body
-    const response = await db
+    const response = await dbLegacy
       .insert({ PlaceType: placeType })
       .into("Place.PlaceTypeLookup")
       .returning("*")
@@ -129,7 +129,7 @@ catalogsRouter.put(
     const { placeTypeId } = req.params
     const { placeType } = req.body
 
-    await db("Place.PlaceTypeLookup")
+    await dbLegacy("Place.PlaceTypeLookup")
       .update({ PlaceType: placeType })
       .where("Place.PlaceTypeLookup.Id", placeTypeId)
 
@@ -168,7 +168,9 @@ catalogsRouter.put(
     const { id } = req.params
     const { data = {} } = req.body
 
-    await db("Burial.ReligionLookup").update(data).where("Burial.ReligionLookup.ReligionLupID", id)
+    await dbLegacy("Burial.ReligionLookup")
+      .update(data)
+      .where("Burial.ReligionLookup.ReligionLupID", id)
 
     res.status(200).send({ message: "success" })
   }
@@ -177,7 +179,7 @@ catalogsRouter.put(
 catalogsRouter.post("/religion", async (req: Request, res: Response) => {
   const { data = {} } = req.body
 
-  const response = await db.insert(data).into("Burial.ReligionLookup").returning("*")
+  const response = await dbLegacy.insert(data).into("Burial.ReligionLookup").returning("*")
 
   res.status(200).send(response)
 })
@@ -213,7 +215,7 @@ catalogsRouter.put(
     const { id } = req.params
     const { data = {} } = req.body
 
-    await db("Burial.CauseLookup").update(data).where("Burial.CauseLookup.CauseLUpID", id)
+    await dbLegacy("Burial.CauseLookup").update(data).where("Burial.CauseLookup.CauseLUpID", id)
 
     res.status(200).send({ message: "success" })
   }
@@ -221,7 +223,7 @@ catalogsRouter.put(
 
 catalogsRouter.post("/cause", async (req: Request, res: Response) => {
   const { data = {} } = req.body
-  const response = await db.insert(data).into("Burial.CauseLookup").returning("*")
+  const response = await dbLegacy.insert(data).into("Burial.CauseLookup").returning("*")
 
   res.status(200).send(response)
 })
@@ -256,7 +258,9 @@ catalogsRouter.put(
     const { id } = req.params
     const { data = {} } = req.body
 
-    await db("Burial.CemetaryLookup").update(data).where("Burial.CemetaryLookup.CemetaryLUpID", id)
+    await dbLegacy("Burial.CemetaryLookup")
+      .update(data)
+      .where("Burial.CemetaryLookup.CemetaryLUpID", id)
 
     res.status(200).send({ message: "success" })
   }
@@ -265,7 +269,7 @@ catalogsRouter.put(
 catalogsRouter.post("/cemetary", async (req: Request, res: Response) => {
   const { data = {} } = req.body
 
-  const response = await db.insert(data).into("Burial.CemetaryLookup").returning("*")
+  const response = await dbLegacy.insert(data).into("Burial.CemetaryLookup").returning("*")
 
   res.status(200).send(response)
 })
@@ -300,7 +304,7 @@ catalogsRouter.put(
     const { id } = req.params
     const { data = {} } = req.body
 
-    await db("Burial.OccupationLookup")
+    await dbLegacy("Burial.OccupationLookup")
       .update(data)
       .where("Burial.OccupationLookup.OccupationLupID", id)
 
@@ -311,7 +315,7 @@ catalogsRouter.put(
 catalogsRouter.post("/occupation", async (req: Request, res: Response) => {
   const { data = {} } = req.body
 
-  const response = await db.insert(data).into("Burial.OccupationLookup").returning("*")
+  const response = await dbLegacy.insert(data).into("Burial.OccupationLookup").returning("*")
 
   res.status(200).send(response)
 })
@@ -346,7 +350,7 @@ catalogsRouter.put(
     const { id } = req.params
     const { data = {} } = req.body
 
-    await db("Burial.MembershipLookup")
+    await dbLegacy("Burial.MembershipLookup")
       .update(data)
       .where("Burial.MembershipLookup.MembershipLupID", id)
 
@@ -357,7 +361,7 @@ catalogsRouter.put(
 catalogsRouter.post("/membership", async (req: Request, res: Response) => {
   const { data = {} } = req.body
 
-  const response = await db.insert(data).into("Burial.MembershipLookup").returning("*")
+  const response = await dbLegacy.insert(data).into("Burial.MembershipLookup").returning("*")
 
   res.status(200).send(response)
 })
@@ -392,7 +396,9 @@ catalogsRouter.put(
     const { id } = req.params
     const { data = {} } = req.body
 
-    await db("Burial.RelationLookup").update(data).where("Burial.RelationLookup.RelationLupID", id)
+    await dbLegacy("Burial.RelationLookup")
+      .update(data)
+      .where("Burial.RelationLookup.RelationLupID", id)
 
     res.status(200).send({ message: "success" })
   }
@@ -401,7 +407,7 @@ catalogsRouter.put(
 catalogsRouter.post("/relationship", async (req: Request, res: Response) => {
   const { data = {} } = req.body
 
-  const response = await db.insert(data).into("Burial.RelationLookup").returning("*")
+  const response = await dbLegacy.insert(data).into("Burial.RelationLookup").returning("*")
 
   res.status(200).send(response)
 })

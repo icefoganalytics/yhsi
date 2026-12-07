@@ -1,6 +1,6 @@
 import type { Knex } from "knex"
 
-import { SiteAccesType } from "../../../models/site-access-type"
+import { SiteAccesType } from "../../../models/site-access-type-legacy"
 
 export async function seed(knex: Knex): Promise<void> {
   const types = [

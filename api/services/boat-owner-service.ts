@@ -1,11 +1,11 @@
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
 export class BoatOwnerService {
   async getAll() {
     const sortBy = "OwnerName"
     const sort = "asc"
 
-    return await db
+    return await dbLegacy
       .select("boat.Owner.OwnerName")
       .distinct("boat.boatowner.ownerid")
       .from("boat.boatowner")
@@ -14,14 +14,14 @@ export class BoatOwnerService {
   }
 
   async getById(ownerId: string) {
-    const owner = await db
+    const owner = await dbLegacy
       .select("*")
       .from("Boat.Owner AS OW")
       //.join('Boat.BoatOwner AS BO', 'BO.ownerid', '=', 'OW.id')
       .where("OW.id", ownerId)
       .first()
 
-    owner.boats = await db
+    owner.boats = await dbLegacy
       // .select('OW.BoatID','BO.Name','OW.OwnerId')
       // .from('Boat.BoatOwner AS OW')
       // .join('Boat.Boat AS BO', 'BO.Id', '=', 'OW.BoatId')
@@ -32,13 +32,13 @@ export class BoatOwnerService {
       .join("boat.BoatOwner AS BOO", "BOO.boatid", "=", "BO.id")
       .where("BOO.ownerid", ownerId)
       .orderBy("BOO.BoatID", "desc")
-    owner.histories = await db
+    owner.histories = await dbLegacy
       .select("*")
       .from("boat.OwnerHistory")
       .orderBy("Id", "desc")
       .where("boat.OwnerHistory.OwnerId", ownerId)
 
-    owner.alias = await db
+    owner.alias = await dbLegacy
       .select("*")
       .from("boat.owneralias")
       .orderBy("Id", "desc")
@@ -53,23 +53,23 @@ export class BoatOwnerService {
     let owners = []
 
     if (limit === 0) {
-      counter = await db
+      counter = await dbLegacy
         .from("boat.Owner AS BO")
         .where("BO.OwnerName", "like", `%${textToMatch}%`)
         .count("BO.id", { as: "count" })
 
-      owners = await db
+      owners = await dbLegacy
         .select("OW.OwnerName", "OW.id")
         .from("boat.Owner AS OW")
         .orderBy(`${sortBy}`, `${sort}`)
         .where("OW.OwnerName", "like", `%${textToMatch}%`)
     } else if (textToMatch) {
-      counter = await db
+      counter = await dbLegacy
         .from("boat.Owner AS BO")
         .where("BO.OwnerName", "like", `%${textToMatch}%`)
         .count("BO.id", { as: "count" })
 
-      owners = await db
+      owners = await dbLegacy
         .select("OW.OwnerName", "OW.id")
         .from("boat.Owner AS OW")
         .orderBy(`${sortBy}`, `${sort}`)
@@ -77,9 +77,9 @@ export class BoatOwnerService {
         .limit(limit)
         .offset(offset)
     } else {
-      counter = await db.from("boat.Owner AS BO").count("BO.id", { as: "count" })
+      counter = await dbLegacy.from("boat.Owner AS BO").count("BO.id", { as: "count" })
 
-      owners = await db
+      owners = await dbLegacy
         .select("OW.OwnerName", "OW.id")
         .from("boat.Owner AS OW")
         .orderBy(`${sortBy}`, `${sort}`)

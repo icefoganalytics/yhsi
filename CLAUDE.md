@@ -8,7 +8,7 @@
 
 - **API** (`/api`): Node.js 24 + Express 4 + TypeScript, port 3000
 - **Frontend** (`/web`): Vue 3.5 + Vuetify 4 + Vue Router 5, built with Vite 8, port 8080
-- **Database**: Microsoft SQL Server (MSSQL) via Knex.js 3 query builder (`tedious` driver)
+- **Database**: Microsoft SQL Server (MSSQL) via Sequelize 7 (alpha) models, migrating gradually from the legacy Knex.js 3 query builder (`tedious` driver)
 - **Auth**: OIDC/OAuth via `express-openid-connect`
 - **Maps**: Leaflet + ESRI ArcGIS (esri-loader)
 - **Monitoring**: Sentry / GlitchTip
@@ -22,7 +22,7 @@ Service-based MVC pattern:
 Routes (Express routers, input validation via express-validator)
   → Controllers (orchestration)
     → Services (business logic, BaseService with perform() pattern)
-      → Knex query builder → MSSQL
+      → Sequelize models (new) / legacy Knex query builder → MSSQL
 ```
 
 ## Project Structure
@@ -34,7 +34,7 @@ Routes (Express routers, input validation via express-validator)
   routes/               # 50+ Express routers (one per domain)
   controllers/          # Domain controllers
   services/             # 30+ business logic services
-  models/               # TypeScript data models
+  models/               # Sequelize models (base-model.ts, registered in index.ts) + legacy plain TS models (*-legacy.ts)
   middleware/            # Auth, validation (RequiresAuthentication, authorize())
   policies/             # Access control policies
   initializers/         # Ordered development startup steps
@@ -42,7 +42,8 @@ Routes (Express routers, input validation via express-validator)
   data/
     *-entities.ts       # Field definitions (PLACE_FIELDS, PHOTO_FIELDS, etc.)
   db/
-    db-client.ts        # Runtime Knex instance
+    db-client.ts        # Runtime Sequelize instance
+    db-client-legacy.ts # Runtime Knex instance (legacy; imported as dbLegacy)
     db-migration-client.ts # Knex client for migrations and seeds
     migrations/         # Knex migrations
     seeds/              # Seeds grouped by environment
@@ -129,7 +130,12 @@ cd web && npm run lint
 ## Database Notes
 
 - **Engine**: Microsoft SQL Server (not PostgreSQL) — use T-SQL syntax
-- **Query builder**: Knex.js (no raw ORM, use Knex methods)
+- **Data access**: Sequelize 7 models for tables that have been converted; everything else still uses the legacy Knex client (`dbLegacy`). Convert one table at a time, never all at once:
+  - add `api/models/<table>.ts` extending `BaseModel`, mapping each column (PascalCase in most schemas, snake_case in `Security`) to a camelCase attribute with `@ColumnName` (tables have no audit timestamps, so `timestamps: false` is the default)
+  - register it with `db.addModels` in `api/models/index.ts` and import it from `@/models`; when a legacy class still holds the same export name (e.g. `User`), skip the re-export and import the model from `@/models/<table>` until the legacy class is removed
+  - move that table's service queries to the model and remove the replaced plain class from its `api/models/*-legacy.ts` file
+  - Sequelize and Knex run separate connection pools, so one transaction cannot span both clients
+  - Knex still owns migrations; never call `sequelize.sync()`
 - **Connection config**: Environment variables `DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME`, `DB_PORT` (default 1433)
 - **Dev database**: SQL Server 2019 RTM-GDR container pinned to match production (YHIS_PROD 15.0.2210.4)
 - **Dev credentials**: SA password `1m5ecure!`, database `yhsi_development` (owned by docker-compose.development.yml)

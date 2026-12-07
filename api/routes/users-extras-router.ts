@@ -1,7 +1,7 @@
 import express, { Request, Response } from "express"
 import { param, query } from "express-validator"
 
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
 import { ReturnValidationErrors } from "../middleware"
 
@@ -25,7 +25,7 @@ usersExtraRouter.get(
     let aircrashes = []
 
     if (textToMatch) {
-      counter = await db
+      counter = await dbLegacy
         .from("dbo.Ibbit_User")
         .where("Email", "like", `%${textToMatch}%`)
         .orWhere("FirstName", "like", `%${textToMatch}%`)
@@ -33,7 +33,7 @@ usersExtraRouter.get(
         .orWhere("CreateDate", "like", `%${textToMatch}%`)
         .count("UserId", { as: "count" })
 
-      aircrashes = await db
+      aircrashes = await dbLegacy
         .from("dbo.Ibbit_User")
         .where("Email", "like", `%${textToMatch}%`)
         .orWhere("FirstName", "like", `%${textToMatch}%`)
@@ -43,9 +43,9 @@ usersExtraRouter.get(
         .limit(limit)
         .offset(offset)
     } else {
-      counter = await db.from("dbo.Ibbit_User").count("UserId", { as: "count" })
+      counter = await dbLegacy.from("dbo.Ibbit_User").count("UserId", { as: "count" })
 
-      aircrashes = await db
+      aircrashes = await dbLegacy
         .from("dbo.Ibbit_User")
         .orderBy(`${sortBy}`, `${sort}`)
         .limit(limit)
@@ -67,7 +67,7 @@ usersExtraRouter.get(
     if (!permissions.includes('view')) res.sendStatus(403); */
     const { userId } = req.params
 
-    const user = await db
+    const user = await dbLegacy
       .column("IU.*", "HSU.ExpirationDate")
       .select()
       .from("dbo.Ibbit_User as IU")
@@ -75,7 +75,7 @@ usersExtraRouter.get(
       .where("IU.UserId", userId)
       .first()
 
-    user.access = await db
+    user.access = await dbLegacy
       .select("*")
       .from("dbo.HSUserAccess")
       .where("dbo.HSUserAccess.UserId", userId)
@@ -103,13 +103,13 @@ usersExtraRouter.put(
     const { user = {}, expirationDate } = req.body
 
     //updates the main user table
-    const updatedUser = await db("dbo.Ibbit_User")
+    const updatedUser = await dbLegacy("dbo.Ibbit_User")
       .update(user)
       .where("dbo.Ibbit_User.UserId", userId)
       .returning("*")
     if (updatedUser) {
       //updates the expiration date
-      await db("dbo.Ibbit_User")
+      await dbLegacy("dbo.Ibbit_User")
         .update({ ExpirationDate: expirationDate })
         .where("dbo.Ibbit_User.UserId", userId)
       // updates the user access

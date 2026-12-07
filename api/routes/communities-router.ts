@@ -1,11 +1,11 @@
 import express, { Request, Response } from "express"
 
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
 export const communitiesRouter = express.Router()
 
 communitiesRouter.get("/", (_req: Request, res: Response) => {
-  return db
+  return dbLegacy
     .select("id", "name")
     .from("community")
     .then((results) => {

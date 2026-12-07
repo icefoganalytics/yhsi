@@ -3,7 +3,7 @@ import { param, query } from "express-validator"
 import * as multer from "multer"
 import _ from "lodash"
 
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 import { createThumbnail } from "../utils/image"
 import { ReturnValidationErrors, RequiresAuthentication } from "../middleware"
 
@@ -28,7 +28,7 @@ photosExtraRouter.get(
       const excludeIfHasPlaceId = req.query.excludeIfHasPlaceId
 
       if (textToMatch) {
-        const counterQuery = db
+        const counterQuery = dbLegacy
           .from("dbo.photo as PH")
           .join("dbo.Community as CO", "PH.CommunityId", "=", "CO.Id")
           .leftOuterJoin("dbo.Place as PL", "PH.PlaceId", "PL.Id")
@@ -46,7 +46,7 @@ photosExtraRouter.get(
 
         counter = await counterQuery.count("RowId", { as: "count" })
 
-        const photosQuery = db
+        const photosQuery = dbLegacy
           .column(
             [
               "RowId",
@@ -81,7 +81,7 @@ photosExtraRouter.get(
 
         photos = await photosQuery
       } else {
-        const counterQuery = db.from("dbo.photo as PH")
+        const counterQuery = dbLegacy.from("dbo.photo as PH")
 
         if (excludeIfHasPlaceId) {
           counterQuery.whereNull("PH.PlaceId")
@@ -89,7 +89,7 @@ photosExtraRouter.get(
 
         counter = await counterQuery.count("PH.RowId", { as: "count" })
 
-        const photosQuery = db
+        const photosQuery = dbLegacy
           .select(
             "PH.RowId",
             "PH.PlaceId",
@@ -132,7 +132,7 @@ photosExtraRouter.post(
       const { PlaceId } = req.params
       const { linkPhotos } = req.body
 
-      const currentPhotosForPlace = await db
+      const currentPhotosForPlace = await dbLegacy
         .select("RowId", "PlaceId")
         .from("dbo.Photo")
         .where("PlaceId", PlaceId)
@@ -145,7 +145,7 @@ photosExtraRouter.post(
       )
 
       for (const rowId of filteredLinkPhotos) {
-        await db("dbo.Photo").where("RowId", rowId).update({ PlaceId: PlaceId })
+        await dbLegacy("dbo.Photo").where("RowId", rowId).update({ PlaceId: PlaceId })
       }
       res.status(200).send({ message: "Successfully linked the photos" })
     } catch (error) {
@@ -165,7 +165,10 @@ photosExtraRouter.post(
     const { BoatId } = req.params
     const { linkPhotos } = req.body
 
-    const currentPhotos = await db.select("Photo_RowID").from("boat.Photo").where("BoatId", BoatId)
+    const currentPhotos = await dbLegacy
+      .select("Photo_RowID")
+      .from("boat.Photo")
+      .where("BoatId", BoatId)
     const filteredLinkPhotos = _.difference(
       linkPhotos,
       currentPhotos.map((x) => {
@@ -174,7 +177,7 @@ photosExtraRouter.post(
     )
 
     for (const rowId of filteredLinkPhotos)
-      await db
+      await dbLegacy
         .insert({ BoatId, Photo_RowID: rowId })
         .into("boat.photo")
         .returning("*")
@@ -199,7 +202,7 @@ photosExtraRouter.post(
 
     const { AirCrashId } = req.params
     const { linkPhotos } = req.body
-    const currentPhotos = await db
+    const currentPhotos = await dbLegacy
       .select("Photo_RowID")
       .from("AirCrash.Photo")
       .where("YACSINumber", AirCrashId)
@@ -211,7 +214,7 @@ photosExtraRouter.post(
     )
 
     for (const rowId of filteredLinkPhotos)
-      await db
+      await dbLegacy
         .insert({ YACSINumber: AirCrashId, Photo_RowID: rowId })
         .into("AirCrash.Photo")
         .returning("*")
@@ -233,7 +236,7 @@ photosExtraRouter.post(
     const { placeId } = req.params
     const { linkPhotos } = req.body
 
-    const currentPhotos = await db
+    const currentPhotos = await dbLegacy
       .select("Photo_RowID")
       .from("place.Photo")
       .where("placeId", placeId)
@@ -245,7 +248,7 @@ photosExtraRouter.post(
     )
 
     for (const rowId of filteredLinkPhotos)
-      await db
+      await dbLegacy
         .insert({ placeId, Photo_RowID: rowId })
         .into("place.photo")
         .returning("*")
@@ -269,7 +272,7 @@ photosExtraRouter.get(
     const limit = parseInt(req.query.limit as string)
     const offset = page * limit || 0
 
-    const photos = await db
+    const photos = await dbLegacy
       .select("*")
       .from("Photo")
       .where("Photo.PlaceId", placeId)
@@ -292,7 +295,7 @@ photosExtraRouter.get(
     const limit = parseInt(req.query.limit as string)
     const offset = page * limit || 0
 
-    const photos = await db
+    const photos = await dbLegacy
       .select("*")
       .from("boat.photo as BP")
       .join("dbo.photo", "BP.Photo_RowID", "=", "dbo.photo.RowID")
@@ -319,7 +322,7 @@ photosExtraRouter.get(
     const limit = parseInt(req.query.limit as string)
     const offset = page * limit || 0
 
-    const photos = await db
+    const photos = await dbLegacy
       .select("*")
       .from("AirCrash.Photo as AP")
       .join("dbo.photo", "AP.Photo_RowID", "=", "dbo.photo.RowID")
@@ -343,7 +346,7 @@ photosExtraRouter.get(
     const limit = parseInt(req.query.limit as string)
     const offset = page * limit || 0
 
-    const photos = await db
+    const photos = await dbLegacy
       .select("*")
       .from("Burial.Photo as BP")
       .join("dbo.photo AS PH", "BP.Photo_RowID", "=", "PH.RowID")
@@ -366,7 +369,7 @@ photosExtraRouter.get(
     const page = parseInt(req.query.page as string)
     const limit = parseInt(req.query.limit as string)
     const offset = page * limit || 0
-    const photos = await db
+    const photos = await dbLegacy
       .select("*")
       .from("Person.Photo as PP")
       .join("dbo.photo AS PH", "PP.PhotoID", "=", "PH.RowID")
@@ -388,7 +391,7 @@ photosExtraRouter.get(
     const page = parseInt(req.query.page as string)
     const limit = parseInt(req.query.limit as string)
     const offset = page * limit || 0
-    const photos = await db
+    const photos = await dbLegacy
       .select("*")
       .from("InterpretiveSite.Photos as IP")
       .join("dbo.photo AS PH", "IP.Photo_RowID", "=", "PH.RowID")
@@ -411,7 +414,7 @@ photosExtraRouter.get(
     const limit = parseInt(req.query.limit as string)
     const offset = page * limit || 0
 
-    const photos = await db
+    const photos = await dbLegacy
       .select([
         "Address",
         "Caption",
@@ -452,14 +455,14 @@ photosExtraRouter.post("/boat", [upload.single("file")], async (req: Request, re
     ...restBody,
   }
 
-  await db
+  await dbLegacy
     .insert(body)
     .into("dbo.photo")
     .returning("*")
     .then(async (rows) => {
       const newBoatPhoto = rows[0]
 
-      await db
+      await dbLegacy
         .insert({ boatId, Photo_RowID: newBoatPhoto.RowId })
         .into("boat.photo")
         .returning("*")
@@ -496,14 +499,14 @@ photosExtraRouter.post(
       ...restBody,
     }
 
-    await db
+    await dbLegacy
       .insert(body)
       .into("dbo.photo")
       .returning("*")
       .then(async (rows) => {
         const newAirCrashPhoto = rows[0]
 
-        await db
+        await dbLegacy
           .insert({ yacsiNumber, Photo_RowID: newAirCrashPhoto.RowId })
           .into("AirCrash.Photo")
           .returning("*")
@@ -536,14 +539,14 @@ photosExtraRouter.post(
       ...restBody,
     }
 
-    await db
+    await dbLegacy
       .insert(body)
       .into("dbo.photo")
       .returning("*")
       .then(async (rows) => {
         const newPhoto = rows[0]
 
-        await db
+        await dbLegacy
           .insert({ SiteID: SiteID, Photo_RowID: newPhoto.RowId })
           .into("InterpretiveSite.Photos")
           .returning("*")
@@ -574,14 +577,14 @@ photosExtraRouter.post("/ytplace", [upload.single("file")], async (req: Request,
     ...restBody,
   }
 
-  await db
+  await dbLegacy
     .insert(body)
     .into("dbo.photo")
     .returning("*")
     .then(async (rows) => {
       const newPlacePhoto = rows[0]
 
-      await db
+      await dbLegacy
         .insert({ placeId, Photo_RowID: newPlacePhoto.RowId })
         .into("place.photo")
         .returning("*")
@@ -602,7 +605,7 @@ photosExtraRouter.post(
   async (req: Request, res: Response) => {
     const { burialId } = req.params
     const { linkPhotos } = req.body
-    const currentPhotos = await db
+    const currentPhotos = await dbLegacy
       .select("Photo_RowID")
       .from("Burial.Photo")
       .where("BurialID", burialId)
@@ -614,7 +617,7 @@ photosExtraRouter.post(
     )
 
     for (const rowId of filteredLinkPhotos)
-      await db
+      await dbLegacy
         .insert({ BurialID: burialId, Photo_RowID: rowId })
         .into("Burial.Photo")
         .returning("*")
@@ -634,7 +637,7 @@ photosExtraRouter.post(
   async (req: Request, res: Response) => {
     const { siteId } = req.params
     const { linkPhotos } = req.body
-    const currentPhotos = await db
+    const currentPhotos = await dbLegacy
       .select("Photo_RowID")
       .from("InterpretiveSite.Photos")
       .where("SiteID", siteId)
@@ -646,7 +649,7 @@ photosExtraRouter.post(
     )
 
     for (const rowId of filteredLinkPhotos)
-      await db
+      await dbLegacy
         .insert({ SiteID: siteId, Photo_RowID: rowId })
         .into("InterpretiveSite.Photos")
         .returning("*")
@@ -669,14 +672,14 @@ photosExtraRouter.post(
     const ThumbFile = await createThumbnail(req.file.buffer)
     const body = { File: req.file.buffer, ThumbFile, ...restBody }
     delete body.BurialID
-    await db
+    await dbLegacy
       .insert(body)
       .into("dbo.photo")
       .returning("*")
       .then(async (rows) => {
         const newBurialPhoto = rows[0]
 
-        await db
+        await dbLegacy
           .insert({ BurialID: burialID, Photo_RowID: newBurialPhoto.RowId })
           .into("Burial.Photo")
           .returning("*")
@@ -701,14 +704,14 @@ photosExtraRouter.post(
     const ThumbFile = await createThumbnail(req.file.buffer)
     const body = { File: req.file.buffer, ThumbFile, ...restBody }
     delete body.personID
-    await db
+    await dbLegacy
       .insert(body)
       .into("dbo.photo")
       .returning("*")
       .then(async (rows) => {
         const newPhoto = rows[0]
 
-        await db
+        await dbLegacy
           .insert({ PersonID: personID, PhotoID: newPhoto.RowId })
           .into("Person.Photo")
           .returning("*")
@@ -730,7 +733,7 @@ photosExtraRouter.post(
   async (req: Request, res: Response) => {
     const { personID } = req.params
     const { linkPhotos } = req.body
-    const currentPhotos = await db
+    const currentPhotos = await dbLegacy
       .select("PhotoID")
       .from("Person.Photo")
       .where("PersonID", personID)
@@ -742,7 +745,7 @@ photosExtraRouter.post(
     )
 
     for (const rowId of filteredLinkPhotos)
-      await db
+      await dbLegacy
         .insert({ PersonID: personID, PhotoID: rowId })
         .into("Person.Photo")
         .returning("*")
@@ -760,14 +763,14 @@ photosExtraRouter.post("/boat", [upload.single("file")], async (req: Request, re
 
   const body = { File: req.file.buffer, ThumbFile, ...restBody }
 
-  await db
+  await dbLegacy
     .insert(body)
     .into("dbo.photo")
     .returning("*")
     .then(async (rows) => {
       const newBurialPhoto = rows[0]
 
-      await db
+      await dbLegacy
         .insert({ burialId, Photo_RowID: newBurialPhoto.RowId })
         .into("Burial.Photo")
         .returning("*")

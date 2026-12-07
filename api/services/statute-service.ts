@@ -1,9 +1,9 @@
-import db from "db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 import { Statute } from "../models"
 
 export class StatuteService {
   getAll() {
-    return db<Statute>("Statute").select(
+    return dbLegacy<Statute>("Statute").select(
       "id",
       "recognitionAuthority",
       "recognitionType",

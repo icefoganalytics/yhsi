@@ -3,7 +3,7 @@ import { body, check, param, query, validationResult } from "express-validator"
 
 import { authorize } from "@/middleware/authorization"
 import { UserRoles } from "@/models"
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 import unlinkedPhotoRowIds from "@/utils/unlinked-photo-row-ids"
 
 import { YtPlaceService, SortDirection, SortStatement, StaticService } from "../services"
@@ -177,7 +177,7 @@ ytPlaceRouter.post(
 
     // YtPlaceService returning a YtPlace object was causing errors so using the same structure as boat-router
     delete place.id
-    const response = await db
+    const response = await dbLegacy
       .insert(place)
       .into("place.place")
       .returning("*")
@@ -370,7 +370,7 @@ ytPlaceRouter.post(
       const { placeId } = request.params
       const { linkPhotos } = request.body
 
-      const currentPhotos = await db
+      const currentPhotos = await dbLegacy
         .select("Photo_RowID")
         .from("Place.Photo")
         .where("PlaceId", placeId)
@@ -381,7 +381,7 @@ ytPlaceRouter.post(
       )
 
       for (const rowId of rowIds) {
-        await db
+        await dbLegacy
           .insert({ PlaceId: placeId, Photo_RowID: rowId })
           .into("Place.Photo")
           .returning("*")

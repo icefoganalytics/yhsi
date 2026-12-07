@@ -1,7 +1,7 @@
 import express, { Request, Response } from "express"
 import { param, query } from "express-validator"
 
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
 import { ReturnValidationErrors } from "../middleware"
 
@@ -20,7 +20,7 @@ historiesRouter.get(
     // this parameter is used in the query below, but not sure what this means
     const boatId = parseInt(req.params.id as string)
 
-    const histories = await db
+    const histories = await dbLegacy
       .select("*")
       .from("Boat.History")
       // .join('boat.Owner', 'boat.BoatOwner.ownerid', '=', 'boat.owner.id')
@@ -36,7 +36,7 @@ historiesRouter.get(
 // changed this route from "/new" to "/" to follow RESTFUL conventions
 historiesRouter.post("/", async (req: Request, res: Response) => {
   const { history = {} } = req.body
-  const response = await db.insert(history).into("boat.History").returning("*")
+  const response = await dbLegacy.insert(history).into("boat.History").returning("*")
 
   res.status(200).send(response)
 })
@@ -53,7 +53,7 @@ historiesRouter.put(
     const { history } = req.body
     const { historyId } = req.params
     //make the update
-    await db("boat.History").update(history).where("boat.History.id", historyId)
+    await dbLegacy("boat.History").update(history).where("boat.History.id", historyId)
 
     res.status(200).send({ message: "success" })
   }
@@ -69,7 +69,7 @@ historiesRouter.get("/owner/:id", [param("id").notEmpty()], async (req: Request,
   // this parameter is used in the query below, but not sure what this means - Resp : sorry this was unfinished code mb.
   const ownerid = parseInt(req.params.id as string)
 
-  const histories = await db
+  const histories = await dbLegacy
     .select("*")
     .from("Boat.OwnerHistory")
     // .join('boat.Owner', 'boat.BoatOwner.ownerid', '=', 'boat.owner.id')
@@ -85,7 +85,7 @@ historiesRouter.get("/owner/:id", [param("id").notEmpty()], async (req: Request,
 historiesRouter.post("/owner", async (req: Request, res: Response) => {
   const { history = {} } = req.body
 
-  const response = await db.insert(history).into("boat.OwnerHistory").returning("*")
+  const response = await dbLegacy.insert(history).into("boat.OwnerHistory").returning("*")
 
   res.status(200).send(response)
 })
@@ -98,7 +98,7 @@ historiesRouter.put(
     const { history } = req.body
     const { historyId } = req.params
     //make the update
-    const resp = await db("boat.OwnerHistory")
+    const resp = await dbLegacy("boat.OwnerHistory")
       .update(history)
       .where("boat.OwnerHistory.Id", historyId)
 

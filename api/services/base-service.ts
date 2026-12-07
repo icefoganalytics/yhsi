@@ -1,20 +1,29 @@
-type HasNoArgsConstructor<T> = T extends { new (): any } ? true : false
+type HasNoArgsConstructor<T> = T extends { new (): unknown } ? true : false
 
-type CleanConstructorParameters<T extends typeof BaseService> =
-  HasNoArgsConstructor<T> extends true ? [] : ConstructorParameters<T>
+// Preserve declared optional parameters; inherited rest arguments still mean no service arguments.
+export type CleanConstructorParameters<T extends typeof BaseService> =
+  HasNoArgsConstructor<T> extends true
+    ? ConstructorParameters<T> extends Required<ConstructorParameters<T>>
+      ? []
+      : ConstructorParameters<T>
+    : ConstructorParameters<T>
 
 export class BaseService {
-  constructor(...args: any[]) {}
+  constructor(..._args: never[]) {}
 
   static perform<T extends typeof BaseService>(
     this: T,
     ...args: CleanConstructorParameters<T>
-  ): ReturnType<InstanceType<T>["perform"]> {
+  ): ReturnType<InstanceType<T>["perform"]>
+  static perform<Args extends unknown[], Result>(
+    this: new (...args: Args) => { perform(): Result },
+    ...args: Args
+  ): Result {
     const instance = new this(...args)
     return instance.perform()
   }
 
-  perform(): any {
+  perform(): unknown {
     throw new Error("Not Implemented")
   }
 }

@@ -1,10 +1,10 @@
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
 import { Contact } from "../models"
 
 export class ContactService {
   async getFor(placeId: number) {
-    return db("Contact")
+    return dbLegacy("Contact")
       .where({ placeId })
       .select<Contact[]>([
         "id",
@@ -34,7 +34,7 @@ export class ContactService {
         }))
       )
     }).then((cleanContacts) => {
-      return db.transaction(async (trx) => {
+      return dbLegacy.transaction(async (trx) => {
         await trx("Contact").where({ placeId }).delete()
 
         if (Array.isArray(cleanContacts) && cleanContacts.length === 0) {

@@ -1,10 +1,10 @@
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
-import { Name } from "../models/name"
+import { Name } from "../models/name-legacy"
 
 export class NameService {
   async getFor(placeId: number) {
-    return db("name").where({ placeId }).select<Name[]>(["id", "placeId", "description"])
+    return dbLegacy("name").where({ placeId }).select<Name[]>(["id", "placeId", "description"])
   }
 
   async upsertFor(placeId: number, names: Name[]) {
@@ -16,7 +16,7 @@ export class NameService {
         }))
       )
     }).then((cleanNames) => {
-      return db.transaction(async (trx) => {
+      return dbLegacy.transaction(async (trx) => {
         await trx("Name").where({ placeId }).delete()
 
         if (Array.isArray(cleanNames) && cleanNames.length === 0) {

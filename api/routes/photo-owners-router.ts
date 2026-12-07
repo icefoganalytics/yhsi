@@ -1,7 +1,7 @@
 import express, { Request, Response } from "express"
 import { query } from "express-validator"
 
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 import { ReturnValidationErrors } from "../middleware"
 
 export const photoOwnersRouter = express.Router()
@@ -28,7 +28,7 @@ photoOwnersRouter.get(
     let owners = []
 
     if (textToMatch) {
-      owners = await db
+      owners = await dbLegacy
         .select("*")
         .from("dbo.PhotoOwner")
         .orderBy(`${sortBy}`, `${sort}`)
@@ -36,7 +36,7 @@ photoOwnersRouter.get(
         .limit(limit)
         .offset(offset)
     } else {
-      owners = await db
+      owners = await dbLegacy
         .select("*")
         .from("dbo.PhotoOwner")
         .orderBy(`${sortBy}`, `${sort}`)

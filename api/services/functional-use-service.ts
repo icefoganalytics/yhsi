@@ -1,10 +1,10 @@
-import db from "@/db/db-client"
+import dbLegacy from "@/db/db-client-legacy"
 
 import { FunctionalUse } from "../models"
 
 export class FunctionalUseService {
   async getFor(placeId: number) {
-    return db("FunctionalUse")
+    return dbLegacy("FunctionalUse")
       .where({ placeId })
       .select<FunctionalUse[]>([
         "id",
@@ -26,7 +26,7 @@ export class FunctionalUseService {
         }))
       )
     }).then((cleanFunctionalUses) => {
-      return db.transaction(async (trx) => {
+      return dbLegacy.transaction(async (trx) => {
         await trx("FunctionalUse").where({ placeId }).delete()
 
         if (Array.isArray(cleanFunctionalUses) && cleanFunctionalUses.length === 0) {

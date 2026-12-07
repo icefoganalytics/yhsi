@@ -2,7 +2,7 @@ import { NextFunction, Request, Response } from "express"
 import { Attributes, Model, Order, WhereOptions } from "@sequelize/core"
 import { dropRight, isEmpty, isNil, uniqBy } from "lodash"
 
-import User from "@/models/user-legacy" // TODO convert to sequalize model
+import type User from "@/models/user"
 import { type BaseScopeOptions } from "@/policies"
 
 export type Actions = "index" | "show" | "new" | "edit" | "create" | "update" | "destroy"

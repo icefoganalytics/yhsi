@@ -2,9 +2,12 @@ import db from "@/db/db-client"
 
 // Sequelize models
 import PhotoBatchAssociation from "@/models/photo-batch-association"
+import User from "@/models/user"
 
-db.addModels([PhotoBatchAssociation])
+db.addModels([PhotoBatchAssociation, User])
 
+// User is not re-exported: the barrel's legacy `User` class (user-legacy.ts) still owns that
+// name. Import the Sequelize model from "@/models/user" until the legacy class is removed.
 export { PhotoBatchAssociation }
 
 // Legacy plain models

@@ -1,6 +1,6 @@
 import { ModelStatic, Model, Attributes, FindOptions, ScopeOptions, literal } from "@sequelize/core"
 
-import { User } from "@/models"
+import type User from "@/models/user"
 import { Path, deepPick } from "@/utils/deep-pick"
 
 export type Actions = "show" | "create" | "update" | "destroy"

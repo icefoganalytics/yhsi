@@ -3,3 +3,10 @@ api/dist
 web/node_modules
 web/dist
 npm-debug.log
+node_modules
+_Design
+__dump
+
+# Local credentials
+/.env
+/api/.env.development

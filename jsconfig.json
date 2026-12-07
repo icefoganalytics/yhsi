@@ -1,9 +1,0 @@
-{
-  "include": ["./web/**/*"],
-  "compilerOptions": {
-    "baseUrl": ".",
-    "paths": {
-      "components/*": ["src/components/*"]
-    }
-  }
-}

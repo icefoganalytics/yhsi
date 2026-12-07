@@ -102,8 +102,8 @@ Since the database for this system is managed externally, PRODUCTION version onl
 The `Dockerfile` in this directory builds the Vue.js web front-end, and serves the compiled files via the Node.js API,
 so only one container is required to serve the front-end and back-ends; thus saving resources.
 
-The production image still starts `node ./dist/index.js` directly. `boot-app.sh` exits in
-production, and both Knex commands reject production targets.
+The production image starts through `api/bin/boot-app.sh`, which runs `node ./dist/index.js`. Its
+initializers line stays commented out in production, and both Knex commands reject production targets.
 
 Before enabling production migrations, rehearse against a current restored backup. Compare the
 schema with the baseline migrations (`20261127130250` through `20261127130301`), reconcile any

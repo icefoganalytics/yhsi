@@ -92,7 +92,7 @@ export default {
     return { isAuthenticated, checkAuthentication, createAccount }
   },
   data: () => ({
-    loginLink: `${config.apiBaseUrl}/api/auth/login`,
+    loginLink: `${config.API_BASE_URL}/api/auth/login`,
     title: `Sign up : ${config.applicationName}`,
     user: { email: "", first_name: "", last_name: "", password: "" },
     loading: false,

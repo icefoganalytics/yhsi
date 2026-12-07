@@ -1,3 +1,5 @@
+import path from "path"
+
 import { Express, NextFunction, Request, Response } from "express"
 import * as ExpressSession from "express-session"
 import { AUTH_REDIRECT, DB_CONFIG, FRONTEND_URL, NODE_ENV, SESSION_SECRET } from "../config"
@@ -96,9 +98,9 @@ export function configureAuthentication(app: Express) {
 
       res.redirect(AUTH_REDIRECT)
     } else {
-      // this is hard-coded to accomodate strage behaving in sendFile not allowing `../` in the path.
-      // this won't hit in development because web access is served by the Vue CLI - only an issue in Docker
-      res.sendFile("/home/node/app/dist/web/index.html")
+      // path.join normalizes away `..`, which sendFile rejects; resolves to dist/web/index.html in Docker.
+      // this won't hit in development because web access is served by the Vite dev server
+      res.sendFile(path.join(__dirname, "../web/index.html"))
     }
   })
 

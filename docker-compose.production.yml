@@ -1,9 +1,11 @@
-version: "3"
+version: "3.7"
 
 services:
   web:
     build: .
     restart: unless-stopped
+    # Runs tini as PID 1 so docker stop takes effect immediately instead of waiting out the 10s kill timeout.
+    init: true
     environment:
       - "NODE_ENV=production"
     env_file:

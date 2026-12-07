@@ -34,7 +34,7 @@ Routes (Express routers, input validation via express-validator)
   routes/               # 50+ Express routers (one per domain)
   controllers/          # Domain controllers
   services/             # 30+ business logic services
-  models/               # Sequelize models (base-model.ts, registered in index.ts) + legacy plain TS models
+  models/               # Sequelize models (base-model.ts, registered in index.ts) + legacy plain TS models (*-legacy.ts)
   middleware/            # Auth, validation (RequiresAuthentication, authorize())
   policies/             # Access control policies
   initializers/         # Ordered development startup steps
@@ -133,7 +133,7 @@ cd web && npm run lint
 - **Data access**: Sequelize 7 models for tables that have been converted; everything else still uses the legacy Knex client (`dbLegacy`). Convert one table at a time, never all at once:
   - add `api/models/<table>.ts` extending `BaseModel`, mapping each PascalCase column with `@ColumnName` (tables have no audit timestamps, so `timestamps: false` is the default)
   - register it with `db.addModels` in `api/models/index.ts` and import it from `@/models`
-  - move that table's service queries to the model and remove the replaced plain class
+  - move that table's service queries to the model and remove the replaced plain class from its `api/models/*-legacy.ts` file
   - Sequelize and Knex run separate connection pools, so one transaction cannot span both clients
   - Knex still owns migrations; never call `sequelize.sync()`
 - **Connection config**: Environment variables `DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME`, `DB_PORT` (default 1433)

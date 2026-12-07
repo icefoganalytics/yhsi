@@ -24,7 +24,7 @@
 </template>
 
 <script>
-import { applicationName, apiBaseUrl } from "../config"
+import { applicationName, API_BASE_URL } from "../config"
 import { useCurrentUser } from "../use/use-current-user"
 
 export default {
@@ -34,7 +34,7 @@ export default {
     return { isAuthenticated, checkAuthentication }
   },
   data: () => ({
-    loginLink: `${apiBaseUrl}/api/auth/login`,
+    loginLink: `${API_BASE_URL}/api/auth/login`,
     title: `Welcome to ${applicationName}`,
     applicationName: applicationName,
   }),

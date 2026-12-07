@@ -131,8 +131,8 @@ cd web && npm run lint
 
 - **Engine**: Microsoft SQL Server (not PostgreSQL) — use T-SQL syntax
 - **Data access**: Sequelize 7 models for tables that have been converted; everything else still uses the legacy Knex client (`dbLegacy`). Convert one table at a time, never all at once:
-  - add `api/models/<table>.ts` extending `BaseModel`, mapping each PascalCase column with `@ColumnName` (tables have no audit timestamps, so `timestamps: false` is the default)
-  - register it with `db.addModels` in `api/models/index.ts` and import it from `@/models`
+  - add `api/models/<table>.ts` extending `BaseModel`, mapping each column (PascalCase in most schemas, snake_case in `Security`) to a camelCase attribute with `@ColumnName` (tables have no audit timestamps, so `timestamps: false` is the default)
+  - register it with `db.addModels` in `api/models/index.ts` and import it from `@/models`; when a legacy class still holds the same export name (e.g. `User`), skip the re-export and import the model from `@/models/<table>` until the legacy class is removed
   - move that table's service queries to the model and remove the replaced plain class from its `api/models/*-legacy.ts` file
   - Sequelize and Knex run separate connection pools, so one transaction cannot span both clients
   - Knex still owns migrations; never call `sequelize.sync()`

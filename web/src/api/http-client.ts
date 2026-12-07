@@ -12,6 +12,8 @@ import { API_BASE_URL } from "@/config"
 
 export const httpClient = axios.create({
   baseURL: API_BASE_URL,
+  // TODO: remove once Auth0 bearer tokens replace the session cookie (see the commented-out interceptor below).
+  withCredentials: true,
   headers: {
     "Content-Type": "application/json",
   },

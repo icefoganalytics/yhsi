@@ -3,10 +3,35 @@ import * as ExpressSession from "express-session"
 import { AUTH_REDIRECT, DB_CONFIG, FRONTEND_URL, NODE_ENV, SESSION_SECRET } from "../config"
 
 import { auth } from "express-openid-connect"
-import { AuthUser } from "../models"
 import { UserService } from "../services"
 
 const db = new UserService(DB_CONFIG)
+
+interface AuthUser {
+  id: string
+  display_name: string
+  last_name: string
+  first_name: string
+  username: string
+  email: string
+  email_verified: boolean
+  status: string
+}
+
+function authUserFromOpenId(user: Request["oidc"]["user"]): AuthUser {
+  if (!user) throw new Error("Authenticated request has no OIDC user")
+
+  return {
+    id: user.id,
+    display_name: user.name,
+    last_name: user.family_name,
+    first_name: user.given_name,
+    username: user.preferred_username,
+    email: user.email,
+    email_verified: user.email_verified,
+    status: "Active",
+  }
+}
 
 export function configureAuthentication(app: Express) {
   app.use(
@@ -41,7 +66,7 @@ export function configureAuthentication(app: Express) {
 
   app.use("/", async (req: Request, res: Response, next: NextFunction) => {
     if (req.oidc.isAuthenticated()) {
-      let user = AuthUser.fromOpenId(req.oidc.user)
+      let user = authUserFromOpenId(req.oidc.user)
       ;(req.session as any).user = user
       req.user = user
 
@@ -54,7 +79,7 @@ export function configureAuthentication(app: Express) {
 
   app.get("/", async (req: Request, res: Response) => {
     if (req.oidc.isAuthenticated()) {
-      let user = AuthUser.fromOpenId(req.oidc.user)
+      let user = authUserFromOpenId(req.oidc.user)
       req.user = user
 
       let dbUser = await db.getByEmail(user.email)

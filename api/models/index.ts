@@ -10,7 +10,6 @@ export { PhotoBatchAssociation }
 // Legacy plain models
 export * from "./association"
 export * from "./association-types"
-export * from "./auth"
 export * from "./category-types"
 export * from "./condition-types"
 export * from "./construction-period"

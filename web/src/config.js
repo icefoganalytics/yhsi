@@ -70,72 +70,72 @@ export const sections = [
   {
     name: "Places",
     url: "/places/",
-    icon: "mdi-map-maker", // eslint-disable-next-line no-unused-vars
-    makeUrl: (id) => {
+    icon: "mdi-map-maker",
+    makeUrl: (_id) => {
       return `/places/`
     },
   },
   {
     name: "Maps",
     url: "/maps",
-    icon: "mdi-map", // eslint-disable-next-line no-unused-vars
-    makeUrl: (id) => {
+    icon: "mdi-map",
+    makeUrl: (_id) => {
       return `/maps`
     },
   },
   {
     name: "People",
     url: "/people",
-    icon: "mdi-account-group", // eslint-disable-next-line no-unused-vars
-    makeUrl: (id) => {
+    icon: "mdi-account-group",
+    makeUrl: (_id) => {
       return `/people`
     },
   },
   {
     name: "PhotoOwners",
     url: "/photo-owners",
-    icon: "mdi-image-album", // eslint-disable-next-line no-unused-vars
-    makeUrl: (id) => {
+    icon: "mdi-image-album",
+    makeUrl: (_id) => {
       return `/photo-owners`
     },
   },
   {
     name: "Communities",
     url: "/communities",
-    icon: "mdi-home-group", // eslint-disable-next-line no-unused-vars
-    makeUrl: (id) => {
+    icon: "mdi-home-group",
+    makeUrl: (_id) => {
       return `/communities`
     },
   },
   {
     name: "Airplane Crash",
     url: "/airplane/",
-    icon: "mdi-airplane-landing", // eslint-disable-next-line no-unused-vars
-    makeUrl: (id) => {
+    icon: "mdi-airplane-landing",
+    makeUrl: (_id) => {
       return `/airplane/`
     },
   },
   {
     name: "Boats",
     url: "/boats/",
-    icon: "mdi-ferry", // eslint-disable-next-line no-unused-vars
-    makeUrl: (id) => {
+    icon: "mdi-ferry",
+    makeUrl: (_id) => {
       return `/boats/`
     },
   },
   {
     name: "Burials",
     url: "/burials/",
-    icon: "mdi-grave-stone", // eslint-disable-next-line no-unused-vars
-    makeUrl: (id) => {
+    icon: "mdi-grave-stone",
+    makeUrl: (_id) => {
       return `/burials/`
     },
   },
   {
     name: "Administration",
     url: "/admin",
-    icon: "mdi-cube", // eslint-disable-next-line no-unused-vars
-    makeUrl: (id) => {
+    icon: "mdi-cube",
+    makeUrl: (_id) => {
       return `/admin`
     },
   },

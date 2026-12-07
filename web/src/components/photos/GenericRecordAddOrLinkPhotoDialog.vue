@@ -579,7 +579,6 @@ export default {
 
         // _TODO_ maybe worth fixing backend so it doesnt return array?
         const { data } = await api.post(`/photo/`, formData)
-        // eslint-disable-next-line no-unused-vars
         const { ThumbFile, ...photoData } = data.data[0]
 
         await api.post(recordPhotosLinkUrl(this.record, this.recordId), {

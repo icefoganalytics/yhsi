@@ -106,8 +106,6 @@ export default {
     },
   },
   mounted: function () {
-    let parent = this
-
     this.loadToken().then((resp) => {
       loadModules(
         [
@@ -174,9 +172,8 @@ export default {
           settingWidget.title = "Map settings"
           settingWidget.className =
             "esri-icon-drag-horizontal esri-widget--button esri-widget esri-interactive esri-settings"
-          settingWidget.addEventListener("click", function () {
-            //parent.showSidebar = true;
-            parent.showSidebar()
+          settingWidget.addEventListener("click", () => {
+            this.showSidebar()
           })
 
           view.ui.add([
@@ -385,7 +382,7 @@ export default {
           view.popup.on("trigger-action", async (event) => {
             if (event.action.id === "view-site") {
               let yhsiId = view.popup.selectedFeature.attributes.YHSI_ID
-              let results = await parent.searchByYHSIId(yhsiId)
+              let results = await this.searchByYHSIId(yhsiId)
 
               if (results.length > 0) {
                 let item = results[0]

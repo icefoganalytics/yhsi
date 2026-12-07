@@ -28,12 +28,18 @@
     "vuetify": "^4.3.6"
   },
   "devDependencies": {
+    "@types/lodash": "^4.17.28",
+    "@types/qs": "^6.15.1",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
     "@vitejs/plugin-vue": "^6.1.1",
     "eslint": "^8.57.1",
     "eslint-config-prettier": "^9.1.2",
     "eslint-plugin-vue": "^10.13.0",
     "eslint-plugin-vuetify": "^2.7.3",
+    "typescript": "^5.9.3",
     "vite": "^8.4.1",
-    "vite-plugin-vuetify": "^2.1.3"
+    "vite-plugin-vuetify": "^2.1.3",
+    "vue-tsc": "^3.2.7"
   }
 }

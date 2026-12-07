@@ -7,7 +7,7 @@
 ## Tech Stack
 
 - **API** (`/api`): Node.js 24 + Express 4 + TypeScript, port 3000
-- **Frontend** (`/web`): Vue 3.5 + Vuetify 4 + Vue Router 5, built with Vite 8, port 8080
+- **Frontend** (`/web`): Vue 3.5 + Vuetify 4 + Vue Router 5, built with Vite 8, port 8080; TypeScript adopted incrementally (`allowJs`, so existing `.js`/Options API code stays as is)
 - **Database**: Microsoft SQL Server (MSSQL) via Sequelize 7 (alpha) models, migrating gradually from the legacy Knex.js 3 query builder (`tedious` driver)
 - **Auth**: OIDC/OAuth via `express-openid-connect`
 - **Maps**: Leaflet + ESRI ArcGIS (esri-loader)
@@ -121,10 +121,11 @@ npm run knex -- migrate:latest
 
 # Build
 cd api && npm run build     # TypeScript compile + tsc-alias
-cd web && npm run build     # Vite production build
+cd web && npm run build     # vue-tsc type check + Vite production build
 
-# Lint
+# Lint and type check
 cd web && npm run lint
+cd web && npm run check-types   # vue-tsc --noEmit
 ```
 
 ## Database Notes
@@ -146,7 +147,7 @@ cd web && npm run lint
 - **Entity field definitions** are arrays (e.g., `PLACE_FIELDS`) in `/api/data/*-entities.ts`
 - **Frontend API clients** are in `/web/src/apis/` — one per domain, using Axios
 - **Frontend state** lives in module-level composables in `/web/src/use/` (`use-current-user`, `use-snack`, `use-place`, …); Options API components pull them in through `setup()`
-- **Component style**: new components use `<script setup>` (Composition API); existing Options API components stay as they are and are converted only when largely rewritten, not for small fixes. When converting:
+- **Component style**: new components use `<script setup lang="ts">` (Composition API) and new modules are `.ts`; existing Options API components stay as they are and are converted only when largely rewritten, not for small fixes. When converting:
   - add `defineExpose` for any method a parent calls through `$refs` (e.g. `App.vue` calls `$refs.notifier.showError()`)
   - declare every emitted event with `defineEmits`
   - turn mixins into composables; convert all users of `restorableFilterMixin` together

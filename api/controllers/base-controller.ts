@@ -39,8 +39,7 @@ export class BaseController<TModel extends Model = never> {
   cacheDependents = new Array<string>()
 
   constructor(req: Request, res: Response, next: NextFunction) {
-    // Assumes authorization has occured first in
-    // api/src/middlewares/jwt-middleware.ts and api/src/middlewares/authorization-middleware.ts
+    // Assumes authorization has occured first in api/middleware/authorization-middleware.ts
     // At some future point it would make sense to do all that logic as
     // controller actions to avoid the need for hack
     this.request = req as ControllerRequest

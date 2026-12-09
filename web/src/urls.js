@@ -3,7 +3,6 @@ import * as config from "./config"
 export const LOGIN_URL = `${config.API_BASE_URL}/api/auth/login`
 export const AUTH_CHECK_URL = `${config.API_BASE_URL}/api/auth/isAuthenticated`
 export const LOGOUT_URL = `${config.API_BASE_URL}/api/auth/logout`
-export const PROFILE_URL = `${config.API_BASE_URL}/api/user/me`
 
 export const PLACE_URL = `${config.API_BASE_URL}/api/place`
 export const COMMUNITY_URL = `${config.API_BASE_URL}/api/community`

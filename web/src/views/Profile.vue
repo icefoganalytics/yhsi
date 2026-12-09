@@ -52,7 +52,7 @@
         md="6"
       >
         <v-text-field
-          :model-value="expire_date_display"
+          :model-value="expireDate"
           variant="outlined"
           density="compact"
           label="Expire date"
@@ -68,7 +68,7 @@
         <h2>Roles</h2>
         <ul>
           <li
-            v-for="item of role_list"
+            v-for="item of roles"
             :key="item"
           >
             {{ item }}
@@ -82,10 +82,10 @@
         <h2>Access</h2>
         <ul>
           <li
-            v-for="item of site_access"
+            v-for="item of siteAccesses"
             :key="item.id"
           >
-            {{ item.access_type_name }}: {{ item.access_text_name }}
+            {{ item.accessTypeName }}: {{ item.accessTextName }}
           </li>
         </ul>
       </v-col>
@@ -103,12 +103,13 @@ export default {
   setup() {
     const { user, checkAuthentication } = useCurrentUser()
     return {
-      firstName: computed(() => user.value?.first_name),
-      lastName: computed(() => user.value?.last_name),
-      expire_date_display: computed(() => user.value?.expire_date_display),
+      firstName: computed(() => user.value?.firstName),
+      lastName: computed(() => user.value?.lastName),
+      // DATEONLY column, already serialized as yyyy-MM-dd
+      expireDate: computed(() => user.value?.expireDate),
       email: computed(() => user.value?.email),
-      role_list: computed(() => user.value?.role_list ?? []),
-      site_access: computed(() => user.value?.site_access ?? []),
+      roles: computed(() => user.value?.roles ?? []),
+      siteAccesses: computed(() => user.value?.siteAccesses ?? []),
       checkAuthentication,
     }
   },

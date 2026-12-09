@@ -5,6 +5,10 @@ import * as ExpressSession from "express-session"
 import { AUTH_REDIRECT, DB_CONFIG, FRONTEND_URL, NODE_ENV, SESSION_SECRET } from "../config"
 
 import { auth } from "express-openid-connect"
+import {
+  type AuthorizationRequest,
+  authorizationMiddleware,
+} from "../middleware/authorization-middleware"
 import { UserService } from "../services"
 
 const db = new UserService(DB_CONFIG)
@@ -66,24 +70,11 @@ export function configureAuthentication(app: Express) {
     })
   )
 
-  app.use("/", async (req: Request, res: Response, next: NextFunction) => {
-    if (req.oidc.isAuthenticated()) {
-      let user = authUserFromOpenId(req.oidc.user)
-      ;(req.session as any).user = user
-      req.user = user
-
-      let dbUser = await db.getByEmail(user.email)
-      req.user = dbUser // Object.assign(user, dbUser);
-    }
-
-    next()
-  })
+  app.use(authorizationMiddleware)
 
   app.get("/", async (req: Request, res: Response) => {
     if (req.oidc.isAuthenticated()) {
       let user = authUserFromOpenId(req.oidc.user)
-      req.user = user
-
       let dbUser = await db.getByEmail(user.email)
 
       if (!dbUser) {
@@ -104,7 +95,7 @@ export function configureAuthentication(app: Express) {
     }
   })
 
-  app.get("/api/auth/isAuthenticated", async (req: Request, res: Response) => {
+  app.get("/api/auth/isAuthenticated", async (req: AuthorizationRequest, res: Response) => {
     if (req.oidc.isAuthenticated()) {
       let person = req.user
       //let me = await db.getByEmail(person.email);

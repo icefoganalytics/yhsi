@@ -3,7 +3,7 @@ import { format, addHours } from "date-fns"
 
 import { mapKeysDeep } from "../utils/lodash-extensions"
 import { PlainObject, Place, PlaceEdit } from "../models"
-import BaseSerializer from "./base-serializer"
+import BaseSerializer from "./base-serializer-legacy"
 
 export default class PlaceEditSerializer extends BaseSerializer<PlaceEdit> {
   constructor(placeEdit: PlaceEdit) {

@@ -1,17 +1,18 @@
 import { computed, reactive, toRefs } from "vue"
 import axios from "axios"
 
+import currentUserApi from "@/api/current-user-api"
 import { UserRoles } from "@/authorization"
-import { LOGOUT_URL, PROFILE_URL } from "@/urls"
+import { LOGOUT_URL } from "@/urls"
 
-// Global state: the signed-in user as returned by /api/user/me, or null when signed out.
+// Global state: the signed-in user as returned by /api/current-user, or null when signed out.
 const state = reactive({
   user: null,
 })
 
 const isAuthenticated = computed(() => state.user !== null)
-const fullName = computed(() => state.user?.display_name)
-const roles = computed(() => state.user?.role_list ?? [])
+const fullName = computed(() => state.user?.displayName)
+const roles = computed(() => state.user?.roles ?? [])
 const userIsActive = computed(() => state.user?.status === "Active")
 const currentUserId = computed(() => state.user?.id)
 
@@ -25,8 +26,8 @@ function userInRole(requiredRoles) {
 
 async function checkAuthentication() {
   try {
-    const { data } = await axios.get(PROFILE_URL)
-    state.user = data.data
+    const { user } = await currentUserApi.get()
+    state.user = user
   } catch {
     state.user = null
   }

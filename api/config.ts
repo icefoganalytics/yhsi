@@ -19,6 +19,7 @@ export const NODE_ENV = process.env.NODE_ENV
 export const SESSION_SECRET = process.env.SESSION_SECRET || "supersecret"
 
 export const SEQUELIZE_LOGGING = process.env.SEQUELIZE_LOGGING === "true"
+export const KNEX_LOGGING = process.env.KNEX_LOGGING === "true"
 
 export const DB_NAME = process.env.DB_NAME || ""
 export const DB_USER = process.env.DB_USER || ""

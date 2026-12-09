@@ -1,6 +1,6 @@
 import * as dotenv from "dotenv"
 
-import parseIntWithFallback from "./utils/parse-int-with-fallback"
+import parseIntWithFallback from "@/utils/parse-int-with-fallback"
 
 let dotEnvPath
 switch (process.env.NODE_ENV) {
@@ -17,6 +17,8 @@ export const FRONTEND_URL = process.env.FRONTEND_URL || "localhost:8080"
 export const AUTH_REDIRECT = process.env.AUTH_REDIRECT || process.env.FRONTEND_URL || ""
 export const NODE_ENV = process.env.NODE_ENV
 export const SESSION_SECRET = process.env.SESSION_SECRET || "supersecret"
+
+export const SEQUELIZE_LOGGING = process.env.SEQUELIZE_LOGGING === "true"
 
 export const DB_NAME = process.env.DB_NAME || ""
 export const DB_USER = process.env.DB_USER || ""

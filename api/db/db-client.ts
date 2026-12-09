@@ -9,14 +9,19 @@ import {
   DB_PORT,
   DB_TRUST_SERVER_CERTIFICATE,
   DB_USER,
-  NODE_ENV,
+  SEQUELIZE_LOGGING,
 } from "@/config"
+import compactSql from "@/utils/compact-sql"
 
 if (isEmpty(DB_NAME)) throw new Error("database name is unset.")
 if (isEmpty(DB_USER)) throw new Error("database username is unset.")
 if (isEmpty(DB_PASS)) throw new Error("database password is unset.")
 if (isEmpty(DB_HOST)) throw new Error("database host is unset.")
 if (isNil(DB_PORT) || isNaN(DB_PORT)) throw new Error("database port is unset.")
+
+function sqlLogger(query: string) {
+  console.log(compactSql(query))
+}
 
 // See https://sequelize.org/docs/v7/databases/mssql/
 export const SEQUELIZE_CONFIG: Options<MsSqlDialect> = {
@@ -35,7 +40,7 @@ export const SEQUELIZE_CONFIG: Options<MsSqlDialect> = {
   },
   schema: "dbo", // default - explicit for clarity
   trustServerCertificate: DB_TRUST_SERVER_CERTIFICATE,
-  logging: NODE_ENV === "development" ? console.log : false,
+  logging: SEQUELIZE_LOGGING ? sqlLogger : false,
   define: {
     // Legacy YHSI tables use PascalCase columns without audit timestamps;
     // models map column names per attribute.

@@ -7,7 +7,6 @@
     "strict": true /* Enable all strict type-checking options. */,
     /* Module Resolution Options */
     "moduleResolution": "node16" /* Required to resolve package subpath exports such as @sequelize/core/decorators-legacy. */,
-    "baseUrl": "." /* Base directory to resolve non-absolute module names. */,
     "paths": {
       "@/*": ["./*", "./dist/*"]
     },

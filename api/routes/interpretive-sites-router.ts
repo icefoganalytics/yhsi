@@ -231,7 +231,7 @@ intSitesRouter.post(
   async (req: Request, res: Response) => {
     try {
       const {
-        Document = req.file.buffer,
+        Document = req.file?.buffer,
         ActionID = "",
         InspectID = "",
         SiteID = "",

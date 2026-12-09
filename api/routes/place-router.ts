@@ -259,12 +259,15 @@ placeRouter.post(
   authorizePlaceAccess,
   multer().single("file"),
   async (req: Request, res: Response) => {
+    const { file } = req
+    if (!file) return res.status(400).json({ message: "File is required" })
+
     try {
       const { id } = req.params
 
-      const ThumbFile = await createThumbnail(req.file.buffer)
+      const ThumbFile = await createThumbnail(file.buffer)
       const body: Photo = {
-        File: req.file.buffer,
+        File: file.buffer,
         ThumbFile,
         ...req.body,
         communityId: parseInt(req.body.communityId),

@@ -1,5 +1,6 @@
 import * as dotenv from "dotenv"
 
+import parseBooleanWithFallback from "@/utils/parse-boolean-with-fallback"
 import parseIntWithFallback from "@/utils/parse-int-with-fallback"
 
 let dotEnvPath
@@ -18,8 +19,15 @@ export const AUTH_REDIRECT = process.env.AUTH_REDIRECT || process.env.FRONTEND_U
 export const NODE_ENV = process.env.NODE_ENV
 export const SESSION_SECRET = process.env.SESSION_SECRET || "supersecret"
 
-export const SEQUELIZE_LOGGING = process.env.SEQUELIZE_LOGGING === "true"
-export const KNEX_LOGGING = process.env.KNEX_LOGGING === "true"
+// Unset logging flags log in development and stay quiet in every other environment.
+export const SEQUELIZE_LOGGING = parseBooleanWithFallback(
+  process.env.SEQUELIZE_LOGGING,
+  NODE_ENV === "development"
+)
+export const KNEX_LOGGING = parseBooleanWithFallback(
+  process.env.KNEX_LOGGING,
+  NODE_ENV === "development"
+)
 
 export const DB_NAME = process.env.DB_NAME || ""
 export const DB_USER = process.env.DB_USER || ""

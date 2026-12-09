@@ -1,5 +1,12 @@
 import knex, { Knex } from "knex"
+
+import UserSiteAccessModel from "@/models/user-site-access"
 import { User, SiteAccesType, UserSiteAccess } from "../models"
+
+type SiteAccessAttributesLegacy = {
+  access_type_id: number
+  access_text: string | number
+}
 
 export class UserService {
   private knex: Knex
@@ -62,12 +69,17 @@ export class UserService {
 
   async loadDetails(user: User): Promise<User> {
     user.role_list = user.roles?.split(",").map((role) => role.trim()) || []
-    user.site_access = await this.knex("Security.UserSiteAccess")
-      .where({ user_id: user.id })
-      .orderBy("access_type_id")
-      .orderBy("access_text")
-      .then((results) => {
-        return results.map((result) => new UserSiteAccess(result))
+    user.site_access = await UserSiteAccessModel.findAll({
+      where: { userId: user.id },
+      order: [
+        ["accessTypeId", "ASC"],
+        ["accessText", "ASC"],
+      ],
+    })
+      .then((siteAccesses) => {
+        return siteAccesses.map(
+          (siteAccess) => new UserSiteAccess(siteAccess.get({ plain: true }))
+        )
       })
       .catch((error) => {
         console.error(error)
@@ -131,15 +143,29 @@ export class UserService {
     return this.knex("Security.User").where({ id: user.id }).update({ last_login_date: new Date() })
   }
 
-  createAccess(value: any): Promise<any> {
-    return this.knex("Security.UserSiteAccess").insert(value)
+  createAccess({
+    user_id,
+    access_type_id,
+    access_text,
+  }: SiteAccessAttributesLegacy & { user_id: number }): Promise<UserSiteAccessModel> {
+    return UserSiteAccessModel.create({
+      userId: user_id,
+      accessTypeId: access_type_id,
+      accessText: access_text.toString(),
+    })
   }
 
-  updateAccess(id: any, value: any): Promise<any> {
-    return this.knex("Security.UserSiteAccess").where({ id }).update(value)
+  async updateAccess(
+    id: number | string,
+    { access_type_id, access_text }: SiteAccessAttributesLegacy
+  ): Promise<void> {
+    await UserSiteAccessModel.update(
+      { accessTypeId: access_type_id, accessText: access_text.toString() },
+      { where: { id } }
+    )
   }
 
-  deleteAccess(id: any): Promise<any> {
-    return this.knex("Security.UserSiteAccess").where({ id }).delete()
+  async deleteAccess(id: number | string): Promise<void> {
+    await UserSiteAccessModel.destroy({ where: { id } })
   }
 }

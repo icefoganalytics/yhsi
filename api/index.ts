@@ -62,6 +62,8 @@ import * as config from "./config"
 import { doHealthCheck } from "./utils/healthCheck"
 import { configureAuthentication } from "./routes/auth"
 import { RequiresAuthentication } from "./middleware"
+import { authorize } from "./middleware/authorization"
+import CurrentUserController from "./controllers/current-user-controller"
 
 import * as Sentry from "@sentry/node"
 
@@ -121,6 +123,7 @@ app.get("/api/healthCheck", (_req: Request, res: Response) => {
   doHealthCheck(res)
 })
 
+app.get("/api/current-user", authorize([], true), CurrentUserController.show)
 app.use("/api/user", userRouter)
 app.use("/api/place", RequiresAuthentication, placeRouter)
 app.use("/api/ytplace", RequiresAuthentication, ytPlaceRouter)

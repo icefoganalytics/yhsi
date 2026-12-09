@@ -41,12 +41,6 @@ userRouter.get(
   }
 )
 
-userRouter.get("/me", authorize([], true), async (req: Request, res: Response) => {
-  const person = req.user
-
-  if (person) return res.json({ data: await makeDTO(person) })
-})
-
 userRouter.get(
   "/:id",
   authorize([UserRoles.ADMINISTRATOR]),
@@ -192,17 +186,3 @@ userRouter.delete(
     })
   }
 )
-
-async function makeDTO(userRaw: any) {
-  const dto = userRaw
-  dto.display_name = `${userRaw.first_name} ${userRaw.last_name}`
-
-  if (userRaw.expire_date)
-    dto.expire_date_display = format(new Date(userRaw.expire_date), "yyyy-MM-dd")
-
-  //dto.roles = _.split(userRaw.roles, ",").filter(r => r.length > 0);
-  //dto.access = await db.getAccessFor(userRaw.email);
-  //dto.display_access = _.join(dto.access.map((a: any) => a.level), ", ")
-
-  return dto
-}

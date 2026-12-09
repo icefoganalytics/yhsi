@@ -441,13 +441,16 @@ photosExtraRouter.post("/boat", [upload.single("file")], async (req: Request, re
     const permissions = req.decodedToken['yg-claims'].permissions;
     if (!permissions.includes('create')) res.sendStatus(403); */
 
+  const { file } = req
+  if (!file) return res.status(400).json({ message: "File is required" })
+
   const { boatId, ...restBody } = req.body
-  const ThumbFile = await createThumbnail(req.file.buffer)
+  const ThumbFile = await createThumbnail(file.buffer)
   const DateCreated = new Date()
-  const OriginalFileName = req.file.originalname
+  const OriginalFileName = file.originalname
 
   const body = {
-    File: req.file.buffer,
+    File: file.buffer,
     ThumbFile,
     DateCreated,
     OriginalFileName,
@@ -485,13 +488,16 @@ photosExtraRouter.post(
      const permissions = req.decodedToken['yg-claims'].permissions;
      if (!permissions.includes('create')) res.sendStatus(403); */
 
+    const { file } = req
+    if (!file) return res.status(400).json({ message: "File is required" })
+
     const { yacsiNumber, ...restBody } = req.body
-    const ThumbFile = await createThumbnail(req.file.buffer)
+    const ThumbFile = await createThumbnail(file.buffer)
     const DateCreated = new Date()
-    const OriginalFileName = req.file.originalname
+    const OriginalFileName = file.originalname
 
     const body = {
-      File: req.file.buffer,
+      File: file.buffer,
       ThumbFile,
       DateCreated,
       OriginalFileName,
@@ -526,12 +532,15 @@ photosExtraRouter.post(
   "/interpretive-sites",
   [upload.single("file")],
   async (req: Request, res: Response) => {
+    const { file } = req
+    if (!file) return res.status(400).json({ message: "File is required" })
+
     const { SiteID, ...restBody } = req.body
-    const ThumbFile = await createThumbnail(req.file.buffer)
+    const ThumbFile = await createThumbnail(file.buffer)
     const DateCreated = new Date()
-    const OriginalFileName = req.file.originalname
+    const OriginalFileName = file.originalname
     const body = {
-      File: req.file.buffer,
+      File: file.buffer,
       ThumbFile,
       DateCreated,
       OriginalFileName,
@@ -563,13 +572,16 @@ photosExtraRouter.post(
 
 // Add ytplace photo
 photosExtraRouter.post("/ytplace", [upload.single("file")], async (req: Request, res: Response) => {
+  const { file } = req
+  if (!file) return res.status(400).json({ message: "File is required" })
+
   const { placeId, ...restBody } = req.body
-  const ThumbFile = await createThumbnail(req.file.buffer)
+  const ThumbFile = await createThumbnail(file.buffer)
   const DateCreated = new Date()
-  const OriginalFileName = req.file.originalname
+  const OriginalFileName = file.originalname
 
   const body = {
-    File: req.file.buffer,
+    File: file.buffer,
     ThumbFile,
     DateCreated,
     OriginalFileName,
@@ -667,10 +679,13 @@ photosExtraRouter.post(
   [param("burialID").notEmpty()],
   [upload.single("file")],
   async (req: Request, res: Response) => {
+    const { file } = req
+    if (!file) return res.status(400).json({ message: "File is required" })
+
     const burialID = req.params.burialID
     const { ...restBody } = req.body
-    const ThumbFile = await createThumbnail(req.file.buffer)
-    const body = { File: req.file.buffer, ThumbFile, ...restBody }
+    const ThumbFile = await createThumbnail(file.buffer)
+    const body = { File: file.buffer, ThumbFile, ...restBody }
     delete body.BurialID
     await dbLegacy
       .insert(body)
@@ -699,10 +714,13 @@ photosExtraRouter.post(
   [param("personID").notEmpty()],
   [upload.single("file")],
   async (req: Request, res: Response) => {
+    const { file } = req
+    if (!file) return res.status(400).json({ message: "File is required" })
+
     const personID = req.params.personID
     const { ...restBody } = req.body
-    const ThumbFile = await createThumbnail(req.file.buffer)
-    const body = { File: req.file.buffer, ThumbFile, ...restBody }
+    const ThumbFile = await createThumbnail(file.buffer)
+    const body = { File: file.buffer, ThumbFile, ...restBody }
     delete body.personID
     await dbLegacy
       .insert(body)
@@ -758,10 +776,13 @@ photosExtraRouter.post(
 
 // ADD NEW BOAT PHOTO
 photosExtraRouter.post("/boat", [upload.single("file")], async (req: Request, res: Response) => {
-  const { burialId, ...restBody } = req.body
-  const ThumbFile = await createThumbnail(req.file.buffer)
+  const { file } = req
+  if (!file) return res.status(400).json({ message: "File is required" })
 
-  const body = { File: req.file.buffer, ThumbFile, ...restBody }
+  const { burialId, ...restBody } = req.body
+  const ThumbFile = await createThumbnail(file.buffer)
+
+  const body = { File: file.buffer, ThumbFile, ...restBody }
 
   await dbLegacy
     .insert(body)

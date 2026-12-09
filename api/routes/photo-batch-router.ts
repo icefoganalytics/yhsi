@@ -256,11 +256,14 @@ photoBatchRouter.post(
   multer().single("file"),
   [check("photoBatchId").isInt().notEmpty()],
   async (req: Request, res: Response) => {
+    const { file } = req
+    if (!file) return res.status(400).json({ message: "File is required" })
+
     try {
       const errors = validationResult(req)
-      const ThumbFile = await createThumbnail(req.file.buffer)
-      req.body.photoFile = req.file.buffer
-      req.body.photoFileName = req.file.originalname
+      const ThumbFile = await createThumbnail(file.buffer)
+      req.body.photoFile = file.buffer
+      req.body.photoFileName = file.originalname
       req.body.ThumbFile = ThumbFile
 
       if (!errors.isEmpty()) {

@@ -225,10 +225,13 @@ photoRouter.post(
     body("isPrivate").notEmpty().bail().isBoolean(),
   ],
   async (req: Request, res: Response) => {
+    const { file } = req
+    if (!file) return res.status(400).json({ message: "File is required" })
+
     const errors = validationResult(req)
-    req.body.file = req.file.buffer
-    req.body.thumbFile = await createThumbnail(req.file.buffer)
-    req.body.originalFileName = req.file.originalname
+    req.body.file = file.buffer
+    req.body.thumbFile = await createThumbnail(file.buffer)
+    req.body.originalFileName = file.originalname
 
     if (!errors.isEmpty()) {
       //console.log(errors);
@@ -300,12 +303,7 @@ photoRouter.put(
 
     delete updater.file
 
-    if (
-      req.file != null &&
-      req.file != "undefined" &&
-      req.file.buffer != null &&
-      req.file.buffer != "undefined"
-    ) {
+    if (req.file) {
       updater.file = req.file.buffer
       updater.thumbFile = await createThumbnail(req.file.buffer)
       updater.originalFileName = req.file.originalname
@@ -333,16 +331,19 @@ photoRouter.put(
   multer().single("file"),
   [check("id").notEmpty().isUUID()],
   async (req: Request, res: Response) => {
+    const { file } = req
+    if (!file) return res.status(400).json({ message: "File is required" })
+
     const errors = validationResult(req)
 
     let result = await photoService
-      .updateFile(req.params.id, req.file.buffer)
+      .updateFile(req.params.id, file.buffer)
       .then((item) => item)
       .catch((err) => {
         //console.log(err);
         return res.json({ errors: [err.originalError.info.message] })
       })
-    const thumbnail = await createThumbnail(req.file.buffer)
+    const thumbnail = await createThumbnail(file.buffer)
     result = await photoService.updateThumbFile(req.params.id, thumbnail)
 
     return res.json({ data: result })

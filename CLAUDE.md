@@ -35,7 +35,7 @@ Routes (Express routers, input validation via express-validator)
   controllers/          # Domain controllers
   services/             # 30+ business logic services
   models/               # Sequelize models (base-model.ts, registered in index.ts) + legacy plain TS models (*-legacy.ts)
-  middleware/            # Auth, validation (RequiresAuthentication, authorize())
+  middleware/            # Auth (authorizationMiddleware loads req.user/req.currentUser; authorize()), validation
   policies/             # Access control policies
   initializers/         # Ordered development startup steps
   config.d/knexfile.ts  # Knex CLI bridge to the migration client
@@ -49,7 +49,6 @@ Routes (Express routers, input validation via express-validator)
     seeds/              # Seeds grouped by environment
     scripts/            # One-off SQL scripts not yet in migrations
   utils/                # Helpers (PDF, images, spatial)
-  @types/               # Custom type definitions
 
 /web
   src/
@@ -90,7 +89,7 @@ There are 40+ lookup/reference tables (association-types, category-types, condit
 - **Domain-specific**: Airplane Crash Editor/Viewer, Boats Editor/Viewer, Burials Editor/Viewer, People Editor, Place Editor, YRHP Editor, Interpretive Sites Editor/Viewer
 - **Maps**: Advanced Maps
 
-Authorization middleware: `authorize(roles[], allowPending?)` in `/api/middleware/authorization.ts`.
+Authorization middleware: `authorize(roles[], allowPending?)` in `/api/middleware/authorization.ts`. The signed-in user is loaded per request by `authorizationMiddleware` in `/api/middleware/authorization-middleware.ts`; type handlers that read `req.user` or `req.currentUser` with its exported `AuthorizationRequest` (there is no global Express `Request` augmentation).
 
 ## Common Commands
 

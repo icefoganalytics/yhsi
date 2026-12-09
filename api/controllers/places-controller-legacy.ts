@@ -1,6 +1,7 @@
-import { Request, Response } from "express"
+import { Response } from "express"
 
 import dbLegacy from "@/db/db-client-legacy"
+import { type AuthorizationRequest } from "@/middleware/authorization-middleware"
 
 import { buildDatabaseSort, PlaceService } from "../services"
 import { User } from "../models"
@@ -9,7 +10,7 @@ import { PlacePolicy, PlacePolicyScope } from "../policies"
 
 const placeService = new PlaceService()
 
-export function getPlace(req: Request, res: Response) {
+export function getPlace(req: AuthorizationRequest, res: Response) {
   const id = parseInt(req.params.id)
   const currentUser = req.user as User
 
@@ -46,7 +47,7 @@ export function getPlace(req: Request, res: Response) {
     })
 }
 
-export function searchPlaces(req: Request, res: Response) {
+export function searchPlaces(req: AuthorizationRequest, res: Response) {
   const { query, sortBy, sortDesc, page, itemsPerPage } = req.body
   const currentUser = req.user as User
   const sort = buildDatabaseSort(sortBy, sortDesc)

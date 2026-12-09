@@ -1,4 +1,4 @@
-import express, { Request, Response } from "express"
+import express, { Response } from "express"
 import axios from "axios"
 import { stringify } from "querystring"
 import { addSeconds, subMinutes, isBefore } from "date-fns"
@@ -8,9 +8,10 @@ import {
   GIS_PORTAL_CLIENT_ID,
   GIS_PORTAL_CLIENT_SECRET,
 } from "../config"
-import { User } from "models"
+import { User } from "@/models"
 import { PlaceService } from "../services"
 import { authorize } from "../middleware/authorization"
+import { type AuthorizationRequest } from "../middleware/authorization-middleware"
 
 export const mapsRouter = express.Router()
 
@@ -31,7 +32,7 @@ mapsRouter.get("/", authorize(), async (_req, res) => {
   res.json(PORTAL_TOKEN)
 })
 
-mapsRouter.get("/sites*", authorize(), async (req: Request, res: Response) => {
+mapsRouter.get("/sites*", authorize(), async (req: AuthorizationRequest, res: Response) => {
   await loadFeatureToken()
 
   const currentUser = req.user as User

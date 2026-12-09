@@ -4,8 +4,9 @@ import { format } from "date-fns"
 
 import { ReturnValidationErrors } from "../middleware"
 import { PlaceEditService } from "../services"
-import { UserRoles } from "../models"
+import { User, UserRoles } from "../models"
 import { authorize } from "../middleware/authorization"
+import { type AuthorizationRequest } from "../middleware/authorization-middleware"
 import { coordinateBody } from "../utils/coordinates"
 
 export const placeEditsRouter = express.Router()
@@ -128,9 +129,9 @@ placeEditsRouter.post(
     body("zoning").isString().optional({ nullable: true }),
   ],
   ReturnValidationErrors,
-  (req: Request, res: Response) => {
+  (req: AuthorizationRequest, res: Response) => {
     const data = req.body
-    const currentUser = req.user
+    const currentUser = req.user as User
 
     return placeEditService
       .create({

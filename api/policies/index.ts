@@ -1,4 +1,5 @@
 export { type BaseScopeOptions } from "./base-policy"
+export { UsersPolicy } from "./users-policy"
 
 // Legacy exports
 export * from "./base-policy-legacy"

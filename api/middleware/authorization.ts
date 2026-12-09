@@ -1,5 +1,6 @@
-import { Request, Response, NextFunction } from "express"
+import { Response, NextFunction } from "express"
 import { User, UserRoles } from "../models"
+import { type AuthorizationRequest } from "./authorization-middleware"
 
 const USER_ACTIVE_STATUS = "Active"
 
@@ -35,7 +36,7 @@ function roleListFor(user: User): string[] {
 }
 
 export function authorize(roles: string[] = [], allowPending = false) {
-  return (req: Request, res: Response, next: NextFunction) => {
+  return (req: AuthorizationRequest, res: Response, next: NextFunction) => {
     const currentUser = req.user as User
 
     if (!req.oidc.isAuthenticated() || !currentUser)

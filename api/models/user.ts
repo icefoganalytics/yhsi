@@ -3,17 +3,21 @@ import {
   type CreationOptional,
   type InferAttributes,
   type InferCreationAttributes,
+  type NonAttribute,
 } from "@sequelize/core"
 import {
   Attribute,
   AutoIncrement,
   ColumnName,
+  HasMany,
   NotNull,
   PrimaryKey,
   Table,
 } from "@sequelize/core/decorators-legacy"
 
 import BaseModel from "@/models/base-model"
+import UserSiteAccess from "@/models/user-site-access"
+import { UserRoles } from "@/models/user-roles-legacy"
 
 @Table({
   schema: "Security",
@@ -64,6 +68,27 @@ export class User extends BaseModel<InferAttributes<User>, InferCreationAttribut
   @ColumnName("status")
   @NotNull
   declare status: string
+
+  get displayName(): NonAttribute<string> {
+    return `${this.firstName} ${this.lastName}`
+  }
+
+  get roleList(): NonAttribute<string[]> {
+    if (!this.roles) return []
+
+    return this.roles.split(",").map((role) => role.trim())
+  }
+
+  get isAdministrator(): NonAttribute<boolean> {
+    return this.roleList.includes(UserRoles.ADMINISTRATOR)
+  }
+
+  // Associations
+  @HasMany(() => UserSiteAccess, {
+    foreignKey: "userId",
+    inverse: "user",
+  })
+  declare siteAccesses?: NonAttribute<UserSiteAccess[]>
 }
 
 export default User

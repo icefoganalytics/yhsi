@@ -10,6 +10,7 @@ import PrintSiteService from "@/services/place/print-site-service"
 import { DestroyService } from "@/services/place"
 import { ReturnValidationErrors } from "@/middleware"
 import { authorize } from "@/middleware/authorization"
+import { type AuthorizationRequest } from "@/middleware/authorization-middleware"
 import { Place, User, UserRoles } from "@/models"
 import PlacesController from "@/controllers/places-controller-legacy"
 import { PlacePolicy } from "@/policies"
@@ -27,7 +28,7 @@ const PAGE_SIZE = 10
 // authorize() settles which roles may write; this settles which sites they may
 // write to. getById does not scope its query, so a user restricted to a
 // community or map sheet can otherwise reach any site by id.
-async function authorizePlaceAccess(req: Request, res: Response, next: NextFunction) {
+async function authorizePlaceAccess(req: AuthorizationRequest, res: Response, next: NextFunction) {
   const currentUser = req.user as User
   const id = parseInt(req.params.id ?? req.params.placeId)
 
@@ -165,7 +166,7 @@ placeRouter.get(
   ]),
   [check("id").notEmpty()],
   ReturnValidationErrors,
-  async (req: Request, res: Response) => {
+  async (req: AuthorizationRequest, res: Response) => {
     const id = parseInt(req.params.id)
     const { format } = req.params
     const currentUser = req.user as User
@@ -231,7 +232,7 @@ placeRouter.post(
     body("isPubliclyAccessible").isBoolean().bail().notEmpty(),
     body("showInRegister").isBoolean().bail().notEmpty(),
   ],
-  async (req: Request, res: Response) => {
+  async (req: AuthorizationRequest, res: Response) => {
     const errors = validationResult(req)
     const currentUser = req.user as User
 
@@ -429,7 +430,7 @@ placeRouter.patch(
     body("zoning").isString().optional({ nullable: true }),
   ],
   ReturnValidationErrors,
-  (req: Request, res: Response) => {
+  (req: AuthorizationRequest, res: Response) => {
     const id = parseInt(req.params.id)
 
     const attributes = matchedData(req, {

@@ -1,7 +1,7 @@
 import { Response, NextFunction } from "express"
 import { isNil } from "lodash"
 
-import { UserStatuses } from "@/models/user"
+import { UserStatuses } from "@/models"
 import { type AuthorizationRequest } from "./authorization-middleware"
 
 export function authorize(roles: string[] = [], allowPending = false) {

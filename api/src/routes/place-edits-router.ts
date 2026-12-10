@@ -4,7 +4,7 @@ import { format } from "date-fns"
 
 import { ReturnValidationErrors } from "../middleware"
 import { PlaceEditService } from "../services"
-import User, { UserRoles } from "@/models/user"
+import { User, UserRoles } from "@/models"
 import { authorize } from "../middleware/authorization"
 import { type AuthorizationRequest } from "../middleware/authorization-middleware"
 import { coordinateBody } from "../utils/coordinates"

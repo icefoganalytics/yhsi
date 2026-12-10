@@ -8,7 +8,7 @@ import {
   GIS_PORTAL_CLIENT_ID,
   GIS_PORTAL_CLIENT_SECRET,
 } from "../config"
-import type User from "@/models/user"
+import { type User } from "@/models"
 import { PlaceService } from "../services"
 import { authorize } from "../middleware/authorization"
 import { type AuthorizationRequest } from "../middleware/authorization-middleware"

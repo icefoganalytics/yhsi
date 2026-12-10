@@ -1,6 +1,6 @@
 import { pick } from "lodash"
 
-import type User from "@/models/user"
+import { type User } from "@/models"
 import BaseSerializer from "@/serializers/base-serializer"
 
 export type UserAsIndex = Pick<

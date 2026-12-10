@@ -1,7 +1,7 @@
 import { pick } from "lodash"
 
 import { SiteAccesType } from "@/models/site-access-type-legacy"
-import type UserSiteAccess from "@/models/user-site-access"
+import { type UserSiteAccess } from "@/models"
 import BaseSerializer from "@/serializers/base-serializer"
 
 const ACCESS_TYPE_NAMES: Record<number, string> = {

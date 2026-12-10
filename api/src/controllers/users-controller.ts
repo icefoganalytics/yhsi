@@ -1,7 +1,7 @@
 import { isNil } from "lodash"
 
 import logger from "@/utils/logger"
-import User from "@/models/user"
+import { User } from "@/models"
 import { UsersPolicy } from "@/policies"
 import { IndexSerializer, ShowSerializer } from "@/serializers/users"
 import { SiteAccessTextNamesService, UpdateService } from "@/services/users"

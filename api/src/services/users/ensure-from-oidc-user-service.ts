@@ -1,6 +1,6 @@
 import { isNil } from "lodash"
 
-import User from "@/models/user"
+import { User } from "@/models"
 import BaseService from "@/services/base-service"
 
 export type OidcUserAttributes = {

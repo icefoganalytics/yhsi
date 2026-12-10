@@ -6,7 +6,7 @@ import {
 } from "@/support"
 
 import { SiteAccesType } from "@/models/site-access-type-legacy"
-import User from "@/models/user"
+import { User } from "@/models"
 import { PlaceService } from "@/services"
 
 import { userFactory, userSiteAccessFactory } from "@/factories"

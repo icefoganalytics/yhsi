@@ -4,7 +4,7 @@ import dbLegacy from "@/db/db-client-legacy"
 import { type AuthorizationRequest } from "@/middleware/authorization-middleware"
 
 import { buildDatabaseSort, PlaceService } from "../services"
-import type User from "@/models/user"
+import { type User } from "@/models"
 import { NotFoundError } from "../utils/validation"
 import { PlacePolicy, PlacePolicyScope } from "../policies"
 

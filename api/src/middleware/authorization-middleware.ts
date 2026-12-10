@@ -1,23 +1,16 @@
 import { type NextFunction, type Request, type Response } from "express"
 import { isNil } from "lodash"
 
-import { DB_CONFIG } from "@/config"
-import { type User as UserLegacy } from "@/models"
-import User from "@/models/user"
-import { UserService } from "@/services"
+import { User } from "@/models"
 
 export type AuthorizationRequest = Request & {
-  user?: UserLegacy
   currentUser?: User | null
 }
 
-const userService = new UserService(DB_CONFIG)
-
 /**
- * Requires express-openid-connect's auth() middleware (see api/routes/auth.ts) to run first.
+ * Requires express-openid-connect's auth() middleware (see api/src/routes/auth.ts) to run first.
  *
- * Loads the signed-in user twice while routes migrate from Knex to Sequelize:
- * req.user is the legacy User, req.currentUser is the Sequelize User that BaseController reads.
+ * Loads the signed-in user, with site access, into req.currentUser for authorize() and BaseController.
  */
 export async function authorizationMiddleware(
   req: AuthorizationRequest,
@@ -32,7 +25,6 @@ export async function authorizationMiddleware(
   }
 
   try {
-    req.user = await userService.getByEmail(email)
     req.currentUser = await User.withScope(["asCurrentUser"]).findOne({ where: { email } })
     return next()
   } catch (error) {

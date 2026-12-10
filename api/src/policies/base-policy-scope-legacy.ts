@@ -1,6 +1,6 @@
 import { Knex } from "knex"
 
-import type User from "@/models/user"
+import { type User } from "@/models"
 
 export abstract class BasePolicyScope {
   _scope: Knex.QueryBuilder

@@ -1,7 +1,7 @@
 import { faker } from "@faker-js/faker"
 import FactoryShark from "factory-shark"
 
-import User from "@/models/user"
+import { User } from "@/models"
 
 export const userFactory = FactoryShark.define<User>(User, ({ sequence }) => {
   const firstName = `${faker.person.firstName()}-${sequence}`

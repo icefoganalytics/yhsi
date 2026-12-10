@@ -1,7 +1,7 @@
 import { type Attributes } from "@sequelize/core"
 import { isArray, isUndefined } from "lodash"
 
-import type User from "@/models/user"
+import { type User } from "@/models"
 import BaseService from "@/services/base-service"
 
 export type UserUpdateAttributes = Partial<Omit<Attributes<User>, "roles">> & {

@@ -26,8 +26,7 @@ import {
   WebLinkService,
 } from "./"
 import { PLACE_FIELDS, REGISTER_FIELDS } from "../data"
-import { DescriptionTypeEnums, Place, PlainObject } from "../models"
-import type User from "@/models/user"
+import { DescriptionTypeEnums, Place, PlainObject, type User } from "../models"
 import { NotFoundError } from "../utils/validation"
 
 // This function can go away when the back-end serves the

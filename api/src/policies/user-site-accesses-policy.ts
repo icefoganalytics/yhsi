@@ -1,4 +1,4 @@
-import UserSiteAccess from "@/models/user-site-access"
+import { UserSiteAccess } from "@/models"
 import { PolicyFactory } from "@/policies/base-policy"
 import { type Path } from "@/utils/deep-pick"
 

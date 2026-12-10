@@ -1,8 +1,7 @@
 import { isEmpty, intersection } from "lodash"
 
 import { BasePolicy } from "."
-import { Place } from "../models"
-import User, { UserRoles } from "@/models/user"
+import { Place, User, UserRoles } from "@/models"
 
 export class PlacePolicy extends BasePolicy<Place> {
   constructor(user: User, record: Place) {

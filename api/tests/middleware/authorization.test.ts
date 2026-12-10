@@ -2,7 +2,7 @@ import { type Response } from "express"
 
 import { authorize } from "@/middleware/authorization"
 import { type AuthorizationRequest } from "@/middleware/authorization-middleware"
-import User from "@/models/user"
+import { User } from "@/models"
 
 import { userFactory } from "@/factories"
 

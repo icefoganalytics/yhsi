@@ -1,8 +1,7 @@
 import { mockCurrentUser, request } from "@/support"
 
 import { SiteAccesType } from "@/models/site-access-type-legacy"
-import User from "@/models/user"
-import UserSiteAccess from "@/models/user-site-access"
+import { User, UserSiteAccess } from "@/models"
 
 import { userFactory, userSiteAccessFactory } from "@/factories"
 

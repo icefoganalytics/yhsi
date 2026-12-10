@@ -1,6 +1,6 @@
 import { type Attributes, type FindOptions } from "@sequelize/core"
 
-import User from "@/models/user"
+import { User } from "@/models"
 import { ALL_RECORDS_SCOPE, PolicyFactory } from "@/policies/base-policy"
 import { type Path } from "@/utils/deep-pick"
 

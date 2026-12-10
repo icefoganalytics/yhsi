@@ -1,7 +1,7 @@
 import { isNil } from "lodash"
 
 import logger from "@/utils/logger"
-import UserSiteAccess from "@/models/user-site-access"
+import { UserSiteAccess } from "@/models"
 import { UserSiteAccessesPolicy } from "@/policies"
 import BaseController from "@/controllers/base-controller"
 

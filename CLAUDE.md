@@ -37,7 +37,7 @@ Routes (Express routers, input validation via express-validator)
     controllers/          # Domain controllers
     services/             # 30+ business logic services
     models/               # Sequelize models (base-model.ts, registered in index.ts) + legacy plain TS models (*-legacy.ts)
-    middleware/           # Auth (authorizationMiddleware loads req.user/req.currentUser; authorize()), validation
+    middleware/           # Auth (authorizationMiddleware loads req.currentUser, the Sequelize User; authorize()), validation
     policies/             # Access control policies
     initializers/         # Ordered startup steps (wait for DB, create DB, migrate, seed)
     config.d/knexfile.ts  # Knex CLI bridge to the migration client
@@ -93,7 +93,7 @@ There are 40+ lookup/reference tables (association-types, category-types, condit
 - **Domain-specific**: Airplane Crash Editor/Viewer, Boats Editor/Viewer, Burials Editor/Viewer, People Editor, Place Editor, YRHP Editor, Interpretive Sites Editor/Viewer
 - **Maps**: Advanced Maps
 
-Authorization middleware: `authorize(roles[], allowPending?)` in `/api/src/middleware/authorization.ts`. The signed-in user is loaded per request by `authorizationMiddleware` in `/api/src/middleware/authorization-middleware.ts`; type handlers that read `req.user` or `req.currentUser` with its exported `AuthorizationRequest` (there is no global Express `Request` augmentation).
+Authorization middleware: `authorize(roles[], allowPending?)` in `/api/src/middleware/authorization.ts`. The signed-in user is loaded per request by `authorizationMiddleware` in `/api/src/middleware/authorization-middleware.ts` into `req.currentUser` (the Sequelize `User` with `siteAccesses` preloaded); type handlers that read it with its exported `AuthorizationRequest` (there is no global Express `Request` augmentation).
 
 ## Common Commands
 
@@ -142,7 +142,7 @@ cd api && npm run check-types                               # tsc over app + tes
 - **Engine**: Microsoft SQL Server (not PostgreSQL) — use T-SQL syntax
 - **Data access**: Sequelize 7 models for tables that have been converted; everything else still uses the legacy Knex client (`dbLegacy`). Convert one table at a time, never all at once:
   - add `api/src/models/<table>.ts` extending `BaseModel`, mapping each column (PascalCase in most schemas, snake_case in `Security`) to a camelCase attribute with `@ColumnName` (tables have no audit timestamps, so `timestamps: false` is the default)
-  - register it with `db.addModels` in `api/src/models/index.ts` and import it from `@/models`; when a legacy class still holds the same export name (e.g. `User`), skip the re-export and import the model from `@/models/<table>` until the legacy class is removed
+  - register it with `db.addModels` in `api/src/models/index.ts`, re-export it there, and import it from `@/models`
   - move that table's service queries to the model and remove the replaced plain class from its `api/src/models/*-legacy.ts` file
   - Sequelize and Knex run separate connection pools, so one transaction cannot span both clients
   - Knex still owns migrations; never call `sequelize.sync()`

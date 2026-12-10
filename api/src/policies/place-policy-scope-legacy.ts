@@ -1,7 +1,7 @@
 import { isEmpty, intersection } from "lodash"
 
 import { BasePolicyScope } from "."
-import { UserRoles } from "@/models/user"
+import { UserRoles } from "@/models"
 
 export class PlacePolicyScope extends BasePolicyScope {
   resolve() {

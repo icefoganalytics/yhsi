@@ -2,42 +2,12 @@ import path from "path"
 
 import { Express, NextFunction, Request, Response } from "express"
 import * as ExpressSession from "express-session"
-import { AUTH_REDIRECT, DB_CONFIG, FRONTEND_URL, NODE_ENV, SESSION_SECRET } from "../config"
+import { isNil } from "lodash"
+import { AUTH_REDIRECT, FRONTEND_URL, NODE_ENV, SESSION_SECRET } from "../config"
 
 import { auth } from "express-openid-connect"
-import {
-  type AuthorizationRequest,
-  authorizationMiddleware,
-} from "../middleware/authorization-middleware"
-import { UserService } from "../services"
-
-const db = new UserService(DB_CONFIG)
-
-interface AuthUser {
-  id: string
-  display_name: string
-  last_name: string
-  first_name: string
-  username: string
-  email: string
-  email_verified: boolean
-  status: string
-}
-
-function authUserFromOpenId(user: Request["oidc"]["user"]): AuthUser {
-  if (!user) throw new Error("Authenticated request has no OIDC user")
-
-  return {
-    id: user.id,
-    display_name: user.name,
-    last_name: user.family_name,
-    first_name: user.given_name,
-    username: user.preferred_username,
-    email: user.email,
-    email_verified: user.email_verified,
-    status: "Active",
-  }
-}
+import { authorizationMiddleware } from "../middleware/authorization-middleware"
+import { EnsureFromOidcUserService } from "@/services/users"
 
 export function configureAuthentication(app: Express) {
   app.use(
@@ -72,19 +42,21 @@ export function configureAuthentication(app: Express) {
 
   app.use(authorizationMiddleware)
 
-  app.get("/", async (req: Request, res: Response) => {
+  app.get("/", async (req: Request, res: Response, next: NextFunction) => {
     if (req.oidc.isAuthenticated()) {
-      let user = authUserFromOpenId(req.oidc.user)
-      let dbUser = await db.getByEmail(user.email)
+      const oidcUser = req.oidc.user
+      if (isNil(oidcUser?.email)) {
+        return next(new Error("Authenticated request has no OIDC user email"))
+      }
 
-      if (!dbUser) {
-        if (user.first_name == null || user.last_name == null) {
-          user.first_name = "External"
-          user.last_name = "User"
-        }
-        await db.create(user.email, user.first_name, user.last_name)
-      } else {
-        await db.updateLoginDate(dbUser)
+      try {
+        await EnsureFromOidcUserService.perform({
+          email: oidcUser.email,
+          firstName: oidcUser.given_name,
+          lastName: oidcUser.family_name,
+        })
+      } catch (error) {
+        return next(error)
       }
 
       res.redirect(AUTH_REDIRECT)
@@ -93,16 +65,6 @@ export function configureAuthentication(app: Express) {
       // this won't hit in development because web access is served by the Vite dev server
       res.sendFile(path.join(__dirname, "../web/index.html"))
     }
-  })
-
-  app.get("/api/auth/isAuthenticated", async (req: AuthorizationRequest, res: Response) => {
-    if (req.oidc.isAuthenticated()) {
-      let person = req.user
-      //let me = await db.getByEmail(person.email);
-      return res.json({ data: person })
-    }
-
-    return res.status(401).send()
   })
 
   app.get("/api/auth/logout", async (req: any, res) => {

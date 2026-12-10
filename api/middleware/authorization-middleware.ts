@@ -33,14 +33,7 @@ export async function authorizationMiddleware(
 
   try {
     req.user = await userService.getByEmail(email)
-    req.currentUser = await User.findOne({
-      where: { email },
-      include: ["siteAccesses"],
-      order: [
-        ["siteAccesses", "accessTypeId", "ASC"],
-        ["siteAccesses", "accessText", "ASC"],
-      ],
-    })
+    req.currentUser = await User.withScope(["asCurrentUser"]).findOne({ where: { email } })
     return next()
   } catch (error) {
     return next(error)

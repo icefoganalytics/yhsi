@@ -9,6 +9,7 @@ import {
   Attribute,
   AutoIncrement,
   ColumnName,
+  Default,
   HasMany,
   NotNull,
   PrimaryKey,
@@ -45,10 +46,11 @@ export class User extends BaseModel<InferAttributes<User>, InferCreationAttribut
   @NotNull
   declare lastName: string
 
-  // Defaults to getdate() in the database.
+  // Defaults to getdate() in the database; Sequelize needs its own default to pass the not-null check.
   @Attribute(DataTypes.DATE(0))
   @ColumnName("create_date")
   @NotNull
+  @Default(DataTypes.NOW)
   declare createDate: CreationOptional<Date>
 
   @Attribute(DataTypes.DATEONLY)
@@ -89,6 +91,16 @@ export class User extends BaseModel<InferAttributes<User>, InferCreationAttribut
     inverse: "user",
   })
   declare siteAccesses?: NonAttribute<UserSiteAccess[]>
+
+  static establishScopes(): void {
+    this.addScope("asCurrentUser", {
+      include: ["siteAccesses"],
+      order: [
+        ["siteAccesses", "accessTypeId", "ASC"],
+        ["siteAccesses", "accessText", "ASC"],
+      ],
+    })
+  }
 }
 
 export default User

@@ -1,5 +1,4 @@
 import httpClient from "@/api/http-client"
-
 import usersApi from "@/api/users-api"
 
 const httpGetMock = vi.mocked(httpClient.get)

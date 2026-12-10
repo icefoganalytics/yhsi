@@ -1,5 +1,4 @@
 import httpClient from "@/api/http-client"
-
 import userSiteAccessesApi, { SiteAccessTypes } from "@/api/user-site-accesses-api"
 
 const httpPostMock = vi.mocked(httpClient.post)

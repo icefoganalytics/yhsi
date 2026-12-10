@@ -1,5 +1,4 @@
 import httpClient from "@/api/http-client"
-
 import placesApi from "@/api/places-api"
 
 const httpGetMock = vi.mocked(httpClient.get)

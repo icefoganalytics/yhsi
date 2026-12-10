@@ -7,8 +7,9 @@
     "start": "vite",
     "build": "vue-tsc && vite build",
     "preview": "vite preview",
+    "test": "vitest",
     "lint": "eslint . --ext .js,.ts,.vue --ignore-path ../.gitignore",
-    "check-types": "vue-tsc --noEmit"
+    "check-types": "vue-tsc --noEmit && vue-tsc --noEmit -p tests/tsconfig.json"
   },
   "dependencies": {
     "@mdi/font": "^7.4.47",

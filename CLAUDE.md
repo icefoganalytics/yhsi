@@ -65,6 +65,7 @@ Routes (Express routers, input validation via express-validator)
     router.js           # Vue Router config
     plugins/            # Vuetify setup
     layouts/            # Layout components
+  tests/                # Vitest + jsdom + Vue Test Utils suite (see web/tests/README.md): support/, api/
 ```
 
 ## Core Business Domains
@@ -128,13 +129,17 @@ cd web && npm run build     # vue-tsc type check + Vite production build
 
 # Lint and type check
 cd web && npm run lint
-cd web && npm run check-types   # vue-tsc --noEmit
+cd web && npm run check-types   # vue-tsc --noEmit over app, then app + tests
 
 # API tests (Vitest, against the yhsi_test database)
 dev test api -- --run                                       # all tests
 dev test api -- --run api/tests/controllers/current-user-controller.test.ts  # or the source path: api/src/controllers/current-user-controller.ts
 dev test api --skip-setup -- --run                          # skip migrations/seeds after the first run
 cd api && npm run check-types                               # tsc over app + tests
+
+# Web tests (Vitest + jsdom)
+dev test web -- --run                                       # all tests
+dev test web -- --run web/tests/api/http-client.test.ts     # or the source path: web/src/api/http-client.ts
 ```
 
 ## Database Notes

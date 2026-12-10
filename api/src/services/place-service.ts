@@ -44,6 +44,13 @@ function injectRelationshipData(attributes: PlainObject, relationships: PlainObj
   })
 }
 
+// The query decoder (api/src/utils/enhanced-qs-decoder.ts) turns an empty list such as
+// filters[excludingCommunityIds][] into [null], and NOT IN (NULL) matches no rows. Dropping the
+// nulls lets an empty exclusion list match every place, as Knex and Sequelize treat NOT IN [].
+function withoutNulls(values: Knex.Value[]): Knex.Value[] {
+  return values.filter((value) => !isNull(value))
+}
+
 export class PlaceService {
   private assocationService: AssociationService
   private constructionPeriodService: ConstructionPeriodService
@@ -443,19 +450,19 @@ export class PlaceService {
           return base.whereIn("CommunityId", value)
         },
         excludingCommunityIds(base: Knex.QueryInterface, value: any) {
-          return base.whereNotIn("CommunityId", value)
+          return base.whereNotIn("CommunityId", withoutNulls(value))
         },
         includingNtsMapSheets(base: Knex.QueryInterface, value: any) {
           return base.whereIn("NTSMapSheet", value)
         },
         excludingNtsMapSheets(base: Knex.QueryInterface, value: any) {
-          return base.whereNotIn("NTSMapSheet", value)
+          return base.whereNotIn("NTSMapSheet", withoutNulls(value))
         },
         includingConstructionPeriodValues(base: Knex.QueryInterface, value: any) {
           return base.whereIn("[ConstructionPeriod].[Type]", value)
         },
         excludingConstructionPeriodValues(base: Knex.QueryInterface, value: any) {
-          return base.whereNotIn("[ConstructionPeriod].[Type]", value)
+          return base.whereNotIn("[ConstructionPeriod].[Type]", withoutNulls(value))
         },
         includingRecordStatusIds(_base: Knex.QueryInterface, _value: any) {
           return _base
@@ -467,25 +474,28 @@ export class PlaceService {
           return base.whereIn("SiteStatus", value)
         },
         excludingSiteStatusIds(base: Knex.QueryInterface, value: any) {
-          return base.whereNotIn("SiteStatus", value)
+          return base.whereNotIn("SiteStatus", withoutNulls(value))
         },
         includingFirstNationIds(base: Knex.QueryInterface, value: any) {
           return base.whereIn("[FirstNationAssociation].[FirstNationId]", value)
         },
         excludingFirstNationIds(base: Knex.QueryInterface, value: any) {
-          return base.whereNotIn("[FirstNationAssociation].[FirstNationId]", value)
+          return base.whereNotIn("[FirstNationAssociation].[FirstNationId]", withoutNulls(value))
         },
         includingFirstNationAssociationTypes(base: Knex.QueryInterface, value: any) {
           return base.whereIn("[FirstNationAssociation].[FirstNationAssociationType]", value)
         },
         excludingFirstNationAssociationTypes(base: Knex.QueryInterface, value: any) {
-          return base.whereNotIn("[FirstNationAssociation].[FirstNationAssociationType]", value)
+          return base.whereNotIn(
+            "[FirstNationAssociation].[FirstNationAssociationType]",
+            withoutNulls(value)
+          )
         },
         includingRevisionTypes(base: Knex.QueryInterface, value: any) {
           return base.whereIn("[RevisionLog].[RevisionLogType]", value)
         },
         excludingRevisionTypes(base: Knex.QueryInterface, value: any) {
-          return base.whereNotIn("[RevisionLog].[RevisionLogType]", value)
+          return base.whereNotIn("[RevisionLog].[RevisionLogType]", withoutNulls(value))
         },
         revisedByContains(base: Knex.QueryInterface, value: any) {
           return base.whereILike("[RevisionLog].[RevisedBy]", `%${value}%`)
@@ -510,7 +520,7 @@ export class PlaceService {
           return base.whereIn("[Ownership].[OwnershipType]", value)
         },
         excludingOwnershipTypes(base: Knex.QueryInterface, value: any) {
-          return base.whereNotIn("[Ownership].[OwnershipType]", value)
+          return base.whereNotIn("[Ownership].[OwnershipType]", withoutNulls(value))
         },
       })
 

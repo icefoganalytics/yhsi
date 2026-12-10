@@ -212,6 +212,41 @@ describe("api/src/controllers/places-controller.ts", () => {
         expect(placeIdsIn(response.body)).toEqual([lastMapSheetPlaceId])
       })
 
+      test("when filtered by excluded communities, returns only places outside them", async () => {
+        // Arrange
+        const whitehorseId = await createLegacyCommunity("Whitehorse")
+        const dawsonCityId = await createLegacyCommunity("Dawson City")
+        await createLegacyPlace({ CommunityId: whitehorseId })
+        const dawsonCityPlaceId = await createLegacyPlace({ CommunityId: dawsonCityId })
+        const user = await userFactory.create({ roles: User.Roles.ADMINISTRATOR })
+        mockCurrentUser(user)
+
+        // Act
+        const response = await request()
+          .get("/api/place")
+          .query(`filters[excludingCommunityIds][0]=${whitehorseId}`)
+
+        // Assert
+        expect(response.status).toEqual(200)
+        expect(placeIdsIn(response.body)).toEqual([dawsonCityPlaceId])
+      })
+
+      test("when filtered by an empty excluded communities list, excludes no places", async () => {
+        // Arrange
+        const whitehorseId = await createLegacyCommunity("Whitehorse")
+        const firstPlaceId = await createLegacyPlace({ CommunityId: whitehorseId })
+        const secondPlaceId = await createLegacyPlace({ CommunityId: whitehorseId })
+        const user = await userFactory.create({ roles: User.Roles.ADMINISTRATOR })
+        mockCurrentUser(user)
+
+        // Act
+        const response = await request().get("/api/place").query("filters[excludingCommunityIds][]")
+
+        // Assert
+        expect(response.status).toEqual(200)
+        expect(placeIdsIn(response.body)).toEqual([firstPlaceId, secondPlaceId])
+      })
+
       test("when ordered by primary name descending, returns places Z to A", async () => {
         // Arrange
         await createLegacyPlace({ PrimaryName: "Alpha" })

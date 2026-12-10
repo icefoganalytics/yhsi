@@ -16,7 +16,7 @@
               variant="outlined"
               density="compact"
               hide-details
-              label="Search YASCI"
+              label="Search YACSI number, aircraft type, or registration"
               v-model="search"
               class="mr-5"
               v-on:update:model-value="crashsiteSearchChange()"

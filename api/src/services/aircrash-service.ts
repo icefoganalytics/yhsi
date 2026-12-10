@@ -1,3 +1,5 @@
+import type { Knex } from "knex"
+
 import dbLegacy from "@/db/db-client-legacy"
 
 export class AircrashService {
@@ -56,7 +58,14 @@ export class AircrashService {
     const offset = Math.max(0, (page - 1) * limit)
 
     const applyFilters = function (builder: any) {
-      if (textToMatch !== "") builder.where("yacsinumber", "like", `%${textToMatch}%`)
+      if (textToMatch !== "") {
+        builder.where((query: Knex.QueryBuilder) => {
+          query
+            .where("yacsinumber", "like", `%${textToMatch}%`)
+            .orWhere("aircrafttype", "like", `%${textToMatch}%`)
+            .orWhere("aircraftregistration", "like", `%${textToMatch}%`)
+        })
+      }
       if (crashdate !== "") builder.where("crashdate", "like", `%${crashdate}%`)
       if (aircrafttype !== "") builder.where("aircrafttype", "like", `%${aircrafttype}%`)
       if (aircraftregistration !== "")

@@ -158,7 +158,7 @@ class DevHelper
     if RUBY_PLATFORM =~ /linux/
       run(*%w[api npm run knex --], *args, execution_mode: WAIT_FOR_PROCESS, **kwargs)
 
-      file_or_directory = "#{project_root}/api/db/migrations"
+      file_or_directory = "#{project_root}/api/src/db/migrations"
       exit(0) unless take_over_needed?(file_or_directory)
 
       ownit file_or_directory
@@ -249,13 +249,23 @@ class DevHelper
   private
 
   def reformat_project_relative_path_filter_for_vitest!(args, prefix)
-    prefix_regex = Regexp.escape(prefix)
+    src_path_prefix = "#{prefix}src/"
+    test_path_regex = Regexp.escape(prefix)
+    src_path_regex = Regexp.escape(src_path_prefix)
 
     reformatted = false
     args.each_with_index do |arg, index|
       next unless arg.start_with?(prefix)
 
-      args[index] = arg.gsub(/^#{prefix_regex}/, "")
+      if arg.start_with?(src_path_prefix)
+        args[index] = arg.gsub(/^#{src_path_regex}/, "tests/").gsub(
+          /\.ts$/,
+          ".test.ts"
+        )
+      else
+        args[index] = arg.gsub(/^#{test_path_regex}/, "")
+      end
+
       reformatted = true
     end
 

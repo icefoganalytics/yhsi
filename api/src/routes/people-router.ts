@@ -1,3 +1,4 @@
+import path from "path"
 import { param, query } from "express-validator"
 import { renderFile } from "pug"
 import express, { Request, Response } from "express"
@@ -7,6 +8,7 @@ import dbLegacy from "@/db/db-client-legacy"
 import { ReturnValidationErrors } from "@/middleware"
 import { PeopleService } from "@/services"
 import { generatePDF } from "@/utils/pdf-generator"
+import { TEMPLATE_ROOT_PATH } from "@/config"
 import unlinkedPhotoRowIds from "@/utils/unlinked-photo-row-ids"
 import { authorize } from "@/middleware/authorization"
 import { UserRoles } from "@/models"
@@ -188,7 +190,7 @@ peopleRouter.post(
     })
     // not working right now
     // Compile template.pug, and render a set of data
-    const data = renderFile("./templates/people/peopleGrid.pug", {
+    const data = renderFile(path.join(TEMPLATE_ROOT_PATH, "people/peopleGrid.pug"), {
       data: people.body,
     })
 
@@ -209,7 +211,7 @@ peopleRouter.post(
 
     const person = await peopleService.getById(personId)
 
-    const data = renderFile("./templates/people/peopleView.pug", {
+    const data = renderFile(path.join(TEMPLATE_ROOT_PATH, "people/peopleView.pug"), {
       data: person,
     })
 

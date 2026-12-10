@@ -1,3 +1,4 @@
+import path from "path"
 import { param, query } from "express-validator"
 import express, { Request, Response } from "express"
 import { renderFile } from "pug"
@@ -11,6 +12,7 @@ import dbLegacy from "@/db/db-client-legacy"
 import { ReturnValidationErrors } from "../middleware"
 import { AircrashService } from "../services"
 import { generatePDF } from "../utils/pdf-generator"
+import { TEMPLATE_ROOT_PATH } from "../config"
 import unlinkedPhotoRowIds from "../utils/unlinked-photo-row-ids"
 import { UserRoles } from "../models"
 import { authorize } from "../middleware/authorization"
@@ -229,7 +231,7 @@ aircrashRouter.post(
       if (!aircrash) {
         return res.status(404).send({ message: "Data not found" })
       }
-      const data = renderFile("./templates/aircrashes/aircrashView.pug", {
+      const data = renderFile(path.join(TEMPLATE_ROOT_PATH, "aircrashes/aircrashView.pug"), {
         data: aircrash,
       })
 
@@ -249,7 +251,7 @@ aircrashRouter.post("/pdf", authorize(airCrashViewers), async (req: Request, res
     const { page = 1, limit = 0, filters = {} } = req.body
     const aircrashes = await aircrashService.doSearch(page, limit, filters)
 
-    const data = renderFile("./templates/aircrashes/aircrashGrid.pug", {
+    const data = renderFile(path.join(TEMPLATE_ROOT_PATH, "aircrashes/aircrashGrid.pug"), {
       data: aircrashes.body,
     })
 

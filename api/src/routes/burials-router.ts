@@ -1,3 +1,4 @@
+import path from "path"
 import { isEmpty } from "lodash"
 import express, { Request, Response } from "express"
 import { param, query } from "express-validator"
@@ -12,6 +13,7 @@ import dbLegacy from "@/db/db-client-legacy"
 import { ReturnValidationErrors } from "../middleware"
 import { BurialService } from "../services"
 import { generatePDF } from "../utils/pdf-generator"
+import { TEMPLATE_ROOT_PATH } from "../config"
 import unlinkedPhotoRowIds from "../utils/unlinked-photo-row-ids"
 import { authorize } from "../middleware/authorization"
 import { UserRoles } from "../models"
@@ -453,7 +455,7 @@ burialsRouter.post(
       return
     }
     // Compile template.pug, and render a set of data
-    const data = renderFile("./templates/burials/burialView.pug", {
+    const data = renderFile(path.join(TEMPLATE_ROOT_PATH, "burials/burialView.pug"), {
       data: burial,
     })
 
@@ -504,7 +506,7 @@ burialsRouter.post(
       OriginCountry,
     })
 
-    const data = renderFile("./templates/burials/burialGrid.pug", {
+    const data = renderFile(path.join(TEMPLATE_ROOT_PATH, "burials/burialGrid.pug"), {
       data: burials.body,
     })
 

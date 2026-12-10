@@ -1,3 +1,4 @@
+import path from "path"
 import { renderFile } from "pug"
 import express, { Request, Response } from "express"
 import { param, query } from "express-validator"
@@ -12,6 +13,7 @@ import dbLegacy from "@/db/db-client-legacy"
 import { ReturnValidationErrors } from "../middleware"
 import { InterpretiveSiteService } from "../services"
 import { generatePDF } from "../utils/pdf-generator"
+import { TEMPLATE_ROOT_PATH } from "../config"
 import unlinkedPhotoRowIds from "../utils/unlinked-photo-row-ids"
 import { authorize } from "../middleware/authorization"
 import { UserRoles } from "../models"
@@ -142,7 +144,7 @@ intSitesRouter.post(
 
       const item = await intSiteService.getSiteById(parseInt(siteID))
 
-      const data = renderFile("./templates/interpretive-sites/interpretiveSitesView.pug", {
+      const data = renderFile(path.join(TEMPLATE_ROOT_PATH, "interpretive-sites/interpretiveSitesView.pug"), {
         data: item,
       })
 
@@ -179,7 +181,7 @@ intSitesRouter.post("/pdf", async (req: Request, res: Response) => {
       sort,
     })
 
-    const pdfData = renderFile("./templates/interpretive-sites/interpretiveSitesGrid.pug", {
+    const pdfData = renderFile(path.join(TEMPLATE_ROOT_PATH, "interpretive-sites/interpretiveSitesGrid.pug"), {
       data: data.body,
     })
 

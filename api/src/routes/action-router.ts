@@ -1,37 +1,56 @@
+import path from "path"
 import express, { Request, Response } from "express"
 import { ReturnValidationErrors } from "../middleware"
 import { param, query } from "express-validator"
 import { InterpretiveSiteService } from "../services"
 import { renderFile } from "pug"
 import { generatePDF } from "../utils/pdf-generator"
+import { TEMPLATE_ROOT_PATH } from "../config"
 const {
   Parser,
   transforms: { unwind },
 } = require("json2csv")
-export const inspectionRouter = express.Router()
-
+export const actionRouter = express.Router()
 const intSiteService = new InterpretiveSiteService()
 
 // ACTIONS
 
-inspectionRouter.get(
+actionRouter.get(
   "/",
   [
-    query("sortBy").default("InspectedBy").isString(),
+    query("sortBy").default("ActionDesc").isString(),
     query("sort").default("asc").isString(),
     query("page").default(0).isInt(),
     query("limit").default(10).isInt({ gt: 0 }),
   ],
   ReturnValidationErrors,
   async (req: Request, res: Response) => {
-    const { InspectionDate = "", Description = "", InspectedBy = "", sortBy, sort } = req.query
+    const {
+      ActionDesc = "",
+      ToBeCompleteDate = "",
+      ActionCompleteDate = "",
+      CompletionDesc = "",
+      Priority = "",
+      CreatedBy = "",
+      CreatedDate = "",
+      CompletedBy = "",
+      sortBy = "ActionDesc",
+      sort,
+    } = req.query
+
     const page = parseInt(req.query.page as string)
     const limit = parseInt(req.query.limit as string)
     const offset = page * limit || 0
-    const data = await intSiteService.doInspectionSearch(page, limit, offset, {
-      InspectionDate,
-      Description,
-      InspectedBy,
+
+    const data = await intSiteService.doActionSearch(page, limit, offset, {
+      ActionDesc,
+      ToBeCompleteDate,
+      ActionCompleteDate,
+      CompletionDesc,
+      Priority,
+      CreatedBy,
+      CreatedDate,
+      CompletedBy,
       sortBy,
       sort,
     })
@@ -40,7 +59,7 @@ inspectionRouter.get(
   }
 )
 
-inspectionRouter.get(
+actionRouter.get(
   "/:siteId",
   [param("siteId").notEmpty()],
   ReturnValidationErrors,
@@ -57,51 +76,7 @@ inspectionRouter.get(
   }
 )
 
-inspectionRouter.post("/", async (req: Request, res: Response) => {
-  const { item = {} } = req.body
-
-  const resObj = await intSiteService.addAction(item)
-  if (!resObj) {
-    res.status(401).send({ message: "Conflict" })
-    return
-  }
-
-  res.send(resObj)
-})
-
-inspectionRouter.put("/:inspectID", async (req: Request, res: Response) => {
-  const {
-    item = {},
-    // assets = [], actions = [], inspections = []
-  } = req.body
-  const { inspectID } = req.params
-  const resObj = await intSiteService.modifyInspection(item, parseInt(inspectID))
-  if (!resObj) {
-    res.status(404).send({ message: "Inspection not found" })
-    return
-  }
-
-  res.status(200).send(resObj[0])
-})
-
-inspectionRouter.delete(
-  "/:inspectID",
-  [param("inspectID").notEmpty()],
-  ReturnValidationErrors,
-  async (req: Request, res: Response) => {
-    const { inspectID } = req.params
-    const exists = await intSiteService.objExists({ InspectID: parseInt(inspectID) }, "inspections")
-    if (!exists) {
-      res.status(404).send({ message: "The inspection does not exist" })
-      return
-    }
-
-    const resObj = await intSiteService.removeInspection(parseInt(inspectID))
-    res.status(200).json({ data: resObj })
-  }
-)
-
-inspectionRouter.delete(
+actionRouter.delete(
   "/docs/:id",
   [param("id").notEmpty()],
   ReturnValidationErrors,
@@ -117,9 +92,70 @@ inspectionRouter.delete(
   }
 )
 
+actionRouter.delete(
+  "/:actionID",
+  [param("actionID").notEmpty()],
+  ReturnValidationErrors,
+  async (req: Request, res: Response) => {
+    const { actionID } = req.params
+    const exists = await intSiteService.objExists({ ActionID: parseInt(actionID) }, "actions")
+    if (!exists) {
+      res.status(404).send({ message: "The action does not exist" })
+      return
+    }
+
+    const resObj = await intSiteService.removeAction(parseInt(actionID))
+    res.status(200).json({ data: resObj })
+  }
+)
+
+actionRouter.get(
+  "/inspection/:inspectId",
+  [param("inspectId").notEmpty()],
+  ReturnValidationErrors,
+  async (req: Request, res: Response) => {
+    const { inspectId } = req.params
+    const list = await intSiteService.getActionsByInspectID(parseInt(inspectId))
+
+    if (!list) {
+      res.status(404).send({ message: "Data not found" })
+      return
+    }
+
+    res.status(200).send(list)
+  }
+)
+
+actionRouter.post("/", async (req: Request, res: Response) => {
+  const { item = {} } = req.body
+
+  const resObj = await intSiteService.addAction(item)
+  if (!resObj) {
+    res.status(401).send({ message: "Conflict" })
+    return
+  }
+
+  res.send(resObj)
+})
+
+actionRouter.put("/:actionId", async (req: Request, res: Response) => {
+  const {
+    item = {},
+    // assets = [], actions = [], inspections = []
+  } = req.body
+  const { actionId } = req.params
+  const resObj = await intSiteService.modifyAction(item, parseInt(actionId))
+  if (!resObj) {
+    res.status(404).send({ message: "Action not found" })
+    return
+  }
+
+  res.send(resObj[0])
+})
+
 //PDF AND EXPORTS
 // NO REQUEST FOR A SINGLE ACTION PRINT
-// inspectionRouter.post(
+// actionRouter.post(
 // 	'/actions/pdf/:actionId',
 // 	[param('actionId').notEmpty()],
 // 	ReturnValidationErrors,
@@ -138,22 +174,22 @@ inspectionRouter.delete(
 // 		res.send(pdf);
 // });
 
-inspectionRouter.get(
-  "/docs/:inspectID",
-  [param("inspectID").notEmpty()],
+actionRouter.get(
+  "/docs/:actionID",
+  [param("actionID").notEmpty()],
   ReturnValidationErrors,
   async (req: Request, res: Response) => {
-    const { inspectID } = req.params
+    const { actionID } = req.params
 
-    const docs = await intSiteService.getDocumentsByOwnerID({
-      InspectID: inspectID,
+    const photos = await intSiteService.getDocumentsByOwnerID({
+      ActionID: actionID,
     })
 
-    res.status(200).send(docs)
+    res.status(200).send(photos)
   }
 )
 
-inspectionRouter.post("/pdf", async (req: Request, res: Response) => {
+actionRouter.post("/pdf", async (req: Request, res: Response) => {
   const {
     ActionDesc = "",
     ToBeCompleteDate = "",
@@ -163,7 +199,7 @@ inspectionRouter.post("/pdf", async (req: Request, res: Response) => {
     CreatedBy = "",
     CreatedDate = "",
     CompletedBy = "",
-    sortBy,
+    sortBy = "ActionDesc",
     sort,
     page = 0,
     limit = 0,
@@ -181,7 +217,7 @@ inspectionRouter.post("/pdf", async (req: Request, res: Response) => {
     sortBy,
     sort,
   })
-  const pdfData = renderFile("./templates/interpretive-sites/actionGrid.pug", {
+  const pdfData = renderFile(path.join(TEMPLATE_ROOT_PATH, "interpretive-sites/actionGrid.pug"), {
     data: data.body,
   })
 
@@ -191,7 +227,7 @@ inspectionRouter.post("/pdf", async (req: Request, res: Response) => {
   res.send(pdf)
 })
 
-inspectionRouter.post("/export", async (req: Request, res: Response) => {
+actionRouter.post("/export", async (req: Request, res: Response) => {
   const {
     ActionDesc = "",
     ToBeCompleteDate = "",
@@ -201,7 +237,7 @@ inspectionRouter.post("/export", async (req: Request, res: Response) => {
     CreatedBy = "",
     CreatedDate = "",
     CompletedBy = "",
-    sortBy,
+    sortBy = "ActionDesc",
     sort,
     page = 0,
     limit = 0,

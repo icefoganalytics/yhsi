@@ -1,3 +1,4 @@
+import path from "path"
 import express, { Request, Response } from "express"
 import { param, query } from "express-validator"
 import { renderFile } from "pug"
@@ -11,6 +12,7 @@ import dbLegacy from "@/db/db-client-legacy"
 import { ReturnValidationErrors } from "../middleware"
 import { BoatService } from "../services"
 import { generatePDF } from "../utils/pdf-generator"
+import { TEMPLATE_ROOT_PATH } from "../config"
 import unlinkedPhotoRowIds from "../utils/unlinked-photo-row-ids"
 import { authorize } from "../middleware/authorization"
 import { UserRoles } from "../models"
@@ -232,7 +234,7 @@ boatsRouter.post(
 
     const boat = await boatService.getById(parseInt(boatId))
 
-    let data = renderFile("./templates/boats/boatView.pug", {
+    let data = renderFile(path.join(TEMPLATE_ROOT_PATH, "boats/boatView.pug"), {
       data: boat,
     })
 
@@ -268,7 +270,7 @@ boatsRouter.post(
       sortBy,
       sort,
     })
-    let data = renderFile("./templates/boats/boatGrid.pug", {
+    let data = renderFile(path.join(TEMPLATE_ROOT_PATH, "boats/boatGrid.pug"), {
       data: boats.body,
     })
 

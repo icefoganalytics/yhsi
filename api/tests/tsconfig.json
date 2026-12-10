@@ -3,9 +3,8 @@
   "compilerOptions": {
     "rootDir": "..",
     "paths": {
-      "@/*": ["../*", "./*"]
+      "@/*": ["../src/*", "./*"]
     }
   },
-  "include": ["../**/*.ts", "./**/*.ts"],
-  "exclude": ["../node_modules", "../dist"]
+  "include": ["../src/**/*", "./**/*"]
 }

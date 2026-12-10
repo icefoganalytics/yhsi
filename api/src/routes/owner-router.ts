@@ -1,3 +1,4 @@
+import path from "path"
 import express, { Request, Response } from "express"
 import { param, query } from "express-validator"
 import { renderFile } from "pug"
@@ -7,6 +8,7 @@ import dbLegacy from "@/db/db-client-legacy"
 import { ReturnValidationErrors } from "../middleware"
 import { BoatOwnerService } from "../services"
 import { generatePDF } from "../utils/pdf-generator"
+import { TEMPLATE_ROOT_PATH } from "../config"
 const {
   Parser,
   transforms: { unwind },
@@ -155,7 +157,7 @@ ownerRouter.post(
 
     const owner = await boatOwnerService.getById(ownerId)
 
-    const data = renderFile("./templates/boat-owners/boatOwnerView.pug", {
+    const data = renderFile(path.join(TEMPLATE_ROOT_PATH, "boat-owners/boatOwnerView.pug"), {
       data: owner,
     })
 
@@ -174,7 +176,7 @@ ownerRouter.post("/pdf", async (req: Request, res: Response) => {
     sort,
   })
 
-  const data = renderFile("./templates/boat-owners/boatOwnerGrid.pug", {
+  const data = renderFile(path.join(TEMPLATE_ROOT_PATH, "boat-owners/boatOwnerGrid.pug"), {
     data: owners.body,
   })
 

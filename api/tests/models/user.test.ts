@@ -2,7 +2,7 @@ import User from "@/models/user"
 
 import { userFactory } from "@/factories"
 
-describe("api/models/user.ts", () => {
+describe("api/src/models/user.ts", () => {
   describe("User", () => {
     describe("#roles", () => {
       test("when every role is a known user role, saves the user", async () => {

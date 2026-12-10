@@ -22,7 +22,7 @@ const userService = new UserService(DB_CONFIG)
  * Then where you want to set the current user:
  *   mockCurrentUser(currentUser)
  *
- * NOTE: Must be kept in sync with api/middleware/authorization-middleware.ts
+ * NOTE: Must be kept in sync with api/src/middleware/authorization-middleware.ts
  *
  * @param newCurrentUser - The user to be set as the current user.
  */

@@ -11,7 +11,7 @@ type TableMetadata = {
   hasIdentityColumn: boolean
 }
 
-// Reference data loaded by api/db/seeds/test; the code refers to these rows by id.
+// Reference data loaded by api/src/db/seeds/test; the code refers to these rows by id.
 const PRESERVED_TABLES = [
   "[dbo].[knex_migrations]",
   "[dbo].[knex_migrations_lock]",

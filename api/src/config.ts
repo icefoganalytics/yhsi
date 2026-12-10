@@ -1,15 +1,23 @@
+import path from "path"
 import * as dotenv from "dotenv"
 
 import parseBooleanWithFallback from "@/utils/parse-boolean-with-fallback"
 import parseIntWithFallback from "@/utils/parse-int-with-fallback"
 
+// api/ when running TypeScript from src, the image's app directory when running from dist.
+// Env files load from here so commands that change directory (the Knex CLI) still find them.
+export const APP_ROOT_PATH = path.resolve(__dirname, "..")
+// api/src when running TypeScript, dist in the production build (see the Dockerfile's template copy).
+export const SOURCE_ROOT_PATH = __dirname
+export const TEMPLATE_ROOT_PATH = path.join(SOURCE_ROOT_PATH, "templates")
+
 let dotEnvPath
 switch (process.env.NODE_ENV) {
   case "production":
-    dotEnvPath = `.env.production`
+    dotEnvPath = path.join(APP_ROOT_PATH, ".env.production")
     break
   default:
-    dotEnvPath = `.env.development`
+    dotEnvPath = path.join(APP_ROOT_PATH, ".env.development")
 }
 dotenv.config({ path: dotEnvPath })
 

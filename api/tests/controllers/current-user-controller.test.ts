@@ -6,7 +6,7 @@ import User from "@/models/user"
 
 import { userFactory, userSiteAccessFactory } from "@/factories"
 
-describe("api/controllers/current-user-controller.ts", () => {
+describe("api/src/controllers/current-user-controller.ts", () => {
   describe("CurrentUserController", () => {
     describe(".show", () => {
       test("when a signed-in user has site access, returns the user with named site access and a read-only policy", async () => {

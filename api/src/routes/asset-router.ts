@@ -1,9 +1,11 @@
+import path from "path"
 import express, { Request, Response } from "express"
 import { ReturnValidationErrors } from "../middleware"
 import { param, query } from "express-validator"
 import { InterpretiveSiteService } from "../services"
 import { renderFile } from "pug"
 import { generatePDF } from "../utils/pdf-generator"
+import { TEMPLATE_ROOT_PATH } from "../config"
 const {
   Parser,
   transforms: { unwind },
@@ -199,7 +201,7 @@ assetRouter.post("/pdf", async (req: Request, res: Response) => {
     sortBy,
     sort,
   })
-  const pdfData = renderFile("./templates/interpretive-sites/assetGrid.pug", {
+  const pdfData = renderFile(path.join(TEMPLATE_ROOT_PATH, "interpretive-sites/assetGrid.pug"), {
     data: data.body,
   })
 

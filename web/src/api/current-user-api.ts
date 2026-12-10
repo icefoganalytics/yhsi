@@ -1,7 +1,7 @@
 import http from "@/api/http-client"
 import { type Policy } from "@/api/base-api"
 
-/** Keep in sync with api/serializers/current-user/show-serializer.ts */
+/** Keep in sync with api/src/serializers/current-user/show-serializer.ts */
 export type SiteAccessAsShow = {
   id: number
   accessTypeId: number

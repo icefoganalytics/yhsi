@@ -4,3 +4,11 @@ export { mockCurrentUser } from "./mock-current-user"
 
 // App Instance
 export { request } from "./request"
+
+// Legacy (Knex-only) records
+export {
+  createLegacyCommunity,
+  createLegacyFirstNation,
+  createLegacyFirstNationAssociation,
+  createLegacyPlace,
+} from "./legacy-places"

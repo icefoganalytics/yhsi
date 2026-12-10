@@ -20,7 +20,7 @@ Requires Docker. The `dev` helper (`bin/dev`) wraps `docker compose -f docker-co
    | API        | <http://localhost:3000>                                                        |
    | SQL Server | `localhost,1433`, user `sa`, password `1m5ecure!`, database `yhsi_development` |
 
-   On boot the API creates the database and runs the migrations in `api/db/migrations`. The
+   On boot the API creates the database and runs the migrations in `api/src/db/migrations`. The
    database runs SQL Server 2019 RTM-GDR to match production.
 
 3. Sign up at <http://localhost:8080>, then make yourself an administrator with `dev sqlcmd`:
@@ -102,7 +102,7 @@ Since the database for this system is managed externally, PRODUCTION version onl
 The `Dockerfile` in this directory builds the Vue.js web front-end, and serves the compiled files via the Node.js API,
 so only one container is required to serve the front-end and back-ends; thus saving resources.
 
-The production image starts through `api/bin/boot-app.sh`, which runs `node ./dist/index.js`. Its
+The production image starts through `api/bin/boot-app.sh`, which runs `node ./dist/server.js`. Its
 initializers line stays commented out in production, and both Knex commands reject production targets.
 
 Before enabling production migrations, rehearse against a current restored backup. Compare the

@@ -2,14 +2,16 @@
   "name": "yhsi-api",
   "version": "1.0.0",
   "description": "API for YHSI Application",
-  "main": "server.js",
+  "main": "dist/server.js",
   "scripts": {
-    "start": "ts-node-dev -r tsconfig-paths/register index.ts",
-    "initializers": "ts-node -r tsconfig-paths/register --files initializers/index.ts",
-    "start-yhsif": "nodemon index.ts",
+    "start": "ts-node-dev -r tsconfig-paths/register src/server.ts",
+    "initializers": "ts-node -r tsconfig-paths/register --files src/initializers/index.ts",
+    "start-yhsif": "nodemon src/server.ts",
     "build": "tsc && tsc-alias",
     "lint": "eslint . --ext .js,.ts --ignore-path ../.gitignore",
-    "knex": "ts-node -r tsconfig-paths/register ./node_modules/.bin/knex --knexfile ./config.d/knexfile.ts"
+    "knex": "ts-node -r tsconfig-paths/register ./node_modules/.bin/knex --knexfile ./src/config.d/knexfile.ts",
+    "test": "vitest",
+    "check-types": "tsc -p tests/tsconfig.json --noEmit"
   },
   "author": "Michael Johnson",
   "license": "ISC",
@@ -38,6 +40,7 @@
     "tedious": "^18.6.2"
   },
   "devDependencies": {
+    "@faker-js/faker": "^8.4.1",
     "@types/cors": "^2.8.12",
     "@types/express": "^4.17.13",
     "@types/express-session": "^1.17.0",
@@ -45,16 +48,21 @@
     "@types/multer": "^1.4.7",
     "@types/node": "^24.19.4",
     "@types/pug": "^2.0.6",
+    "@types/supertest": "^6.0.3",
     "@typescript-eslint/eslint-plugin": "^7.18.0",
     "@typescript-eslint/parser": "^7.18.0",
     "eslint": "^8.13.0",
     "eslint-config-prettier": "^8.5.0",
     "eslint-plugin-prettier": "^4.0.0",
+    "factory-shark": "1.0.0",
     "nodemon": "^2.0.12",
+    "supertest": "^6.3.4",
     "ts-node": "^10.9.2",
     "ts-node-dev": "^2.0.0",
     "tsc-alias": "^1.8.16",
     "tsconfig-paths": "^4.2.0",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vite-tsconfig-paths": "^6.1.1",
+    "vitest": "^4.1.12"
   }
 }

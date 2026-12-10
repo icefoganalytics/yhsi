@@ -2,13 +2,14 @@
   "compilerOptions": {
     "target": "es2019" /* Specify ECMAScript target version: 'ES3' (default), 'ES5', 'ES2015', 'ES2016', 'ES2017', 'ES2018', 'ES2019', 'ES2020', or 'ESNEXT'. */,
     "module": "node20" /* Node 20+ CommonJS emit that may require ESM-only packages such as puppeteer and helmet. */,
+    "rootDir": "./src" /* Compiles src/server.ts to dist/server.js. */,
     "outDir": "./dist" /* Redirect output structure to the directory. */,
     /* Strict Type-Checking Options */
     "strict": true /* Enable all strict type-checking options. */,
     /* Module Resolution Options */
     "moduleResolution": "node16" /* Required to resolve package subpath exports such as @sequelize/core/decorators-legacy. */,
     "paths": {
-      "@/*": ["./*", "./dist/*"]
+      "@/*": ["./src/*", "./dist/*"]
     },
     // "rootDirs": [],                        /* List of root folders whose combined content represents the structure of the project at runtime. */
     // "types": [],                           /* Type declaration files to be included in compilation. */
@@ -19,6 +20,5 @@
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true
   },
-  "include": ["./**/*.ts", "./**/*.tsx", "./**/*.d.ts"],
-  "exclude": ["./node_modules"]
+  "include": ["src/**/*"]
 }

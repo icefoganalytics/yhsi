@@ -29,26 +29,30 @@ Routes (Express routers, input validation via express-validator)
 
 ```
 /api
-  index.ts              # Express entry point
-  config.ts             # Environment variable configuration
-  routes/               # 50+ Express routers (one per domain)
-  controllers/          # Domain controllers
-  services/             # 30+ business logic services
-  models/               # Sequelize models (base-model.ts, registered in index.ts) + legacy plain TS models (*-legacy.ts)
-  middleware/            # Auth (authorizationMiddleware loads req.user/req.currentUser; authorize()), validation
-  policies/             # Access control policies
-  initializers/         # Ordered development startup steps
-  config.d/knexfile.ts  # Knex CLI bridge to the migration client
-  data/
-    *-entities.ts       # Field definitions (PLACE_FIELDS, PHOTO_FIELDS, etc.)
-  db/
-    db-client.ts        # Runtime Sequelize instance
-    db-client-legacy.ts # Runtime Knex instance (legacy; imported as dbLegacy)
-    db-migration-client.ts # Knex client for migrations and seeds
-    migrations/         # Knex migrations
-    seeds/              # Seeds grouped by environment
-    scripts/            # One-off SQL scripts not yet in migrations
-  utils/                # Helpers (PDF, images, spatial)
+  src/
+    server.ts             # Server entry point (listens on API_PORT); compiles to dist/server.js
+    app.ts                # Express app (routes, middleware); imported by tests
+    config.ts             # Environment variable configuration
+    routes/               # 50+ Express routers (one per domain)
+    controllers/          # Domain controllers
+    services/             # 30+ business logic services
+    models/               # Sequelize models (base-model.ts, registered in index.ts) + legacy plain TS models (*-legacy.ts)
+    middleware/           # Auth (authorizationMiddleware loads req.user/req.currentUser; authorize()), validation
+    policies/             # Access control policies
+    initializers/         # Ordered startup steps (wait for DB, create DB, migrate, seed)
+    config.d/knexfile.ts  # Knex CLI bridge to the migration client
+    data/
+      *-entities.ts       # Field definitions (PLACE_FIELDS, PHOTO_FIELDS, etc.)
+    db/
+      db-client.ts        # Runtime Sequelize instance
+      db-client-legacy.ts # Runtime Knex instance (legacy; imported as dbLegacy)
+      db-migration-client.ts # Knex client for migrations and seeds
+      migrations/         # Knex migrations
+      seeds/              # Seeds grouped by environment
+      scripts/            # One-off SQL scripts not yet in migrations
+    templates/            # Pug report templates, loaded from TEMPLATE_ROOT_PATH (copied to dist/templates)
+    utils/                # Helpers (PDF, images, spatial)
+  tests/                  # Vitest suite (see api/tests/README.md): factories/, support/, controllers/, models/
 
 /web
   src/
@@ -89,7 +93,7 @@ There are 40+ lookup/reference tables (association-types, category-types, condit
 - **Domain-specific**: Airplane Crash Editor/Viewer, Boats Editor/Viewer, Burials Editor/Viewer, People Editor, Place Editor, YRHP Editor, Interpretive Sites Editor/Viewer
 - **Maps**: Advanced Maps
 
-Authorization middleware: `authorize(roles[], allowPending?)` in `/api/middleware/authorization.ts`. The signed-in user is loaded per request by `authorizationMiddleware` in `/api/middleware/authorization-middleware.ts`; type handlers that read `req.user` or `req.currentUser` with its exported `AuthorizationRequest` (there is no global Express `Request` augmentation).
+Authorization middleware: `authorize(roles[], allowPending?)` in `/api/src/middleware/authorization.ts`. The signed-in user is loaded per request by `authorizationMiddleware` in `/api/src/middleware/authorization-middleware.ts`; type handlers that read `req.user` or `req.currentUser` with its exported `AuthorizationRequest` (there is no global Express `Request` augmentation).
 
 ## Common Commands
 
@@ -125,15 +129,21 @@ cd web && npm run build     # vue-tsc type check + Vite production build
 # Lint and type check
 cd web && npm run lint
 cd web && npm run check-types   # vue-tsc --noEmit
+
+# API tests (Vitest, against the yhsi_test database)
+dev test api -- --run                                       # all tests
+dev test api -- --run api/tests/controllers/current-user-controller.test.ts  # or the source path: api/src/controllers/current-user-controller.ts
+dev test api --skip-setup -- --run                          # skip migrations/seeds after the first run
+cd api && npm run check-types                               # tsc over app + tests
 ```
 
 ## Database Notes
 
 - **Engine**: Microsoft SQL Server (not PostgreSQL) — use T-SQL syntax
 - **Data access**: Sequelize 7 models for tables that have been converted; everything else still uses the legacy Knex client (`dbLegacy`). Convert one table at a time, never all at once:
-  - add `api/models/<table>.ts` extending `BaseModel`, mapping each column (PascalCase in most schemas, snake_case in `Security`) to a camelCase attribute with `@ColumnName` (tables have no audit timestamps, so `timestamps: false` is the default)
-  - register it with `db.addModels` in `api/models/index.ts` and import it from `@/models`; when a legacy class still holds the same export name (e.g. `User`), skip the re-export and import the model from `@/models/<table>` until the legacy class is removed
-  - move that table's service queries to the model and remove the replaced plain class from its `api/models/*-legacy.ts` file
+  - add `api/src/models/<table>.ts` extending `BaseModel`, mapping each column (PascalCase in most schemas, snake_case in `Security`) to a camelCase attribute with `@ColumnName` (tables have no audit timestamps, so `timestamps: false` is the default)
+  - register it with `db.addModels` in `api/src/models/index.ts` and import it from `@/models`; when a legacy class still holds the same export name (e.g. `User`), skip the re-export and import the model from `@/models/<table>` until the legacy class is removed
+  - move that table's service queries to the model and remove the replaced plain class from its `api/src/models/*-legacy.ts` file
   - Sequelize and Knex run separate connection pools, so one transaction cannot span both clients
   - Knex still owns migrations; never call `sequelize.sync()`
 - **Connection config**: Environment variables `DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME`, `DB_PORT` (default 1433)
@@ -143,7 +153,7 @@ cd web && npm run check-types   # vue-tsc --noEmit
 ## Key Patterns
 
 - **Services** extend a `BaseService` class with a `perform()` method
-- **Entity field definitions** are arrays (e.g., `PLACE_FIELDS`) in `/api/data/*-entities.ts`
+- **Entity field definitions** are arrays (e.g., `PLACE_FIELDS`) in `/api/src/data/*-entities.ts`
 - **Frontend API clients** are in `/web/src/apis/` — one per domain, using Axios
 - **Frontend state** lives in module-level composables in `/web/src/use/` (`use-current-user`, `use-snack`, `use-place`, …); Options API components pull them in through `setup()`
 - **Component style**: new components use `<script setup lang="ts">` (Composition API) and new modules are `.ts`; existing Options API components stay as they are and are converted only when largely rewritten, not for small fixes. When converting:

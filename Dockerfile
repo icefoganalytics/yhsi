@@ -16,8 +16,8 @@ COPY api ./
 
 RUN npm run build
 
-# Copy runtime assets that TypeScript build does not emit.
-COPY api/templates ./dist/templates
+# Copy runtime assets that TypeScript build does not emit; Pug views load from dist/templates (TEMPLATE_ROOT_PATH).
+COPY api/src/templates ./dist/templates
 
 # Stage 2 - web build - requires development environment to install vue-tsc and vite
 FROM base-node AS web-build-stage
@@ -77,10 +77,7 @@ RUN npm clean-install
 COPY --from=api-build-stage --chown=node:node /usr/src/api/dist ./dist/
 COPY --from=web-build-stage --chown=node:node /usr/src/web/dist ./dist/web/
 
-# Pug views are rendered from ./templates relative to the working directory.
-COPY --from=api-build-stage --chown=node:node /usr/src/api/templates ./templates/
-
-# config.ts loads .env.production from the working directory; see "Running the application production" in README.md.
+# config.ts loads .env.production from APP_ROOT_PATH (the directory above dist/); see "Running the application production" in README.md.
 COPY --chown=node:node api/.env* ./
 
 RUN echo "RELEASE_TAG=${RELEASE_TAG}" >> VERSION

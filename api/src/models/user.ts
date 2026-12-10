@@ -17,7 +17,10 @@ import {
   ValidateAttribute,
 } from "@sequelize/core/decorators-legacy"
 
+import { isUndefined, toInteger } from "lodash"
+
 import BaseModel from "@/models/base-model"
+import { SiteAccesType } from "@/models/site-access-type-legacy"
 import UserSiteAccess from "@/models/user-site-access"
 
 // Declaration order is the order the user admin screen lists roles in (GET /api/user/roles).
@@ -125,6 +128,35 @@ export class User extends BaseModel<InferAttributes<User>, InferCreationAttribut
 
   get isAdministrator(): NonAttribute<boolean> {
     return this.roleList.includes(UserRoles.ADMINISTRATOR)
+  }
+
+  get canAccessAllSites(): NonAttribute<boolean> {
+    return this.siteAccessesOfType(SiteAccesType.ALL_SITES).length > 0
+  }
+
+  get permittedMapSheets(): NonAttribute<string[]> {
+    return this.siteAccessesOfType(SiteAccesType.MAP_SHEET).map(({ accessText }) => accessText)
+  }
+
+  get permittedCommunityIds(): NonAttribute<number[]> {
+    return this.siteAccessesOfType(SiteAccesType.COMMUNITY).map(({ accessText }) =>
+      toInteger(accessText)
+    )
+  }
+
+  get permittedFirstNationIds(): NonAttribute<number[]> {
+    return this.siteAccessesOfType(SiteAccesType.FIRST_NATION).map(({ accessText }) =>
+      toInteger(accessText)
+    )
+  }
+
+  private siteAccessesOfType(accessTypeId: number): UserSiteAccess[] {
+    // A missing preload must not read as "no site access".
+    if (isUndefined(this.siteAccesses)) {
+      throw new Error("Expected user to have preloaded siteAccesses association")
+    }
+
+    return this.siteAccesses.filter((siteAccess) => siteAccess.accessTypeId === accessTypeId)
   }
 
   // Associations

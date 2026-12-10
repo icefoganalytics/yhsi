@@ -85,6 +85,26 @@ class DevHelper
     run(*%w[api npm run check-types], *args, **kwargs)
   end
 
+  def test(*args, **kwargs)
+    service = args[0]
+    if service == "api"
+      test_api(*args.drop(1), **kwargs)
+    else
+      test_api(*args, **kwargs)
+    end
+  end
+
+  ##
+  # Run API tests.
+  # Use --skip-setup to skip global setup (database init, migrations, seeds) for faster iteration.
+  # Requires that setup has already been run at least once in the current session.
+  def test_api(*args, **kwargs)
+    reformat_project_relative_path_filter_for_vitest!(args, "api/")
+    extra =
+      args.delete("--skip-setup") ? %w[-e VITEST_SKIP_GLOBAL_SETUP=true] : []
+    run(*extra, *%w[test_api npm run test], *args, **kwargs)
+  end
+
   def sqlcmd(*args, **kwargs) # rubocop:disable Metrics/MethodLength
     environment_hoist = ENV.slice(*%w[
       DB_NAME
@@ -227,6 +247,22 @@ class DevHelper
   end
 
   private
+
+  def reformat_project_relative_path_filter_for_vitest!(args, prefix)
+    prefix_regex = Regexp.escape(prefix)
+
+    reformatted = false
+    args.each_with_index do |arg, index|
+      next unless arg.start_with?(prefix)
+
+      args[index] = arg.gsub(/^#{prefix_regex}/, "")
+      reformatted = true
+    end
+
+    if reformatted
+      puts "Reformatted path filter from project relative to service relative for vitest."
+    end
+  end
 
   def wait_for_process_with_logging(command)
     IO.popen("#{command} 2>&1") do |io|

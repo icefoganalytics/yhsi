@@ -9,7 +9,9 @@
     "start-yhsif": "nodemon index.ts",
     "build": "tsc && tsc-alias",
     "lint": "eslint . --ext .js,.ts --ignore-path ../.gitignore",
-    "knex": "ts-node -r tsconfig-paths/register ./node_modules/.bin/knex --knexfile ./config.d/knexfile.ts"
+    "knex": "ts-node -r tsconfig-paths/register ./node_modules/.bin/knex --knexfile ./config.d/knexfile.ts",
+    "test": "vitest",
+    "check-types": "tsc -p tests/tsconfig.json --noEmit"
   },
   "author": "Michael Johnson",
   "license": "ISC",

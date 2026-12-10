@@ -29,7 +29,8 @@ Routes (Express routers, input validation via express-validator)
 
 ```
 /api
-  index.ts              # Express entry point
+  app.ts                # Express app (routes, middleware); imported by tests
+  index.ts              # Server entry point (listens on API_PORT)
   config.ts             # Environment variable configuration
   routes/               # 50+ Express routers (one per domain)
   controllers/          # Domain controllers
@@ -49,6 +50,7 @@ Routes (Express routers, input validation via express-validator)
     seeds/              # Seeds grouped by environment
     scripts/            # One-off SQL scripts not yet in migrations
   utils/                # Helpers (PDF, images, spatial)
+  tests/                # Vitest suite (see api/tests/README.md): factories/, support/, controllers/
 
 /web
   src/
@@ -125,6 +127,12 @@ cd web && npm run build     # vue-tsc type check + Vite production build
 # Lint and type check
 cd web && npm run lint
 cd web && npm run check-types   # vue-tsc --noEmit
+
+# API tests (Vitest, against the yhsi_test database)
+dev test api -- --run                                       # all tests
+dev test api -- --run api/tests/controllers/current-user-controller.test.ts
+dev test api --skip-setup -- --run                          # skip migrations/seeds after the first run
+cd api && npm run check-types                               # tsc over app + tests
 ```
 
 ## Database Notes

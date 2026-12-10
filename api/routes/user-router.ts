@@ -6,8 +6,8 @@ import { body, param } from "express-validator"
 import { DB_CONFIG, ISSUER_BASE_URL, CLIENT_ID, AUTH_DB_CONNECTION } from "../config"
 import { UserService } from "../services"
 import { ReturnValidationErrors } from "../middleware"
-import { UserRoles } from "../models/user-roles-legacy"
-import { authorize, UserRoleOptions } from "../middleware/authorization"
+import { UserRoles } from "../models"
+import { authorize } from "../middleware/authorization"
 
 export const userRouter = express.Router()
 const db = new UserService(DB_CONFIG)
@@ -29,7 +29,7 @@ userRouter.get("/", authorize([UserRoles.ADMINISTRATOR]), async (req: Request, r
 })
 
 userRouter.get("/roles", authorize(), async (req: Request, res: Response) => {
-  return res.json({ data: UserRoleOptions })
+  return res.json({ data: Object.values(UserRoles) })
 })
 
 userRouter.get(

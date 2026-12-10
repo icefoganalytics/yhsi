@@ -1,31 +1,8 @@
 import { Response, NextFunction } from "express"
-import { User, UserRoles } from "../models"
+import { User } from "../models"
 import { type AuthorizationRequest } from "./authorization-middleware"
 
 const USER_ACTIVE_STATUS = "Active"
-
-export const UserRoleOptions = [
-  UserRoles.ADMINISTRATOR,
-  UserRoles.SITE_ADMIN,
-  UserRoles.SITE_EDITOR,
-  UserRoles.SITE_VIEWER,
-  UserRoles.SITE_VIEWER_LIMITED,
-  UserRoles.PHOTO_ADMIN,
-  UserRoles.PHOTO_EDITOR,
-  UserRoles.PHOTO_VIEWER,
-  UserRoles.AIRPLANE_CRASH_EDITOR,
-  UserRoles.AIRPLANE_CRASH_VIEWER,
-  UserRoles.BOATS_EDITOR,
-  UserRoles.BOATS_VIEWER,
-  UserRoles.PLACE_EDITOR,
-  UserRoles.BURIALS_EDITOR,
-  UserRoles.BURIALS_VIEWER,
-  UserRoles.PEOPLE_EDITOR,
-  UserRoles.YRHP_EDITOR,
-  UserRoles.ADVANCED_MAPS,
-  UserRoles.INTERPRETIVE_SITES_EDITOR,
-  UserRoles.INTERPRETIVE_SITES_VIEWER,
-]
 
 // req.user is normally a User instance, but fall back to splitting the raw
 // column so a plain object can't silently bypass the role check.

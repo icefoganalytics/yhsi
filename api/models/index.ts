@@ -13,6 +13,7 @@ User.establishScopes()
 // user-site-access-legacy.ts) still own those names. Import the Sequelize models from
 // "@/models/user" and "@/models/user-site-access" until the legacy classes are removed.
 export { PhotoBatchAssociation }
+export { UserRoles } from "@/models/user"
 
 // Legacy plain models
 export * from "./association-legacy"
@@ -55,7 +56,6 @@ export * from "./site-status-types-legacy"
 export * from "./statute-legacy"
 export * from "./theme-legacy"
 export * from "./user-legacy"
-export * from "./user-roles-legacy"
 export * from "./user-site-access-legacy"
 export * from "./web-link-legacy"
 export * from "./web-link-types-legacy"

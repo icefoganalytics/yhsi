@@ -29,7 +29,7 @@ NODE_ENV=test DB_NAME=yhsi_test DB_HOST=localhost npx vitest --run
 ## Writing Tests
 
 - Put tests under `api/tests/`, mirroring the path of the file under test (for example `api/controllers/current-user-controller.ts` → `api/tests/controllers/current-user-controller.test.ts`).
-- Create records with the factories in [`factories/`](factories/index.ts): `await userFactory.create({ roles: UserRoles.ADMINISTRATOR })`.
+- Create records with the factories in [`factories/`](factories/index.ts): `await userFactory.create({ roles: User.Roles.ADMINISTRATOR })`.
 - Use `mockCurrentUser(user)` and `request()` from `@/support` to call endpoints as a signed-in user. Without `mockCurrentUser`, requests run the real authorization middleware and are treated as signed out.
 - Controller tests assert `response.status` first, then the whole `response.body` with `toEqual(...)`, using `expect.objectContaining(...)` for parts that don't matter to the test.
 - Include at least one negative case per controller test file, such as a signed-out request.

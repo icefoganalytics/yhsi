@@ -2,7 +2,7 @@ import { mockCurrentUser, request } from "@/support"
 
 import dbLegacy from "@/db/db-client-legacy"
 import { SiteAccesType } from "@/models/site-access-type-legacy"
-import { UserRoles } from "@/models/user-roles-legacy"
+import User from "@/models/user"
 
 import { userFactory, userSiteAccessFactory } from "@/factories"
 
@@ -14,7 +14,7 @@ describe("api/controllers/current-user-controller.ts", () => {
         const user = await userFactory.create({
           firstName: "Ada",
           lastName: "Lovelace",
-          roles: `${UserRoles.SITE_EDITOR}, ${UserRoles.PHOTO_VIEWER}`,
+          roles: `${User.Roles.SITE_EDITOR}, ${User.Roles.PHOTO_VIEWER}`,
         })
         const [{ Id: communityId }] = await dbLegacy("Community")
           .insert({ Name: "Whitehorse" })
@@ -60,7 +60,7 @@ describe("api/controllers/current-user-controller.ts", () => {
             createDate: expect.any(String),
             expireDate: null,
             lastLoginDate: null,
-            roles: [UserRoles.SITE_EDITOR, UserRoles.PHOTO_VIEWER],
+            roles: [User.Roles.SITE_EDITOR, User.Roles.PHOTO_VIEWER],
             siteAccesses: [
               {
                 id: mapSheetAccess.id,
@@ -103,7 +103,7 @@ describe("api/controllers/current-user-controller.ts", () => {
 
       test("when the signed-in user is an administrator, returns a policy that allows managing users", async () => {
         // Arrange
-        const user = await userFactory.create({ roles: UserRoles.ADMINISTRATOR })
+        const user = await userFactory.create({ roles: User.Roles.ADMINISTRATOR })
         mockCurrentUser(user)
 
         // Act
@@ -114,7 +114,7 @@ describe("api/controllers/current-user-controller.ts", () => {
         expect(response.body).toEqual({
           user: expect.objectContaining({
             id: user.id,
-            roles: [UserRoles.ADMINISTRATOR],
+            roles: [User.Roles.ADMINISTRATOR],
           }),
           policy: {
             show: true,

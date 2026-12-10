@@ -18,13 +18,38 @@ import {
 
 import BaseModel from "@/models/base-model"
 import UserSiteAccess from "@/models/user-site-access"
-import { UserRoles } from "@/models/user-roles-legacy"
+
+// Declaration order is the order the user admin screen lists roles in (GET /api/user/roles).
+export enum UserRoles {
+  ADMINISTRATOR = "Administrator",
+  SITE_ADMIN = "Site Admin",
+  SITE_EDITOR = "Site Editor",
+  SITE_VIEWER = "Site Viewer",
+  SITE_VIEWER_LIMITED = "Site Viewer Limited",
+  PHOTO_ADMIN = "Photo Admin",
+  PHOTO_EDITOR = "Photo Editor",
+  PHOTO_VIEWER = "Photo Viewer",
+  AIRPLANE_CRASH_EDITOR = "Airplane Crash Editor",
+  AIRPLANE_CRASH_VIEWER = "Airplane Crash Viewer",
+  BOATS_EDITOR = "Boats Editor",
+  BOATS_VIEWER = "Boats Viewer",
+  PLACE_EDITOR = "Places Editor",
+  BURIALS_EDITOR = "Burials Editor",
+  BURIALS_VIEWER = "Burials Viewer",
+  PEOPLE_EDITOR = "People Editor",
+  YRHP_EDITOR = "YRHP Editor",
+  ADVANCED_MAPS = "Advanced Mapping",
+  INTERPRETIVE_SITES_EDITOR = "Interpretive Sites Editor",
+  INTERPRETIVE_SITES_VIEWER = "Interpretive Sites Viewer",
+}
 
 @Table({
   schema: "Security",
   tableName: "User",
 })
 export class User extends BaseModel<InferAttributes<User>, InferCreationAttributes<User>> {
+  static readonly Roles = UserRoles
+
   @Attribute(DataTypes.INTEGER)
   @ColumnName("id")
   @PrimaryKey
@@ -61,7 +86,7 @@ export class User extends BaseModel<InferAttributes<User>, InferCreationAttribut
   @ColumnName("last_login_date")
   declare lastLoginDate: Date | null
 
-  // Comma-separated role names; see UserRoles in models/user-roles-legacy.ts
+  // Comma-separated role names; see UserRoles above
   @Attribute(DataTypes.STRING(1000))
   @ColumnName("roles")
   declare roles: string | null

@@ -16,6 +16,10 @@
  * See: https://vitest.dev/api/vi#vi-mock
  */
 
+// Registers the Sequelize models with the db client; tests that import a model directly
+// (e.g. "@/models/user") would otherwise get an uninitialized model.
+import "@/models"
+
 import cleanDatabase from "@/support/clean-database"
 
 beforeAll(async () => {

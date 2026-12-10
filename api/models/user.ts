@@ -14,6 +14,7 @@ import {
   NotNull,
   PrimaryKey,
   Table,
+  ValidateAttribute,
 } from "@sequelize/core/decorators-legacy"
 
 import BaseModel from "@/models/base-model"
@@ -89,6 +90,22 @@ export class User extends BaseModel<InferAttributes<User>, InferCreationAttribut
   // Comma-separated role names; see UserRoles above
   @Attribute(DataTypes.STRING(1000))
   @ColumnName("roles")
+  @ValidateAttribute({
+    isListOfUserRoles(value: unknown) {
+      if (value === "") return
+
+      const validRoles: string[] = Object.values(UserRoles)
+      const invalidRoles = String(value)
+        .split(",")
+        .map((role) => role.trim())
+        .filter((role) => !validRoles.includes(role))
+      if (invalidRoles.length > 0) {
+        throw new Error(
+          `Invalid role(s) "${invalidRoles.join('", "')}"; roles must be a comma-separated list of: ${validRoles.join(", ")}`
+        )
+      }
+    },
+  })
   declare roles: string | null
 
   @Attribute(DataTypes.STRING(50))

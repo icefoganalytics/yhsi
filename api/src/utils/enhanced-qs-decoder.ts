@@ -10,6 +10,7 @@ export function enhancedQsDecoder(params: string) {
     // Express's "extended" parser sets this; kept so existing routes parse queries as before.
     allowPrototypes: true,
     arrayLimit: 1000,
+    strictNullHandling: true,
   })
 }
 

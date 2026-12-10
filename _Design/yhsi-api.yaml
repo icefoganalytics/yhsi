@@ -58,14 +58,32 @@ paths:
     get:
       tags:
         - places
-      summary: Get a paginated list of places
+      summary: List the places the current user may see, filtered, ordered, and paginated
       parameters:
+        - in: query
+          name: filters
+          style: deepObject
+          schema:
+            type: object
+            description: PlaceService.doSearch operations, e.g. filters[search]=hotel or filters[includingCommunityIds][0]=7
+        - in: query
+          name: order
+          style: deepObject
+          schema:
+            type: object
+            description: "[[field, ASC | DESC]], e.g. order[0][0]=primaryName&order[0][1]=DESC"
         - in: query
           name: page
           schema:
             type: integer
             description: The page number
             default: 1
+        - in: query
+          name: perPage
+          schema:
+            type: integer
+            description: Places per page; -1 for up to 1000
+            default: 10
       responses:
         "200":
           description: "
@@ -73,15 +91,20 @@ paths:
 
             ***
 
-            `return res.json({data: list, meta: { page, page_size: PAGE_SIZE, item_count, page_count },});`  "
+            See PlacesController.index; returns { places, totalCount }"
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/PlaceLayer"
-        "500":
-          description: Internal server error
+                type: object
+                properties:
+                  places:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/PlaceLayer"
+                  totalCount:
+                    type: integer
+        "400":
+          description: Unsupported filter or failed query
     post:
       tags:
         - places
@@ -110,40 +133,6 @@ paths:
                   $ref: "#/components/schemas/PlaceLayer"
         "400":
           description: Invalid Request Body
-  /places/search:
-    post:
-      tags:
-        - places
-      summary: Search for places
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                search:
-                  type: string
-                  description: The search term
-                page:
-                  type: integer
-                  description: The page number
-                  default: 1
-      responses:
-        "200":
-          description: "
-            **successful operation:**
-
-            ***
-
-            `return res.json({data: list, meta: { page, page_size: PAGE_SIZE, item_count, page_count },});`  "
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/PlaceLayer"
-        "500":
-          description: Internal server error
   /places/generate-id:
     post:
       tags:
@@ -191,7 +180,7 @@ paths:
             **successful operation:**
 
             ***
-            See PlacesController.getPlace
+            See PlacesController.show; returns { place, relationships, policy }
             "
           content:
             application/json:

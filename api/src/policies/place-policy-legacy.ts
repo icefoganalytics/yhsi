@@ -3,6 +3,8 @@ import { isEmpty, intersection } from "lodash"
 import { BasePolicy } from "."
 import { Place, User, UserRoles } from "@/models"
 
+const EDITOR_ROLES = [UserRoles.ADMINISTRATOR, UserRoles.SITE_ADMIN, UserRoles.SITE_EDITOR]
+
 export class PlacePolicy extends BasePolicy<Place> {
   constructor(user: User, record: Place) {
     super(user, record)
@@ -44,16 +46,27 @@ export class PlacePolicy extends BasePolicy<Place> {
     return false
   }
 
-  // Which roles may write at all is settled by authorize() on the route; this
-  // governs which records that role may reach, and the scope rules are the
-  // same ones that decide visibility.
+  // Routes still check roles with authorize(); every route that checks update() already
+  // limits callers to these roles, so the role checks here only shape the policy JSON.
+  create() {
+    return this.hasAnyRole(EDITOR_ROLES)
+  }
+
   update() {
-    return this.show()
+    return this.hasAnyRole(EDITOR_ROLES) && this.show()
+  }
+
+  destroy() {
+    return this.hasAnyRole([UserRoles.ADMINISTRATOR, UserRoles.SITE_ADMIN]) && this.show()
   }
 
   // helpers
   get firstNationsIds(): number[] {
     return this.record.firstNationAssociations?.map((f) => f.firstNationId) || []
+  }
+
+  private hasAnyRole(roles: string[]): boolean {
+    return !isEmpty(intersection(this.user.roleList, roles))
   }
 }
 

@@ -3,6 +3,7 @@ import { get } from "lodash"
 
 import { UserRoles } from "@/authorization"
 import api from "@/apis/places-api"
+import placesApi from "@/api/places-api"
 import { useCurrentUser } from "@/use/use-current-user"
 import { usePlaceEdit } from "@/use/use-place-edit"
 
@@ -26,9 +27,9 @@ const isEditor = computed(() =>
 )
 
 // This function can go away when the back-end serves the
-// relationship data as part of the data directly.
-// e.g. { data: { names: [{ id: 1, placeId: 1, description: "SomeName" }] } }
-// instead of { data: {}, relationships: { names: { data: [{ id: 1, placeId: 1, description: "SomeName" }] } } }
+// relationship data as part of the place directly.
+// e.g. { place: { names: [{ id: 1, placeId: 1, description: "SomeName" }] } }
+// instead of { place: {}, relationships: { names: { data: [{ id: 1, placeId: 1, description: "SomeName" }] } } }
 function injectRelationshipData(data, relationships) {
   Object.keys(relationships).forEach((key) => {
     if (key in data) {
@@ -43,9 +44,9 @@ function injectRelationshipData(data, relationships) {
 async function fetchPlace(placeId) {
   state.loading = true
   try {
-    const { data, relationships } = await api.get(placeId)
-    injectRelationshipData(data, relationships)
-    state.place = data
+    const { place, relationships } = await placesApi.get(placeId)
+    injectRelationshipData(place, relationships)
+    state.place = place
     return state.place
   } finally {
     state.loading = false

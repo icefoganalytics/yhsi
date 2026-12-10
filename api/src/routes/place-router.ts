@@ -1,5 +1,5 @@
 import express, { NextFunction, Request, Response } from "express"
-import { body, check, param, query, validationResult, matchedData } from "express-validator"
+import { body, check, param, validationResult, matchedData } from "express-validator"
 import multer from "multer"
 import { isNil, isString } from "lodash"
 
@@ -12,7 +12,7 @@ import { ReturnValidationErrors } from "@/middleware"
 import { authorize } from "@/middleware/authorization"
 import { type AuthorizationRequest } from "@/middleware/authorization-middleware"
 import { Place, User, UserRoles } from "@/models"
-import PlacesController from "@/controllers/places-controller-legacy"
+import PlacesController from "@/controllers/places-controller"
 import { PlacePolicy } from "@/policies"
 import { generatePDF } from "@/utils/pdf-generator"
 import { createThumbnail } from "@/utils/image"
@@ -23,7 +23,6 @@ import { Photo } from "@/data/photo-entities"
 
 const placeService = new PlaceService()
 const photoService = new PhotoService()
-const PAGE_SIZE = 10
 
 // authorize() settles which roles may write; this settles which sites they may
 // write to. getById does not scope its query, so a user restricted to a
@@ -73,53 +72,7 @@ placeRouter.get(
     UserRoles.SITE_VIEWER_LIMITED,
     UserRoles.ADMINISTRATOR,
   ]),
-  [query("page").default(1).isInt({ gt: 0 })],
-  ReturnValidationErrors,
-  async (req: Request, res: Response) => {
-    const page = parseInt(req.query.page as string)
-    const skip = (page - 1) * PAGE_SIZE
-    const take = PAGE_SIZE
-
-    const list = await placeService
-      .getAll(skip, take)
-      .then((data) => data)
-      .catch((err) => {
-        console.error("Database Error", err)
-        return undefined
-      })
-
-    const item_count = await placeService
-      .getPlaceCount()
-      .then((data) => data)
-      .catch((err) => {
-        console.error("Database Error", err)
-        return 0
-      })
-
-    const page_count = Math.ceil(item_count / PAGE_SIZE)
-
-    if (list) {
-      return res.json({
-        data: list,
-        meta: { page, page_size: PAGE_SIZE, item_count, page_count },
-      })
-    }
-
-    return res.status(500).send("Error")
-  }
-)
-
-placeRouter.post(
-  "/search",
-  authorize([
-    UserRoles.SITE_ADMIN,
-    UserRoles.SITE_EDITOR,
-    UserRoles.SITE_VIEWER,
-    UserRoles.SITE_VIEWER_LIMITED,
-    UserRoles.ADMINISTRATOR,
-  ]),
-  [body("page").isInt().default(1)],
-  PlacesController.searchPlaces
+  PlacesController.index
 )
 
 placeRouter.post(
@@ -150,9 +103,7 @@ placeRouter.get(
     UserRoles.SITE_VIEWER_LIMITED,
     UserRoles.ADMINISTRATOR,
   ]),
-  [check("id").notEmpty()],
-  ReturnValidationErrors,
-  PlacesController.getPlace
+  PlacesController.show
 )
 
 placeRouter.get(

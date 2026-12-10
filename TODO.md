@@ -148,7 +148,7 @@ These are discrepancies between the production database schema (the Knex baselin
   - `api/controllers/histories.ts`
   - `api/controllers/photoOwners.ts`
   - `api/controllers/users.ts`
-- **Good example:** `api/controllers/places-controller-legacy.ts` uses consistent ES6 imports
+- **Good example:** `api/src/controllers/places-controller.ts` uses consistent ES6 imports
 - **Fix:** Convert all `require()` / `module.exports` to `import` / `export`
 
 ### 5.2 `var` Usage Instead of `const`/`let`
@@ -177,7 +177,7 @@ Four different response wrapper patterns are used across the API:
 ### 5.4 Inconsistent Route Architecture
 
 - **Old pattern (routes-in-controller):** `api/controllers/aircrash.ts`, `boats.ts`, `people.ts`, `owners.ts`, `catalogs.ts` — define Express router, routes, and business logic in one file
-- **New pattern (separated):** `api/routes/place-router.ts` + `api/controllers/places-controller-legacy.ts` + `api/services/place-service.ts`
+- **New pattern (separated):** `api/src/routes/place-router.ts` + `api/src/controllers/places-controller.ts` + `api/src/services/place-service.ts`
 - **Fix:** Refactor old controllers to follow the routes → controller → service pattern
 
 ### 5.5 Excessive Use of `any` Type
@@ -272,7 +272,6 @@ Remove these commented-out blocks:
 ### 8.2 `console.log()` in Production Code
 
 - `api/controllers/photos.ts:83`
-- `api/controllers/places-controller-legacy.ts:41`
 - **Fix:** Remove or replace with structured logger (e.g., Sentry breadcrumbs, pino, winston)
 
 ### 8.3 `==` Instead of `===`

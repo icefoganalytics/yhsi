@@ -81,15 +81,6 @@ export class PlaceService {
     this.webLinkService = new WebLinkService()
   }
 
-  async getAll(skip: number, take: number): Promise<Array<Place>> {
-    return dbLegacy("place")
-      .select<Place[]>(PLACE_FIELDS)
-      .whereNull("deleted_at")
-      .orderBy("id")
-      .offset(skip)
-      .limit(take)
-  }
-
   async getAllWithPhoto(skip: number, take: number): Promise<Array<Place>> {
     return dbLegacy("place")
       .distinct("Place.Id")
@@ -281,21 +272,6 @@ export class PlaceService {
         //console.log('BOMBED', err);
         return undefined
       })
-  }
-
-  async getPlaceCount(): Promise<number> {
-    return new Promise(async (resolve, reject) => {
-      const results = await dbLegacy<number>("place").whereNull("deleted_at").count("*", {
-        as: "count",
-      })
-
-      if (results) {
-        const val = results[0].count as number
-        resolve(val)
-      }
-
-      resolve(0)
-    })
   }
 
   async addPlace(item: Place, currentUser: User): Promise<Place | undefined> {

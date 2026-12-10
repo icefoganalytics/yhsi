@@ -1,6 +1,7 @@
 import axios from "axios"
 
-import { MAPS_URL, PLACE_URL } from "@/urls"
+import placesApi from "@/api/places-api"
+import { MAPS_URL } from "@/urls"
 
 export function loadToken() {
   return axios
@@ -9,15 +10,7 @@ export function loadToken() {
     .catch((err) => ({ error: err.response.data }))
 }
 
-export function searchByYHSIId(id) {
-  return axios
-    .post(`${PLACE_URL}/search`, {
-      query: { search: id },
-      sortBy: [],
-      page: 1,
-      itemsPerPage: 50,
-      groupBy: [],
-      groupDesc: [],
-    })
-    .then((resp) => resp.data.data)
+export async function searchByYHSIId(id) {
+  const { places } = await placesApi.list({ filters: { search: id }, perPage: 50 })
+  return places
 }

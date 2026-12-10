@@ -77,9 +77,9 @@
 </template>
 
 <script>
-import { cloneDeep, isEqual, uniqueId } from "lodash"
+import { isEqual, uniqueId } from "lodash"
 
-import api from "@/apis/places-api"
+import placesApi from "@/api/places-api"
 import {
   parseSitesSearchQuery,
   rememberSitesSearchQuery,
@@ -176,15 +176,20 @@ export default {
     doSearch() {
       this.persistSearchContext()
 
-      const data = cloneDeep(this.options)
-      data.query = { ...this.searchQuery, ...this.advancedSearchQuery }
+      const { page, itemsPerPage, sortBy = [], sortDesc = [] } = this.options
+      const order = sortBy.map((key, index) => [key, sortDesc[index] ? "DESC" : "ASC"])
 
       this.loading = true
-      api
-        .search(data)
-        .then(({ data, meta }) => {
-          this.items = data
-          this.totalLength = meta.itemCount
+      placesApi
+        .list({
+          filters: { ...this.searchQuery, ...this.advancedSearchQuery },
+          order,
+          page,
+          perPage: itemsPerPage,
+        })
+        .then(({ places, totalCount }) => {
+          this.items = places
+          this.totalLength = totalCount
         })
         .finally(() => {
           this.loading = false

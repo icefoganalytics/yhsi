@@ -1,7 +1,7 @@
 import FactoryShark from "factory-shark"
 
 import { SiteAccesType } from "@/models/site-access-type-legacy"
-import UserSiteAccess from "@/models/user-site-access"
+import { UserSiteAccess } from "@/models"
 
 import userFactory from "@/factories/user-factory"
 

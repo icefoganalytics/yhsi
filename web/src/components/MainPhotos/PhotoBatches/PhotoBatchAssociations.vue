@@ -102,9 +102,10 @@
 import { computed, ref, watch } from "vue"
 import axios from "axios"
 
+import placesApi from "@/api/places-api"
 import { useSnack } from "@/use/use-snack"
 
-import { PHOTO_BATCH_URL, PLACE_URL, YTPLACE_URL } from "../../../urls"
+import { PHOTO_BATCH_URL, YTPLACE_URL } from "../../../urls"
 import { api } from "../../../controllers/config"
 
 import Accordion from "../Accordion.vue"
@@ -122,14 +123,8 @@ const RECORD_TYPES = {
     title: "Site",
     route: (id) => `/sites/${id}`,
     async search(query) {
-      const { data } = await axios.post(`${PLACE_URL}/search`, {
-        query: { search: query },
-        sortBy: [],
-        sortDesc: [],
-        page: 1,
-        itemsPerPage: 20,
-      })
-      return data.data.map((item) => ({
+      const { places } = await placesApi.list({ filters: { search: query }, perPage: 20 })
+      return places.map((item) => ({
         title: `${item.primaryName} (${item.yHSIId})`,
         value: String(item.id),
       }))

@@ -1,6 +1,6 @@
 import dbLegacy from "@/db/db-client-legacy"
 import { SiteAccesType } from "@/models/site-access-type-legacy"
-import type UserSiteAccess from "@/models/user-site-access"
+import { type UserSiteAccess } from "@/models"
 import BaseService from "@/services/base-service"
 
 /**

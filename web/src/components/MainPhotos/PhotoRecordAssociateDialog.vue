@@ -223,11 +223,12 @@
 import axios from "axios"
 import { isNil } from "lodash"
 
+import placesApi from "@/api/places-api"
 import { useCurrentUser } from "@/use/use-current-user"
 import { useSnack } from "@/use/use-snack"
 import { recordPhotosLinkUrl } from "@/utils/record-photos-link-url"
 
-import { PLACE_URL, YTPLACE_URL } from "../../urls"
+import { YTPLACE_URL } from "../../urls"
 
 import { api } from "../../controllers/config"
 
@@ -286,15 +287,9 @@ export default {
     async searchPlace(query) {
       try {
         this.loading = true
-        const response = await axios.post(`${PLACE_URL}/search`, {
-          query: { search: query },
-          sortBy: [],
-          sortDesc: [],
-          page: 1,
-          itemsPerPage: 20,
-        })
+        const { places } = await placesApi.list({ filters: { search: query }, perPage: 20 })
 
-        this.items = response.data.data.map((item) => ({
+        this.items = places.map((item) => ({
           text: item.primaryName + " (" + item.yHSIId + ")",
           value: item,
         }))

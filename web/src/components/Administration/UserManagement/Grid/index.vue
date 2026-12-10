@@ -66,15 +66,25 @@
 
 <script>
 import Notifications from "../../../Notifications.vue"
-import { useUserAdministration } from "@/use/use-user-administration"
+import usersApi from "@/api/users-api"
+import { MAX_PER_PAGE } from "@/api/base-api"
+
+// Matches the "yyyy-MM-dd @ h:mmAM" format the user list has always shown, in local time.
+function formatLastLoginDate(value) {
+  if (!value) return ""
+
+  const date = new Date(value)
+  const month = String(date.getMonth() + 1).padStart(2, "0")
+  const day = String(date.getDate()).padStart(2, "0")
+  const hours = date.getHours() % 12 || 12
+  const minutes = String(date.getMinutes()).padStart(2, "0")
+  const meridiem = date.getHours() < 12 ? "AM" : "PM"
+  return `${date.getFullYear()}-${month}-${day} @ ${hours}:${minutes}${meridiem}`
+}
 
 export default {
   components: { Notifications },
   name: "usersgrid",
-  setup() {
-    const { loadUsers } = useUserAdministration()
-    return { loadUsers }
-  },
   data: () => ({
     loading: false,
     users: [],
@@ -83,10 +93,14 @@ export default {
     totalLength: 0,
     headers: [
       { title: "Email", key: "email" },
-      { title: "First Name", key: "first_name" },
-      { title: "Last Name", key: "last_name" },
+      { title: "First Name", key: "firstName" },
+      { title: "Last Name", key: "lastName" },
       { title: "Status", key: "status" },
-      { title: "Last Login", key: "last_login_date_display" },
+      {
+        title: "Last Login",
+        key: "lastLoginDate",
+        value: (user) => formatLastLoginDate(user.lastLoginDate),
+      },
     ],
     page: 1,
     pageCount: 0,
@@ -96,22 +110,15 @@ export default {
   }),
   async mounted() {
     this.loading = true
-    this.loadUsers()
-      .then((resp) => {
-        if (resp.error) {
-          //console.log('Response Error:', resp.error.message);
-          this.$router.push("/admin")
-        } else {
-          this.users = resp.data
-        }
-      })
-      .catch((err) => {
-        console.log("ERROR", err)
-        this.users = []
-      })
-      .finally(() => {
-        this.loading = false
-      })
+    try {
+      const { users } = await usersApi.list({ perPage: MAX_PER_PAGE })
+      this.users = users
+    } catch (error) {
+      console.error(error)
+      this.$router.push("/admin")
+    } finally {
+      this.loading = false
+    }
   },
   methods: {
     handleClick(_event, { item: value }) {

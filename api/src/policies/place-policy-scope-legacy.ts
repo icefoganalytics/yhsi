@@ -1,7 +1,7 @@
 import { isEmpty, intersection } from "lodash"
 
 import { BasePolicyScope } from "."
-import { UserRoles } from "../models"
+import { UserRoles } from "@/models"
 
 export class PlacePolicyScope extends BasePolicyScope {
   resolve() {
@@ -30,33 +30,33 @@ export class PlacePolicyScope extends BasePolicyScope {
 
     if (this.user.canAccessAllSites) return this.unlimitedAccessScope
 
-    const clauses = []
-    if (!isEmpty(this.user.permittedMapSheets)) {
-      const permittedMapSheets = this.user.permittedMapSheets.join(", ")
-      clauses.push(`NTSMapSheet IN ('${permittedMapSheets}')`)
-    }
-    if (!isEmpty(this.user.permittedCommunityIds)) {
-      const permittedCommunityIds = this.user.permittedCommunityIds.join(", ")
-      clauses.push(`CommunityId IN (${permittedCommunityIds})`)
-    }
-    if (!isEmpty(this.user.permittedFirstNationsIds)) {
-      const permittedFirstNationsIds = this.user.permittedFirstNationsIds.join(", ")
-      clauses.push(`[FirstNationAssociation].[FirstNationId] IN (${permittedFirstNationsIds})`)
+    const { permittedMapSheets, permittedCommunityIds, permittedFirstNationIds } = this.user
+    if (
+      isEmpty(permittedMapSheets) &&
+      isEmpty(permittedCommunityIds) &&
+      isEmpty(permittedFirstNationIds)
+    ) {
+      return this.emptyScope
     }
 
-    if (!isEmpty(clauses)) {
-      const condition = clauses.join(" OR ")
-      const restrictedScope = this.scope
-        .select(["Place.Id"])
-        .leftOuterJoin("FirstNationAssociation", "Place.Id", "FirstNationAssociation.PlaceId")
-        .whereRaw(`(${condition})`)
-      return this.scope.innerJoin(
-        restrictedScope.as("RestrictedPlace"),
-        "Place.Id",
-        "RestrictedPlace.Id"
-      )
-    }
-
-    return this.emptyScope
+    const restrictedScope = this.scope
+      .select(["Place.Id"])
+      .leftOuterJoin("FirstNationAssociation", "Place.Id", "FirstNationAssociation.PlaceId")
+      .where((builder) => {
+        if (!isEmpty(permittedMapSheets)) {
+          builder.orWhereIn("NTSMapSheet", permittedMapSheets)
+        }
+        if (!isEmpty(permittedCommunityIds)) {
+          builder.orWhereIn("CommunityId", permittedCommunityIds)
+        }
+        if (!isEmpty(permittedFirstNationIds)) {
+          builder.orWhereIn("FirstNationAssociation.FirstNationId", permittedFirstNationIds)
+        }
+      })
+    return this.scope.innerJoin(
+      restrictedScope.as("RestrictedPlace"),
+      "Place.Id",
+      "RestrictedPlace.Id"
+    )
   }
 }

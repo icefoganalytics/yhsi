@@ -7,13 +7,13 @@
       :items="[
         { title: 'Adminstration', to: '/admin', exact: true },
         { title: 'User Management', to: '/admin/users', exact: true },
-        { title: `${user.first_name}  ${user.last_name}` },
+        { title: `${user.firstName ?? ''} ${user.lastName ?? ''}` },
       ]"
     ></v-breadcrumbs>
     <h1>
       User Editor:
       <small
-        >{{ user.first_name }} {{ user.last_name }}
+        >{{ user.firstName }} {{ user.lastName }}
 
         <small
           class="text-error"
@@ -39,7 +39,7 @@
                   sm="6"
                 >
                   <v-text-field
-                    v-model="user.first_name"
+                    v-model="user.firstName"
                     label="First name"
                     density="compact"
                     variant="outlined"
@@ -53,7 +53,7 @@
                   sm="6"
                 >
                   <v-text-field
-                    v-model="user.last_name"
+                    v-model="user.lastName"
                     label="Last name"
                     density="compact"
                     variant="outlined"
@@ -81,7 +81,7 @@
                   sm="6"
                 >
                   <DateField
-                    v-model="user.expire_date_display"
+                    v-model="user.expireDate"
                     label="Expiration date"
                     clearable
                     density="compact"
@@ -109,7 +109,7 @@
                     multiple
                     chips
                     clearable
-                    v-model="user.role_list"
+                    v-model="user.roles"
                     bg-color="white"
                     hide-details
                   ></v-autocomplete>
@@ -150,10 +150,10 @@
           <v-card-text>
             <v-data-table
               :headers="[
-                { title: 'Access type', key: 'access_type_name' },
-                { title: 'Value', key: 'access_text_name' },
+                { title: 'Access type', key: 'accessTypeName' },
+                { title: 'Value', key: 'accessTextName' },
               ]"
-              :items="user.site_access"
+              :items="user.siteAccesses"
               hide-default-footer
               @click:row="openAccess"
               class="clickable-row"
@@ -197,14 +197,14 @@
             variant="outlined"
             bg-color="white"
             label="Access type"
-            v-model="accessItem.access_type_id"
+            v-model="accessItem.accessTypeId"
             :items="accessOptions"
             item-title="text"
-            @update:model-value="accessItem.access_text = ''"
+            @update:model-value="accessItem.accessText = ''"
           ></v-select>
 
           <v-autocomplete
-            v-model="accessItem.access_text"
+            v-model="accessItem.accessText"
             :items="ntsMapSheets"
             :loading="ntsMapSheetsLoading"
             item-title="name"
@@ -213,10 +213,10 @@
             variant="outlined"
             bg-color="white"
             label="Map sheet"
-            v-if="accessItem.access_type_id == 1"
+            v-if="accessItem.accessTypeId == SiteAccessTypes.MAP_SHEET"
           ></v-autocomplete>
           <v-select
-            v-model="accessItem.access_text"
+            v-model="accessItem.accessText"
             :items="communities"
             item-title="name"
             item-value="id"
@@ -224,10 +224,10 @@
             variant="outlined"
             bg-color="white"
             label="Community"
-            v-if="accessItem.access_type_id == 2"
+            v-if="accessItem.accessTypeId == SiteAccessTypes.COMMUNITY"
           ></v-select>
           <v-select
-            v-model="accessItem.access_text"
+            v-model="accessItem.accessText"
             :items="firstNations"
             item-title="description"
             item-value="id"
@@ -235,7 +235,7 @@
             variant="outlined"
             bg-color="white"
             label="First Nation"
-            v-if="accessItem.access_type_id == 3"
+            v-if="accessItem.accessTypeId == SiteAccessTypes.FIRST_NATION"
           ></v-select>
 
           <div class="d-flex">
@@ -271,6 +271,8 @@
 <script>
 import DateField from "@/components/DateField.vue"
 import Notifications from "../../../Notifications.vue"
+import usersApi from "@/api/users-api"
+import userSiteAccessesApi, { SiteAccessTypes } from "@/api/user-site-accesses-api"
 import { useNtsMapSheets } from "@/use/use-nts-map-sheets"
 import { useUserAdministration } from "@/use/use-user-administration"
 
@@ -282,18 +284,8 @@ export default {
       loading: ntsMapSheetsLoading,
       initialize: loadNtsMapSheets,
     } = useNtsMapSheets()
-    const {
-      roles,
-      communities,
-      firstNations,
-      loadUser,
-      loadRoles,
-      loadFirstNations,
-      loadCommunities,
-      updateUser,
-      saveUserAccess,
-      removeUserAccess,
-    } = useUserAdministration()
+    const { roles, communities, firstNations, loadRoles, loadFirstNations, loadCommunities } =
+      useUserAdministration()
     return {
       ntsMapSheets,
       ntsMapSheetsLoading,
@@ -301,29 +293,26 @@ export default {
       roles,
       communities,
       firstNations,
-      loadUser,
       loadRoles,
       loadFirstNations,
       loadCommunities,
-      updateUser,
-      saveUserAccess,
-      removeUserAccess,
+      SiteAccessTypes,
     }
   },
   data: () => ({
     overlay: false,
     accessOptions: [
-      { text: "Map sheet", value: 1 },
-      { text: "Community", value: 2 },
-      { text: "First Nation", value: 3 },
-      { text: "All Sites", value: 4 },
+      { text: "Map sheet", value: SiteAccessTypes.MAP_SHEET },
+      { text: "Community", value: SiteAccessTypes.COMMUNITY },
+      { text: "First Nation", value: SiteAccessTypes.FIRST_NATION },
+      { text: "All Sites", value: SiteAccessTypes.ALL_SITES },
     ],
     statusOptions: ["Active", "Pending", "Inactive", "Expired"],
     accessItem: {},
 
     dataAccessValidation: false,
 
-    user: { roles: [], site_access: [] },
+    user: { roles: [], siteAccesses: [] },
 
     showAccessDialog: false,
   }),
@@ -336,58 +325,79 @@ export default {
   },
   computed: {
     canSaveAccess: function () {
-      if (this.accessItem.access_type_id == 4) return false
-      if (this.accessItem.access_text) return false
+      if (this.accessItem.accessTypeId == SiteAccessTypes.ALL_SITES) return false
+      if (this.accessItem.accessText) return false
       return true
     },
   },
   methods: {
-    doLoad() {
-      this.loadUser(this.$route.params.id)
-        .then((resp) => {
-          if (resp.error) {
-            //console.log('Response Error:', resp.error.message);
-            this.$router.push("/admin/users")
-          } else {
-            this.user = resp.data
-          }
-        })
-        .catch((err) => {
-          console.error(err)
-        })
-        .finally(() => {
-          this.loading = false
-        })
+    async doLoad() {
+      try {
+        const { user } = await usersApi.get(this.$route.params.id)
+        this.user = user
+      } catch (error) {
+        console.error(error)
+        this.$router.push("/admin/users")
+      }
     },
     async doSave() {
-      let message = await this.updateUser(this.user)
-      this.$refs.notifier.showAPIMessages(message.data)
-      this.doLoad()
+      const { firstName, lastName, expireDate, status, roles } = this.user
+      try {
+        const { user } = await usersApi.update(this.user.id, {
+          firstName,
+          lastName,
+          expireDate,
+          status,
+          roles,
+        })
+        this.user = user
+        this.$refs.notifier.showSuccess("User saved")
+      } catch (error) {
+        this.$refs.notifier.showError(error.message)
+      }
     },
     addAccess() {
       this.accessItem = {
-        access_type_id: 1,
-        access_text: "",
-        user_id: this.user.id,
+        accessTypeId: SiteAccessTypes.MAP_SHEET,
+        accessText: "",
       }
       this.showAccessDialog = true
     },
     async saveAccess() {
-      let message = await this.saveUserAccess(this.accessItem)
-      this.$refs.notifier.showAPIMessages(message.data)
+      const { id, accessTypeId, accessText } = this.accessItem
+      try {
+        if (id) {
+          await userSiteAccessesApi.update(this.user.id, id, { accessTypeId, accessText })
+        } else {
+          await userSiteAccessesApi.create(this.user.id, { accessTypeId, accessText })
+        }
+        this.$refs.notifier.showSuccess("Site access saved")
+      } catch (error) {
+        this.$refs.notifier.showError(error.message)
+      }
 
       this.doLoad()
       this.showAccessDialog = false
     },
     openAccess(_event, { item }) {
-      if (item.AccessType != 1) item.AccessText = parseInt(item.AccessText)
-
-      this.accessItem = item
+      // The community and first nation selects match on numeric ids.
+      const isIdAccess = [SiteAccessTypes.COMMUNITY, SiteAccessTypes.FIRST_NATION].includes(
+        item.accessTypeId
+      )
+      this.accessItem = {
+        id: item.id,
+        accessTypeId: item.accessTypeId,
+        accessText: isIdAccess ? parseInt(item.accessText) : item.accessText,
+      }
       this.showAccessDialog = true
     },
     async removeAccess() {
-      let message = await this.removeUserAccess(this.accessItem)
-      this.$refs.notifier.showAPIMessages(message.data)
+      try {
+        await userSiteAccessesApi.delete(this.user.id, this.accessItem.id)
+        this.$refs.notifier.showSuccess("Site access removed")
+      } catch (error) {
+        this.$refs.notifier.showError(error.message)
+      }
 
       this.doLoad()
       this.showAccessDialog = false

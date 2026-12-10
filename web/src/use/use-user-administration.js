@@ -13,20 +13,6 @@ const state = reactive({
 
 const isSystemAdmin = computed(() => state.roles.includes(UserRoles.ADMINISTRATOR))
 
-function loadUsers() {
-  return axios
-    .get(`${USER_URL}`)
-    .then((resp) => resp.data)
-    .catch((err) => ({ error: err.response.data }))
-}
-
-function loadUser(id) {
-  return axios
-    .get(`${USER_URL}/${id}`)
-    .then((resp) => resp.data)
-    .catch((err) => ({ error: err.response.data }))
-}
-
 async function loadRoles() {
   if (state.roles.length > 0) return state.roles
 
@@ -49,28 +35,6 @@ async function loadFirstNations() {
   state.firstNations = data.data
 }
 
-function updateUser(user) {
-  const body = {
-    first_name: user.first_name,
-    last_name: user.last_name,
-    expire_date_display: user.expire_date_display,
-    role_list: user.role_list,
-    status: user.status,
-  }
-
-  return axios.put(`${USER_URL}/${user.id}`, body)
-}
-
-function saveUserAccess(item) {
-  if (item.id) return axios.put(`${USER_URL}/${item.user_id}/access/${item.id}`, item)
-
-  return axios.post(`${USER_URL}/${item.user_id}/access`, item)
-}
-
-function removeUserAccess(item) {
-  return axios.delete(`${USER_URL}/${item.user_id}/access/${item.id}`)
-}
-
 function createAccount(item) {
   return axios
     .post(`${USER_URL}/sign-up-external`, item)
@@ -81,14 +45,9 @@ export function useUserAdministration() {
   return {
     ...toRefs(state),
     isSystemAdmin,
-    loadUsers,
-    loadUser,
     loadRoles,
     loadCommunities,
     loadFirstNations,
-    updateUser,
-    saveUserAccess,
-    removeUserAccess,
     createAccount,
   }
 }

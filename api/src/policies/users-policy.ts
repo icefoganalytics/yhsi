@@ -1,7 +1,10 @@
-import User from "@/models/user"
-import { PolicyFactory } from "@/policies/base-policy"
+import { type Attributes, type FindOptions } from "@sequelize/core"
 
-// Mirrors api/routes/user-router.ts: user administration requires the Administrator role.
+import { User } from "@/models"
+import { ALL_RECORDS_SCOPE, PolicyFactory } from "@/policies/base-policy"
+import { type Path } from "@/utils/deep-pick"
+
+// User administration requires the Administrator role; users may view themselves.
 export class UsersPolicy extends PolicyFactory(User) {
   show(): boolean {
     if (this.user.isAdministrator) return true
@@ -20,6 +23,16 @@ export class UsersPolicy extends PolicyFactory(User) {
 
   destroy(): boolean {
     return this.user.isAdministrator
+  }
+
+  permittedAttributes(): Path[] {
+    return ["firstName", "lastName", "expireDate", "status", "roles"]
+  }
+
+  static policyScope(user: User): FindOptions<Attributes<User>> {
+    if (user.isAdministrator) return ALL_RECORDS_SCOPE
+
+    return { where: { id: user.id } }
   }
 }
 

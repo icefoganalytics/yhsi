@@ -1,32 +1,18 @@
 import express, { Request, Response } from "express"
 import axios from "axios"
-import { format, isAfter } from "date-fns"
-import { body, param } from "express-validator"
+import { body } from "express-validator"
+import { isNil } from "lodash"
 
-import { DB_CONFIG, ISSUER_BASE_URL, CLIENT_ID, AUTH_DB_CONNECTION } from "../config"
-import { UserService } from "../services"
+import { ISSUER_BASE_URL, CLIENT_ID, AUTH_DB_CONNECTION } from "../config"
 import { ReturnValidationErrors } from "../middleware"
-import { UserRoles } from "../models"
+import { User, UserRoles } from "@/models"
 import { authorize } from "../middleware/authorization"
+import UsersController from "@/controllers/users-controller"
+import UserSiteAccessesController from "@/controllers/user-site-accesses-controller"
 
 export const userRouter = express.Router()
-const db = new UserService(DB_CONFIG)
 
-userRouter.get("/", authorize([UserRoles.ADMINISTRATOR]), async (req: Request, res: Response) => {
-  const users = await db.getAll()
-
-  for (const user of users) {
-    if (user.last_login_date)
-      user.last_login_date_display = format(new Date(user.last_login_date), "yyyy-MM-dd '@' h:mmaa")
-
-    if (user.expire_date) {
-      const isExpired = isAfter(new Date(), new Date(user.expire_date))
-      if (user.status == "Active" && isExpired) user.status = "Expired"
-    }
-  }
-
-  res.json({ data: users })
-})
+userRouter.get("/", authorize([UserRoles.ADMINISTRATOR]), UsersController.index)
 
 userRouter.get("/roles", authorize(), async (req: Request, res: Response) => {
   return res.json({ data: Object.values(UserRoles) })
@@ -36,56 +22,23 @@ userRouter.get(
   "/pending-count",
   authorize([UserRoles.ADMINISTRATOR]),
   async (req: Request, res: Response) => {
-    const count = await db.getPendingCount()
+    const count = await User.count({ where: { status: User.Statuses.PENDING } })
     return res.json({ data: { count } })
   }
 )
 
-userRouter.get(
-  "/:id",
-  authorize([UserRoles.ADMINISTRATOR]),
-  [param("id").notEmpty()],
-  ReturnValidationErrors,
-  async (req: Request, res: Response) => {
-    const { id } = req.params
-    const user = await db.getById(parseInt(id))
-
-    if (user?.expire_date) {
-      const isExpired = isAfter(new Date(), new Date(user.expire_date))
-      if (isExpired) user.status = "Expired"
-
-      user.expire_date_display = format(new Date(user.expire_date), "yyyy-MM-dd")
-    }
-
-    res.json({ data: user })
-  }
-)
+userRouter.get("/:id", authorize([UserRoles.ADMINISTRATOR]), UsersController.show)
 
 userRouter.put(
   "/:id",
   authorize([UserRoles.ADMINISTRATOR]),
   [
-    param("id").notEmpty(),
-    body("first_name").notEmpty().trim(),
-    body("last_name").notEmpty().trim(),
+    body("firstName").notEmpty().trim(),
+    body("lastName").notEmpty().trim(),
     body("status").notEmpty(),
   ],
   ReturnValidationErrors,
-  async (req: Request, res: Response) => {
-    const { id } = req.params
-    const { first_name, last_name, expire_date_display, role_list, status } = req.body
-    const item = {
-      first_name,
-      last_name,
-      expire_date: expire_date_display,
-      role_list,
-      status,
-    }
-
-    await db.update(id, item)
-
-    res.json({ messages: [{ variant: "success", text: "User saved" }] })
-  }
+  UsersController.update
 )
 
 userRouter.post(
@@ -102,9 +55,9 @@ userRouter.post(
   ReturnValidationErrors,
   async (req: Request, res: Response) => {
     const { email, first_name, last_name, password } = req.body
-    const existingEmail = await db.getByEmail(email)
+    const existingUser = await User.findOne({ where: { email } })
 
-    if (existingEmail) {
+    if (!isNil(existingUser)) {
       return res.status(400).json({
         errors: [{ msg: "A user with that email already exists, try to sign in" }],
       })
@@ -142,47 +95,19 @@ userRouter.post(
 )
 
 userRouter.post(
-  "/:id/access",
+  "/:userId/access",
   authorize([UserRoles.ADMINISTRATOR]),
-  [param("id").notEmpty()],
-  ReturnValidationErrors,
-  async (req: Request, res: Response) => {
-    const { id } = req.params
-    const { access_type_id, access_text, user_id } = req.body
-    const item = { access_type_id, access_text, user_id }
-
-    await db.createAccess(item)
-
-    res.json({ messages: [{ variant: "success", text: "Site access saved" }] })
-  }
+  UserSiteAccessesController.create
 )
 
 userRouter.put(
-  "/:id/access/:accessId",
+  "/:userId/access/:id",
   authorize([UserRoles.ADMINISTRATOR]),
-  [param("id").notEmpty(), param("accessId").notEmpty()],
-  ReturnValidationErrors,
-  async (req: Request, res: Response) => {
-    const { id, accessId } = req.params
-    const { access_type_id, access_text } = req.body
-    const item = { access_type_id, access_text }
-
-    await db.updateAccess(accessId, item)
-
-    res.json({ messages: [{ variant: "success", text: "Site access saved" }] })
-  }
+  UserSiteAccessesController.update
 )
 
 userRouter.delete(
-  "/:id/access/:accessId",
+  "/:userId/access/:id",
   authorize([UserRoles.ADMINISTRATOR]),
-  [param("id").notEmpty(), param("accessId").notEmpty()],
-  ReturnValidationErrors,
-  async (req: Request, res: Response) => {
-    const { id, accessId } = req.params
-    await db.deleteAccess(accessId)
-    res.json({
-      messages: [{ variant: "success", text: "Site access removed" }],
-    })
-  }
+  UserSiteAccessesController.destroy
 )

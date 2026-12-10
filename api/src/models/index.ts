@@ -9,11 +9,8 @@ db.addModels([PhotoBatchAssociation, User, UserSiteAccess])
 
 User.establishScopes()
 
-// User and UserSiteAccess are not re-exported: the barrel's legacy classes (user-legacy.ts,
-// user-site-access-legacy.ts) still own those names. Import the Sequelize models from
-// "@/models/user" and "@/models/user-site-access" until the legacy classes are removed.
-export { PhotoBatchAssociation }
-export { UserRoles } from "@/models/user"
+export { PhotoBatchAssociation, User, UserSiteAccess }
+export { UserRoles, UserStatuses } from "@/models/user"
 
 // Legacy plain models
 export * from "./association-legacy"
@@ -55,7 +52,5 @@ export * from "./site-category-types-legacy"
 export * from "./site-status-types-legacy"
 export * from "./statute-legacy"
 export * from "./theme-legacy"
-export * from "./user-legacy"
-export * from "./user-site-access-legacy"
 export * from "./web-link-legacy"
 export * from "./web-link-types-legacy"

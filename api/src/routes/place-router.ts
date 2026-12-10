@@ -1,5 +1,5 @@
 import express, { NextFunction, Request, Response } from "express"
-import { body, check, param, query, validationResult, matchedData } from "express-validator"
+import { body, check, param, validationResult, matchedData } from "express-validator"
 import multer from "multer"
 import { isNil, isString } from "lodash"
 
@@ -12,7 +12,7 @@ import { ReturnValidationErrors } from "@/middleware"
 import { authorize } from "@/middleware/authorization"
 import { type AuthorizationRequest } from "@/middleware/authorization-middleware"
 import { Place, User, UserRoles } from "@/models"
-import PlacesController from "@/controllers/places-controller-legacy"
+import PlacesController from "@/controllers/places-controller"
 import { PlacePolicy } from "@/policies"
 import { generatePDF } from "@/utils/pdf-generator"
 import { createThumbnail } from "@/utils/image"
@@ -23,13 +23,12 @@ import { Photo } from "@/data/photo-entities"
 
 const placeService = new PlaceService()
 const photoService = new PhotoService()
-const PAGE_SIZE = 10
 
 // authorize() settles which roles may write; this settles which sites they may
 // write to. getById does not scope its query, so a user restricted to a
 // community or map sheet can otherwise reach any site by id.
 async function authorizePlaceAccess(req: AuthorizationRequest, res: Response, next: NextFunction) {
-  const currentUser = req.user as User
+  const currentUser = req.currentUser as User
   const id = parseInt(req.params.id ?? req.params.placeId)
 
   if (isNaN(id)) {
@@ -39,7 +38,7 @@ async function authorizePlaceAccess(req: AuthorizationRequest, res: Response, ne
   }
 
   try {
-    const { place } = await placeService.getById(id, currentUser)
+    const { place } = await placeService.getById(id)
     const policy = new PlacePolicy(currentUser, place)
 
     if (policy.update()) return next()
@@ -73,53 +72,7 @@ placeRouter.get(
     UserRoles.SITE_VIEWER_LIMITED,
     UserRoles.ADMINISTRATOR,
   ]),
-  [query("page").default(1).isInt({ gt: 0 })],
-  ReturnValidationErrors,
-  async (req: Request, res: Response) => {
-    const page = parseInt(req.query.page as string)
-    const skip = (page - 1) * PAGE_SIZE
-    const take = PAGE_SIZE
-
-    const list = await placeService
-      .getAll(skip, take)
-      .then((data) => data)
-      .catch((err) => {
-        console.error("Database Error", err)
-        return undefined
-      })
-
-    const item_count = await placeService
-      .getPlaceCount()
-      .then((data) => data)
-      .catch((err) => {
-        console.error("Database Error", err)
-        return 0
-      })
-
-    const page_count = Math.ceil(item_count / PAGE_SIZE)
-
-    if (list) {
-      return res.json({
-        data: list,
-        meta: { page, page_size: PAGE_SIZE, item_count, page_count },
-      })
-    }
-
-    return res.status(500).send("Error")
-  }
-)
-
-placeRouter.post(
-  "/search",
-  authorize([
-    UserRoles.SITE_ADMIN,
-    UserRoles.SITE_EDITOR,
-    UserRoles.SITE_VIEWER,
-    UserRoles.SITE_VIEWER_LIMITED,
-    UserRoles.ADMINISTRATOR,
-  ]),
-  [body("page").isInt().default(1)],
-  PlacesController.searchPlaces
+  PlacesController.index
 )
 
 placeRouter.post(
@@ -150,9 +103,7 @@ placeRouter.get(
     UserRoles.SITE_VIEWER_LIMITED,
     UserRoles.ADMINISTRATOR,
   ]),
-  [check("id").notEmpty()],
-  ReturnValidationErrors,
-  PlacesController.getPlace
+  PlacesController.show
 )
 
 placeRouter.get(
@@ -169,20 +120,18 @@ placeRouter.get(
   async (req: AuthorizationRequest, res: Response) => {
     const id = parseInt(req.params.id)
     const { format } = req.params
-    const currentUser = req.user as User
+    const currentUser = req.currentUser as User
 
-    const placeData = await placeService
-      .getById(id, currentUser)
-      .then(({ place, relationships }) => {
-        const policy = new PlacePolicy(currentUser, place)
-        if (policy.show()) {
-          return {
-            place,
-            relationships,
-            API_PORT,
-          }
+    const placeData = await placeService.getById(id).then(({ place, relationships }) => {
+      const policy = new PlacePolicy(currentUser, place)
+      if (policy.show()) {
+        return {
+          place,
+          relationships,
+          API_PORT,
         }
-      })
+      }
+    })
 
     if (isNil(placeData)) {
       res.status(500).send("Failed to load place")
@@ -234,7 +183,7 @@ placeRouter.post(
   ],
   async (req: AuthorizationRequest, res: Response) => {
     const errors = validationResult(req)
-    const currentUser = req.user as User
+    const currentUser = req.currentUser as User
 
     if (!errors.isEmpty()) {
       return res.status(400).json({ errors: errors.array() })
@@ -437,13 +386,8 @@ placeRouter.patch(
       locations: ["body"],
     })
 
-    // Should be using BaseController and loading currentUser into req here
-    const user = req.user as User
-    if (isNil(user) || isNil(user.roles)) {
-      return res.status(401).json({ message: "Unauthorized" })
-    }
-
-    if (!user.roles.includes(UserRoles.ADMINISTRATOR)) {
+    const currentUser = req.currentUser as User
+    if (!currentUser.isAdministrator) {
       attributes.yHSIId = undefined
     }
 

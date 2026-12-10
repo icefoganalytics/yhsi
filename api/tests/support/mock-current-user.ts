@@ -1,18 +1,14 @@
 import { type NextFunction, type Response } from "express"
 
-import { DB_CONFIG } from "@/config"
 import {
   authorizationMiddleware,
   type AuthorizationRequest,
 } from "@/middleware/authorization-middleware"
-import User from "@/models/user"
-import { UserService } from "@/services"
+import { User } from "@/models"
 
 // Spy mode keeps the real middleware until a test calls mockCurrentUser, so requests without a
 // mocked user behave as signed out instead of hanging on a stubbed middleware.
 vi.mock("@/middleware/authorization-middleware", { spy: true })
-
-const userService = new UserService(DB_CONFIG)
 
 /**
  * Usage:
@@ -34,9 +30,8 @@ export function mockCurrentUser(newCurrentUser: User) {
         rejectOnEmpty: true,
       })
 
-      // authorize() still checks the OIDC session and the legacy user.
+      // authorize() also checks the OIDC session.
       req.oidc.isAuthenticated = () => true
-      req.user = await userService.getByEmail(currentUser.email)
       req.currentUser = currentUser
       next()
     }

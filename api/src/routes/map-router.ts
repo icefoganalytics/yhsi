@@ -8,7 +8,7 @@ import {
   GIS_PORTAL_CLIENT_ID,
   GIS_PORTAL_CLIENT_SECRET,
 } from "../config"
-import { User } from "@/models"
+import type User from "@/models/user"
 import { PlaceService } from "../services"
 import { authorize } from "../middleware/authorization"
 import { type AuthorizationRequest } from "../middleware/authorization-middleware"
@@ -35,7 +35,7 @@ mapsRouter.get("/", authorize(), async (_req, res) => {
 mapsRouter.get("/sites*", authorize(), async (req: AuthorizationRequest, res: Response) => {
   await loadFeatureToken()
 
-  const currentUser = req.user as User
+  const currentUser = req.currentUser as User
   const query = req.query
   delete query.token
   const queryString = stringify(query as any)

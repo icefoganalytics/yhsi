@@ -1,7 +1,7 @@
 import { isEmpty, intersection } from "lodash"
 
 import { BasePolicyScope } from "."
-import { UserRoles } from "../models"
+import { UserRoles } from "@/models/user"
 
 export class PlacePolicyScope extends BasePolicyScope {
   resolve() {
@@ -30,11 +30,11 @@ export class PlacePolicyScope extends BasePolicyScope {
 
     if (this.user.canAccessAllSites) return this.unlimitedAccessScope
 
-    const { permittedMapSheets, permittedCommunityIds, permittedFirstNationsIds } = this.user
+    const { permittedMapSheets, permittedCommunityIds, permittedFirstNationIds } = this.user
     if (
       isEmpty(permittedMapSheets) &&
       isEmpty(permittedCommunityIds) &&
-      isEmpty(permittedFirstNationsIds)
+      isEmpty(permittedFirstNationIds)
     ) {
       return this.emptyScope
     }
@@ -49,8 +49,8 @@ export class PlacePolicyScope extends BasePolicyScope {
         if (!isEmpty(permittedCommunityIds)) {
           builder.orWhereIn("CommunityId", permittedCommunityIds)
         }
-        if (!isEmpty(permittedFirstNationsIds)) {
-          builder.orWhereIn("FirstNationAssociation.FirstNationId", permittedFirstNationsIds)
+        if (!isEmpty(permittedFirstNationIds)) {
+          builder.orWhereIn("FirstNationAssociation.FirstNationId", permittedFirstNationIds)
         }
       })
     return this.scope.innerJoin(

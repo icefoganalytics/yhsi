@@ -5,10 +5,9 @@ import {
   createLegacyPlace,
 } from "@/support"
 
-import { DB_CONFIG } from "@/config"
 import { SiteAccesType } from "@/models/site-access-type-legacy"
 import User from "@/models/user"
-import { PlaceService, UserService } from "@/services"
+import { PlaceService } from "@/services"
 
 import { userFactory, userSiteAccessFactory } from "@/factories"
 
@@ -21,15 +20,14 @@ async function createUserWithSiteAccess(
     await userSiteAccessFactory.create({ userId: user.id, ...siteAccess })
   }
 
-  return new UserService(DB_CONFIG).getByEmail(user.email)
+  return User.withScope(["asCurrentUser"]).findByPk(user.id, { rejectOnEmpty: true })
 }
 
-async function createPlaceWithYHSIId(
+function createPlaceWithYHSIId(
   YHSIId: string,
   attributes: Parameters<typeof createLegacyPlace>[0] = {}
-) {
-  const placeId = await createLegacyPlace({ YHSIId, ...attributes })
-  return placeId
+): Promise<number> {
+  return createLegacyPlace({ YHSIId, ...attributes })
 }
 
 function yHSIIdsIn(rows: { yHSIId: string }[]): string[] {

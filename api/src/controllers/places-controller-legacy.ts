@@ -4,7 +4,7 @@ import dbLegacy from "@/db/db-client-legacy"
 import { type AuthorizationRequest } from "@/middleware/authorization-middleware"
 
 import { buildDatabaseSort, PlaceService } from "../services"
-import { User } from "../models"
+import type User from "@/models/user"
 import { NotFoundError } from "../utils/validation"
 import { PlacePolicy, PlacePolicyScope } from "../policies"
 
@@ -12,10 +12,10 @@ const placeService = new PlaceService()
 
 export function getPlace(req: AuthorizationRequest, res: Response) {
   const id = parseInt(req.params.id)
-  const currentUser = req.user as User
+  const currentUser = req.currentUser as User
 
   return placeService
-    .getById(id, currentUser)
+    .getById(id)
     .then(({ place, relationships }) => {
       const policy = new PlacePolicy(currentUser, place)
       if (policy.show()) {
@@ -49,7 +49,7 @@ export function getPlace(req: AuthorizationRequest, res: Response) {
 
 export function searchPlaces(req: AuthorizationRequest, res: Response) {
   const { query, sortBy, sortDesc, page, itemsPerPage } = req.body
-  const currentUser = req.user as User
+  const currentUser = req.currentUser as User
   const sort = buildDatabaseSort(sortBy, sortDesc)
 
   const skip = (page - 1) * itemsPerPage

@@ -1,4 +1,4 @@
-import { User } from "../models"
+import type User from "@/models/user"
 
 export abstract class BasePolicy<Type> {
   record: Type

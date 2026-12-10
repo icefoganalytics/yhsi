@@ -1,7 +1,8 @@
 import { isEmpty, intersection } from "lodash"
 
 import { BasePolicy } from "."
-import { User, Place, UserRoles } from "../models"
+import { Place } from "../models"
+import User, { UserRoles } from "@/models/user"
 
 export class PlacePolicy extends BasePolicy<Place> {
   constructor(user: User, record: Place) {
@@ -36,7 +37,7 @@ export class PlacePolicy extends BasePolicy<Place> {
 
     if (
       this.record.firstNationAssociations &&
-      !isEmpty(intersection(this.user.permittedFirstNationsIds, this.firstNationsIds))
+      !isEmpty(intersection(this.user.permittedFirstNationIds, this.firstNationsIds))
     ) {
       return true
     }

@@ -26,7 +26,8 @@ import {
   WebLinkService,
 } from "./"
 import { PLACE_FIELDS, REGISTER_FIELDS } from "../data"
-import { DescriptionTypeEnums, Place, PlainObject, User, UserRoles } from "../models"
+import { DescriptionTypeEnums, Place, PlainObject } from "../models"
+import type User from "@/models/user"
 import { NotFoundError } from "../utils/validation"
 
 // This function can go away when the back-end serves the
@@ -224,7 +225,7 @@ export class PlaceService {
     return selectStatement.then((list) => list)
   }
 
-  async getById(id: number, user?: User): Promise<{ place: Place; relationships: any }> {
+  async getById(id: number): Promise<{ place: Place; relationships: any }> {
     return dbLegacy("place")
       .first(PLACE_FIELDS)
       .where({ "place.id": id })
@@ -588,7 +589,7 @@ export class PlaceService {
     }
 
     // Administrators see everything
-    if (user.role_list && user.role_list.indexOf(UserRoles.ADMINISTRATOR) >= 0) return
+    if (user.isAdministrator) return
 
     // If you don't have one of the site roles, you see nothing
     if (user.roles && user.roles.indexOf("Site") == -1) {
@@ -598,11 +599,11 @@ export class PlaceService {
 
     if (user.canAccessAllSites) return
 
-    const { permittedMapSheets, permittedCommunityIds, permittedFirstNationsIds } = user
+    const { permittedMapSheets, permittedCommunityIds, permittedFirstNationIds } = user
     if (
       isEmpty(permittedMapSheets) &&
       isEmpty(permittedCommunityIds) &&
-      isEmpty(permittedFirstNationsIds)
+      isEmpty(permittedFirstNationIds)
     ) {
       query.whereRaw("(1=0)")
       return
@@ -615,13 +616,13 @@ export class PlaceService {
       if (!isEmpty(permittedCommunityIds)) {
         builder.orWhereIn("CommunityId", permittedCommunityIds)
       }
-      if (!isEmpty(permittedFirstNationsIds)) {
+      if (!isEmpty(permittedFirstNationIds)) {
         builder.orWhereExists((subquery) => {
           subquery
             .select(dbLegacy.raw("1"))
             .from("FirstNationAssociation")
-            .whereColumn("FirstNationAssociation.PlaceId", "Place.Id")
-            .whereIn("FirstNationAssociation.FirstNationId", permittedFirstNationsIds)
+            .where("FirstNationAssociation.PlaceId", dbLegacy.ref("Place.Id"))
+            .whereIn("FirstNationAssociation.FirstNationId", permittedFirstNationIds)
         })
       }
     })

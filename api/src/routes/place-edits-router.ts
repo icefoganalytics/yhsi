@@ -4,7 +4,7 @@ import { format } from "date-fns"
 
 import { ReturnValidationErrors } from "../middleware"
 import { PlaceEditService } from "../services"
-import { User, UserRoles } from "../models"
+import User, { UserRoles } from "@/models/user"
 import { authorize } from "../middleware/authorization"
 import { type AuthorizationRequest } from "../middleware/authorization-middleware"
 import { coordinateBody } from "../utils/coordinates"
@@ -131,7 +131,7 @@ placeEditsRouter.post(
   ReturnValidationErrors,
   (req: AuthorizationRequest, res: Response) => {
     const data = req.body
-    const currentUser = req.user as User
+    const currentUser = req.currentUser as User
 
     return placeEditService
       .create({

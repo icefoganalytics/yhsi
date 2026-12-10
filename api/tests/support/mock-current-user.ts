@@ -34,7 +34,7 @@ export function mockCurrentUser(newCurrentUser: User) {
         rejectOnEmpty: true,
       })
 
-      // authorize() still checks the OIDC session and the legacy user.
+      // authorize() also checks the OIDC session.
       req.oidc.isAuthenticated = () => true
       req.user = await userService.getByEmail(currentUser.email)
       req.currentUser = currentUser

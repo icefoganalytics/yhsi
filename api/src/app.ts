@@ -60,6 +60,7 @@ import {
 
 import * as config from "./config"
 import { doHealthCheck } from "./utils/healthCheck"
+import { enhancedQsDecoder } from "./utils/enhanced-qs-decoder"
 import { configureAuthentication } from "./routes/auth"
 import { RequiresAuthentication } from "./middleware"
 import { authorize } from "./middleware/authorization"
@@ -71,15 +72,14 @@ Sentry.init({ dsn: config.SENTRY_DSN })
 
 const app = express()
 
+// Use qs for query parsing, as Express's "extended" setting does, with a higher array limit.
+// Must be set before the first app.use(), which builds the router with the parser in place then.
+// https://expressjs.com/en/api.html#app.settings.table -> query parser
+app.set("query parser", enhancedQsDecoder)
+
 // Use GlitchTip for error monitoring (Sentry)
 // The request handler must be the first middleware on the app
 app.use(Sentry.Handlers.requestHandler())
-
-// Use qs for query parsing
-// This setting is on by default, so I'm only surfacing it here for clarity.
-// https://expressjs.com/en/api.html#app.settings.table -> query parser
-
-app.set("query parser", "extended")
 
 app.use(express.json()) // for parsing application/json
 app.use(express.urlencoded({ extended: true })) // for parsing application/x-www-form-urlencoded

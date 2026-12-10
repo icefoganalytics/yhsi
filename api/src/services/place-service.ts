@@ -596,32 +596,34 @@ export class PlaceService {
       return
     }
 
-    if (user.site_access) {
-      const mapSheets = user.site_access
-        .filter((a) => a.access_type_id == 1)
-        .map((a) => a.access_text)
-      const communities = user.site_access
-        .filter((a) => a.access_type_id == 2)
-        .map((a) => a.access_text)
-      const firstNations = user.site_access
-        .filter((a) => a.access_type_id == 3)
-        .map((a) => a.access_text)
-      const allAccess = user.site_access.find((a) => a.access_type_id == 4)
+    if (user.canAccessAllSites) return
 
-      let scope = "(1=0"
-
-      if (allAccess) {
-        scope += " OR 1=1"
-      } else {
-        if (mapSheets.length > 0) scope += ` OR NTSMapSheet IN ('${mapSheets.join("','")}')`
-        if (communities.length > 0) scope += ` OR CommunityId IN (${communities.join(",")})`
-        if (firstNations.length > 0)
-          scope += ` OR [FirstNationAssociation].[FirstNationId] IN (${firstNations.join(",")})`
-      }
-
-      scope += ")"
-
-      query.whereRaw(scope)
+    const { permittedMapSheets, permittedCommunityIds, permittedFirstNationsIds } = user
+    if (
+      isEmpty(permittedMapSheets) &&
+      isEmpty(permittedCommunityIds) &&
+      isEmpty(permittedFirstNationsIds)
+    ) {
+      query.whereRaw("(1=0)")
+      return
     }
+
+    query.where((builder) => {
+      if (!isEmpty(permittedMapSheets)) {
+        builder.orWhereIn("NTSMapSheet", permittedMapSheets)
+      }
+      if (!isEmpty(permittedCommunityIds)) {
+        builder.orWhereIn("CommunityId", permittedCommunityIds)
+      }
+      if (!isEmpty(permittedFirstNationsIds)) {
+        builder.orWhereExists((subquery) => {
+          subquery
+            .select(dbLegacy.raw("1"))
+            .from("FirstNationAssociation")
+            .whereColumn("FirstNationAssociation.PlaceId", "Place.Id")
+            .whereIn("FirstNationAssociation.FirstNationId", permittedFirstNationsIds)
+        })
+      }
+    })
   }
 }

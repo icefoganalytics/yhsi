@@ -48,10 +48,9 @@ export class UserSiteAccessesController extends BaseController<UserSiteAccess> {
       }
 
       const { accessTypeId, accessText } = policy.permitAttributesForUpdate(this.request.body)
-      await userSiteAccess.update({
-        accessTypeId,
-        accessText: String(accessText ?? ""),
-      })
+      await userSiteAccess.update(
+        isNil(accessText) ? { accessTypeId } : { accessTypeId, accessText: String(accessText) }
+      )
       return this.response.json({ userSiteAccess })
     } catch (error) {
       logger.error(`Error updating site access: ${error}`, { error })

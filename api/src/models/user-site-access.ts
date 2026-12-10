@@ -9,6 +9,7 @@ import {
   Attribute,
   AutoIncrement,
   ColumnName,
+  ModelValidator,
   NotNull,
   PrimaryKey,
   Table,
@@ -61,6 +62,14 @@ export class UserSiteAccess extends BaseModel<
   @ColumnName("access_text")
   @NotNull
   declare accessText: string
+
+  // A blank map sheet or id would match places with a blank map sheet or id 0.
+  @ModelValidator
+  ensureAccessTextUnlessAllSites() {
+    if (this.accessTypeId !== SiteAccesType.ALL_SITES && this.accessText.trim() === "") {
+      throw new Error("Access text is required unless the access type is all sites")
+    }
+  }
 
   // Associations
   declare user?: NonAttribute<User>

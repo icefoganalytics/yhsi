@@ -48,6 +48,45 @@ describe("api/src/controllers/user-site-accesses-controller.ts", () => {
         expect(await UserSiteAccess.count()).toEqual(0)
       })
 
+      test("when a map sheet access has no map sheet, responds with 422", async () => {
+        // Arrange
+        const administrator = await userFactory.create({ roles: User.Roles.ADMINISTRATOR })
+        const user = await userFactory.create()
+        mockCurrentUser(administrator)
+
+        // Act
+        const response = await request()
+          .post(`/api/user/${user.id}/access`)
+          .send({ accessTypeId: SiteAccesType.MAP_SHEET })
+
+        // Assert
+        expect(response.status).toEqual(422)
+        expect(response.body).toEqual({
+          message: expect.stringContaining(
+            "Access text is required unless the access type is all sites"
+          ),
+        })
+        expect(await UserSiteAccess.count()).toEqual(0)
+      })
+
+      test("when the access is for all sites, saves it with blank access text", async () => {
+        // Arrange
+        const administrator = await userFactory.create({ roles: User.Roles.ADMINISTRATOR })
+        const user = await userFactory.create()
+        mockCurrentUser(administrator)
+
+        // Act
+        const response = await request()
+          .post(`/api/user/${user.id}/access`)
+          .send({ accessTypeId: SiteAccesType.ALL_SITES, accessText: "" })
+
+        // Assert
+        expect(response.status).toEqual(201)
+        expect(response.body.userSiteAccess).toEqual(
+          expect.objectContaining({ accessTypeId: SiteAccesType.ALL_SITES, accessText: "" })
+        )
+      })
+
       test("when the user is not an administrator, responds with 403", async () => {
         // Arrange
         const siteAdmin = await userFactory.create({ roles: User.Roles.SITE_ADMIN })
@@ -86,6 +125,27 @@ describe("api/src/controllers/user-site-accesses-controller.ts", () => {
         expect(await siteAccess.reload()).toEqual(
           expect.objectContaining({ accessTypeId: SiteAccesType.FIRST_NATION, accessText: "12" })
         )
+      })
+
+      test("when the request omits the access text, keeps the stored access text", async () => {
+        // Arrange
+        const administrator = await userFactory.create({ roles: User.Roles.ADMINISTRATOR })
+        const user = await userFactory.create()
+        const siteAccess = await userSiteAccessFactory.create({
+          userId: user.id,
+          accessTypeId: SiteAccesType.MAP_SHEET,
+          accessText: "105D",
+        })
+        mockCurrentUser(administrator)
+
+        // Act
+        const response = await request()
+          .put(`/api/user/${user.id}/access/${siteAccess.id}`)
+          .send({ accessTypeId: SiteAccesType.MAP_SHEET })
+
+        // Assert
+        expect(response.status).toEqual(200)
+        expect((await siteAccess.reload()).accessText).toEqual("105D")
       })
 
       test("when the site access belongs to another user, responds with 404", async () => {

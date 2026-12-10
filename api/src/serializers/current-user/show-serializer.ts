@@ -1,21 +1,11 @@
 import { isUndefined, pick } from "lodash"
 
-import { SiteAccesType } from "@/models/site-access-type-legacy"
 import type User from "@/models/user"
-import type UserSiteAccess from "@/models/user-site-access"
 import BaseSerializer from "@/serializers/base-serializer"
-
-const ACCESS_TYPE_NAMES: Record<number, string> = {
-  [SiteAccesType.MAP_SHEET]: "Map sheet number",
-  [SiteAccesType.COMMUNITY]: "Community",
-  [SiteAccesType.FIRST_NATION]: "First Nation",
-  [SiteAccesType.ALL_SITES]: "All Sites",
-}
-
-export type SiteAccessAsShow = Pick<UserSiteAccess, "id" | "accessTypeId" | "accessText"> & {
-  accessTypeName?: string
-  accessTextName?: string
-}
+import {
+  ShowSerializer as UserSiteAccessShowSerializer,
+  type UserSiteAccessAsShow,
+} from "@/serializers/user-site-accesses"
 
 export type UserAsShow = Pick<
   User,
@@ -30,7 +20,7 @@ export type UserAsShow = Pick<
   | "lastLoginDate"
 > & {
   roles: string[]
-  siteAccesses: SiteAccessAsShow[]
+  siteAccesses: UserSiteAccessAsShow[]
 }
 
 export class ShowSerializer extends BaseSerializer<User> {
@@ -42,6 +32,10 @@ export class ShowSerializer extends BaseSerializer<User> {
   }
 
   perform(): UserAsShow {
+    if (isUndefined(this.record.siteAccesses)) {
+      throw new Error("Expected user to have preloaded siteAccesses association")
+    }
+
     return {
       ...pick(this.record, [
         "id",
@@ -55,20 +49,11 @@ export class ShowSerializer extends BaseSerializer<User> {
         "lastLoginDate",
       ]),
       roles: this.record.roleList,
-      siteAccesses: this.serializeSiteAccesses(this.record.siteAccesses),
+      siteAccesses: UserSiteAccessShowSerializer.perform(
+        this.record.siteAccesses,
+        this.siteAccessTextNames
+      ),
     }
-  }
-
-  private serializeSiteAccesses(siteAccesses: UserSiteAccess[] | undefined): SiteAccessAsShow[] {
-    if (isUndefined(siteAccesses)) {
-      throw new Error("Expected user to have preloaded siteAccesses association")
-    }
-
-    return siteAccesses.map((siteAccess) => ({
-      ...pick(siteAccess, ["id", "accessTypeId", "accessText"]),
-      accessTypeName: ACCESS_TYPE_NAMES[siteAccess.accessTypeId],
-      accessTextName: this.siteAccessTextNames.get(siteAccess.id),
-    }))
   }
 }
 

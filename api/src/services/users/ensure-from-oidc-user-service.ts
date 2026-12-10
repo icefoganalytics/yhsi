@@ -34,7 +34,7 @@ export class EnsureFromOidcUserService extends BaseService {
       firstName: hasNames ? firstName : "External",
       lastName: hasNames ? lastName : "User",
       lastLoginDate,
-      status: "Pending",
+      status: User.Statuses.PENDING,
     })
   }
 }

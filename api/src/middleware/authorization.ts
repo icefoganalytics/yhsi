@@ -1,9 +1,8 @@
 import { Response, NextFunction } from "express"
 import { isNil } from "lodash"
 
+import { UserStatuses } from "@/models/user"
 import { type AuthorizationRequest } from "./authorization-middleware"
-
-const USER_ACTIVE_STATUS = "Active"
 
 export function authorize(roles: string[] = [], allowPending = false) {
   return (req: AuthorizationRequest, res: Response, next: NextFunction) => {
@@ -12,7 +11,7 @@ export function authorize(roles: string[] = [], allowPending = false) {
     if (!req.oidc.isAuthenticated() || isNil(currentUser))
       return res.status(401).send("Not authenticated")
 
-    if (currentUser.status != USER_ACTIVE_STATUS && !allowPending)
+    if (currentUser.status != UserStatuses.ACTIVE && !allowPending)
       return res.status(403).json({ message: "Unauthorized - User inactive" })
 
     // if route only requires an active user

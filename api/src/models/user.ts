@@ -17,7 +17,7 @@ import {
   ValidateAttribute,
 } from "@sequelize/core/decorators-legacy"
 
-import { isUndefined, toInteger } from "lodash"
+import { isNil, isUndefined, toInteger } from "lodash"
 
 import BaseModel from "@/models/base-model"
 import { SiteAccesType } from "@/models/site-access-type-legacy"
@@ -47,12 +47,21 @@ export enum UserRoles {
   INTERPRETIVE_SITES_VIEWER = "Interpretive Sites Viewer",
 }
 
+// Sign-in creates Pending users; administrators set the rest. See isExpired for expiry.
+export enum UserStatuses {
+  ACTIVE = "Active",
+  PENDING = "Pending",
+  INACTIVE = "Inactive",
+  EXPIRED = "Expired",
+}
+
 @Table({
   schema: "Security",
   tableName: "User",
 })
 export class User extends BaseModel<InferAttributes<User>, InferCreationAttributes<User>> {
   static readonly Roles = UserRoles
+  static readonly Statuses = UserStatuses
 
   @Attribute(DataTypes.INTEGER)
   @ColumnName("id")
@@ -128,6 +137,19 @@ export class User extends BaseModel<InferAttributes<User>, InferCreationAttribut
 
   get isAdministrator(): NonAttribute<boolean> {
     return this.roleList.includes(UserRoles.ADMINISTRATOR)
+  }
+
+  // Expiry doesn't change the stored status; the admin screens show such users as Expired.
+  get isExpired(): NonAttribute<boolean> {
+    if (isNil(this.expireDate)) return false
+
+    return new Date() > new Date(this.expireDate)
+  }
+
+  get displayStatus(): NonAttribute<string> {
+    if (this.status === UserStatuses.ACTIVE && this.isExpired) return UserStatuses.EXPIRED
+
+    return this.status
   }
 
   get canAccessAllSites(): NonAttribute<boolean> {

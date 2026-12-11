@@ -80,7 +80,7 @@ export class Photo {
   file!: Buffer
   originalFileName!: string
   featureName!: string
-  communityId!: number
+  communityId!: number | null
   nTSMapNumber!: string
   address!: string
   dateCreated!: Date
@@ -90,7 +90,7 @@ export class Photo {
   paleoRecord!: string
   archivalRecord!: string
   isOtherRecord!: boolean
-  originalMediaId!: number
+  originalMediaId!: number | null
   originalRecord!: string
   mediaStorage!: number
   comments!: string
@@ -99,7 +99,7 @@ export class Photo {
   creditLine!: string
   ownerId!: number
   photoProjectId!: number
-  program!: number
+  program!: number | null
   creator!: string
   communityName!: string
   location!: string

@@ -303,7 +303,7 @@ export default {
             })
           }
 
-          if (this.userInRole([UserRoles.AIRPLANE_CRASH_EDITOR])) {
+          if (this.userInRole([UserRoles.AIRPLANE_CRASH_EDITOR, UserRoles.AIRPLANE_CRASH_VIEWER])) {
             let viewCrashAction = {
               title: "View airplane crash details",
               id: "view-aircrash",

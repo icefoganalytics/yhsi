@@ -92,13 +92,13 @@ export class Photo {
   isOtherRecord!: boolean
   originalMediaId!: number | null
   originalRecord!: string
-  mediaStorage!: number
+  mediaStorage!: number | null
   comments!: string
   caption!: string
   copyright!: number
   creditLine!: string
   ownerId!: number
-  photoProjectId!: number
+  photoProjectId!: number | null
   program!: number | null
   creator!: string
   communityName!: string

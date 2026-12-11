@@ -167,11 +167,11 @@
 import downloadCsv from "../../../utils/dataToCsv"
 import downloadPdf from "../../../utils/dataToPdf"
 import _ from "lodash"
-import boats from "../../../controllers/boats"
-import owners from "../../../controllers/owners"
+import boats from "../../../api-legacy/boats"
+import owners from "../../../api-legacy/owners"
 import { UserRoles } from "../../../authorization"
-import { useBoatsUiState } from "@/use/use-boats-ui-state"
-import { useCurrentUser } from "@/use/use-current-user"
+import { useBoatsUiState } from "@/use-legacy/use-boats-ui-state"
+import { useCurrentUser } from "@/use-legacy/use-current-user"
 
 //import jsPDF from "jspdf";
 export default {

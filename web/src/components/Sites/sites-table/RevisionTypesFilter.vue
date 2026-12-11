@@ -21,7 +21,7 @@
 <script>
 import { isEmpty } from "lodash"
 
-import api from "@/apis/revision-log-types-api"
+import api from "@/api-legacy/revision-log-types-api"
 
 import restorableFilterMixin from "@/components/Sites/sites-table/restorable-filter-mixin"
 

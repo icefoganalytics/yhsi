@@ -23,7 +23,7 @@
 import { isEmpty } from "lodash"
 
 import restorableFilterMixin from "@/components/Sites/sites-table/restorable-filter-mixin"
-import { useCommunities } from "@/use/use-communities"
+import { useCommunities } from "@/use-legacy/use-communities"
 
 export default {
   name: "CommunitiesFilter",

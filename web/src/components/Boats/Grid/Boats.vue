@@ -24,10 +24,10 @@
 </template>
 
 <script>
-import boats from "../../../controllers/boats"
+import boats from "../../../api-legacy/boats"
 import _ from "lodash"
 
-import { useBoatsUiState } from "@/use/use-boats-ui-state"
+import { useBoatsUiState } from "@/use-legacy/use-boats-ui-state"
 
 export default {
   name: "boatsGrid",

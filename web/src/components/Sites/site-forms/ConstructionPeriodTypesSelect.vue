@@ -20,7 +20,7 @@
 </template>
 
 <script>
-import api from "@/apis/construction-period-types-api"
+import api from "@/api-legacy/construction-period-types-api"
 
 export default {
   name: "ConstructionPeriodTypesSelect",

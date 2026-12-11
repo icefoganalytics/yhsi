@@ -273,8 +273,8 @@ import DateField from "@/components/DateField.vue"
 import Notifications from "../../../Notifications.vue"
 import usersApi from "@/api/users-api"
 import userSiteAccessesApi, { SiteAccessTypes } from "@/api/user-site-accesses-api"
-import { useNtsMapSheets } from "@/use/use-nts-map-sheets"
-import { useUserAdministration } from "@/use/use-user-administration"
+import { useNtsMapSheets } from "@/use-legacy/use-nts-map-sheets"
+import { useUserAdministration } from "@/use-legacy/use-user-administration"
 
 export default {
   components: { DateField, Notifications },

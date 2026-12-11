@@ -85,8 +85,8 @@ import {
   rememberSitesSearchQuery,
   serializeSitesSearchQuery,
 } from "@/utils/sites-search-context"
-import { useCommunities } from "@/use/use-communities"
-import { usePlace } from "@/use/use-place"
+import { useCommunities } from "@/use-legacy/use-communities"
+import { usePlace } from "@/use-legacy/use-place"
 
 import AdvancedSearchForm from "@/components/Sites/sites-table/AdvancedSearchForm.vue"
 import CommunityCell from "@/components/Sites/sites-table/CommunityCell.vue"
@@ -177,13 +177,15 @@ export default {
       this.persistSearchContext()
 
       const { page, itemsPerPage, sortBy = [], sortDesc = [] } = this.options
-      const order = sortBy.map((key, index) => [key, sortDesc[index] ? "DESC" : "ASC"])
 
       this.loading = true
       placesApi
         .list({
           filters: { ...this.searchQuery, ...this.advancedSearchQuery },
-          order,
+          // An empty list serializes as order[], which the API reads as [null]; send no order instead.
+          ...(sortBy.length > 0 && {
+            order: sortBy.map((key, index) => [key, sortDesc[index] ? "DESC" : "ASC"]),
+          }),
           page,
           perPage: itemsPerPage,
         })

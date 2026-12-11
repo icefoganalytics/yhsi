@@ -447,12 +447,12 @@ import EmptyPhotosCard from "@/components/photos/EmptyPhotosCard.vue"
 
 import DateField from "@/components/DateField.vue"
 import HistoricRecord from "../HistoricRecord.vue"
-import boats from "../../../../controllers/boats"
-import owners from "../../../../controllers/owners"
-import catalogs from "../../../../controllers/catalogs"
+import boats from "../../../../api-legacy/boats"
+import owners from "../../../../api-legacy/owners"
+import catalogs from "../../../../api-legacy/catalogs"
 import { UserRoles } from "../../../../authorization"
-import { useCurrentUser } from "@/use/use-current-user"
-import { useSnack } from "@/use/use-snack"
+import { useCurrentUser } from "@/use-legacy/use-current-user"
+import { useSnack } from "@/use-legacy/use-snack"
 
 export default {
   name: "boatsForm",

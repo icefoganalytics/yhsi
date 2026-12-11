@@ -38,7 +38,7 @@
 <script>
 import AssociationsViewer from "@/components/Sites/site-forms/associations/AssociationsViewer.vue"
 import FirstNationAssociationsViewer from "@/components/Sites/site-forms/associations/FirstNationAssociationsViewer.vue"
-import { usePlace } from "@/use/use-place"
+import { usePlace } from "@/use-legacy/use-place"
 
 export default {
   name: "AssociationsSiteFormViewer",

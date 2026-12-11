@@ -1,15 +1,18 @@
 import db from "@/db/db-client"
 
 // Sequelize models
+import AirCrash from "@/models/air-crash"
+import AirCrashInfoSource from "@/models/air-crash-info-source"
 import PhotoBatchAssociation from "@/models/photo-batch-association"
 import User from "@/models/user"
 import UserSiteAccess from "@/models/user-site-access"
 
-db.addModels([PhotoBatchAssociation, User, UserSiteAccess])
+db.addModels([AirCrash, AirCrashInfoSource, PhotoBatchAssociation, User, UserSiteAccess])
 
+AirCrash.establishScopes()
 User.establishScopes()
 
-export { PhotoBatchAssociation, User, UserSiteAccess }
+export { AirCrash, AirCrashInfoSource, PhotoBatchAssociation, User, UserSiteAccess }
 export { UserRoles, UserStatuses } from "@/models/user"
 
 // Legacy plain models

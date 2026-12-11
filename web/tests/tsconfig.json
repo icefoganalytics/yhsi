@@ -1,11 +1,10 @@
 {
   "extends": "./../tsconfig.json",
   "compilerOptions": {
-    "baseUrl": "./../",
     "types": ["vitest/globals"],
     "paths": {
-      "@/tests/*": ["./tests/*"],
-      "@/*": ["./src/*"]
+      "@/tests/*": ["../tests/*"],
+      "@/*": ["../src/*"]
     }
   },
   "include": ["../src/**/*", "../tests/**/*"]

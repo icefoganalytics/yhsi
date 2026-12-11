@@ -130,7 +130,7 @@
 </template>
 
 <script>
-import people from "../../../controllers/people"
+import people from "../../../api-legacy/people"
 import HistoricRecord from "./HistoricRecord.vue"
 import GenericRecordPhotosCard from "@/components/photos/GenericRecordPhotosCard.vue"
 

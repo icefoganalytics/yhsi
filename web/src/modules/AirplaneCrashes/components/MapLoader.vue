@@ -48,7 +48,7 @@
             <v-col cols="1" />
             <v-col cols="9">
               <v-text-field
-                v-model="lat"
+                v-model="latitude"
                 variant="outlined"
                 density="compact"
                 label="Latitude"
@@ -61,7 +61,7 @@
             <v-col cols="1" />
             <v-col cols="9">
               <v-text-field
-                v-model="long"
+                v-model="longitude"
                 variant="outlined"
                 density="compact"
                 label="Longitude"
@@ -220,14 +220,6 @@ export default {
       lat: 64.0,
       long: -135.0,
     },
-    // modifiableFields: {
-    // 	accuracy: '',
-    // 	inyukon: '',
-    // 	crashlocation: '',
-    // 	lat: 0.0,
-    // 	long: 0.0,
-    // 	Location: '',
-    // },
     //fields for the types of coordinate systems
 
     //Selection vars
@@ -416,15 +408,15 @@ export default {
   },
   computed: {
     siteLocation: function () {
-      return [this.airCrashLocation.lat, this.airCrashLocation.long]
+      return [this.airCrashLocation.latitude, this.airCrashLocation.longitude]
     },
 
     locationDescription: {
       get: function () {
-        return this.airCrashLocation.crashlocation
+        return this.airCrashLocation.crashLocation
       },
       set: function (value) {
-        this.airCrashLocation.crashlocation = value
+        this.airCrashLocation.crashLocation = value
         this.$emit("update:airCrashLocation", this.airCrashLocation)
       },
     },
@@ -439,46 +431,46 @@ export default {
       },
     },
 
-    lat: {
+    latitude: {
       get: function () {
         if (this.selectedSystem.id === 1) {
-          return this.airCrashLocation.lat
+          return this.airCrashLocation.latitude
         }
-        return this.decimalToDMS(this.airCrashLocation.lat, false)
+        return this.decimalToDMS(this.airCrashLocation.latitude, false)
       },
       set: function (val) {
         if (this.selectedSystem.id === 1) {
-          this.airCrashLocation.lat = val
+          this.airCrashLocation.latitude = val
           this.$emit("update:airCrashLocation", this.airCrashLocation)
         } else {
           console.alert("We only implement DD for now")
-          //this.airCrashLocation.lat = this.convertDMSToDD(val, false);
+          //this.airCrashLocation.latitude = this.convertDMSToDD(val, false);
         }
       },
     },
-    long: {
+    longitude: {
       get() {
         if (this.selectedSystem.id === 1) {
-          return this.airCrashLocation.long
+          return this.airCrashLocation.longitude
         }
-        return this.decimalToDMS(this.airCrashLocation.long, true)
+        return this.decimalToDMS(this.airCrashLocation.longitude, true)
       },
       set: function (val) {
         if (this.selectedSystem.id === 1) {
-          this.airCrashLocation.long = val
+          this.airCrashLocation.longitude = val
           this.$emit("update:airCrashLocation", this.airCrashLocation)
         } else {
           console.alert("We only implement DD for now")
-          //this.airCrashLocation.long = this.convertDMSToDD(val, true);
+          //this.airCrashLocation.longitude = this.convertDMSToDD(val, true);
         }
       },
     },
 
     isOutsideYukon: function () {
-      return !inYukon(this.airCrashLocation.lat, this.airCrashLocation.long)
+      return !inYukon(this.airCrashLocation.latitude, this.airCrashLocation.longitude)
     },
     isEmpty: function () {
-      if (this.airCrashLocation.lat && this.airCrashLocation.long) {
+      if (this.airCrashLocation.latitude && this.airCrashLocation.longitude) {
         return false
       }
       return true

@@ -337,8 +337,8 @@
 </template>
 
 <script>
-import catalogs from "@/controllers/catalogs"
-import burials from "@/controllers/burials"
+import catalogs from "@/api-legacy/catalogs"
+import burials from "@/api-legacy/burials"
 import countries from "@/misc/countries"
 import { isFormValid } from "@/utils/is-form-valid"
 

@@ -82,7 +82,7 @@ import { pick } from "lodash"
 
 import FunctionalUsesEditor from "@/components/Sites/site-forms/themes-and-functions/FunctionalUsesEditor.vue"
 import ThemesEditor from "@/components/Sites/site-forms/themes-and-functions/ThemesEditor.vue"
-import { usePlace } from "@/use/use-place"
+import { usePlace } from "@/use-legacy/use-place"
 
 export default {
   name: "ThemesAndFunctions",

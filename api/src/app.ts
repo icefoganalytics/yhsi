@@ -4,7 +4,6 @@ import path from "path"
 import helmet from "helmet"
 
 import {
-  aircrashRouter,
   associationTypesRouter,
   boatsRouter,
   burialsRouter,
@@ -64,7 +63,8 @@ import { enhancedQsDecoder } from "./utils/enhanced-qs-decoder"
 import { configureAuthentication } from "./routes/auth"
 import { RequiresAuthentication } from "./middleware"
 import { authorize } from "./middleware/authorization"
-import CurrentUserController from "./controllers/current-user-controller"
+import { AirCrashes, AirCrashesController, CurrentUserController } from "./controllers"
+import { UserRoles } from "./models"
 
 import * as Sentry from "@sentry/node"
 
@@ -167,7 +167,19 @@ app.use("/api/owner-consent-types", RequiresAuthentication, ownerConsentTypesRou
 app.use("/api/people", RequiresAuthentication, peopleRouter)
 app.use("/api/owners", RequiresAuthentication, ownerRouter)
 app.use("/api/ownership-types", RequiresAuthentication, ownershipTypesRouter)
-app.use("/api/aircrash", RequiresAuthentication, aircrashRouter)
+// The air crash policies check roles; authorize() only requires an active, signed-in user.
+app.get("/api/aircrash", authorize(), AirCrashesController.index)
+app.post("/api/aircrash", authorize(), AirCrashesController.create)
+app.get("/api/aircrash/pdf", authorize(), AirCrashes.GridPdfController.index)
+app.get("/api/aircrash/export", authorize(), AirCrashes.ExportController.index)
+app.get("/api/aircrash/:yacsiNumber", authorize(), AirCrashesController.show)
+app.put("/api/aircrash/:yacsiNumber", authorize(), AirCrashesController.update)
+app.get("/api/aircrash/:yacsiNumber/pdf", authorize(), AirCrashes.PdfController.show)
+app.post(
+  "/api/aircrash/:yacsiNumber/photos/link",
+  authorize([UserRoles.SITE_ADMIN, UserRoles.SITE_EDITOR, UserRoles.ADMINISTRATOR]),
+  AirCrashes.PhotoLinksController.create
+)
 app.use("/api/histories", RequiresAuthentication, historiesRouter)
 app.use("/api/catalogs", RequiresAuthentication, catalogsRouter)
 app.use("/api/photo-owners", RequiresAuthentication, photoOwnersRouter)

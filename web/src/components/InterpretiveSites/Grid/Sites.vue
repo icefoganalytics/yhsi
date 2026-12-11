@@ -15,8 +15,8 @@
 </template>
 
 <script>
-import interpretiveSites from "../../../controllers/interpretive-sites"
-import { useInterpretiveSitesUiState } from "@/use/use-interpretive-sites-ui-state"
+import interpretiveSites from "../../../api-legacy/interpretive-sites"
+import { useInterpretiveSitesUiState } from "@/use-legacy/use-interpretive-sites-ui-state"
 
 export default {
   name: "intSitesGrid",

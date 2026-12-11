@@ -35,7 +35,7 @@
 
 <script>
 import DescriptionsViewer from "@/components/Sites/site-forms/descriptions/DescriptionsViewer.vue"
-import { usePlace } from "@/use/use-place"
+import { usePlace } from "@/use-legacy/use-place"
 
 export default {
   name: "DescriptionViewer",

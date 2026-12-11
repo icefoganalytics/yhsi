@@ -19,7 +19,7 @@
 </template>
 
 <script>
-import api from "@/apis/jurisdiction-types-api"
+import api from "@/api-legacy/jurisdiction-types-api"
 
 export default {
   name: "JurisdictionTypeSelect",

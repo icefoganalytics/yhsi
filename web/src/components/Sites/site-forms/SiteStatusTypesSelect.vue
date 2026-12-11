@@ -20,7 +20,7 @@
 </template>
 
 <script>
-import api from "@/apis/site-status-types-api"
+import api from "@/api-legacy/site-status-types-api"
 
 export default {
   name: "SiteStatusTypesSelect",

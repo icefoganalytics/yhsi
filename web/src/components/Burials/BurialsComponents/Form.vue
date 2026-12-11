@@ -754,8 +754,8 @@
 import GenericRecordPhotosCard from "@/components/photos/GenericRecordPhotosCard.vue"
 import EmptyPhotosCard from "@/components/photos/EmptyPhotosCard.vue"
 
-import burials from "../../../controllers/burials"
-import catalogs from "../../../controllers/catalogs"
+import burials from "../../../api-legacy/burials"
+import catalogs from "../../../api-legacy/catalogs"
 import MembershipDialog from "./Dialogs/MembershipDialog.vue"
 import OccupationDialog from "./Dialogs/OccupationDialog.vue"
 import SourceDialog from "./Dialogs/SourceDialog.vue"
@@ -763,7 +763,7 @@ import KinDialog from "./Dialogs/KinDialog.vue"
 import SiteVisitDialog from "./Dialogs/SiteVisitDialog.vue"
 import countries from "../../../misc/countries"
 import { UserRoles } from "../../../authorization"
-import { useCurrentUser } from "@/use/use-current-user"
+import { useCurrentUser } from "@/use-legacy/use-current-user"
 
 export default {
   name: "BurialComponent",

@@ -1,54 +1,25 @@
 import { computed, reactive, toRefs } from "vue"
 
-import aircrash from "@/controllers/aircrash"
+import airCrashesApi from "@/api/air-crashes-api"
 import { AircraftCrash } from "../models/AircrashModels"
 import { InfoSource } from "../models/InfoSource"
 
-// The airplane crash record open in the crash form, with its pending info source edits.
+// The airplane crash record open in the crash form; info sources are saved as the full list.
 const state = reactive({
   airCrash: new AircraftCrash(),
+  policy: null,
   indexOfSourceBeingEdited: null,
-  deletedSources: [],
 })
 
-const YACSINumber = computed(() => state.airCrash.yacsinumber)
-const infoSources = computed(() => state.airCrash.infoSources.filter((x) => x.status !== "Deleted"))
-const editedInfoSources = computed(() =>
-  state.airCrash.infoSources
-    .filter((x) => x.status === "Edited")
-    .map((x) => ({
-      Type: x.Type,
-      Source: x.Source,
-      YACSINumber: x.YACSINumber,
-      Id: x.Id,
-    }))
-)
-const newInfoSources = computed(() =>
-  state.airCrash.infoSources
-    .filter((x) => x.status === "New")
-    .map((x) => ({
-      Type: x.Type,
-      Source: x.Source,
-      YACSINumber: x.YACSINumber,
-    }))
-)
-const removedInfoSources = computed(() => state.deletedSources)
+const YACSINumber = computed(() => state.airCrash.yacsiNumber)
+const infoSources = computed(() => state.airCrash.infoSources)
 
 function setAirCrash(value) {
   state.airCrash = new AircraftCrash(value)
 }
 
-function deleteInfoSource({ item, index }) {
-  if (state.airCrash.infoSources.length > 0) {
-    if (item.status === "New") {
-      // Never saved, so just drop it.
-      state.airCrash.infoSources.splice(index, 1)
-    } else {
-      item.status = "Deleted"
-      state.deletedSources.push(item)
-      state.airCrash.infoSources.splice(index, 1)
-    }
-  }
+function deleteInfoSource({ index }) {
+  state.airCrash.infoSources.splice(index, 1)
   state.indexOfSourceBeingEdited = null
 }
 
@@ -57,9 +28,6 @@ function upsertInfoSource({ item, index }) {
     const length = state.airCrash.infoSources.push(item)
     state.indexOfSourceBeingEdited = length - 1
   } else {
-    if (!item.status) {
-      item.status = "Edited"
-    }
     state.airCrash.infoSources.splice(index, 1, item)
     state.indexOfSourceBeingEdited = null
   }
@@ -71,37 +39,24 @@ function setEdit(index) {
 
 function addNewSource() {
   const item = new InfoSource({
-    YACSINumber: YACSINumber.value,
-    Source: "",
-    Type: "Reference",
-    status: "New",
+    yacsiNumber: YACSINumber.value,
+    source: "",
+    type: "Reference",
   })
   upsertInfoSource({ item })
 }
 
-async function getAircrashByID(id) {
-  try {
-    const data = await aircrash.getById(id)
-    setAirCrash(data)
-    return new AircraftCrash(data)
-  } catch (error) {
-    console.log(error)
-  }
+async function getAircrashByID(yacsiNumber) {
+  const { airCrash, policy } = await airCrashesApi.get(yacsiNumber)
+  setAirCrash(airCrash)
+  state.policy = policy
+  return state.airCrash
 }
 
 function setEmptyAircrash() {
-  const empty = new AircraftCrash()
-  setAirCrash(empty)
-  return empty
-}
-
-async function saveAirCrash() {
-  try {
-    const saved = await aircrash.save(state.airCrash)
-    setAirCrash(new AircraftCrash(saved))
-  } catch (error) {
-    console.log(error)
-  }
+  setAirCrash()
+  state.policy = null
+  return state.airCrash
 }
 
 export function useAirCrash() {
@@ -109,16 +64,12 @@ export function useAirCrash() {
     ...toRefs(state),
     YACSINumber,
     infoSources,
-    editedInfoSources,
-    newInfoSources,
-    removedInfoSources,
     deleteInfoSource,
     upsertInfoSource,
     setEdit,
     addNewSource,
     getAircrashByID,
     setEmptyAircrash,
-    saveAirCrash,
   }
 }
 

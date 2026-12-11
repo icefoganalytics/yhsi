@@ -22,7 +22,7 @@
 </template>
 
 <script>
-import api from "@/apis/nts-map-sheets-api"
+import api from "@/api-legacy/nts-map-sheets-api"
 
 export default {
   name: "NtsMapSheetSelect",

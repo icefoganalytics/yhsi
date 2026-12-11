@@ -193,7 +193,7 @@
 <script>
 import { YTPLACEHISTORY_URL } from "../../../urls"
 import axios from "axios"
-import { useSnack } from "@/use/use-snack"
+import { useSnack } from "@/use-legacy/use-snack"
 export default {
   name: "historicRecord",
   props: ["historicRecords", "mode", "placeId"],

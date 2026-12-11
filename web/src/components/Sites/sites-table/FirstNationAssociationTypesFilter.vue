@@ -21,7 +21,7 @@
 <script>
 import { isEmpty } from "lodash"
 
-import api from "@/apis/first-nation-association-types-api"
+import api from "@/api-legacy/first-nation-association-types-api"
 
 import restorableFilterMixin from "@/components/Sites/sites-table/restorable-filter-mixin"
 

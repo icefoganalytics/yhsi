@@ -204,7 +204,7 @@ import CommunitySelect from "@/components/Sites/site-forms/CommunitySelect.vue"
 import CoordinateDeterminationTypesSelect from "@/components/Sites/site-forms/CoordinateDeterminationTypesSelect.vue"
 import CoordinateField from "@/components/CoordinateField.vue"
 import NtsMapSheetSelect from "@/components/Sites/site-forms/NtsMapSheetSelect.vue"
-import { usePlace } from "@/use/use-place"
+import { usePlace } from "@/use-legacy/use-place"
 
 export default {
   name: "Location",

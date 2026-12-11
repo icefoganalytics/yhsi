@@ -19,7 +19,7 @@
 </template>
 
 <script>
-import api from "@/apis/ownership-types-api"
+import api from "@/api-legacy/ownership-types-api"
 
 export default {
   name: "OwnershipTypesSelect",

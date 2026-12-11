@@ -21,7 +21,7 @@
 </template>
 
 <script>
-import api from "@/apis/functional-types-api"
+import api from "@/api-legacy/functional-types-api"
 
 export default {
   name: "FunctionalTypeSelect",

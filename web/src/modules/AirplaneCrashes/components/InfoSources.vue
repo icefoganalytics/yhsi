@@ -10,7 +10,7 @@
           :key="`nl-${index}`"
         >
           <v-list-item>
-            <v-list-item-title v-if="!isBeingEdited(index)">{{ item.Source }}</v-list-item-title>
+            <v-list-item-title v-if="!isBeingEdited(index)">{{ item.source }}</v-list-item-title>
             <!-- Start of Editing -->
             <v-form
               v-model="validSource"
@@ -147,8 +147,6 @@ export default {
     const {
       indexOfSourceBeingEdited,
       infoSources,
-      editedInfoSources,
-      removedInfoSources,
       addNewSource,
       deleteInfoSource,
       upsertInfoSource,
@@ -157,8 +155,6 @@ export default {
     return {
       indexOfSourceBeingEdited,
       infoSources,
-      editedInfoSources,
-      removedInfoSources,
       addNewSource,
       deleteInfoSource,
       upsertInfoSource,
@@ -202,20 +198,20 @@ export default {
       return this.indexOfSourceBeingEdited === index
     },
     doEditSource(item, index) {
-      this.sourceText = item.Source
+      this.sourceText = item.source
       this.setEdit(index)
     },
 
     cancelEdit(item, index) {
-      if (item.status == "New") {
+      if (!item.id && !item.source) {
         this.deleteInfoSource({ item, index })
       }
       this.setEdit(null)
     },
 
     saveSource(item, index) {
-      if (item.Source !== this.sourceText) {
-        item.Source = this.sourceText
+      if (item.source !== this.sourceText) {
+        item.source = this.sourceText
         this.upsertInfoSource({ item, index })
       }
       this.sourceText = ""

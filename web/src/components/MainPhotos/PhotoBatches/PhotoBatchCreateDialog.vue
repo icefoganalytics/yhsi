@@ -47,9 +47,9 @@
 <script>
 import axios from "axios"
 
-import { useCurrentUser } from "@/use/use-current-user"
-import { usePhotosUiState } from "@/use/use-photos-ui-state"
-import { useSnack } from "@/use/use-snack"
+import { useCurrentUser } from "@/use-legacy/use-current-user"
+import { usePhotosUiState } from "@/use-legacy/use-photos-ui-state"
+import { useSnack } from "@/use-legacy/use-snack"
 import { isFormValid } from "@/utils/is-form-valid"
 
 import { PHOTO_BATCH_URL } from "../../../urls"

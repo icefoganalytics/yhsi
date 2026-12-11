@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from "vue-router"
 
 import { UserRoles } from "@/authorization"
-import { useCurrentUser } from "@/use/use-current-user"
+import { useCurrentUser } from "@/use-legacy/use-current-user"
 
 // new Style router imports
 import aircrashRoutes from "@/modules/AirplaneCrashes/router/AircrashRouter.js"

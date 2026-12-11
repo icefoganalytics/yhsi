@@ -22,7 +22,7 @@
 <script>
 import { isEmpty } from "lodash"
 
-import api from "@/apis/first-nations-api"
+import api from "@/api-legacy/first-nations-api"
 
 import restorableFilterMixin from "@/components/Sites/sites-table/restorable-filter-mixin"
 

@@ -141,7 +141,7 @@ import { pick } from "lodash"
 
 import OwnershipsEditor from "@/components/Sites/site-forms/legal-and-zoning/OwnershipsEditor.vue"
 import PreviousOwnershipsEditor from "@/components/Sites/site-forms/legal-and-zoning/PreviousOwnershipsEditor.vue"
-import { usePlace } from "@/use/use-place"
+import { usePlace } from "@/use-legacy/use-place"
 
 export default {
   name: "LegalAndZoning",

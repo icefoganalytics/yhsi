@@ -21,9 +21,9 @@
 </template>
 
 <script>
-import owners from "../../../controllers/owners"
+import owners from "../../../api-legacy/owners"
 
-import { useBoatsUiState } from "@/use/use-boats-ui-state"
+import { useBoatsUiState } from "@/use-legacy/use-boats-ui-state"
 
 export default {
   name: "boatsGrid",

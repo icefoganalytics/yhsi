@@ -486,7 +486,7 @@ import { yukonPolygon } from "../misc/yukon_territory_polygon"
 import proj4 from "proj4"
 import { YTPLACE_URL, STATIC_URL } from "../urls"
 import axios from "axios"
-import catalogs from "../controllers/catalogs"
+import catalogs from "../api-legacy/catalogs"
 import _ from "lodash"
 const utmVar = new utmObj()
 /* eslint-enable */

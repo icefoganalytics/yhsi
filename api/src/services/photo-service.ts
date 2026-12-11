@@ -1,6 +1,8 @@
 import _ from "lodash"
 
 import dbLegacy from "@/db/db-client-legacy"
+import { AirCrash } from "@/models"
+import logger from "@/utils/logger"
 
 import { QueryStatement, SortStatement } from "./"
 import { Photo, PHOTO_FIELDS, SavedFilter } from "../data"
@@ -287,14 +289,29 @@ export class PhotoService {
       })
   }
 
-  async getAircrashAssociations(id: string): Promise<any> {
-    return dbLegacy("aircrash.photo as PH")
-      .where("PH.photo_RowId", id)
-      .join("aircrash.aircrash as A", "A.yacsinumber", "=", "PH.yacsinumber")
-      .select(["A.yacsinumber", "A.aircraftRegistration", "A.aircraftType"])
-      .catch(() => {
-        return undefined
+  // Like the other get*Associations methods, returns undefined when the lookup fails, since the
+  // photo router awaits it without a try/catch.
+  async getAircrashAssociations(
+    id: string
+  ): Promise<
+    Pick<AirCrash, "yacsiNumber" | "aircraftType" | "aircraftRegistration">[] | undefined
+  > {
+    try {
+      const photoLinks = await dbLegacy("AirCrash.Photo")
+        .where("Photo_RowID", id)
+        .select<{ YACSINumber: string }[]>("YACSINumber")
+      if (photoLinks.length === 0) return []
+
+      const airCrashes = await AirCrash.findAll({
+        where: { yacsiNumber: photoLinks.map(({ YACSINumber }) => YACSINumber) },
       })
+      return airCrashes.map((airCrash) =>
+        _.pick(airCrash, ["yacsiNumber", "aircraftType", "aircraftRegistration"])
+      )
+    } catch (error) {
+      logger.error(`Error fetching photo airplane crash associations: ${error}`, { error })
+      return undefined
+    }
   }
 
   async getPeopleAssociations(id: string): Promise<any> {

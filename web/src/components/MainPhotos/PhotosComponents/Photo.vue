@@ -275,7 +275,7 @@
 <script>
 import Accordion from "../Accordion.vue"
 import axios from "axios"
-import { api } from "../../../controllers/config"
+import { api } from "../../../api-legacy/config"
 import { STATIC_URL } from "../../../urls"
 
 export default {

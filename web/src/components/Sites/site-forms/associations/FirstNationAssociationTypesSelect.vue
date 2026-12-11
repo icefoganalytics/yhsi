@@ -18,7 +18,7 @@
 </template>
 
 <script>
-import api from "@/apis/first-nation-association-types-api"
+import api from "@/api-legacy/first-nation-association-types-api"
 
 export default {
   name: "FirstNationAssociationTypesSelect",

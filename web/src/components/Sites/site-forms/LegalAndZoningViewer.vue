@@ -136,7 +136,7 @@
 <script>
 import OwnershipsViewer from "@/components/Sites/site-forms/legal-and-zoning/OwnershipsViewer.vue"
 import PreviousOwnershipsViewer from "@/components/Sites/site-forms/legal-and-zoning/PreviousOwnershipsViewer.vue"
-import { usePlace } from "@/use/use-place"
+import { usePlace } from "@/use-legacy/use-place"
 
 export default {
   name: "LegalAndZoningViewer",

@@ -395,8 +395,8 @@ import DateField from "@/components/DateField.vue"
 import MaintainerList from "../InterpetiveSiteComponents/MaintainerList.vue"
 import DeleteDialog from "./DeleteDialog.vue"
 import DocumentHandler from "./DocumentHandler.vue"
-import catalogs from "../../../controllers/catalogs"
-import interpretiveSites from "../../../controllers/interpretive-sites"
+import catalogs from "../../../api-legacy/catalogs"
+import interpretiveSites from "../../../api-legacy/interpretive-sites"
 export default {
   props: ["type", "Site", "data", "mode", "dataToEdit"],
   emits: ["deletedAsset", "gridAssetAdded", "newAsset", "gridAssetEdited", "editAsset"],

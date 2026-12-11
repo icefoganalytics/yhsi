@@ -16,7 +16,7 @@
               variant="outlined"
               density="compact"
               hide-details
-              label="Search YASCI"
+              label="Search YACSI number, aircraft type, or registration"
               v-model="search"
               class="mr-5"
               v-on:update:model-value="crashsiteSearchChange()"
@@ -99,9 +99,9 @@
             :items-per-page-options="[10, 30, 50, 100]"
             class="clickable-row"
           >
-            <template v-slot:item.crashlocation="{ item }">
+            <template v-slot:item.crashLocation="{ item }">
               <div style="width: 200px">
-                {{ item.crashlocation }}
+                {{ item.crashLocation }}
               </div>
             </template>
           </v-data-table-server>
@@ -114,56 +114,49 @@
 <script>
 import downloadCsv from "@/utils/dataToCsv"
 import _ from "lodash"
-import aircrash from "@/controllers/aircrash"
+import airCrashesApi from "@/api/air-crashes-api"
+
+const NUMERIC_WHERE_KEYS = ["soulsOnBoard", "injuries", "fatalities"]
+
 export default {
   name: "aircrash-list",
   components: {},
   data: () => ({
-    route: "",
     loading: false,
     crashsites: [],
     search: "",
     headers: [
-      { title: "YACSI Number", key: "yacsinumber" },
-      { title: "Crash Date", key: "crashdate" },
-      { title: "Aircraft Type", key: "aircrafttype" },
-      { title: "Aircraft Registration", key: "aircraftregistration" },
+      { title: "YACSI Number", key: "yacsiNumber" },
+      { title: "Crash Date", key: "crashDate" },
+      { title: "Aircraft Type", key: "aircraftType" },
+      { title: "Aircraft Registration", key: "aircraftRegistration" },
       { title: "Country of Registration", key: "nation" },
-      { title: "Registration Type", key: "militarycivilian" },
-      { title: "Location Description", key: "crashlocation" },
-      { title: "Pilot First Name", key: "pilotfirstname" },
-      { title: "Pilot Last Name", key: "pilotlastname" },
-      { title: "Souls Onboard", key: "soulsonboard" },
+      { title: "Registration Type", key: "militaryCivilian" },
+      { title: "Location Description", key: "crashLocation" },
+      { title: "Pilot First Name", key: "pilotFirstName" },
+      { title: "Pilot Last Name", key: "pilotLastName" },
+      { title: "Souls Onboard", key: "soulsOnBoard" },
       { title: "Injuries", key: "injuries" },
       { title: "Fatalities", key: "fatalities" },
     ],
     //table options
-    page: 1,
-    pageCount: 6,
     totalLength: 0,
     options: { itemsPerPage: 50 },
     filterOptions: [
-      { name: "Crash Date", value: "", dataAccess: "crashdate" },
-      { name: "Maker", value: "", dataAccess: "aircrafttype" },
+      { name: "Crash Date", value: "", dataAccess: "crashDate" },
+      { name: "Maker", value: "", dataAccess: "aircraftType" },
       {
         name: "Aircraft Registration",
         value: "",
-        dataAccess: "aircraftregistration",
+        dataAccess: "aircraftRegistration",
       },
       { name: "Country of Registration", value: "", dataAccess: "nation" },
-      { name: "Registration Type", value: "", dataAccess: "militarycivilian" },
+      { name: "Registration Type", value: "", dataAccess: "militaryCivilian" },
       { name: "Pilot", value: "", dataAccess: "pilot" },
-      { name: "Souls Onboard", value: "", dataAccess: "soulsonboard" },
+      { name: "Souls Onboard", value: "", dataAccess: "soulsOnBoard" },
       { name: "Injuries", value: "", dataAccess: "injuries" },
       { name: "Fatalities", value: "", dataAccess: "fatalities" },
     ],
-    selectedItem: 1,
-    items: [
-      { text: "Real-Time", icon: "mdi-clock" },
-      { text: "Audience", icon: "mdi-account" },
-      { text: "Conversions", icon: "mdi-flag" },
-    ],
-    aircrashesData: [],
     loadingPdf: false,
     loadingExport: false,
   }),
@@ -175,55 +168,60 @@ export default {
       this.getDataFromApi()
     }, 400),
     updateOptions({ page, itemsPerPage, sortBy }) {
-      this.options = {
-        page,
-        itemsPerPage,
-        sortBy: sortBy.map((s) => s.key),
-        sortDesc: sortBy.map((s) => s.order === "desc"),
-      }
+      this.options = { page, itemsPerPage, sortBy }
     },
     handleClick(_event, { item: value }) {
       //Redirects the user to the airplane form component
       this.$router.push({
         name: "airplaneView",
-        params: { crashID: value.yacsinumber },
+        params: { crashID: value.yacsiNumber },
       })
+    },
+    buildQuery() {
+      const where = {}
+      const filters = {}
+
+      const search = this.search?.trim()
+      if (search) filters.search = search
+
+      for (const { dataAccess, value } of this.filterOptions) {
+        const trimmed = typeof value === "string" ? value.trim() : value
+        if (trimmed === null || trimmed === undefined || trimmed === "") continue
+
+        if (NUMERIC_WHERE_KEYS.includes(dataAccess)) {
+          where[dataAccess] = Number(trimmed)
+        } else {
+          filters[dataAccess] = trimmed
+        }
+      }
+
+      const { sortBy = [] } = this.options
+      const order =
+        sortBy.length > 0
+          ? sortBy.map(({ key, order }) => [key, order === "desc" ? "DESC" : "ASC"])
+          : [["yacsiNumber", "ASC"]]
+
+      return { where, filters, order }
     },
     async getDataFromApi() {
       this.loading = true
-      let { page, itemsPerPage, sortBy, sortDesc } = this.options
+      let { page, itemsPerPage } = this.options
       page = page > 0 ? page : 1
       itemsPerPage = itemsPerPage === undefined ? 10 : itemsPerPage
-      let textToMatch = this.search
-      const prefilters = {}
-      this.filterOptions.map((x) => {
-        prefilters[x.dataAccess] = x.value
-      })
 
-      let data = await aircrash.get(
-        page,
-        itemsPerPage,
-        textToMatch,
-        sortBy ? sortBy[0] : undefined,
-        sortDesc && sortDesc[0] ? "desc" : "asc",
-        prefilters.crashdate,
-        prefilters.aircrafttype,
-        prefilters.aircraftregistration,
-        prefilters.nation,
-        prefilters.militarycivilian,
-        prefilters.crashlocation,
-        prefilters.pilot,
-        prefilters.soulsonboard,
-        prefilters.injuries,
-        prefilters.fatalities
-      )
-      console.log(data.body.length)
-      this.crashsites = data.body
-      this.totalLength = data.count
-      this.crashsites.map((x) => {
-        x.crashdate = this.formatDate(x.crashdate)
-      })
-      this.loading = false
+      try {
+        const { airCrashes, totalCount } = await airCrashesApi.list({
+          ...this.buildQuery(),
+          page,
+          perPage: itemsPerPage,
+        })
+        this.crashsites = airCrashes.map((x) => ({ ...x, crashDate: this.formatDate(x.crashDate) }))
+        this.totalLength = totalCount
+      } catch (error) {
+        console.error(error)
+      } finally {
+        this.loading = false
+      }
     },
     formatDate(date) {
       if (!date) return null
@@ -231,83 +229,34 @@ export default {
       const [year, month, day] = date.split("-")
       return `${month}/${day}/${year}`
     },
-    //if its needed
-    getPilot(name, lastname) {
-      if (!name || !lastname) return ""
-
-      return `${name}, ${lastname}`
-    },
     async exportData() {
       this.loadingExport = true
-      let { sortBy = [], sortDesc = [] } = this.options
-      let textToMatch = this.search
-      const prefilters = {}
-      this.filterOptions.map((x) => {
-        prefilters[x.dataAccess] = x.value
-      })
-
-      let data = await aircrash.getExport(
-        textToMatch,
-        sortBy[0] ? sortBy[0] : "YACSINumber",
-        sortDesc[0] ? "desc" : "asc",
-        prefilters.crashdate,
-        prefilters.aircrafttype,
-        prefilters.aircraftregistration,
-        prefilters.nation,
-        prefilters.militarycivilian,
-        prefilters.crashlocation,
-        prefilters.pilot,
-        prefilters.soulsonboard,
-        prefilters.injuries,
-        prefilters.fatalities
-      )
-      downloadCsv(data, "aircrashes")
-      this.loadingExport = false
+      try {
+        const csv = await airCrashesApi.downloadCsv({ ...this.buildQuery(), perPage: -1 })
+        downloadCsv(csv, "aircrashes")
+      } catch (error) {
+        console.error(error)
+      } finally {
+        this.loadingExport = false
+      }
     },
     async downloadPdf() {
       this.loadingPdf = true
-      let { sortBy = [], sortDesc = [] } = this.options
-      let textToMatch = this.search
-      const prefilters = {}
-      this.filterOptions.map((x) => {
-        prefilters[x.dataAccess] = x.value
-      })
-
-      let res = await aircrash.getGridPdf(
-        textToMatch,
-        sortBy[0] ? sortBy[0] : "YACSINumber",
-        sortDesc[0] ? "desc" : "asc",
-        prefilters.crashdate,
-        prefilters.aircrafttype,
-        prefilters.aircraftregistration,
-        prefilters.nation,
-        prefilters.militarycivilian,
-        prefilters.crashlocation,
-        prefilters.pilot,
-        prefilters.soulsonboard,
-        prefilters.injuries,
-        prefilters.fatalities
-      )
-      let blob = new Blob([res], { type: "application/octetstream" })
-      let url = window.URL || window.webkitURL
-      let link = url.createObjectURL(blob)
-      let a = document.createElement("a")
-      a.setAttribute("download", "Aircrashes.pdf")
-      a.setAttribute("href", link)
-      document.body.appendChild(a)
-      a.click()
-      document.body.removeChild(a)
-      this.loadingPdf = false
-    },
-    filterPilot(data, filter) {
-      let { pilotfirstname, pilotlastname } = data
-      if (!pilotfirstname && !pilotlastname) return false
-
-      if (pilotfirstname.toLowerCase().includes(filter.toLowerCase())) return true
-
-      if (pilotlastname.toLowerCase().includes(filter.toLowerCase())) return true
-
-      return false
+      try {
+        const blob = await airCrashesApi.downloadGridPdf({ ...this.buildQuery(), perPage: -1 })
+        const url = window.URL || window.webkitURL
+        const link = url.createObjectURL(blob)
+        const a = document.createElement("a")
+        a.setAttribute("download", "Aircrashes.pdf")
+        a.setAttribute("href", link)
+        document.body.appendChild(a)
+        a.click()
+        document.body.removeChild(a)
+      } catch (error) {
+        console.error(error)
+      } finally {
+        this.loadingPdf = false
+      }
     },
   },
   computed: {
@@ -316,7 +265,6 @@ export default {
     },
   },
   watch: {
-    /* eslint-disable */
     options: {
       handler() {
         this.getDataFromApi()

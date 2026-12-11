@@ -148,8 +148,8 @@ import SiteStatusTypesSelect from "@/components/Sites/site-forms/SiteStatusTypes
 import StatuteSelect from "@/components/Sites/site-forms/management/StatuteSelect.vue"
 import ThemesViewer from "@/components/Sites/site-change-request/ThemesViewer.vue"
 import WebLinksViewer from "@/components/Sites/site-change-request/WebLinksViewer.vue"
-import { usePlace } from "@/use/use-place"
-import { usePlaceEdit } from "@/use/use-place-edit"
+import { usePlace } from "@/use-legacy/use-place"
+import { usePlaceEdit } from "@/use-legacy/use-place-edit"
 
 const FIELD_TYPES = Object.freeze([
   // Summary Form Fields

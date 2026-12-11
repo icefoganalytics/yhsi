@@ -340,8 +340,8 @@
 
 <script>
 import HistoricRecord from "../HistoricRecord.vue"
-import owners from "../../../../controllers/owners"
-import boats from "../../../../controllers/boats"
+import owners from "../../../../api-legacy/owners"
+import boats from "../../../../api-legacy/boats"
 export default {
   name: "ownerForm",
   components: { HistoricRecord },

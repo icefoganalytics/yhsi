@@ -104,7 +104,7 @@
               </div>
               <div v-if="record === 'aircrash'">
                 <v-text-field
-                  v-model="selectedRecord.yacsinumber"
+                  v-model="selectedRecord.yacsiNumber"
                   label="YACSI Number"
                   class="mx-3"
                   readonly
@@ -113,7 +113,7 @@
                   bg-color="white"
                 ></v-text-field>
                 <v-text-field
-                  v-model="selectedRecord.aircrafttype"
+                  v-model="selectedRecord.aircraftType"
                   label="Aircraft Type"
                   class="mx-3"
                   readonly
@@ -122,8 +122,8 @@
                   bg-color="white"
                 ></v-text-field>
                 <v-text-field
-                  v-model="selectedRecord.aircrafttype"
-                  label="Aircraft Type"
+                  v-model="selectedRecord.aircraftRegistration"
+                  label="Aircraft Registration"
                   class="mx-3"
                   readonly
                   density="compact"
@@ -223,14 +223,15 @@
 import axios from "axios"
 import { isNil } from "lodash"
 
+import airCrashesApi from "@/api/air-crashes-api"
 import placesApi from "@/api/places-api"
-import { useCurrentUser } from "@/use/use-current-user"
-import { useSnack } from "@/use/use-snack"
+import { useCurrentUser } from "@/use-legacy/use-current-user"
+import { useSnack } from "@/use-legacy/use-snack"
 import { recordPhotosLinkUrl } from "@/utils/record-photos-link-url"
 
 import { YTPLACE_URL } from "../../urls"
 
-import { api } from "../../controllers/config"
+import { api } from "../../api-legacy/config"
 
 export default {
   props: {
@@ -321,14 +322,10 @@ export default {
     async searchAircrash(query) {
       try {
         this.loading = true
-        const response = await api.get(`/aircrash`, {
-          params: {
-            textToMatch: query,
-          },
-        })
+        const { airCrashes } = await airCrashesApi.list({ filters: { search: query }, perPage: 20 })
 
-        this.items = response.data.body.map((item) => ({
-          text: item.yacsinumber + " " + item.aircrafttype + " (" + item.aircraftregistration + ")",
+        this.items = airCrashes.map((item) => ({
+          text: item.yacsiNumber + " " + item.aircraftType + " (" + item.aircraftRegistration + ")",
           value: item,
         }))
       } catch (error) {
@@ -483,7 +480,7 @@ export default {
           id = this.selectedRecord.Id
           break
         case "aircrash":
-          id = this.selectedRecord.yacsinumber
+          id = this.selectedRecord.yacsiNumber
           break
         case "ytplace":
           id = this.selectedRecord.id

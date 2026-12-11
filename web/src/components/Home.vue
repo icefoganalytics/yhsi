@@ -3,7 +3,7 @@
 </template>
 
 <script>
-import { useCurrentUser } from "../use/use-current-user"
+import { useCurrentUser } from "../use-legacy/use-current-user"
 
 export default {
   name: "Home",

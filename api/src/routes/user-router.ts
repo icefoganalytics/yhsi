@@ -7,8 +7,7 @@ import { ISSUER_BASE_URL, CLIENT_ID, AUTH_DB_CONNECTION } from "../config"
 import { ReturnValidationErrors } from "../middleware"
 import { User, UserRoles } from "@/models"
 import { authorize } from "../middleware/authorization"
-import UsersController from "@/controllers/users-controller"
-import UserSiteAccessesController from "@/controllers/user-site-accesses-controller"
+import { UserSiteAccessesController, UsersController } from "@/controllers"
 
 export const userRouter = express.Router()
 

@@ -33,7 +33,7 @@
 </template>
 
 <script>
-import { useSnack } from "@/use/use-snack"
+import { useSnack } from "@/use-legacy/use-snack"
 
 export default {
   setup() {

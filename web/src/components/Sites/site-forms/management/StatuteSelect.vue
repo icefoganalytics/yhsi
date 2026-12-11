@@ -21,7 +21,7 @@
 <script>
 import { isEmpty } from "lodash"
 
-import api from "@/apis/statutes-api"
+import api from "@/api-legacy/statutes-api"
 
 export default {
   name: "StatuteSelect",

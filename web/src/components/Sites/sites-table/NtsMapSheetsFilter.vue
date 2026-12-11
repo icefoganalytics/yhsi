@@ -22,7 +22,7 @@
 <script>
 import { isEmpty } from "lodash"
 
-import api from "@/apis/nts-map-sheets-api"
+import api from "@/api-legacy/nts-map-sheets-api"
 
 import restorableFilterMixin from "@/components/Sites/sites-table/restorable-filter-mixin"
 

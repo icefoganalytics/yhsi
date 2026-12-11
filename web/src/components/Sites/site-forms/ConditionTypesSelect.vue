@@ -20,7 +20,7 @@
 </template>
 
 <script>
-import api from "@/apis/condition-types-api"
+import api from "@/api-legacy/condition-types-api"
 
 export default {
   name: "ConditionTypesSelect",

@@ -49,7 +49,7 @@
 </template>
 
 <script>
-import catalogs from "../../../../controllers/catalogs"
+import catalogs from "../../../../api-legacy/catalogs"
 import { isFormValid } from "@/utils/is-form-valid"
 
 export default {

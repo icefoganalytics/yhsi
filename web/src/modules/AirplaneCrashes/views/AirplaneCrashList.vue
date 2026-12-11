@@ -56,6 +56,7 @@
             </v-menu>
 
             <v-btn
+              v-if="userIsEditor"
               color="primary"
               class="my-0 mr-2"
               style="height: 40px"
@@ -115,12 +116,18 @@
 import downloadCsv from "@/utils/dataToCsv"
 import _ from "lodash"
 import airCrashesApi from "@/api/air-crashes-api"
+import { UserRoles } from "@/authorization"
+import { useCurrentUser } from "@/use-legacy/use-current-user"
 
 const NUMERIC_WHERE_KEYS = ["soulsOnBoard", "injuries", "fatalities"]
 
 export default {
   name: "aircrash-list",
   components: {},
+  setup() {
+    const { userInRole } = useCurrentUser()
+    return { userInRole }
+  },
   data: () => ({
     loading: false,
     crashsites: [],
@@ -262,6 +269,9 @@ export default {
   computed: {
     filteredData() {
       return this.crashsites
+    },
+    userIsEditor() {
+      return this.userInRole([UserRoles.AIRPLANE_CRASH_EDITOR])
     },
   },
   watch: {

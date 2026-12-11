@@ -4,7 +4,10 @@ const routes = [
     path: "",
     name: "airplane",
     component: () => import("../views/AirplaneCrashList.vue"),
-    meta: { requiresAuth: true, authorize: [UserRoles.AIRPLANE_CRASH_EDITOR] },
+    meta: {
+      requiresAuth: true,
+      authorize: [UserRoles.AIRPLANE_CRASH_EDITOR, UserRoles.AIRPLANE_CRASH_VIEWER],
+    },
   },
   {
     path: "view/:crashID",
@@ -15,7 +18,7 @@ const routes = [
     },
     meta: {
       requiresAuth: true,
-      authorize: [UserRoles.AIRPLANE_CRASH_EDITOR],
+      authorize: [UserRoles.AIRPLANE_CRASH_EDITOR, UserRoles.AIRPLANE_CRASH_VIEWER],
     },
   },
   {

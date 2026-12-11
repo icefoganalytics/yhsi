@@ -52,6 +52,13 @@
                   bg-color="white"
                   :rules="requiredRules"
                 />
+                <RecordStatusTypesSelect
+                  v-model="place.recordStatus"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
+                  :rules="requiredNumRules"
+                />
               </v-col>
 
               <v-col
@@ -63,7 +70,6 @@
                   density="compact"
                   variant="outlined"
                   bg-color="white"
-                  :rules="requiredNumRules"
                 />
               </v-col>
 
@@ -76,7 +82,6 @@
                   density="compact"
                   variant="outlined"
                   bg-color="white"
-                  :rules="requiredNumRules"
                 />
               </v-col>
               <v-col
@@ -101,7 +106,6 @@
                   density="compact"
                   variant="outlined"
                   bg-color="white"
-                  :rules="requiredNumRules"
                 />
               </v-col>
               <v-col
@@ -114,7 +118,6 @@
                   density="compact"
                   variant="outlined"
                   bg-color="white"
-                  :rules="requiredNumRules"
                 />
               </v-col>
               <v-col
@@ -127,7 +130,6 @@
                   density="compact"
                   variant="outlined"
                   bg-color="white"
-                  :rules="requiredNumRules"
                 />
               </v-col>
               <v-col
@@ -140,7 +142,6 @@
                   density="compact"
                   variant="outlined"
                   bg-color="white"
-                  :rules="requiredNumRules"
                 />
               </v-col>
               <v-col
@@ -153,7 +154,6 @@
                   density="compact"
                   variant="outlined"
                   bg-color="white"
-                  :rules="requiredNumRules"
                 />
               </v-col>
               <v-col
@@ -165,7 +165,6 @@
                   density="compact"
                   variant="outlined"
                   bg-color="white"
-                  :rules="requiredNumRules"
                 />
               </v-col>
               <v-col
@@ -177,7 +176,6 @@
                   density="compact"
                   variant="outlined"
                   bg-color="white"
-                  :rules="requiredNumRules"
                 />
               </v-col>
 
@@ -219,7 +217,6 @@
                   density="compact"
                   variant="outlined"
                   bg-color="white"
-                  :rules="requiredNumRules"
                 />
                 <StatuteSelect
                   v-model="place.statute2Id"
@@ -227,7 +224,6 @@
                   density="compact"
                   variant="outlined"
                   bg-color="white"
-                  :rules="requiredNumRules"
                 />
               </v-col>
             </v-row>
@@ -262,6 +258,7 @@ import OwnerConsentTypeSelect from "./site-forms/management/OwnerConsentTypeSele
 import StatuteSelect from "./site-forms/management/StatuteSelect.vue"
 import CategoryTypesSelect from "./site-forms/CategoryTypesSelect.vue"
 import CommunitySelect from "./site-forms/CommunitySelect.vue"
+import RecordStatusTypesSelect from "./site-forms/RecordStatusTypesSelect.vue"
 import SiteStatusTypesSelect from "./site-forms/SiteStatusTypesSelect.vue"
 import CoordinateDeterminationTypesSelect from "./site-forms/CoordinateDeterminationTypesSelect.vue"
 import CoordinateField from "@/components/CoordinateField.vue"
@@ -279,6 +276,7 @@ export default {
     StatuteSelect,
     CategoryTypesSelect,
     CommunitySelect,
+    RecordStatusTypesSelect,
     SiteStatusTypesSelect,
     CoordinateDeterminationTypesSelect,
   },
@@ -297,6 +295,7 @@ export default {
       category: null,
       communityId: null,
       siteStatus: null,
+      recordStatus: null,
       floorCondition: null,
       wallCondition: null,
       doorCondition: null,

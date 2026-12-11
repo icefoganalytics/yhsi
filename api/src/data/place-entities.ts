@@ -6,6 +6,7 @@ export const PLACE_FIELDS = [
   "statuteId",
   "statute2Id",
   "recognitionDate",
+  "recordStatus",
   "ownerConsent",
   "category",
   "isPubliclyAccessible",

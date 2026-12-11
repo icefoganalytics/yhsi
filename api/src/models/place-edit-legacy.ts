@@ -62,6 +62,7 @@ export class PlaceEdit {
   primaryName?: string
   recognitionDate?: Date
   recordJSON?: string
+  recordStatus?: number
   records?: string
   resourceType?: string
   revisionLogJSON?: string
@@ -146,6 +147,7 @@ export class PlaceEdit {
     "primaryName",
     "recognitionDate",
     "recordJSON",
+    "recordStatus",
     "records",
     "resourceType",
     "revisionLogJSON",

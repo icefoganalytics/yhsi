@@ -109,7 +109,7 @@ export class PlaceService {
   async getRegisterAll(skip: number, take: number): Promise<Array<any>> {
     return dbLegacy("place")
       .select([...REGISTER_FIELDS, "PH.ThumbFile", "PH.caption"])
-      .join("community", "community.id", "place.communityid")
+      .leftJoin("community", "community.id", "place.communityid")
       .joinRaw(
         `outer apply (
 					select top 1 photo.ThumbFile, photo.caption
@@ -161,7 +161,7 @@ export class PlaceService {
   async searchRegister(searchTerm: string, skip: number, take: number): Promise<Array<any>> {
     const query = dbLegacy("place")
       .select([...REGISTER_FIELDS, "PH.ThumbFile", "PH.caption"])
-      .join("community", "community.id", "place.communityid")
+      .leftJoin("community", "community.id", "place.communityid")
       .joinRaw(
         `outer apply (
 					select top 1 photo.ThumbFile, photo.caption
@@ -270,7 +270,7 @@ export class PlaceService {
 
   async getRegisterById(id: number): Promise<any | undefined> {
     return dbLegacy("place")
-      .join("community", "community.id", "place.communityid")
+      .leftJoin("community", "community.id", "place.communityid")
       .select(REGISTER_FIELDS)
       .where({ "place.id": id })
       .where({ showInRegister: true })
@@ -284,7 +284,7 @@ export class PlaceService {
   async addPlace(item: Place, currentUser: User): Promise<Place | undefined> {
     const result = await dbLegacy("place").insert(item).returning<Place[]>("*")
 
-    this.placeEditService.create({
+    await this.placeEditService.create({
       ...item,
       PlaceId: result[0].id,
       editorUserId: currentUser.id,
@@ -464,11 +464,11 @@ export class PlaceService {
         excludingConstructionPeriodValues(base: Knex.QueryInterface, value: any) {
           return base.whereNotIn("[ConstructionPeriod].[Type]", withoutNulls(value))
         },
-        includingRecordStatusIds(_base: Knex.QueryInterface, _value: any) {
-          return _base
+        includingRecordStatusIds(base: Knex.QueryInterface, value: number[]) {
+          return base.whereIn("RecordStatus", value)
         },
-        excludingRecordStatusIds(_base: Knex.QueryInterface, _value: any) {
-          return _base
+        excludingRecordStatusIds(base: Knex.QueryInterface, value: (number | null)[]) {
+          return base.whereNotIn("RecordStatus", withoutNulls(value))
         },
         includingSiteStatusIds(base: Knex.QueryInterface, value: any) {
           return base.whereIn("SiteStatus", value)

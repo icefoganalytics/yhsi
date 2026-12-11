@@ -7,7 +7,8 @@ type LegacyPlaceAttributes = {
   PrimaryName?: string
   YHSIId?: string
   NTSMapSheet?: string | null
-  CommunityId?: number
+  CommunityId?: number | null
+  Jurisdiction?: number | null
 }
 
 let placeSequence = 0

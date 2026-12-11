@@ -93,6 +93,7 @@ export class PlaceEditService {
         previousAddress: "PreviousAddress",
         previousOwnershipJSON: "PreviousOwnershipJSON",
         recognitionDate: "RecognitionDate",
+        recordStatus: "RecordStatus",
         records: "Records",
         resourceType: "ResourceType",
         revisionLogJSON: "RevisionLogJSON",

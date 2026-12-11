@@ -9,7 +9,7 @@ table.title-row
     tr
       td
         div(style="margin-top: 15px") Yukon Heritage Information System
-        .item-name #{ data.yacsinumber } #{ data.aircrafttype } (#{ data.aircraftregistration })
+        .item-name #{ data.yacsiNumber } #{ data.aircraftType } (#{ data.aircraftRegistration })
       td.brand-logo
         include ../yukon.svg
 
@@ -21,26 +21,26 @@ table.title-row
         td
           .field
             span.label YACSI Number
-            span.value #{ data.yacsinumber }
+            span.value #{ data.yacsiNumber }
           .field
             span.label Aircraft Maker/Model
-            span.value #{ data.aircrafttype }
+            span.value #{ data.aircraftType }
           .field
             span.label Crash Date
-            span.value #{ data.crashdate }
+            span.value #{ data.crashDate }
           .field
             span.label Pilot
-            span.value #{ data.pilotrank } #{ data.pilotfirstname } #{ data.pilotlastname }
+            span.value #{ data.pilotRank } #{ data.pilotFirstName } #{ data.pilotLastName }
         td
           .field
             span.label Aircraft Registration
-            span.value #{ data.aircraftregistration }
+            span.value #{ data.aircraftRegistration }
           .field
             span.label Country of Registration
             span.value #{ data.nation }
           .field
             span.label Registration Type
-            span.value #{ data.militarycivilian }
+            span.value #{ data.militaryCivilian }
 
 .section
   .section-title Location Details
@@ -50,20 +50,20 @@ table.title-row
         td
           .field
             span.label Latitude
-            span.value #{ data.lat }
+            span.value #{ data.latitude }
           .field
             span.label Longitude
-            span.value #{ data.long }
+            span.value #{ data.longitude }
           .field
             span.label Accuracy
             span.value #{ data.accuracy }
           .field
             span.label Crash site within Yukon?
-            span.value #{ data.inyukon }
+            span.value #{ data.inYukon }
         td
           .field
             span.label Location Description
-            span.value #{ data.crashlocation }
+            span.value #{ data.crashLocation }
 
 .section
   .section-title Crash Details
@@ -73,20 +73,20 @@ table.title-row
         td
           .field
             span.label Remains on site
-            span.value #{ data.remainsonsite }
+            span.value #{ data.remainsOnSite }
           .field
             span.label Extent of remains on site
-            span.value #{ data.extentofremainsonsite }
+            span.value #{ data.extentOfRemainsOnSite }
           .field
             span.label Other location of remains
-            span.value #{ data.otherlocationsofremains }
+            span.value #{ data.otherLocationsOfRemains }
           .field
             span.label Description of crash event
-            span.value #{ data.descriptionofcrashevent }
+            span.value #{ data.descriptionOfCrashEvent }
         td
           .field
             span.label Souls on board
-            span.value #{ data.soulsonboard }
+            span.value #{ data.soulsOnBoard }
           .field
             span.label Injuries
             span.value #{ data.injuries }
@@ -101,9 +101,9 @@ table.title-row
   .section-title Crash Sources
   .field
     span.label Significance of aircraft
-    span.value #{ data.significanceofaircraft }
+    span.value #{ data.significanceOfAircraft }
   .subhead Sources
   each val in data.infoSources
-    .subfield #{ val.Source }
+    .subfield #{ val.source }
   else
     .subfield.empty None recorded

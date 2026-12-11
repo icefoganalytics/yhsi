@@ -1,3 +1,4 @@
+export { AirCrashesPolicy } from "./air-crashes-policy"
 export { type BaseScopeOptions } from "./base-policy"
 export { UserSiteAccessesPolicy } from "./user-site-accesses-policy"
 export { UsersPolicy } from "./users-policy"

@@ -1,7 +1,7 @@
 import _ from "lodash"
 
 import dbLegacy from "@/db/db-client-legacy"
-import { PhotoBatchAssociation } from "@/models"
+import { AirCrash, PhotoBatchAssociation } from "@/models"
 
 import { QueryStatement, SortStatement } from "./"
 import {
@@ -258,14 +258,16 @@ export class PhotoBatchService {
           .where("Id", recordId)
           .select("Name as name", "VesselType as description")
           .first()
-      case "aircrash":
-        return dbLegacy("AirCrash.AirCrash")
-          .where("YACSINumber", recordId)
-          .select(
-            "YACSINumber as name",
-            dbLegacy.raw("CONCAT_WS(', ', AircraftType, AircraftRegistration) as description")
-          )
-          .first()
+      case "aircrash": {
+        const airCrash = await AirCrash.findByPk(recordId)
+        if (_.isNil(airCrash)) return undefined
+
+        // Matches the CONCAT_WS(', ', AircraftType, AircraftRegistration) this replaced.
+        const description = [airCrash.aircraftType, airCrash.aircraftRegistration]
+          .filter((value) => !_.isNil(value))
+          .join(", ")
+        return { name: airCrash.yacsiNumber, description }
+      }
       case "ytplace":
         return dbLegacy("Place.Place")
           .where("Id", recordId)

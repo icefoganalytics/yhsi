@@ -6,7 +6,6 @@ export { mockCurrentUser } from "./mock-current-user"
 export { request } from "./request"
 
 // Legacy (Knex-only) records
-export { createLegacyAirCrash } from "./legacy-air-crashes"
 export {
   createLegacyCommunity,
   createLegacyFirstNation,

@@ -56,6 +56,21 @@ export class StaticService {
       .first()
   }
 
+  async findPhotoOwnerByName(
+    name: string,
+    { excludeId }: { excludeId?: number } = {}
+  ): Promise<PhotoOwner | undefined> {
+    const query = dbLegacy<PhotoOwner>("PhotoOwner")
+      .whereRaw("LOWER(TRIM([Name])) = LOWER(?)", [name.trim()])
+      .select("id", "name", "email", "address", "telephone", "contactPerson")
+
+    if (excludeId !== undefined) {
+      query.whereNot({ id: excludeId })
+    }
+
+    return query.first()
+  }
+
   async addPhotoOwner(owner: PhotoOwner): Promise<PhotoOwner | undefined> {
     return dbLegacy("PhotoOwner")
       .insert(owner)

@@ -174,7 +174,9 @@
                       variant="outlined"
                       density="compact"
                       autofocus
-                      :rules="[(v) => !!v || 'Name is required']"
+                      :rules="newOwnerNameRules"
+                      :error-messages="createOwnerError"
+                      @update:model-value="createOwnerError = null"
                       @keyup.enter="createOwner"
                     ></v-text-field>
                   </v-card-text>
@@ -187,7 +189,7 @@
                     >
                     <v-btn
                       color="primary"
-                      :disabled="!newOwnerName.trim()"
+                      :disabled="!newOwnerName.trim() || isNewOwnerNameTaken"
                       :loading="creatingOwner"
                       @click="createOwner"
                       >Create</v-btn
@@ -334,7 +336,20 @@ export default {
     createOwnerDialog: false,
     newOwnerName: "",
     creatingOwner: false,
+    createOwnerError: null,
   }),
+  computed: {
+    isNewOwnerNameTaken() {
+      const name = this.newOwnerName.trim().toLowerCase()
+      return this.ownerOptions.some((owner) => owner.name?.trim().toLowerCase() === name)
+    },
+    newOwnerNameRules() {
+      return [
+        (v) => !!v.trim() || "Name is required",
+        () => !this.isNewOwnerNameTaken || "An owner with this name already exists",
+      ]
+    },
+  },
   created() {
     axios.get(`${STATIC_URL}/photo-owner`).then((resp) => {
       this.ownerOptions = resp.data.data
@@ -410,9 +425,10 @@ export default {
     cancelCreateOwner() {
       this.createOwnerDialog = false
       this.newOwnerName = ""
+      this.createOwnerError = null
     },
     async createOwner() {
-      if (!this.newOwnerName.trim()) return
+      if (!this.newOwnerName.trim() || this.isNewOwnerNameTaken) return
       this.creatingOwner = true
       try {
         const resp = await api.post("/photo-owner", { name: this.newOwnerName.trim() })
@@ -426,6 +442,8 @@ export default {
         this.newOwnerName = ""
       } catch (err) {
         console.error("Failed to create owner", err)
+        const firstError = err?.response?.data?.errors?.[0]
+        this.createOwnerError = firstError?.msg || "Failed to create owner"
       } finally {
         this.creatingOwner = false
       }

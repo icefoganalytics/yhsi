@@ -64,16 +64,10 @@ export default {
       })
   },
   async postPhotoOwner(data) {
-    return await api
-      .post(`photo-owner`, data)
-      .then((res) => res.data)
-      .catch((error) => console.error(error))
+    return await api.post(`photo-owner`, data).then((res) => res.data)
   },
   async putPhotoOwner(id, data) {
-    return await api
-      .put(`photo-owner/${id}`, data)
-      .then((res) => res.data)
-      .catch((error) => console.error(error))
+    return await api.put(`photo-owner/${id}`, data).then((res) => res.data)
   },
   async getPhotoProjects() {
     return await api

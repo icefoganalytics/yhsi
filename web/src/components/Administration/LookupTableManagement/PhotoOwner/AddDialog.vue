@@ -29,6 +29,8 @@
             variant="outlined"
             density="compact"
             autofocus
+            :error-messages="nameError"
+            @update:model-value="nameError = null"
           ></v-text-field>
           <v-text-field
             label="Contact Person"
@@ -92,6 +94,7 @@ export default {
     telephone: "",
     address: "",
     saving: false,
+    nameError: null,
   }),
   methods: {
     async save() {
@@ -109,6 +112,7 @@ export default {
         this.reset()
       } catch (e) {
         console.error(e)
+        this.nameError = e?.response?.data?.errors?.[0]?.msg || "Failed to save photo owner"
       } finally {
         this.saving = false
       }
@@ -120,6 +124,7 @@ export default {
       this.email = ""
       this.telephone = ""
       this.address = ""
+      this.nameError = null
       this.$refs.form && this.$refs.form.reset()
     },
   },

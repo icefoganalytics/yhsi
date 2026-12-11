@@ -19,6 +19,8 @@
               :rules="[(v) => !!v || 'Name is required']"
               variant="outlined"
               density="compact"
+              :error-messages="nameError"
+              @update:model-value="nameError = null"
             ></v-text-field>
             <v-text-field
               label="Contact Person"
@@ -93,6 +95,7 @@ export default {
     telephone: "",
     address: "",
     saving: false,
+    nameError: null,
   }),
   watch: {
     item: {
@@ -103,6 +106,7 @@ export default {
           this.email = val.Email || ""
           this.telephone = val.Telephone || ""
           this.address = val.Address || ""
+          this.nameError = null
         }
       },
       immediate: true,
@@ -124,11 +128,13 @@ export default {
         this.close()
       } catch (e) {
         console.error(e)
+        this.nameError = e?.response?.data?.errors?.[0]?.msg || "Failed to save photo owner"
       } finally {
         this.saving = false
       }
     },
     close() {
+      this.nameError = null
       this.$emit("close")
     },
   },

@@ -50,22 +50,24 @@ Supported records:
                     variant="outlined"
                     density="compact"
                     v-model="fields.FeatureName"
-                    label="Feature Name"
                     :rules="generalRules"
-                  ></v-text-field>
+                  >
+                    <template #label> Feature Name <span class="text-error">*</span> </template>
+                  </v-text-field>
                   <v-autocomplete
                     v-model="fields.ownerId"
                     :items="photoOwners"
                     item-value="id"
                     item-title="name"
-                    label="Owner Name"
                     clearable
                     density="compact"
                     variant="outlined"
                     :rules="ownerRules"
                     :loading="isLoadingOwner"
                     @click="getPhotoOwners"
-                  ></v-autocomplete>
+                  >
+                    <template #label> Owner Name <span class="text-error">*</span> </template>
+                  </v-autocomplete>
                   <v-combobox
                     v-model="fields.communityId"
                     :items="availableCommunities"
@@ -76,7 +78,6 @@ Supported records:
                     clearable
                     :loading="isLoadingCommunities"
                     label="Community"
-                    :rules="generalRules"
                     @click="getCommunities"
                   >
                   </v-combobox>
@@ -90,7 +91,6 @@ Supported records:
                     item-title="Type"
                     item-value="Id"
                     label="Original Media"
-                    :rules="generalRules"
                     @click="getOriginalMedia"
                   >
                   </v-combobox>
@@ -101,9 +101,9 @@ Supported records:
                     :items="copyrightOptions"
                     item-value="id"
                     item-title="text"
-                    label="Copyright"
                     :rules="generalRules"
                   >
+                    <template #label> Copyright <span class="text-error">*</span> </template>
                   </v-combobox>
                   <v-combobox
                     v-model="fields.usageRights"
@@ -113,16 +113,16 @@ Supported records:
                     variant="outlined"
                     density="compact"
                     label="Usage Rights"
-                    :rules="generalRules"
                   >
                   </v-combobox>
                   <v-textarea
                     v-model="fields.Caption"
                     variant="outlined"
                     density="compact"
-                    label="Caption"
                     rows="2"
+                    :rules="generalRules"
                   >
+                    <template #label> Caption <span class="text-error">*</span> </template>
                   </v-textarea>
                   <v-textarea
                     v-model="fields.Comments"
@@ -138,7 +138,6 @@ Supported records:
                     density="compact"
                     label="Credit Line"
                     rows="2"
-                    :rules="generalRules"
                   >
                   </v-textarea>
 
@@ -150,7 +149,6 @@ Supported records:
                     item-value="value"
                     item-title="text"
                     label="Program Type"
-                    :rules="generalRules"
                   >
                   </v-combobox>
 
@@ -170,11 +168,14 @@ Supported records:
                     variant="outlined"
                     density="compact"
                     accept="image/*"
-                    label="Choose photo for upload"
                     prepend-icon="mdi-camera"
                     :rules="generalRules"
                     @update:model-value="onFileSelected"
-                  ></v-file-input>
+                  >
+                    <template #label>
+                      Choose photo for upload <span class="text-error">*</span>
+                    </template>
+                  </v-file-input>
                 </v-col>
                 <v-overlay
                   :model-value="isLoading"
@@ -556,16 +557,17 @@ export default {
 
       this.isCreating = true
 
-      const sendObject = this.fields
       const { isComplete, program, communityId, copyright, originalMediaId, usageRights } =
-        sendObject
-
-      sendObject.isComplete = isComplete ? 1 : 0
-      sendObject.program = program.value
-      sendObject.communityId = communityId.Id
-      sendObject.copyright = copyright.id
-      sendObject.originalMediaId = originalMediaId.Id
-      sendObject.usageRights = usageRights.id
+        this.fields
+      const sendObject = {
+        ...this.fields,
+        isComplete: isComplete ? 1 : 0,
+        program: program?.value,
+        communityId: communityId?.Id,
+        copyright: copyright.id,
+        originalMediaId: originalMediaId?.Id,
+        usageRights: usageRights?.id,
+      }
 
       try {
         const formData = new FormData()

@@ -30,7 +30,7 @@ photosExtraRouter.get(
       if (textToMatch) {
         const counterQuery = dbLegacy
           .from("dbo.photo as PH")
-          .join("dbo.Community as CO", "PH.CommunityId", "=", "CO.Id")
+          .leftOuterJoin("dbo.Community as CO", "PH.CommunityId", "CO.Id")
           .leftOuterJoin("dbo.Place as PL", "PH.PlaceId", "PL.Id")
           .where("PH.FeatureName", "like", `%${textToMatch}%`)
           .whereNotNull("ThumbFile")
@@ -62,7 +62,7 @@ photosExtraRouter.get(
           )
           .select()
           .from("dbo.photo as PH")
-          .join("dbo.Community as CO", "PH.CommunityId", "=", "CO.Id")
+          .leftOuterJoin("dbo.Community as CO", "PH.CommunityId", "CO.Id")
           .leftOuterJoin("dbo.Place as PL", "PH.PlaceId", "PL.Id")
           .where("FeatureName", "like", `%${textToMatch}%`)
           .whereNotNull("ThumbFile")
@@ -102,7 +102,7 @@ photosExtraRouter.get(
             "PL.PrimaryName as PlaceName"
           )
           .from("dbo.photo as PH")
-          .join("dbo.Community as CO", "PH.CommunityId", "=", "CO.Id")
+          .leftOuterJoin("dbo.Community as CO", "PH.CommunityId", "CO.Id")
           .leftOuterJoin("dbo.Place as PL", "PH.PlaceId", "PL.Id")
           .whereNotNull("ThumbFile")
           .orderBy("PH.RowId", "asc")
@@ -425,7 +425,7 @@ photosExtraRouter.get(
       ])
       .from("place.photo as P")
       .join("dbo.photo as PH", "P.Photo_RowID", "=", "PH.RowID")
-      .join("dbo.Community as CO", "PH.CommunityId", "=", "CO.Id")
+      .leftOuterJoin("dbo.Community as CO", "PH.CommunityId", "CO.Id")
       .where("P.placeId", placeId)
       .limit(limit)
       .offset(offset)

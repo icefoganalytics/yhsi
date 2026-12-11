@@ -160,43 +160,11 @@
                 </v-btn>
               </div>
 
-              <v-dialog
+              <PhotoOwnerCreateDialog
                 v-model="createOwnerDialog"
-                max-width="400px"
-                persistent
-              >
-                <v-card>
-                  <v-card-title>New Photo Owner</v-card-title>
-                  <v-card-text>
-                    <v-text-field
-                      v-model="newOwnerName"
-                      label="Owner Name"
-                      variant="outlined"
-                      density="compact"
-                      autofocus
-                      :rules="newOwnerNameRules"
-                      :error-messages="createOwnerError"
-                      @update:model-value="createOwnerError = null"
-                      @keyup.enter="createOwner"
-                    ></v-text-field>
-                  </v-card-text>
-                  <v-card-actions>
-                    <v-spacer></v-spacer>
-                    <v-btn
-                      variant="text"
-                      @click="cancelCreateOwner"
-                      >Cancel</v-btn
-                    >
-                    <v-btn
-                      color="primary"
-                      :disabled="!newOwnerName.trim() || isNewOwnerNameTaken"
-                      :loading="creatingOwner"
-                      @click="createOwner"
-                      >Create</v-btn
-                    >
-                  </v-card-actions>
-                </v-card>
-              </v-dialog>
+                :owners="ownerOptions"
+                @created="onOwnerCreated"
+              />
 
               <v-select
                 v-model="fields.copyright"
@@ -315,14 +283,16 @@
 </template>
 
 <script>
-import Accordion from "../Accordion.vue"
 import axios from "axios"
-import { api } from "../../../api-legacy/config"
+
 import { STATIC_URL } from "../../../urls"
+
+import Accordion from "../Accordion.vue"
+import PhotoOwnerCreateDialog from "@/components/photos/PhotoOwnerCreateDialog.vue"
 
 export default {
   name: "photo",
-  components: { Accordion },
+  components: { Accordion, PhotoOwnerCreateDialog },
   props: ["fields", "mode", "itemType", "imageLoaded"],
   emits: ["photoChange", "photoValidChange", "photoRotate"],
   data: () => ({
@@ -334,22 +304,7 @@ export default {
     usageRightOptions: [],
     infoLoaded: false,
     createOwnerDialog: false,
-    newOwnerName: "",
-    creatingOwner: false,
-    createOwnerError: null,
   }),
-  computed: {
-    isNewOwnerNameTaken() {
-      const name = this.newOwnerName.trim().toLowerCase()
-      return this.ownerOptions.some((owner) => owner.name?.trim().toLowerCase() === name)
-    },
-    newOwnerNameRules() {
-      return [
-        (v) => !!v.trim() || "Name is required",
-        () => !this.isNewOwnerNameTaken || "An owner with this name already exists",
-      ]
-    },
-  },
   created() {
     axios.get(`${STATIC_URL}/photo-owner`).then((resp) => {
       this.ownerOptions = resp.data.data
@@ -422,31 +377,11 @@ export default {
       a.click()
       document.body.removeChild(a)
     },
-    cancelCreateOwner() {
-      this.createOwnerDialog = false
-      this.newOwnerName = ""
-      this.createOwnerError = null
-    },
-    async createOwner() {
-      if (!this.newOwnerName.trim() || this.isNewOwnerNameTaken) return
-      this.creatingOwner = true
-      try {
-        const resp = await api.post("/photo-owner", { name: this.newOwnerName.trim() })
-        const data = resp.data.data
-        const newOwner = Array.isArray(data) ? data[0] : data
-        this.ownerOptions = [...this.ownerOptions, newOwner].sort((a, b) =>
-          a.name.toLowerCase() > b.name.toLowerCase() ? 1 : -1
-        )
-        this.fields.ownerId = newOwner.id
-        this.createOwnerDialog = false
-        this.newOwnerName = ""
-      } catch (err) {
-        console.error("Failed to create owner", err)
-        const firstError = err?.response?.data?.errors?.[0]
-        this.createOwnerError = firstError?.msg || "Failed to create owner"
-      } finally {
-        this.creatingOwner = false
-      }
+    onOwnerCreated(newOwner) {
+      this.ownerOptions = [...this.ownerOptions, newOwner].sort((a, b) =>
+        a.name.toLowerCase() > b.name.toLowerCase() ? 1 : -1
+      )
+      this.fields.ownerId = newOwner.id
     },
     rotateImage() {
       let img = document.getElementById("imgFile")

@@ -54,20 +54,38 @@ Supported records:
                   >
                     <template #label> Feature Name <span class="text-error">*</span> </template>
                   </v-text-field>
-                  <v-autocomplete
-                    v-model="fields.ownerId"
-                    :items="photoOwners"
-                    item-value="id"
-                    item-title="name"
-                    clearable
-                    density="compact"
-                    variant="outlined"
-                    :rules="ownerRules"
-                    :loading="isLoadingOwner"
-                    @click="getPhotoOwners"
-                  >
-                    <template #label> Owner Name <span class="text-error">*</span> </template>
-                  </v-autocomplete>
+                  <div class="d-flex align-start">
+                    <v-autocomplete
+                      v-model="fields.ownerId"
+                      :items="photoOwners"
+                      item-value="id"
+                      item-title="name"
+                      clearable
+                      density="compact"
+                      variant="outlined"
+                      class="flex-grow-1"
+                      :rules="ownerRules"
+                      :loading="isLoadingOwner"
+                      @click="getPhotoOwners"
+                    >
+                      <template #label> Owner Name <span class="text-error">*</span> </template>
+                    </v-autocomplete>
+                    <v-btn
+                      icon
+                      variant="text"
+                      size="small"
+                      class="ml-1 mt-1"
+                      title="Create new owner"
+                      @click="openCreateOwnerDialog"
+                    >
+                      <v-icon>mdi-plus-circle</v-icon>
+                    </v-btn>
+                  </div>
+                  <PhotoOwnerCreateDialog
+                    v-model="createOwnerDialog"
+                    :owners="photoOwners"
+                    @created="onOwnerCreated"
+                  />
                   <v-combobox
                     v-model="fields.communityId"
                     :items="availableCommunities"
@@ -385,8 +403,11 @@ import { useSnack } from "@/use-legacy/use-snack"
 import { isFormValid } from "@/utils/is-form-valid"
 import { recordPhotosLinkUrl } from "@/utils/record-photos-link-url"
 
+import PhotoOwnerCreateDialog from "@/components/photos/PhotoOwnerCreateDialog.vue"
+
 export default {
   name: "GenericRecordAddOrLinkPhotoDialog",
+  components: { PhotoOwnerCreateDialog },
   props: {
     record: {
       type: String,
@@ -487,6 +508,7 @@ export default {
     isLoadingMedias: false,
     photoOwners: [],
     isLoadingOwner: false,
+    createOwnerDialog: false,
     ownerRules: [(v) => !!v || "Owner Name is required"],
     generalRules: [(v) => !!v || "This field is required"],
     file: false,
@@ -530,6 +552,16 @@ export default {
       } finally {
         this.isLoadingOwner = false
       }
+    },
+    openCreateOwnerDialog() {
+      this.createOwnerDialog = true
+      this.getPhotoOwners()
+    },
+    onOwnerCreated(newOwner) {
+      this.photoOwners = [...this.photoOwners, newOwner].sort((a, b) =>
+        a.name > b.name ? 1 : b.name > a.name ? -1 : 0
+      )
+      this.fields.ownerId = newOwner.id
     },
     async onFileSelected(event) {
       this.file = event

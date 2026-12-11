@@ -175,7 +175,7 @@
 </template>
 
 <script>
-import people from "../../../controllers/people"
+import people from "../../../api-legacy/people"
 
 export default {
   name: "HistoricRecord",

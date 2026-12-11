@@ -378,8 +378,8 @@ import GenericRecordPhotosCard from "@/components/photos/GenericRecordPhotosCard
 import EmptyPhotosCard from "@/components/photos/EmptyPhotosCard.vue"
 
 import MaintainerList from "./MaintainerList.vue"
-import interpretiveSites from "../../../controllers/interpretive-sites"
-import catalogs from "../../../controllers/catalogs"
+import interpretiveSites from "../../../api-legacy/interpretive-sites"
+import catalogs from "../../../api-legacy/catalogs"
 import InspectionDialog from "../Dialogs/InspectionDialog.vue"
 import ActionDialog from "../Dialogs/ActionDialog.vue"
 import AssetDialog from "../Dialogs/AssetDialog.vue"

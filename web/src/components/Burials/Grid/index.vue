@@ -110,7 +110,7 @@
 <script>
 import _ from "lodash"
 import downloadCsv from "../../../utils/dataToCsv"
-import burials from "../../../controllers/burials"
+import burials from "../../../api-legacy/burials"
 import { UserRoles } from "../../../authorization"
 import { useCurrentUser } from "@/use-legacy/use-current-user"
 

@@ -90,7 +90,7 @@
 </template>
 
 <script>
-import catalogs from "../../../../controllers/catalogs"
+import catalogs from "../../../../api-legacy/catalogs"
 import CoordinateField from "@/components/CoordinateField.vue"
 import { isFormValid } from "@/utils/is-form-valid"
 

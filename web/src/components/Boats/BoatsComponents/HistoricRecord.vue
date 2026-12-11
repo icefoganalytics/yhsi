@@ -219,7 +219,7 @@
 </template>
 
 <script>
-import histories from "../../../controllers/histories"
+import histories from "../../../api-legacy/histories"
 export default {
   name: "historicRecord",
   props: ["historicRecords", "mode", "boatID", "ownerID"],

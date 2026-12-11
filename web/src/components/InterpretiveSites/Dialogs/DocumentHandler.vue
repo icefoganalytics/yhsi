@@ -125,7 +125,7 @@ import { downloadFileFromJSON } from "../../../utils/dataToFile"
 
 import DeleteDialog from "./DeleteDialog.vue"
 import { useCurrentUser } from "@/use-legacy/use-current-user"
-import interpretiveSites from "../../../controllers/interpretive-sites"
+import interpretiveSites from "../../../api-legacy/interpretive-sites"
 export default {
   name: "DocumentHandler",
   props: ["doclist", "default", "objID", "displayDelete"], // objID :{ key: AssetID, value: 1, doctype: 'assets' }

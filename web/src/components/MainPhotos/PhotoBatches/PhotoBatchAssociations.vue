@@ -107,7 +107,7 @@ import placesApi from "@/api/places-api"
 import { useSnack } from "@/use-legacy/use-snack"
 
 import { PHOTO_BATCH_URL, YTPLACE_URL } from "../../../urls"
-import { api } from "../../../controllers/config"
+import { api } from "../../../api-legacy/config"
 
 import Accordion from "../Accordion.vue"
 

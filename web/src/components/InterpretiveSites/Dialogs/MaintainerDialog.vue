@@ -280,8 +280,8 @@
 </template>
 
 <script>
-import catalogs from "../../../controllers/catalogs"
-import interpretiveSites from "../../../controllers/interpretive-sites"
+import catalogs from "../../../api-legacy/catalogs"
+import interpretiveSites from "../../../api-legacy/interpretive-sites"
 export default {
   props: ["type", "Site", "Inspection", "data", "mode", "dataToEdit"],
   emits: ["deletedAction", "newMaintainer"],

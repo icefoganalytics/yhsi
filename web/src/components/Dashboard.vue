@@ -59,7 +59,7 @@
 </template>
 
 <script>
-import { api } from "../controllers/config"
+import { api } from "../api-legacy/config"
 import { UserRoles } from "../authorization"
 import { useCurrentUser } from "../use-legacy/use-current-user"
 

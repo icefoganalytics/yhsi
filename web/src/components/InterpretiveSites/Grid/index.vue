@@ -264,13 +264,13 @@
 </template>
 
 <script>
-import catalogs from "../../../controllers/catalogs"
+import catalogs from "../../../api-legacy/catalogs"
 import ActionDialog from "../Dialogs/ActionDialog.vue"
 import AssetDialog from "../Dialogs/AssetDialog.vue"
 import downloadCsv from "../../../utils/dataToCsv"
 import downloadPdf from "../../../utils/dataToPdf"
 import _ from "lodash"
-import interpretiveSites from "../../../controllers/interpretive-sites"
+import interpretiveSites from "../../../api-legacy/interpretive-sites"
 import { useInterpretiveSitesUiState } from "@/use-legacy/use-interpretive-sites-ui-state"
 
 //import jsPDF from "jspdf";

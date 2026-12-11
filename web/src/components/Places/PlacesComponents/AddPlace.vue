@@ -240,7 +240,7 @@
 </template>
 
 <script>
-import catalogs from "../../../controllers/catalogs"
+import catalogs from "../../../api-legacy/catalogs"
 import { YTPLACE_URL, STATIC_URL } from "../../../urls"
 import axios from "axios"
 import { useSnack } from "@/use-legacy/use-snack"

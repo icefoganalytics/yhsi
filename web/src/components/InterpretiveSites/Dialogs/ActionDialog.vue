@@ -381,7 +381,7 @@
 import DateField from "@/components/DateField.vue"
 import DeleteDialog from "./DeleteDialog.vue"
 import { useCurrentUser } from "@/use-legacy/use-current-user"
-import interpretiveSites from "../../../controllers/interpretive-sites"
+import interpretiveSites from "../../../api-legacy/interpretive-sites"
 import DocumentHandler from "./DocumentHandler.vue"
 export default {
   props: ["type", "Site", "Inspection", "data", "mode", "dataToEdit"],

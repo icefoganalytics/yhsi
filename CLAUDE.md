@@ -62,7 +62,7 @@ Routes (Express routers, input validation via express-validator)
     use-legacy/         # Composables holding shared state (current user, snack, places, grid state)
     modules/            # Feature modules (AirplaneCrashes, maps)
     api/                # Typed API clients (http-client, base-api, places-api, users-api, …)
-    api-legacy/         # ~30 legacy API client modules (Axios)
+    api-legacy/         # ~40 legacy API client modules (Axios), including the former controllers/
     router.js           # Vue Router config
     plugins/            # Vuetify setup
     layouts/            # Layout components

@@ -21,7 +21,7 @@
 </template>
 
 <script>
-import owners from "../../../controllers/owners"
+import owners from "../../../api-legacy/owners"
 
 import { useBoatsUiState } from "@/use-legacy/use-boats-ui-state"
 

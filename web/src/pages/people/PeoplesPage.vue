@@ -89,7 +89,7 @@
 <script>
 import _ from "lodash"
 import { downloadCsv } from "@/utils/csv"
-import people from "@/controllers/people"
+import people from "@/api-legacy/people"
 
 export default {
   name: "PeoplePage",

@@ -91,7 +91,7 @@ Supported records:
 import { isNil } from "lodash"
 
 import addPhotoImageUrl from "@/assets/add_photo.png"
-import photos from "@/controllers/photos"
+import photos from "@/api-legacy/photos"
 
 import GenericRecordAddOrLinkPhotoDialog from "@/components/photos/GenericRecordAddOrLinkPhotoDialog.vue"
 import PhotosFilterableDialog from "@/components/photos/PhotosFilterableDialog.vue"

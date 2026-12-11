@@ -15,7 +15,7 @@
 </template>
 
 <script>
-import interpretiveSites from "../../../controllers/interpretive-sites"
+import interpretiveSites from "../../../api-legacy/interpretive-sites"
 import { useInterpretiveSitesUiState } from "@/use-legacy/use-interpretive-sites-ui-state"
 
 export default {

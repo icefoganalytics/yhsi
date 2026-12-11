@@ -231,7 +231,7 @@ import { recordPhotosLinkUrl } from "@/utils/record-photos-link-url"
 
 import { YTPLACE_URL } from "../../urls"
 
-import { api } from "../../controllers/config"
+import { api } from "../../api-legacy/config"
 
 export default {
   props: {

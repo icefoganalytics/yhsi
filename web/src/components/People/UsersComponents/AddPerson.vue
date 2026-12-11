@@ -114,7 +114,7 @@
 </template>
 
 <script>
-import people from "../../../controllers/people"
+import people from "../../../api-legacy/people"
 import { useSnack } from "@/use-legacy/use-snack"
 
 export default {

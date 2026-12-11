@@ -47,7 +47,7 @@
 </template>
 
 <script>
-import catalogs from "../../../../controllers/catalogs"
+import catalogs from "../../../../api-legacy/catalogs"
 import EditDialog from "./EditDialog.vue"
 import AddDialog from "./AddDialog.vue"
 

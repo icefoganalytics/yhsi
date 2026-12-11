@@ -754,8 +754,8 @@
 import GenericRecordPhotosCard from "@/components/photos/GenericRecordPhotosCard.vue"
 import EmptyPhotosCard from "@/components/photos/EmptyPhotosCard.vue"
 
-import burials from "../../../controllers/burials"
-import catalogs from "../../../controllers/catalogs"
+import burials from "../../../api-legacy/burials"
+import catalogs from "../../../api-legacy/catalogs"
 import MembershipDialog from "./Dialogs/MembershipDialog.vue"
 import OccupationDialog from "./Dialogs/OccupationDialog.vue"
 import SourceDialog from "./Dialogs/SourceDialog.vue"

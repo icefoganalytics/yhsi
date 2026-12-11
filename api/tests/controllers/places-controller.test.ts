@@ -267,27 +267,6 @@ describe("api/src/controllers/places-controller.ts", () => {
         ).toEqual(["Charlie", "Bravo", "Alpha"])
       })
 
-      test("when the order list is empty, returns the places instead of failing", async () => {
-        // Arrange
-        await createLegacyPlace({ PrimaryName: "Alpha" })
-        await createLegacyPlace({ PrimaryName: "Bravo" })
-        const user = await userFactory.create({ roles: User.Roles.ADMINISTRATOR })
-        mockCurrentUser(user)
-
-        // Act
-        const response = await request().get("/api/place").query("order[]&page=1&perPage=10")
-
-        // Assert
-        expect(response.status).toEqual(200)
-        expect(response.body).toEqual({
-          places: expect.arrayContaining([
-            expect.objectContaining({ primaryName: "Alpha" }),
-            expect.objectContaining({ primaryName: "Bravo" }),
-          ]),
-          totalCount: 2,
-        })
-      })
-
       test("when paginated, returns the requested page and the total count", async () => {
         // Arrange
         await createLegacyPlace({ PrimaryName: "Alpha" })

@@ -177,13 +177,15 @@ export default {
       this.persistSearchContext()
 
       const { page, itemsPerPage, sortBy = [], sortDesc = [] } = this.options
-      const order = sortBy.map((key, index) => [key, sortDesc[index] ? "DESC" : "ASC"])
 
       this.loading = true
       placesApi
         .list({
           filters: { ...this.searchQuery, ...this.advancedSearchQuery },
-          order,
+          // An empty list serializes as order[], which the API reads as [null]; send no order instead.
+          ...(sortBy.length > 0 && {
+            order: sortBy.map((key, index) => [key, sortDesc[index] ? "DESC" : "ASC"]),
+          }),
           page,
           perPage: itemsPerPage,
         })

@@ -174,12 +174,7 @@ export class BaseController<TModel extends Model = never> {
       return [...nonOverridableOrder, ...overridableOrder]
     }
 
-    // The query decoder reads an empty list (order[]) as [null], so drop null entries.
-    const order = [
-      ...nonOverridableOrder,
-      ...orderQuery.filter((entry) => !isNil(entry)),
-      ...overridableOrder,
-    ]
+    const order = [...nonOverridableOrder, ...orderQuery, ...overridableOrder]
     const uniqueOrder = uniqBy(order, (order) => {
       const orderExcludingDirection = dropRight(order)
       return orderExcludingDirection.join(".").toLowerCase()

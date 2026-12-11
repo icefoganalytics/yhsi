@@ -32,7 +32,7 @@ export class AircraftCrash {
     this.pilotLastName = data.pilotLastName || ""
     this.pilot = this.pilotFullName() || ""
     this.pilotRank = data.pilotRank || ""
-    this.remainsOnSite = data.remainsOnSite ?? ""
+    this.remainsOnSite = data.remainsOnSite ?? null
     this.significanceOfAircraft = data.significanceOfAircraft || ""
     this.soulsOnBoard = data.soulsOnBoard ?? ""
     this.infoSources = (data.infoSources || []).map((source) => new InfoSource(source))

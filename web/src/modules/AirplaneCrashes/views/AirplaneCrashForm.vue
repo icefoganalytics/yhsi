@@ -282,14 +282,15 @@
         <v-col>
           <v-row>
             <v-col>
-              <v-text-field
+              <v-select
                 variant="outlined"
                 density="compact"
-                v-model.number="fields.remainsOnSite"
+                v-model="fields.remainsOnSite"
+                :items="remainsOnSiteOptions"
                 label="Remains on Site"
                 :readonly="isViewingCrash"
-                :rules="numberRules"
-              ></v-text-field>
+                :clearable="!isViewingCrash"
+              ></v-select>
               <v-textarea
                 variant="outlined"
                 density="compact"
@@ -474,6 +475,11 @@ export default {
     showSave: 0,
     fields: {},
     dateDescriptorOptions: ["Estimate", "Actual"],
+    // RemainsonSite is an integer column; 1 means yes and 0 means no.
+    remainsOnSiteOptions: [
+      { title: "Yes", value: 1 },
+      { title: "No", value: 0 },
+    ],
     selectedImage: null,
     // dialog to inform the user if a field has the wrong data
     dataDialog: false,

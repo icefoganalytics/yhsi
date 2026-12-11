@@ -15,8 +15,6 @@
                 v-if="itemType == 'photo'"
                 v-model="fields.featureName"
                 label="Feature Name"
-                :rules="generalRules"
-                required
                 density="compact"
                 variant="outlined"
                 bg-color="white"
@@ -26,14 +24,22 @@
                 v-if="itemType == 'batch'"
                 v-model="fields.name"
                 class="default"
-                label="Batch Name"
                 :rules="generalRules"
                 required
                 density="compact"
                 variant="outlined"
                 bg-color="white"
                 :readonly="mode == 'view'"
-              ></v-text-field>
+              >
+                <template #label>
+                  Batch Name
+                  <span
+                    v-if="mode != 'view'"
+                    class="text-error"
+                    >*</span
+                  >
+                </template>
+              </v-text-field>
 
               <v-textarea
                 v-model="fields.address"
@@ -55,14 +61,22 @@
                 clearable
                 item-title="name"
                 item-value="id"
-                label="Community"
                 class="default"
                 density="compact"
                 variant="outlined"
                 bg-color="white"
                 :readonly="mode == 'view'"
                 :class="{ 'read-only-form-item': mode == 'view' }"
-              ></v-select>
+              >
+                <template #label>
+                  Community
+                  <span
+                    v-if="mode != 'view'"
+                    class="text-error"
+                    >*</span
+                  >
+                </template>
+              </v-select>
 
               <v-text-field
                 v-model="fields.location"

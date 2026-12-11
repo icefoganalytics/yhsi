@@ -51,14 +51,22 @@
 
               <v-file-input
                 v-if="mode != 'view' && itemType == 'photo'"
-                label="Choose photo to upload"
                 prepend-icon="mdi-camera"
                 accept="image/*"
                 @update:model-value="onFileSelection"
                 density="compact"
                 variant="outlined"
                 bg-color="white"
-              ></v-file-input>
+              >
+                <template #label>
+                  Choose photo to upload
+                  <span
+                    v-if="mode == 'add'"
+                    class="text-error"
+                    >*</span
+                  >
+                </template>
+              </v-file-input>
 
               <div
                 v-if="itemType == 'photo'"
@@ -123,14 +131,22 @@
                   :rules="generalRules"
                   item-title="name"
                   item-value="id"
-                  label="Owner"
                   density="compact"
                   variant="outlined"
                   bg-color="white"
                   :readonly="mode == 'view'"
                   :class="{ 'read-only-form-item': mode == 'view' }"
                   class="flex-grow-1"
-                ></v-select>
+                >
+                  <template #label>
+                    Owner
+                    <span
+                      v-if="mode != 'view'"
+                      class="text-error"
+                      >*</span
+                    >
+                  </template>
+                </v-select>
                 <v-btn
                   v-if="mode != 'view'"
                   icon
@@ -185,13 +201,21 @@
                 :items="copyrightOptions"
                 item-title="text"
                 :rules="generalRules"
-                label="Copyright"
                 density="compact"
                 variant="outlined"
                 bg-color="white"
                 :readonly="mode == 'view'"
                 :class="{ 'read-only-form-item': mode == 'view' }"
-              ></v-select>
+              >
+                <template #label>
+                  Copyright
+                  <span
+                    v-if="mode != 'view'"
+                    class="text-error"
+                    >*</span
+                  >
+                </template>
+              </v-select>
 
               <v-select
                 v-model="fields.usageRights"
@@ -222,14 +246,22 @@
 
               <v-textarea
                 v-model="fields.caption"
-                label="Caption"
                 rows="3"
-                required
+                :rules="generalRules"
                 density="compact"
                 variant="outlined"
                 bg-color="white"
                 :readonly="mode == 'view'"
-              ></v-textarea>
+              >
+                <template #label>
+                  Caption
+                  <span
+                    v-if="mode != 'view'"
+                    class="text-error"
+                    >*</span
+                  >
+                </template>
+              </v-textarea>
 
               <v-textarea
                 v-model="fields.comments"
@@ -244,14 +276,22 @@
 
               <v-textarea
                 v-model="fields.creditLine"
-                label="Credit Line"
                 rows="3"
-                required
+                :rules="generalRules"
                 density="compact"
                 variant="outlined"
                 bg-color="white"
                 :readonly="mode == 'view'"
-              ></v-textarea>
+              >
+                <template #label>
+                  Credit Line
+                  <span
+                    v-if="mode != 'view'"
+                    class="text-error"
+                    >*</span
+                  >
+                </template>
+              </v-textarea>
 
               <v-textarea
                 v-if="itemType == 'photo'"

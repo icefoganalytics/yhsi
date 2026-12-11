@@ -15,7 +15,6 @@
                 v-model="fields.program"
                 :items="programOptions"
                 item-title="text"
-                :rules="generalRules"
                 label="Program Type"
                 density="compact"
                 variant="outlined"
@@ -27,7 +26,6 @@
               <v-select
                 v-model="fields.photoProjectId"
                 :items="projectOptions"
-                :rules="generalRules"
                 item-title="name"
                 item-value="id"
                 label="Project"
@@ -89,7 +87,6 @@
                 label="Office Location"
                 :items="storageOptions"
                 item-title="text"
-                :rules="generalRules"
                 density="compact"
                 variant="outlined"
                 bg-color="white"
@@ -100,7 +97,6 @@
               <v-select
                 v-model="fields.originalMediaId"
                 :items="origMediaOptions"
-                :rules="generalRules"
                 item-title="type"
                 item-value="id"
                 label="Original Media Type"
@@ -142,7 +138,6 @@ export default {
   emits: ["historicSiteChange", "siteValidChange"],
   data: () => ({
     valid: false,
-    generalRules: [(v) => !!v || "This field is required"],
     date: null,
     programOptions: [],
     projectOptions: [],

@@ -253,7 +253,7 @@
                     title="Remove"
                     class="float-right"
                     style="margin-top: -6px !important; margin-bottom: 0px !important"
-                    @click="deleteAssociation('aircrash', item.yacsinumber)"
+                    @click="deleteAssociation('aircrash', item.yacsiNumber)"
                   >
                     <v-icon>mdi-close</v-icon>
                   </v-btn>
@@ -261,7 +261,7 @@
                 </v-card-text>
                 <v-row class="mx-3">
                   <v-text-field
-                    v-model="item.yacsinumber"
+                    v-model="item.yacsiNumber"
                     label="YACSI Number"
                     readonly
                     density="compact"
@@ -290,7 +290,7 @@
                   hide-details
                 ></v-text-field>
                 <div class="mx-3 mb-3">
-                  <a @click="clickAircrash(item.yacsinumber)">
+                  <a @click="clickAircrash(item.yacsiNumber)">
                     <span underline>View Airplane Crash Details</span>
                   </a>
                 </div>
@@ -548,8 +548,8 @@ export default {
     clickBoat(id) {
       this.$router.push({ name: "boatView", params: { id } })
     },
-    clickAircrash(yacsinumber) {
-      this.$router.push(`/airplane/view/${yacsinumber}`)
+    clickAircrash(yacsiNumber) {
+      this.$router.push(`/airplane/view/${yacsiNumber}`)
     },
     clickPerson(personId) {
       this.$router.push({ name: "personView", params: { id: personId } })
@@ -582,7 +582,7 @@ export default {
           }
           case "aircrash": {
             this.aircrashes = this.aircrashes.filter(function (obj) {
-              return obj.yacsinumber !== itemId
+              return obj.yacsiNumber !== itemId
             })
             break
           }

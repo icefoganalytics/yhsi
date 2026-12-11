@@ -1,12 +1,10 @@
 class InfoSource {
   constructor(data = {}) {
-    this.Id = data.Id || ""
-    this.YACSINumber = data.YACSINumber || ""
-    this.Source = data.Source || ""
-    this.Type = data.Type || "Reference"
-    this.status = data.status || "New"
+    this.id = data.id
+    this.yacsiNumber = data.yacsiNumber || ""
+    this.source = data.source || ""
+    this.type = data.type || "Reference"
   }
-  // Add any additional methods or properties here
 }
 
 export { InfoSource }

@@ -102,6 +102,7 @@
 import { computed, ref, watch } from "vue"
 import axios from "axios"
 
+import airCrashesApi from "@/api/air-crashes-api"
 import placesApi from "@/api/places-api"
 import { useSnack } from "@/use/use-snack"
 
@@ -142,10 +143,10 @@ const RECORD_TYPES = {
     title: "Airplane Crash",
     route: (crashID) => ({ name: "airplaneView", params: { crashID } }),
     async search(query) {
-      const { data } = await api.get("/aircrash", { params: { textToMatch: query } })
-      return data.body.map((item) => ({
-        title: `${item.yacsinumber} ${item.aircrafttype} (${item.aircraftregistration})`,
-        value: item.yacsinumber,
+      const { airCrashes } = await airCrashesApi.list({ filters: { search: query }, perPage: 20 })
+      return airCrashes.map((item) => ({
+        title: `${item.yacsiNumber} ${item.aircraftType} (${item.aircraftRegistration})`,
+        value: item.yacsiNumber,
       }))
     },
   },

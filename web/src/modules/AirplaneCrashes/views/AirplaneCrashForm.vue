@@ -4,7 +4,7 @@
       :items="[
         { title: 'Home', to: '/', exact: true },
         { title: 'Airplane Crash Sites', to: '/airplane', exact: true },
-        { title: isNewCrash ? 'New' : fields.yacsinumber || '' },
+        { title: isNewCrash ? 'New' : fields.yacsiNumber || '' },
       ]"
     ></v-breadcrumbs>
 
@@ -14,9 +14,9 @@
         class="d-flex"
       >
         <h1 v-if="isViewingCrash">
-          {{ fields.yacsinumber }} {{ fields.aircrafttype }} ({{ fields.aircraftregistration }})
+          {{ fields.yacsiNumber }} {{ fields.aircraftType }} ({{ fields.aircraftRegistration }})
         </h1>
-        <h1 v-else-if="isEditingCrash">Edit: {{ this.crashID }}</h1>
+        <h1 v-else-if="isEditingCrash">Edit: {{ crashID }}</h1>
         <h1 v-else>New Crash Site</h1>
         <v-spacer></v-spacer>
 
@@ -92,8 +92,8 @@
                 variant="outlined"
                 density="compact"
                 label="YASCI number"
-                v-model="fields.yacsinumber"
-                :readonly="isViewingCrash"
+                v-model="fields.yacsiNumber"
+                :readonly="!isNewCrash"
                 :error-messages="yacsiWarning"
                 @blur="validateYACSI()"
               ></v-text-field>
@@ -104,7 +104,7 @@
                 variant="outlined"
                 density="compact"
                 label="Aircraft Make/Model"
-                v-model="fields.aircrafttype"
+                v-model="fields.aircraftType"
                 :readonly="isViewingCrash"
               ></v-text-field>
             </v-col>
@@ -114,7 +114,7 @@
                 variant="outlined"
                 density="compact"
                 label="Aircraft Registration"
-                v-model="fields.aircraftregistration"
+                v-model="fields.aircraftRegistration"
                 :readonly="isViewingCrash"
               ></v-text-field>
             </v-col>
@@ -125,7 +125,7 @@
                 <v-col cols="6">
                   <!-- Crash Date -->
                   <DateField
-                    v-model="fields.crashdate"
+                    v-model="fields.crashDate"
                     label="Crash Date"
                     :readonly="isViewingCrash"
                     variant="outlined"
@@ -136,7 +136,7 @@
                   <v-select
                     variant="outlined"
                     density="compact"
-                    v-model="fields.datedescriptor"
+                    v-model="fields.dateDescriptor"
                     :items="dateDescriptorOptions"
                     :readonly="isViewingCrash"
                     label="Date Descriptor"
@@ -148,7 +148,7 @@
                   <v-text-field
                     variant="outlined"
                     density="compact"
-                    v-model="fields.datenote"
+                    v-model="fields.dateNote"
                     label="Date Note"
                     :readonly="isViewingCrash"
                   ></v-text-field>
@@ -201,7 +201,7 @@
                     :false-value="null"
                     class="mt-1 mb-0"
                     hide-details
-                    v-model="fields.militarycivilian"
+                    v-model="fields.militaryCivilian"
                     :readonly="isViewingCrash"
                   ></v-checkbox>
                   <v-checkbox
@@ -210,7 +210,7 @@
                     :false-value="null"
                     class="my-0"
                     hide-details
-                    v-model="fields.militarycivilian"
+                    v-model="fields.militaryCivilian"
                     :readonly="isViewingCrash"
                   ></v-checkbox>
                 </v-col>
@@ -229,7 +229,7 @@
                     <v-text-field
                       variant="outlined"
                       density="compact"
-                      v-model="fields.pilotfirstname"
+                      v-model="fields.pilotFirstName"
                       label="First Name"
                       :readonly="isViewingCrash"
                     ></v-text-field>
@@ -238,7 +238,7 @@
                     <v-text-field
                       variant="outlined"
                       density="compact"
-                      v-model="fields.pilotlastname"
+                      v-model="fields.pilotLastName"
                       label="Last Name"
                       :readonly="isViewingCrash"
                     ></v-text-field>
@@ -247,7 +247,7 @@
                     <v-text-field
                       variant="outlined"
                       density="compact"
-                      v-model="fields.pilotrank"
+                      v-model="fields.pilotRank"
                       label="Rank"
                       :readonly="isViewingCrash"
                     ></v-text-field>
@@ -277,13 +277,6 @@
         :mapType="'planeCrash'"
         v-model:airCrashLocation="crashMapData"
       />
-      <!-- <MapLoader
-				:mode="action"
-				:mapType="'planeCrash'"
-				@modifiedDataCoordinates="modifiedDataCoordinates"
-				@update:airCrashLocation="updateAirCrashLocation()"
-				:airCrashLocation.sync="crashMapData"
-			/> -->
 
       <v-row>
         <v-col>
@@ -292,7 +285,7 @@
               <v-text-field
                 variant="outlined"
                 density="compact"
-                v-model.number="fields.remainsonsite"
+                v-model.number="fields.remainsOnSite"
                 label="Remains on Site"
                 :readonly="isViewingCrash"
                 :rules="numberRules"
@@ -302,7 +295,7 @@
                 density="compact"
                 rows="5"
                 class="mt-0 pt-0"
-                v-model="fields.extentofremainsonsite"
+                v-model="fields.extentOfRemainsOnSite"
                 label="Extent of Remains on Site"
                 :readonly="isViewingCrash"
               ></v-textarea>
@@ -312,7 +305,7 @@
                 variant="outlined"
                 density="compact"
                 rows="7"
-                v-model="fields.otherlocationsofremains"
+                v-model="fields.otherLocationsOfRemains"
                 label="Other Location of Remains"
                 :readonly="isViewingCrash"
               ></v-textarea>
@@ -325,7 +318,7 @@
               <v-text-field
                 variant="outlined"
                 density="compact"
-                v-model="fields.soulsonboard"
+                v-model="fields.soulsOnBoard"
                 label="Souls on Board"
                 :readonly="isViewingCrash"
                 :rules="numberRules"
@@ -352,7 +345,7 @@
                 rows="7"
                 variant="outlined"
                 density="compact"
-                v-model="fields.descriptionofcrashevent"
+                v-model="fields.descriptionOfCrashEvent"
                 label="Description of Crash Event"
                 :readonly="isViewingCrash"
               ></v-textarea>
@@ -382,7 +375,7 @@
             variant="outlined"
             density="compact"
             label="Significance of Aircraft"
-            v-model="fields.significanceofaircraft"
+            v-model="fields.significanceOfAircraft"
             :readonly="isViewingCrash"
           ></v-textarea>
         </v-col>
@@ -421,44 +414,44 @@
 </template>
 
 <script>
-import _ from "lodash"
-
 import { AirCrashLocation } from "../models/AircrashModels"
 import { useAirCrash } from "../use/use-air-crash"
 
 import MapLoader from "../components/MapLoader.vue"
 import InfoSources from "../components/InfoSources.vue"
 
-import aircrash from "@/controllers/aircrash"
+import airCrashesApi from "@/api/air-crashes-api"
 import DateField from "@/components/DateField.vue"
 import GenericRecordPhotosCard from "@/components/photos/GenericRecordPhotosCard.vue"
 import EmptyPhotosCard from "@/components/photos/EmptyPhotosCard.vue"
-import { useCurrentUser } from "@/use/use-current-user"
 import { useSnack } from "@/use/use-snack"
 import { isFormValid } from "@/utils/is-form-valid"
+
+function toNumberOrNull(value) {
+  if (value === null || value === undefined || value === "") return null
+  return Number(value)
+}
+
+// MapLoader sets inYukon to a boolean, which the legacy API stored as "1" or "0" through SQL
+// Server's bit-to-varchar conversion; keep that format in the InYukon text column.
+function toInYukonText(value) {
+  if (value === true) return "1"
+  if (value === false) return "0"
+  if (value === null || value === undefined || value === "") return null
+  return String(value)
+}
 
 export default {
   name: "crashForm",
   components: { MapLoader, InfoSources, DateField, GenericRecordPhotosCard, EmptyPhotosCard },
   setup() {
-    const {
-      getAircrashByID,
-      setEmptyAircrash,
-      editedInfoSources,
-      newInfoSources,
-      removedInfoSources,
-      deletedSources,
-    } = useAirCrash()
-    const { roles: currentUserRoles } = useCurrentUser()
+    const { getAircrashByID, setEmptyAircrash, infoSources, policy } = useAirCrash()
     const { notify } = useSnack()
     return {
       getAircrashByID,
       setEmptyAircrash,
-      editedInfoSources,
-      newInfoSources,
-      removedInfoSources,
-      deletedSources,
-      currentUserRoles,
+      infoSources,
+      policy,
       notify,
     }
   },
@@ -478,50 +471,35 @@ export default {
   },
   data: () => ({
     overlay: false,
-    //helper vars used for the name list functions
-
-    //helper vars, they are used to determine if the component is in an edit, view or add new state
-    mode: "",
-    edit: false,
     showSave: 0,
-    //input fields, datatable, etc
     fields: {},
-    fieldsHistory: null,
-    // vessel typle select options
-    vesselTypeOptions: ["Launch", "Sternwheeler", "Ferry", "Barge"],
-    dateFormatted: "",
-    // Select vars
-    remainsOptions: ["Yes", "No", "  ??"],
     dateDescriptorOptions: ["Estimate", "Actual"],
     selectedImage: null,
-    //modified coordinate fields
-    modifiedMapFields: null,
-    //helper var for the nations checkboxes
     // dialog to inform the user if a field has the wrong data
     dataDialog: false,
-    //YACSINUMBER VALIDATION
     yacsiWarning: [],
-    //number Rules
     numberRules: [
       (v) => {
-        return /^[0-9]*$/.test(v) || "A positive number is required"
+        return /^[0-9]*$/.test(v ?? "") || "A positive number is required"
       },
     ],
     formValid: true,
-    loadingPhotos: false,
     loadingPdf: false,
   }),
   async mounted() {
     this.overlay = true
-    if (this.action === "new") {
-      //inputs remain empty
-      this.fields = await this.setEmptyAircrash()
-    } else if (["edit", "view"].includes(this.action)) {
-      this.fields = await this.getAircrashByID(this.crashID)
-      this.fieldsHistory = { ...this.fields }
+    try {
+      if (this.action === "new") {
+        this.fields = this.setEmptyAircrash()
+      } else if (["edit", "view"].includes(this.action)) {
+        this.fields = await this.getAircrashByID(this.crashID)
+      }
+    } catch (error) {
+      console.error(error)
+      this.notify("Failed to load the airplane crash.", { type: "error" })
+    } finally {
+      this.overlay = false
     }
-
-    this.overlay = false
   },
   methods: {
     updateSelectedImage(val) {
@@ -531,19 +509,19 @@ export default {
       this.fields.nation = ""
     },
     async validateYACSI() {
-      ////console.log("original ", this.fieldsHistory.yacsinumber, "new",this.fields.yacsinumber);
-      if (this.fieldsHistory) {
-        if (this.fieldsHistory.yacsinumber == this.fields.yacsinumber) {
-          this.yacsiWarning = []
-          return
-        }
+      if (!this.isNewCrash) return
+
+      const yacsiNumber = this.fields.yacsiNumber
+      if (!yacsiNumber) {
+        this.yacsiWarning = []
+        return
       }
 
-      let resp = await aircrash.getAvailableYACSI(this.fields.yacsinumber)
-      if (resp.available) {
-        this.yacsiWarning = []
-      } else {
-        this.yacsiWarning = ["The YACSI Number must be unique."]
+      try {
+        const { totalCount } = await airCrashesApi.list({ where: { yacsiNumber }, perPage: 1 })
+        this.yacsiWarning = totalCount === 0 ? [] : ["The YACSI Number must be unique."]
+      } catch (error) {
+        console.error(error)
       }
     },
 
@@ -556,15 +534,43 @@ export default {
     cancelNew() {
       this.$router.push(`/airplane/`)
     },
-    viewMode() {
-      // this.mode = 'view';
-      this.$router.push(`/airplane/view/${this.crashID}`)
-    },
     editMode() {
-      // this.mode = 'edit';
-
       this.$router.push(`/airplane/edit/${this.crashID}`)
       this.showSave = 0
+    },
+
+    buildAttributes() {
+      const fields = this.fields
+      return {
+        crashDate: fields.crashDate || null,
+        aircraftType: fields.aircraftType,
+        aircraftRegistration: fields.aircraftRegistration,
+        nation: fields.nation,
+        militaryCivilian: fields.militaryCivilian,
+        crashLocation: fields.crashLocation,
+        remainsOnSite: toNumberOrNull(fields.remainsOnSite),
+        extentOfRemainsOnSite: fields.extentOfRemainsOnSite,
+        otherLocationsOfRemains: fields.otherLocationsOfRemains,
+        pilot: [fields.pilotLastName, fields.pilotFirstName].join(),
+        pilotFirstName: fields.pilotFirstName,
+        pilotLastName: fields.pilotLastName,
+        pilotRank: fields.pilotRank,
+        soulsOnBoard: toNumberOrNull(fields.soulsOnBoard),
+        injuries: toNumberOrNull(fields.injuries),
+        fatalities: toNumberOrNull(fields.fatalities),
+        descriptionOfCrashEvent: fields.descriptionOfCrashEvent,
+        comments: fields.comments,
+        significanceOfAircraft: fields.significanceOfAircraft,
+        inYukon: toInYukonText(fields.inYukon),
+        accuracy: fields.accuracy,
+        dateDescriptor: fields.dateDescriptor,
+        dateNote: fields.dateNote,
+        latitude: toNumberOrNull(fields.latitude),
+        longitude: toNumberOrNull(fields.longitude),
+        infoSources: this.infoSources.map(({ id, source, type }) =>
+          id ? { id, source, type } : { source, type }
+        ),
+      }
     },
 
     async saveChanges() {
@@ -572,91 +578,33 @@ export default {
       if (!valid) return
 
       this.overlay = true
-      //Mapping coordinate data
-      //Mapping general fields
-      let crash = { ...this.fields }
-      //Removing useless values
-
-      delete crash.infoSources
-      delete crash.sources
-      delete crash.lat
-      delete crash.long
-      //Mapping infosources
-      // let editedInfoSources = this.fields.infoSources.filter(
-      // 	(x) => x.isEdited == true
-      // );
-      // let removedInfoSources = this.deletedSources;
-      // let newInfoSources = this.fields.infoSources
-      // 	.filter((x) => x.isNew == true)
-      // 	.map((x) => ({ Type: x.Type, Source: x.Source }));
-      // //Final data obj
-
-      const removedInfoSources = this.removedInfoSources
-      const editedInfoSources = this.editedInfoSources
-      const newInfoSources = this.newInfoSources
-
-      let data = {
-        aircrash: crash,
-        removedInfoSources,
-        newInfoSources,
-        editedInfoSources,
-      }
-      console.log(data)
-      if (this.action == "new") {
-        let resp = await aircrash.post(data)
-        if (resp.response) {
-          if (resp.status == 409) {
-            this.notify("The Yacsi number already exists.", { type: "warning", timeout: 5000 })
-            this.overlay = false
-          }
-        } else {
-          this.overlay = false
+      const attributes = this.buildAttributes()
+      try {
+        if (this.isNewCrash) {
+          await airCrashesApi.create({ yacsiNumber: this.fields.yacsiNumber, ...attributes })
           this.$router.push(`/airplane/`)
+        } else {
+          await airCrashesApi.update(this.crashID, attributes)
+          this.$router.push({
+            name: "airplaneView",
+            params: { crashID: this.crashID },
+          })
         }
-      } else {
-        await aircrash.put(this.crashID, data)
+      } catch (error) {
+        if (this.isNewCrash && (error?.status ?? error?.response?.status) === 409) {
+          this.notify("The Yacsi number already exists.", { type: "warning", timeout: 5000 })
+        } else {
+          console.error(error)
+          this.notify(error?.message || "Failed to save the airplane crash.", { type: "error" })
+        }
+      } finally {
         this.overlay = false
-        this.$router.push({
-          name: "airplaneView",
-          params: {
-            name: this.crashID,
-            yacsinumber: this.crashID,
-          },
-        })
       }
-      this.overlay = false
-    },
-    getSources() {
-      return _.join(this.infoSources, ";")
-    },
-    formatDate(date) {
-      if (!date) return null
-      //date = date.substr(0, 10);
-      const [year, month, day] = date.split("-")
-      return `${month}/${day}/${year}`
-    },
-
-    modifiedDataCoordinates(val) {
-      this.modifiedMapFields = val
-      this.showSave = this.showSave + 1
-    },
-    updateAirCrashLocation(val) {
-      console.log("updating map data...")
-      this.modifiedMapFields = val
-      this.showSave = this.showSave + 1
-    },
-    selectedImageChanged(val) {
-      this.selectedImage = val
-      ////console.log(val);
-    },
-    loadingPhotosChange(val) {
-      this.loadingPhotos = val
     },
     async downloadPdf() {
       this.loadingPdf = true
       try {
-        const res = await aircrash.getPdf(parseInt(this.crashID))
-        const blob = new Blob([res], { type: "application/pdf" })
+        const blob = await airCrashesApi.downloadPdf(this.crashID)
         const url = window.URL || window.webkitURL
         const link = url.createObjectURL(blob)
         const a = document.createElement("a")
@@ -680,37 +628,22 @@ export default {
       return false
     },
     crashMapData: {
-      // let m =
-      // console.log(m);
       get() {
         return new AirCrashLocation(this.fields)
       },
       set(val) {
-        this.fields.lat = val.lat
-        this.fields.long = val.long
+        this.fields.latitude = val.latitude
+        this.fields.longitude = val.longitude
         this.fields.inYukon = val.inYukon
-        this.fields.crashlocation = val.crashlocation
+        this.fields.crashLocation = val.crashLocation
         this.fields.accuracy = val.accuracy
-        this.fields.Location = `POINT(${this.fields.long} ${this.fields.lat})`
       },
     },
-    isAircrashEditor() {
-      return this.currentUserRoles.includes("Airplane Crash Editor")
-    },
-    isAdministrator() {
-      return this.currentUserRoles.includes("Administrator")
-    },
     canEdit() {
-      return this.isAircrashEditor || this.isAdministrator
+      return this.policy?.update === true
     },
-
     getYACSINumber() {
-      if (this.$route.params.yacsinumber) {
-        return this.$route.params.yacsinumber
-      } else return this.crashID
-    },
-    crashdate() {
-      return this.formatDate(this.fields.crashdate)
+      return this.crashID
     },
     isNewCrash() {
       return this.action == "new"
@@ -724,16 +657,11 @@ export default {
   },
   watch: {
     fields: {
-      /* eslint-disable */
-      handler(newval) {
+      handler() {
         this.showSave = this.showSave + 1
-      } /* eslint-enable */,
+      },
       deep: true,
     },
-    /* eslint-disable */
-    "fields.crashdate": function (val) {
-      this.dateFormatted = this.formatDate(this.fields.crashdate)
-    } /* eslint-enable */,
   },
 }
 </script>

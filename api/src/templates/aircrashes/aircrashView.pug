@@ -73,7 +73,7 @@ table.title-row
         td
           .field
             span.label Remains on site
-            span.value #{ data.remainsOnSite }
+            span.value #{ data.remainsOnSite === 1 ? "Yes" : data.remainsOnSite === 0 ? "No" : data.remainsOnSite }
           .field
             span.label Extent of remains on site
             span.value #{ data.extentOfRemainsOnSite }

@@ -52,7 +52,7 @@ table.title-row
           td #{ val.nation }
           td #{ val.militaryCivilian }
           td #{ val.crashLocation }
-          td #{ val.remainsOnSite }
+          td #{ val.remainsOnSite === 1 ? "Yes" : val.remainsOnSite === 0 ? "No" : val.remainsOnSite }
           td #{ val.pilotLastName }
           td #{ val.pilotFirstName }
           td #{ val.soulsOnBoard }

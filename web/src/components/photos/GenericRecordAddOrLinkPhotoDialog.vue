@@ -380,7 +380,7 @@ import { STATIC_URL } from "@/urls"
 import catalogs from "@/controllers/catalogs"
 import photos from "@/controllers/photos"
 import { api } from "@/controllers/config"
-import { useSnack } from "@/use/use-snack"
+import { useSnack } from "@/use-legacy/use-snack"
 import { isFormValid } from "@/utils/is-form-valid"
 import { recordPhotosLinkUrl } from "@/utils/record-photos-link-url"
 

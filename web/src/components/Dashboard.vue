@@ -61,7 +61,7 @@
 <script>
 import { api } from "../controllers/config"
 import { UserRoles } from "../authorization"
-import { useCurrentUser } from "../use/use-current-user"
+import { useCurrentUser } from "../use-legacy/use-current-user"
 
 export default {
   name: "Home",

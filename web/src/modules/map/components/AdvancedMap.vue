@@ -77,7 +77,7 @@
 import { loadModules } from "esri-loader"
 import { UserRoles } from "../../../authorization"
 import { MAPS_URL } from "@/urls"
-import { useCurrentUser } from "@/use/use-current-user"
+import { useCurrentUser } from "@/use-legacy/use-current-user"
 import { loadToken, searchByYHSIId } from "../maps-api"
 
 export default {

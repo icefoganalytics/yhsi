@@ -34,7 +34,7 @@
 import { pick } from "lodash"
 
 import DescriptionsEditor from "@/components/Sites/site-forms/descriptions/DescriptionsEditor.vue"
-import { usePlace } from "@/use/use-place"
+import { usePlace } from "@/use-legacy/use-place"
 
 export default {
   name: "Description",

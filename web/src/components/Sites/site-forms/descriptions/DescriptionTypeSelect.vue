@@ -19,7 +19,7 @@
 </template>
 
 <script>
-import api from "@/apis/description-types-api"
+import api from "@/api-legacy/description-types-api"
 
 export default {
   name: "DescriptionTypeSelect",

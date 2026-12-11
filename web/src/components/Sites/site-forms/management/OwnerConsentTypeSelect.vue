@@ -19,7 +19,7 @@
 </template>
 
 <script>
-import api from "@/apis/owner-consent-types-api"
+import api from "@/api-legacy/owner-consent-types-api"
 
 export default {
   name: "OwnerConsentTypeSelect",

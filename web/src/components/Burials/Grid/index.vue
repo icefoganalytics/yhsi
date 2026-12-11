@@ -112,7 +112,7 @@ import _ from "lodash"
 import downloadCsv from "../../../utils/dataToCsv"
 import burials from "../../../controllers/burials"
 import { UserRoles } from "../../../authorization"
-import { useCurrentUser } from "@/use/use-current-user"
+import { useCurrentUser } from "@/use-legacy/use-current-user"
 
 export default {
   name: "boatsgrid-index",

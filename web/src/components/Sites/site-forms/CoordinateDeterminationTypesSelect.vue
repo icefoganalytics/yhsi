@@ -20,7 +20,7 @@
 </template>
 
 <script>
-import api from "@/apis/coordinate-determination-types-api"
+import api from "@/api-legacy/coordinate-determination-types-api"
 
 export default {
   name: "CoordinateDeterminationTypesSelect",

@@ -154,7 +154,7 @@
 <script>
 import { isEmpty, isNil } from "lodash"
 
-import { usePhotosUiState } from "@/use/use-photos-ui-state"
+import { usePhotosUiState } from "@/use-legacy/use-photos-ui-state"
 
 export default {
   name: "PhotosFilterableDialog",

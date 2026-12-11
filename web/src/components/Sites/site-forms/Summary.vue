@@ -235,8 +235,8 @@ import RecordStatusTypesSelect from "@/components/Sites/site-forms/RecordStatusT
 import RecordTypesSelect from "@/components/Sites/site-forms/RecordTypesSelect.vue"
 import SiteCategoryTypesSelect from "@/components/Sites/site-forms/SiteCategoryTypesSelect.vue"
 import GenericRecordPhotosCard from "@/components/photos/GenericRecordPhotosCard.vue"
-import { usePlace } from "@/use/use-place"
-import { useUserAdministration } from "@/use/use-user-administration"
+import { usePlace } from "@/use-legacy/use-place"
+import { useUserAdministration } from "@/use-legacy/use-user-administration"
 
 export default {
   name: "Summary",

@@ -212,7 +212,7 @@ import { UserRoles } from "./authorization"
 
 import * as config from "./config"
 import { LOGOUT_URL } from "./urls"
-import { useCurrentUser } from "./use/use-current-user"
+import { useCurrentUser } from "./use-legacy/use-current-user"
 
 import AppLogo from "@/layouts/logo/AppLogo.vue"
 import RequestAlert from "./components/RequestAlert.vue"

@@ -117,7 +117,7 @@ import ConditionTypesSelect from "@/components/Sites/site-forms/ConditionTypesSe
 import ConstructionPeriodsEditor from "@/components/Sites/site-forms/dates-and-conditions/ConstructionPeriodsEditor.vue"
 import DatesEditor from "@/components/Sites/site-forms/dates-and-conditions/DatesEditor.vue"
 import SiteStatusTypesSelect from "@/components/Sites/site-forms/SiteStatusTypesSelect.vue"
-import { usePlace } from "@/use/use-place"
+import { usePlace } from "@/use-legacy/use-place"
 
 export default {
   name: "DatesAndConditions",

@@ -151,7 +151,7 @@ import OwnerConsentTypeSelect from "@/components/Sites/site-forms/management/Own
 import RevisionLogsEditor from "@/components/Sites/site-forms/management/RevisionLogsEditor.vue"
 import StatuteSelect from "@/components/Sites/site-forms/management/StatuteSelect.vue"
 import WebLinksEditor from "@/components/Sites/site-forms/management/WebLinksEditor.vue"
-import { usePlace } from "@/use/use-place"
+import { usePlace } from "@/use-legacy/use-place"
 
 export default {
   name: "Management",

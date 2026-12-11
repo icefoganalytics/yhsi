@@ -115,7 +115,7 @@
 
 <script>
 import people from "../../../controllers/people"
-import { useSnack } from "@/use/use-snack"
+import { useSnack } from "@/use-legacy/use-snack"
 
 export default {
   name: "AddPerson",

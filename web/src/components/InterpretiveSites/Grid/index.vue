@@ -271,7 +271,7 @@ import downloadCsv from "../../../utils/dataToCsv"
 import downloadPdf from "../../../utils/dataToPdf"
 import _ from "lodash"
 import interpretiveSites from "../../../controllers/interpretive-sites"
-import { useInterpretiveSitesUiState } from "@/use/use-interpretive-sites-ui-state"
+import { useInterpretiveSitesUiState } from "@/use-legacy/use-interpretive-sites-ui-state"
 
 //import jsPDF from "jspdf";
 export default {

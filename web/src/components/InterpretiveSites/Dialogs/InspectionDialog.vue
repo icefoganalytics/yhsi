@@ -260,7 +260,7 @@
 <script>
 import DateField from "@/components/DateField.vue"
 import DeleteDialog from "./DeleteDialog.vue"
-import { useCurrentUser } from "@/use/use-current-user"
+import { useCurrentUser } from "@/use-legacy/use-current-user"
 import ActionDialog from "./ActionDialog.vue"
 import interpretiveSites from "../../../controllers/interpretive-sites"
 import DocumentHandler from "./DocumentHandler.vue"

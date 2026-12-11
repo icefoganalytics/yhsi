@@ -128,8 +128,8 @@
 <script>
 import axios from "axios"
 
-import { usePhotosUiState } from "@/use/use-photos-ui-state"
-import { useSnack } from "@/use/use-snack"
+import { usePhotosUiState } from "@/use-legacy/use-photos-ui-state"
+import { useSnack } from "@/use-legacy/use-snack"
 
 import { PHOTO_BATCH_URL } from "../../../urls"
 

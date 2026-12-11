@@ -219,9 +219,9 @@ import PhotoQueryBuilder from "./PhotoQueryBuilder.vue"
 import SaveDialog from "../SaveDialog.vue"
 import { PHOTO_URL, STATIC_URL } from "../../../urls"
 
-import { useCurrentUser } from "@/use/use-current-user"
-import { usePhotosUiState } from "@/use/use-photos-ui-state"
-import { useSnack } from "@/use/use-snack"
+import { useCurrentUser } from "@/use-legacy/use-current-user"
+import { usePhotosUiState } from "@/use-legacy/use-photos-ui-state"
+import { useSnack } from "@/use-legacy/use-snack"
 
 export default {
   name: "Grid",

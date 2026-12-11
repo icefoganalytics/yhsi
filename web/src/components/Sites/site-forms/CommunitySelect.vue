@@ -21,7 +21,7 @@
 </template>
 
 <script>
-import { useCommunities } from "@/use/use-communities"
+import { useCommunities } from "@/use-legacy/use-communities"
 
 export default {
   name: "CommunitySelect",

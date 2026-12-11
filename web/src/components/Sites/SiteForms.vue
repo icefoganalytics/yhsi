@@ -116,8 +116,8 @@
 
 <script>
 import { sitesTableRoute } from "@/utils/sites-search-context"
-import { usePlace } from "@/use/use-place"
-import { useSiteHistory } from "@/use/use-site-history"
+import { usePlace } from "@/use-legacy/use-place"
+import { useSiteHistory } from "@/use-legacy/use-site-history"
 
 import AssociationsSiteFormEditor from "@/components/Sites/site-forms/AssociationsSiteFormEditor.vue"
 //import AssociationsSiteFormViewer from '@/components/Sites/site-forms/AssociationsSiteFormViewer.vue';

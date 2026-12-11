@@ -20,7 +20,7 @@
 </template>
 
 <script>
-import api from "@/apis/place-themes-api"
+import api from "@/api-legacy/place-themes-api"
 
 export default {
   name: "PlaceThemeSelect",

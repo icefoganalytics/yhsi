@@ -484,7 +484,7 @@
 import Accordion from "../Accordion.vue"
 import axios from "axios"
 import { PHOTO_URL } from "../../../urls"
-import { useSnack } from "@/use/use-snack"
+import { useSnack } from "@/use-legacy/use-snack"
 
 export default {
   name: "siteRecord",

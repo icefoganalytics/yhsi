@@ -40,7 +40,7 @@ import { pick } from "lodash"
 
 import AssociationsEditor from "@/components/Sites/site-forms/associations/AssociationsEditor.vue"
 import FirstNationAssociationsEditor from "@/components/Sites/site-forms/associations/FirstNationAssociationsEditor.vue"
-import { usePlace } from "@/use/use-place"
+import { usePlace } from "@/use-legacy/use-place"
 
 export default {
   name: "AssociationsSiteFormEditor",

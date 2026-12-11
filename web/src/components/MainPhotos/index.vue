@@ -282,8 +282,8 @@ import Photo from "./PhotosComponents/Photo.vue"
 import PrintDialog from "./PrintDialog.vue"
 import PhotoRecordAssociateDialog from "./PhotoRecordAssociateDialog.vue"
 
-import { usePhotosUiState } from "@/use/use-photos-ui-state"
-import { useSnack } from "@/use/use-snack"
+import { usePhotosUiState } from "@/use-legacy/use-photos-ui-state"
+import { useSnack } from "@/use-legacy/use-snack"
 
 export default {
   name: "Photos",

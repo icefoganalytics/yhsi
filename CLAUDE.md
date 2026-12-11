@@ -59,9 +59,10 @@ Routes (Express routers, input validation via express-validator)
     components/         # Vue components organized by domain
     pages/              # Page-level views
     views/              # Auth views (sign-in, sign-up)
-    use/                # Composables holding shared state (current user, snack, places, grid state)
+    use-legacy/         # Composables holding shared state (current user, snack, places, grid state)
     modules/            # Feature modules (AirplaneCrashes, maps)
-    apis/               # ~30 API client modules (Axios)
+    api/                # Typed API clients (http-client, base-api, places-api, users-api, …)
+    api-legacy/         # ~30 legacy API client modules (Axios)
     router.js           # Vue Router config
     plugins/            # Vuetify setup
     layouts/            # Layout components
@@ -159,8 +160,8 @@ dev test web -- --run web/tests/api/http-client.test.ts     # or the source path
 
 - **Services** extend a `BaseService` class with a `perform()` method
 - **Entity field definitions** are arrays (e.g., `PLACE_FIELDS`) in `/api/src/data/*-entities.ts`
-- **Frontend API clients** are in `/web/src/apis/` — one per domain, using Axios
-- **Frontend state** lives in module-level composables in `/web/src/use/` (`use-current-user`, `use-snack`, `use-place`, …); Options API components pull them in through `setup()`
+- **Frontend API clients**: new clients are typed `.ts` modules in `/web/src/api/` using its `http-client`; the older per-domain Axios clients are in `/web/src/api-legacy/`
+- **Frontend state** lives in module-level composables in `/web/src/use-legacy/` (`use-current-user`, `use-snack`, `use-place`, …); Options API components pull them in through `setup()`
 - **Component style**: new components use `<script setup lang="ts">` (Composition API) and new modules are `.ts`; existing Options API components stay as they are and are converted only when largely rewritten, not for small fixes. When converting:
   - add `defineExpose` for any method a parent calls through `$refs` (e.g. `App.vue` calls `$refs.notifier.showError()`)
   - declare every emitted event with `defineEmits`

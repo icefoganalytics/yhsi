@@ -255,7 +255,7 @@
 
 <script>
 import { isNumber, isEmpty } from "lodash"
-import ntsMapSheetsApi from "@/apis/nts-map-sheets-api"
+import ntsMapSheetsApi from "@/api-legacy/nts-map-sheets-api"
 import ConditionTypesSelect from "./site-forms/ConditionTypesSelect.vue"
 import JurisdictionTypeSelect from "./site-forms/management/JurisdictionTypeSelect.vue"
 import OwnerConsentTypeSelect from "./site-forms/management/OwnerConsentTypeSelect.vue"
@@ -265,7 +265,7 @@ import CommunitySelect from "./site-forms/CommunitySelect.vue"
 import SiteStatusTypesSelect from "./site-forms/SiteStatusTypesSelect.vue"
 import CoordinateDeterminationTypesSelect from "./site-forms/CoordinateDeterminationTypesSelect.vue"
 import CoordinateField from "@/components/CoordinateField.vue"
-import { usePlace } from "@/use/use-place"
+import { usePlace } from "@/use-legacy/use-place"
 import { isFormValid } from "@/utils/is-form-valid"
 
 export default {

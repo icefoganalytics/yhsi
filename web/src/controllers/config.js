@@ -1,6 +1,6 @@
 import axios from "axios"
 import { API_BASE_URL } from "../config"
-import { useSnack } from "../use/use-snack"
+import { useSnack } from "../use-legacy/use-snack"
 
 const { notify } = useSnack()
 

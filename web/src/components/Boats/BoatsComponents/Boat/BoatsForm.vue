@@ -451,8 +451,8 @@ import boats from "../../../../controllers/boats"
 import owners from "../../../../controllers/owners"
 import catalogs from "../../../../controllers/catalogs"
 import { UserRoles } from "../../../../authorization"
-import { useCurrentUser } from "@/use/use-current-user"
-import { useSnack } from "@/use/use-snack"
+import { useCurrentUser } from "@/use-legacy/use-current-user"
+import { useSnack } from "@/use-legacy/use-snack"
 
 export default {
   name: "boatsForm",

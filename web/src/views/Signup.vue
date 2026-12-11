@@ -81,8 +81,8 @@
 <script>
 import * as config from "../config"
 import router from "../router"
-import { useCurrentUser } from "../use/use-current-user"
-import { useUserAdministration } from "../use/use-user-administration"
+import { useCurrentUser } from "../use-legacy/use-current-user"
+import { useUserAdministration } from "../use-legacy/use-user-administration"
 
 export default {
   name: "Login",

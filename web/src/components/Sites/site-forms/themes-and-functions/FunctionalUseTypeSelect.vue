@@ -20,7 +20,7 @@
 </template>
 
 <script>
-import api from "@/apis/functional-use-types-api"
+import api from "@/api-legacy/functional-use-types-api"
 
 export default {
   name: "FunctionalUseTypeSelect",

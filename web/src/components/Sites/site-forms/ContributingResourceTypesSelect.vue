@@ -21,7 +21,7 @@
 </template>
 
 <script>
-import api from "@/apis/contributing-resource-types-api"
+import api from "@/api-legacy/contributing-resource-types-api"
 
 export default {
   name: "ContributingResourceTypesSelect",

@@ -225,8 +225,8 @@ import { isNil } from "lodash"
 
 import airCrashesApi from "@/api/air-crashes-api"
 import placesApi from "@/api/places-api"
-import { useCurrentUser } from "@/use/use-current-user"
-import { useSnack } from "@/use/use-snack"
+import { useCurrentUser } from "@/use-legacy/use-current-user"
+import { useSnack } from "@/use-legacy/use-snack"
 import { recordPhotosLinkUrl } from "@/utils/record-photos-link-url"
 
 import { YTPLACE_URL } from "../../urls"

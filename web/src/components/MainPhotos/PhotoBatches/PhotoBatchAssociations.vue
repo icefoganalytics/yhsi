@@ -104,7 +104,7 @@ import axios from "axios"
 
 import airCrashesApi from "@/api/air-crashes-api"
 import placesApi from "@/api/places-api"
-import { useSnack } from "@/use/use-snack"
+import { useSnack } from "@/use-legacy/use-snack"
 
 import { PHOTO_BATCH_URL, YTPLACE_URL } from "../../../urls"
 import { api } from "../../../controllers/config"

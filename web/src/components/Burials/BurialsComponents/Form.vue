@@ -763,7 +763,7 @@ import KinDialog from "./Dialogs/KinDialog.vue"
 import SiteVisitDialog from "./Dialogs/SiteVisitDialog.vue"
 import countries from "../../../misc/countries"
 import { UserRoles } from "../../../authorization"
-import { useCurrentUser } from "@/use/use-current-user"
+import { useCurrentUser } from "@/use-legacy/use-current-user"
 
 export default {
   name: "BurialComponent",

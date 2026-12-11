@@ -24,7 +24,7 @@
 </template>
 
 <script>
-import { useSiteHistory } from "../use/use-site-history"
+import { useSiteHistory } from "../use-legacy/use-site-history"
 
 export default {
   name: "Home",

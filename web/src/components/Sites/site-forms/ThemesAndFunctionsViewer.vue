@@ -78,7 +78,7 @@
 <script>
 import FunctionalUsesViewer from "@/components/Sites/site-forms/themes-and-functions/FunctionalUsesViewer.vue"
 import ThemesViewer from "@/components/Sites/site-forms/themes-and-functions/ThemesViewer.vue"
-import { usePlace } from "@/use/use-place"
+import { usePlace } from "@/use-legacy/use-place"
 
 export default {
   name: "ThemesAndFunctions",

@@ -87,7 +87,7 @@
 
 <script>
 import RevisionLogTypeSelect from "@/components/Sites/site-forms/management/RevisionLogTypeSelect.vue"
-import { useCurrentUser } from "@/use/use-current-user"
+import { useCurrentUser } from "@/use-legacy/use-current-user"
 
 export default {
   name: "RevisionLogsEditor",

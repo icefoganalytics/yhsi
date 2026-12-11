@@ -32,7 +32,7 @@
 </template>
 
 <script>
-import api from "@/apis/place-edits-api"
+import api from "@/api-legacy/place-edits-api"
 
 export default {
   name: "SitesChangeRequestsTable",

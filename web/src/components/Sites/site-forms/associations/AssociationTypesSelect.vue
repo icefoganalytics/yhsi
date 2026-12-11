@@ -18,7 +18,7 @@
 </template>
 
 <script>
-import api from "@/apis/association-types-api"
+import api from "@/api-legacy/association-types-api"
 
 export default {
   name: "AssociationTypesSelect",

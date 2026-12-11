@@ -22,7 +22,7 @@
 </template>
 
 <script>
-import api from "@/apis/site-category-types-api"
+import api from "@/api-legacy/site-category-types-api"
 
 export default {
   name: "SiteCategoryTypesSelect",

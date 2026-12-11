@@ -20,7 +20,7 @@
 </template>
 
 <script>
-import api from "@/apis/date-types-api"
+import api from "@/api-legacy/date-types-api"
 
 export default {
   name: "DateTypesSelect",

@@ -54,7 +54,7 @@
 </template>
 
 <script>
-import api from "@/apis/first-nations-api"
+import api from "@/api-legacy/first-nations-api"
 import { isFormValid } from "@/utils/is-form-valid"
 
 export default {

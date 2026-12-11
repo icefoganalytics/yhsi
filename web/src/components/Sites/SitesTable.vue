@@ -85,8 +85,8 @@ import {
   rememberSitesSearchQuery,
   serializeSitesSearchQuery,
 } from "@/utils/sites-search-context"
-import { useCommunities } from "@/use/use-communities"
-import { usePlace } from "@/use/use-place"
+import { useCommunities } from "@/use-legacy/use-communities"
+import { usePlace } from "@/use-legacy/use-place"
 
 import AdvancedSearchForm from "@/components/Sites/sites-table/AdvancedSearchForm.vue"
 import CommunityCell from "@/components/Sites/sites-table/CommunityCell.vue"

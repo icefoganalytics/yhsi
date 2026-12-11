@@ -179,7 +179,7 @@ import DesignationTypesSelect from "@/components/Sites/site-forms/DesignationTyp
 import HistoricalPatternTypesSelect from "@/components/Sites/site-forms/HistoricalPatternTypesSelect.vue"
 import RecordTypesSelect from "@/components/Sites/site-forms/RecordTypesSelect.vue"
 import SiteCategoryTypesSelect from "@/components/Sites/site-forms/SiteCategoryTypesSelect.vue"
-import { usePlace } from "@/use/use-place"
+import { usePlace } from "@/use-legacy/use-place"
 
 export default {
   name: "Summary",

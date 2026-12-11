@@ -21,7 +21,7 @@
 </template>
 
 <script>
-import api from "@/apis/designation-types-api"
+import api from "@/api-legacy/designation-types-api"
 
 export default {
   name: "DesignationTypesSelect",

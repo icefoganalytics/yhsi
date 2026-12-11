@@ -20,7 +20,7 @@
 </template>
 
 <script>
-import api from "@/apis/category-types-api"
+import api from "@/api-legacy/category-types-api"
 
 export default {
   name: "CategoryTypesSelect",

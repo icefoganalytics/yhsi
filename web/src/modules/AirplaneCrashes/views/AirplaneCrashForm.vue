@@ -424,7 +424,7 @@ import airCrashesApi from "@/api/air-crashes-api"
 import DateField from "@/components/DateField.vue"
 import GenericRecordPhotosCard from "@/components/photos/GenericRecordPhotosCard.vue"
 import EmptyPhotosCard from "@/components/photos/EmptyPhotosCard.vue"
-import { useSnack } from "@/use/use-snack"
+import { useSnack } from "@/use-legacy/use-snack"
 import { isFormValid } from "@/utils/is-form-valid"
 
 function toNumberOrNull(value) {

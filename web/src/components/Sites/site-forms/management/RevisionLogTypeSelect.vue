@@ -19,7 +19,7 @@
 </template>
 
 <script>
-import api from "@/apis/revision-log-types-api"
+import api from "@/api-legacy/revision-log-types-api"
 
 export default {
   name: "RevisionLogTypeSelect",

@@ -19,7 +19,7 @@
 </template>
 
 <script>
-import api from "@/apis/contact-types-api"
+import api from "@/api-legacy/contact-types-api"
 
 export default {
   name: "ContactTypeSelect",

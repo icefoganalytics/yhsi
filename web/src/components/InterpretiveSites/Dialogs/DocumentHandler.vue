@@ -124,7 +124,7 @@
 import { downloadFileFromJSON } from "../../../utils/dataToFile"
 
 import DeleteDialog from "./DeleteDialog.vue"
-import { useCurrentUser } from "@/use/use-current-user"
+import { useCurrentUser } from "@/use-legacy/use-current-user"
 import interpretiveSites from "../../../controllers/interpretive-sites"
 export default {
   name: "DocumentHandler",

@@ -91,9 +91,9 @@ import axios from "axios"
 import { PHOTO_BATCH_URL } from "../../../urls"
 import PhotoBatchCreateDialog from "./PhotoBatchCreateDialog.vue"
 
-import { useCurrentUser } from "@/use/use-current-user"
-import { usePhotosUiState } from "@/use/use-photos-ui-state"
-import { useSnack } from "@/use/use-snack"
+import { useCurrentUser } from "@/use-legacy/use-current-user"
+import { usePhotosUiState } from "@/use-legacy/use-photos-ui-state"
+import { useSnack } from "@/use-legacy/use-snack"
 
 export default {
   name: "photobatchgrid",

@@ -20,7 +20,7 @@
 </template>
 
 <script>
-import api from "@/apis/record-status-types-api"
+import api from "@/api-legacy/record-status-types-api"
 
 export default {
   name: "RecordStatusTypesSelect",

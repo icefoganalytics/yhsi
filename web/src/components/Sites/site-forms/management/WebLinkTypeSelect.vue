@@ -19,7 +19,7 @@
 </template>
 
 <script>
-import api from "@/apis/web-link-types-api"
+import api from "@/api-legacy/web-link-types-api"
 
 export default {
   name: "WebLinkTypeSelect",

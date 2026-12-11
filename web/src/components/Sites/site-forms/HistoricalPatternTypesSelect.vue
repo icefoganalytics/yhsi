@@ -20,7 +20,7 @@
 </template>
 
 <script>
-import api from "@/apis/historical-pattern-types-api"
+import api from "@/api-legacy/historical-pattern-types-api"
 
 export default {
   name: "HistoricalPatternTypesSelect",

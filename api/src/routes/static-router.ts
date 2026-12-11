@@ -120,6 +120,14 @@ staticRouter.post(
     }
 
     const { name, email, address, telephone, contactPerson } = req.body
+
+    const existingOwner = await staticService.findPhotoOwnerByName(name)
+    if (existingOwner) {
+      return res.status(409).json({
+        errors: [{ msg: `A photo owner named "${existingOwner.name}" already exists` }],
+      })
+    }
+
     const result = await staticService.addPhotoOwner({
       name,
       email,
@@ -148,9 +156,17 @@ staticRouter.put(
       return res.status(400).json({ errors: errors.array() })
     }
 
-    const id = req.params.id as string
+    const id = parseInt(req.params.id as string)
     const { name, email, address, telephone, contactPerson } = req.body
-    const result = await staticService.updatePhotoOwner(parseInt(id), {
+
+    const existingOwner = await staticService.findPhotoOwnerByName(name, { excludeId: id })
+    if (existingOwner) {
+      return res.status(409).json({
+        errors: [{ msg: `A photo owner named "${existingOwner.name}" already exists` }],
+      })
+    }
+
+    const result = await staticService.updatePhotoOwner(id, {
       name,
       email,
       address,
